@@ -1,0 +1,200 @@
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+\subsection{Abstract Operator Spaces \& Matrix Norms}\label{sec:the_category_of_operator_spaces_I}
+
+Before we begin with the definition of an abstract operator space, it is useful for us to introduce some terminology. 
+
+\begin{terminology}{}{term: amplified operator structure}
+A pair:
+\[(X,(\norm{\cdot}_n: \Mat{n}{n}{X} \to \R)_{n \in \N}),\] 
+consisting of:
+\begin{enumerate}
+    \item $X \in \Vect{\C}$ and;
+    \item a sequence $(\norm{\cdot}_n)_{n \in \N}$ of norms on matrix amplifications;
+\end{enumerate}
+is called an amplified operator structure\footnote{We will sometimes omit explicit mention of the norms and labeling of them unless it leads to confusion. In other words, as usual, we will often confuse the amplified operator structure with its underlying vector space}. 
+\end{terminology}
+
+
+As you might imagine, there are many examples of amplified operator structures and we will give them later, once we've developed some of the theory. An explicitly important role, however, is played by the morphisms. In the next piece of terminology, we introduce the morphisms that will be of concern to us. As you can imagine, there are many choices.
+
+\begin{terminology}{}{term: choices of morphisms for operator spaces}
+Let $X,Y$ be amplified operator structures and let $f \in \Mor{\Vect{\C}}{X}{Y}$.
+\begin{enumerate}
+    \item $u$ is completely isometric (CI) iff each $\Mat{n}{n}{u}$ is isometric.  
+    \item $u$ is completely contractive (CC) iff each $\Mat{n}{n}{u}$ is contractive. 
+    \item $u$ is completely quotient (CQ) iff each $\Mat{n}{n}{u}$ is a coisometry/quotient. 
+\end{enumerate} 
+Finally, $u$ is completely bounded iff its CB-norm:
+\[\CBnorm{u} \defeq \sup_{n \in \N}\{\norm{\Mat{n}{n}{u}(x)}_n|\forall x \in \Mat{n}{n}{X}: \norm{x}_n \leq 1\},\]
+is finite\footnote{If $u$ is a completely bounded linear bijection which admits a completely bounded inverse, then we refer to it as a complete isomorphism. In that case, we say that $X$ and $Y$ are completely isomorphic.}.
+\end{terminology}
+
+So, this is a lot of terminology but this principle of defining properties of certain linear maps via matrix amplifications is not new to you; you've already seen it in [REF] and you've even seen that it is very fruitful. This is some indication that this philosophy might yield results. Even before we define abstract operator spaces, we have an example.
+
+\begin{example}{}{exam: every Cstar algebra admits an amplified operator structure}
+Let $A \in \CstarAlg$. Then, for each $n \in \N$, we see that:
+\[\Mat{n}{n}{A},\] 
+is a $\dual{C}$-algebra, with a norm that it inherits from $\Mat{n}{n}{\Bs(H)}$ when there is a faithful $\star$-representation $\pi: A \to \Bs(H)$ for some $H \in \Hilb$. So, every $\dual{C}$-algebra has an amplified operator structure. In fact, $\star$-homomorphisms have a very interesting structure in this regard. 
+\begin{claim}
+Let $A,B \in \CstarAlg$ and let $\pi \in \Mor{\BanAlg}{A}{B}$. TFAE:
+\begin{enumerate}
+    \item $\pi$ is a $\star$-homomorphism.
+    \item $\pi$ is contractive. 
+\end{enumerate}
+\end{claim}
+$(1) \implies (2)$ was proved in [REF], so we will focus on $(2) \implies (1)$. Let us split this into two cases:
+\begin{enumerate}
+    \item Let us assume that $A,B$ are unital and $\pi$ is unital. The key is to prove that $\pi$ is positive on the positive elements; if we can prove this, we're done\footnote{Why? Explain it!}. To test positivity, we can certainly use states, so let $a \in A^+$, let $\phi \in \States(B)$ and consider the composition $\phi \circ \pi$. Now, we use the fact that states are characterized as bounded linear functionals whose norms are equal to their value on the identity to conclude that $\phi \circ \pi$ is a state on $A$. So, we see that $(\phi \circ \pi)(a) \geq 0$, which implies that $\pi(a) \geq 0$.  
+
+    \item In the general case, we may pass to the unitizations of $A$ and $B$. In that case, $\pi$ can be extended to these unitizations and it becomes a unital, contractive algebra homomorphism. This implies that it is a $\star$-homomorphism. 
+\end{enumerate}
+This proves the claim. 
+
+\noindent\rule{8cm}{0.4pt}
+
+This leads us to the following exercise.
+\begin{exercise}\label{ex: continuous algebra homs between Cstar algebras are star homs iff they are CC}Let $A,B \in \CstarAlg$ and let $\pi \in \Mor{\BanAlg}{A}{B}$. TFAE:
+\begin{enumerate}
+    \item $\pi$ is a $\star$-homomorphism.
+    \item $\pi$ is contractive.
+    \item $\pi$ is completely contractive. 
+\end{enumerate}
+This is proved on Page \pageref{sol: continuous algebra homs between Cstar algebras are star homs iff they are CC}.
+\end{exercise}
+\begin{solution}\label{sol: continuous algebra homs between Cstar algebras are star homs iff they are CC}
+$(1) \iff (2)$ holds by the preceding claim. Clearly, $(3) \implies (2)$, so we have to prove $(2) \implies (3)$. But we note that if $(2)$ holds, then $\pi$ is a $\star$-homomorphism so its matrix amplifications are also $\star$-homomorphisms. Hence, they are contractive and we are done. 
+\end{solution}
+These facts do get utilized sometimes and we won't always reference this example when we use them.
+\end{example}
+
+Here's a simple exercise.
+
+\begin{exercise}\label{ex: different notions of morphism for abstract operator spaces}In the situation of \Cref{term: choices of morphisms for operator spaces}, prove that the given selection of morphisms preserve the respective properties under composition and satisfy the triangle inequality.
+\end{exercise}
+\begin{solution}\label{sol: different notions of morphism for abstract operator spaces}With the exception of the case for completely bounded maps, this is clear. So, let's deal with that case very quickly. 
+\end{solution}
+
+Now, we come to the standard definition of an operator space.
+
+\begin{definition}{}{def: abstract operator space}
+An abstract operator space is an amplified operator structure $X$ such that there exists a linear complete isometry:
+\[u: X \to \Bs(K,H),\]  
+with $K,H \in \Hilb$. The sequence of norms\footnote{We refer to the norms themselves as ``matrix norms''.} above form the operator space structure on\footnote{If $X$ is a normed space, we require that $\norm{\cdot}_1 = \norm{\cdot}_X$.} $X$. 
+\end{definition}
+
+Let's get something out of the way immediately.
+
+\begin{proposition}{}{prop: simplification of the definition of an operator space}
+Let $X$ be an amplified operator structure. TFAE:
+\begin{enumerate}
+    \item $X$ is an abstract operator space. 
+    \item There exists a $H \in \Hilb$ a linear complete isometry $u: X \to \Bs(H)$. 
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$(2) \implies (1)$ is clear, so we need to deal with $(1) \implies (2)$. So, let $u: X \to \Bs(K,H)$ be a linear complete isometry with $K,H \in \Hilb$. Then, we can simply canonically include $\Bs(K,H)$ in $\Bs(K \oplus H)$ and this inclusion is a linear complete isometry. Composing $u$ with this inclusion produces the required linear complete isometry. 
+\end{proof}
+
+We have a remark about this proposition. 
+
+\begin{remark}{}{rem: simplification of the definition of an operator space}
+The result above provides an important simplification in the definition of an abstract operator space. This also makes it clear how one can generalize this to $\dual{C}$-algebras if the need arises.
+\end{remark}
+
+Due to the fact that different morphisms between operator spaces exist, we actually have multiple interesting categories of operator spaces. However, it is arguably the case that completely bounded linear maps will play the most significant role in the theory. So, we introduce notation for this category.
+
+\begin{notation}{}{nota: category of operator spaces with completely bounded maps}
+We denote by:
+\[\OpSpace,\]
+the category with objects being abstract operator spaces and morphisms being completely bounded linear maps.
+\end{notation}
+
+Now, one example that we can give comes from the theory of Banach spaces.
+
+\begin{example}{}{exam: complex Banach spaces embed into operator spaces}
+Let $V \in \BanSpace{\C}$. Then, we consider the canonical map:
+\[J_V: V \to \bidual{V}.\]
+We note that 
+\end{example}
+
+We do want to give many examples and constructions. To do this, we need to discuss the main theorem that will be proved in this lecture, in the next subsection. For that, we will actually need a construction.
+
+\begin{construction}{}{const: concrete operator space}
+Let $H,K \in \Hilb$ and let $X \subseteq \Bs(H,K)$ be a subspace. In this case, the inclusion map is completely isometric. Moreover, we know that the algebraic isomorphisms:
+\[\forall m,n \in \N: \Mat{n}{n}{\Mat{m}{m}{X}} \simeq \Mat{m}{m}{\Mat{n}{n}{X}} \simeq \Mat{mn}{mn}{X},\] 
+are isometric and, by iteration of matrix amplifications, completely isometric. So, if $X$ is an abstract operator space in\footnote{That is, the matrix norms on $X$ are inherited from amplifications of $\Bs(H,K)$.} $\Bs(H,K)$, then we may conclude that $\Mat{n}{n}{X}$ is an abstract operator space in\footnote{To some extent, such arguments should be familiar to you from your previous exploration of complete positivity.} $\Mat{n}{n}{\Bs(H,K)} \simeq \Bs(H^{(n)},K^{(n)})$. This leads us to two exercises which will assist us in giving a concrete realization of abstract operator spaces.
+\begin{exercise}\label{ex: Ruan Axiom I}
+If $X$ is an abstract operator space in $\Bs(H,K)$, then:
+\[\forall \alpha,\beta \in \Mat{n}{n}{\C}: \forall x \in \Mat{n}{n}{X}: \norm{\alpha x \beta}_n \leq \norm{\alpha} \cdot \norm{x}_n \cdot \norm{\beta},\] 
+where the left and right actions of $\Mat{n}{n}{\C}$ on $\Mat{n}{n}{X}$ are defined in the obvious way.
+\end{exercise}
+\begin{solution}\label{sol: Ruan Axiom I}
+
+\end{solution}
+
+\begin{exercise}\label{ex: Ruan Axiom II}
+If $X$ is an abstract operator space in $\Bs(H,K)$, then:
+\[\forall x \in \Mat{m}{m}{X}: \forall y \in \Mat{n}{n}{X}: \norm{\mat{x,0}{0,y}}_{m+n} = \max\{\norm{x}_m,\norm{y}_n\},\] 
+with $m,n \in \N$.  
+\end{exercise}
+\begin{solution}\label{sol: Ruan Axiom II}
+
+\end{solution}
+These are good exercises to do, because these properties are abstract enough that they can be phrased in any abstract operator space. Indeed, this will be a springboard into our major theorem. We will refer to an operator space which arises directly as a subspace of $\Bs(H,K)$ as a \emph{concrete operator space}.
+\end{construction}
+
+Now, our main theorem actually has the same flavor as the GNS Theorem from the basic theory of $\dual{C}$-algebras. 
+
+\begin{theorem}{Ruan's Representation Theorem}{thm: Ruans Theorem}Let $X \in \Vect{\C}$ and let $(\norm{\cdot}_n: \Mat{n}{n}{X} \to \R)_{n \in \N}$ be a sequence of norms. TFAE:
+\begin{enumerate}
+    \item $X$ is linearly completely isometrically isomorphic to a subspace of $\Bs(H)$ for some $H \in \Hilb$. 
+    \item $X$ satisfies the conditions of \Cref{ex: Ruan Axiom I} and \Cref{ex: Ruan Axiom II}. 
+\end{enumerate}
+\end{theorem}
+
+This will be proved on Page \pageref{proof: Ruans Theorem}. We have a further remark.
+
+\begin{remark}{}{rem: proof of Ruans Theorem}
+The proof of this theorem has been described to me as a `` wacky GNS construction'' and this is an apt description. We will see the power of the proof in the next subsection because it will illustrate many basic principles that we will repeatedly use. One should really keep the philosophy in mind that we are expanding our way into ``noncommutative functional analysis'' and the way we've set things up above should promote that perspective. 
+\end{remark}
+
+Of course, the easiest interpretation of the usefulness of \Cref{thm: Ruans Theorem} boils down to how we can construct examples of operator spaces. So, we'll spend the next few pages on various constructions. Actually, we will see that these constructions subsume many examples and that this theory is rather general. The first example we want to discuss is the so-called canonical operator space structure on a $\dual{C}$-algebra. 
+
+\begin{example}{}{exam: every Cstar algebra is an operator space}
+Let $A \in \CstarAlg$ be equipped with its amplified operator structure as discussed in \Cref{exam: every Cstar algebra admits an amplified operator structure}. This structure also gives it its operator space structure; we will refer to this as the canonical operator space structure. 
+\end{example}
+
+So, the theory of $\dual{C}$-algebras is encapsulated in the theory of operator spaces, in a sense. Now, just combining this one example with the constructions we discuss, we will be able to construct many interesting examples. 
+
+\begin{construction}{}{const: subspaces of operator spaces are operator spaces}
+Let $X \in \OpSpace$ and let $Y \subseteq X$ be a subspace. Then, $Y$ inherits the amplified operator structure from $X$ through the inclusion $\iota: Y \to X$, which is a linear complete isometry. We define:
+\[\forall n \in \N: p_n \defeq \norm{\cdot}_n \circ \Mat{n}{n}{\iota},\] 
+where $\norm{\cdot}_n$ is the norm on $X$. This defines an amplified operator structure on $Y$. Since this amplified operator structure on $X$ turns it into an abstract operator space, we see that the induced structure on $Y$ turns it into an operator space\footnote{In particular, operator systems in unital $\dual{C}$-algebras are automatically operator spaces.}.
+\end{construction}
+
+\begin{construction}{}{const: quotient operator spaces}
+Let $X \in \OpSpace$ and let $Y$ be a closed subspace of $X$ with its induced abstract operator space structure. Then, $X/Y \in \Vect{\C}$ exists and we have an exact sequence:
+\[\begin{tikzcd}[ampersand replacement=\&]
+	0 \&\& Y \&\& X \&\& {X/Y} \&\& 0
+	\arrow[from=1-1, to=1-3]
+	\arrow["\iota", from=1-3, to=1-5]
+	\arrow["\pi", from=1-5, to=1-7]
+	\arrow[from=1-7, to=1-9]
+\end{tikzcd}\]
+Since $\Mat{n}{n}{-}$ is an exact functor on $\Vect{\C}$ for each $n \in \N$, we obtain an exact sequence:
+\[\begin{tikzcd}[ampersand replacement=\&]
+	0 \&\& {\Mat{n}{n}{Y}} \&\& {\Mat{n}{n}{X}} \&\& {\Mat{n}{n}{X/Y}} \&\& 0
+	\arrow[from=1-1, to=1-3]
+	\arrow["{\Mat{n}{n}{\iota}}", from=1-3, to=1-5]
+	\arrow["{\Mat{n}{n}{\pi}}", from=1-5, to=1-7]
+	\arrow[from=1-7, to=1-9]
+\end{tikzcd}\]
+So, we have an algebraic identification:
+\[\Mat{n}{n}{X}/\Mat{n}{n}{Y} \simeq \Mat{n}{n}{X/Y},\] 
+and this automatically induces an amplified operator structure on $\Mat{n}{n}{X/Y}$, because we may simply view $\Mat{n}{n}{Y}$ as a closed subspace of $\Mat{n}{n}{X}$ so this induces a norm on the quotient. Applying Ruan's Representation Theorem to this amplified operator structure gives us that it must turn $X/Y$ into an abstract operator space\footnote{There is a little bit of work that needs to be done to verify that this works. The key point is that the classical infimum semi-norm used to define norms on quotients satisfies the required properties.}.
+\end{construction}
+
+\end{document}

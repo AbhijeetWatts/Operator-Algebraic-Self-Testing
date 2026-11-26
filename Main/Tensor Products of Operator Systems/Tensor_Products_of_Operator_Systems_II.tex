@@ -1,7 +1,8 @@
-\documentclass[main.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
-
+\newpage 
 \subsection{Constructions of Concrete Tensor Product Structures}
 \label{subsec:tensor_products_of_operator_systems_II}
 
@@ -10,8 +11,7 @@
 % and isolate the comparisons relevant to tensor-product and commuting-
 % operator models in self-testing.
 
-With the abstract work of the previous subsection squared away, we will now move on to giving explicit constructions of tensor product structures that will be of interest to us. In Lecture 2, Hridoyananda provided the minimal and maximal tensor product structures of 
-Constructions \ref{const: minimal tensor product structure} and \ref{const: maximal tensor product structure}.
+With the abstract work of the previous subsection squared away, we will now move on to giving explicit constructions of tensor product structures that will be of interest to us. 
 
 \begin{construction}{Minimal Tensor Product Structure}{const: minimal tensor product structure}
 
@@ -24,15 +24,50 @@ Constructions \ref{const: minimal tensor product structure} and \ref{const: maxi
 The next two constructions, the commuting \& joint tensor product structures, were provided by Lucas in Lecture 3. 
 
 \begin{construction}{Commuting Tensor Product Structure}{const: commuting tensor product structure}
+Let $S,T \in \UniOpSys$. We define:
+\[\LCP(S,T) \defeq \{(\phi,\psi): H \in \Hilb, \phi \in \CP(S,\Bs(H)), \psi \in \CP(T,\Bs(H)) \land \phi(S) \ \text{commutes with} \ \psi(T)\}.\]
+Now, given $(\phi,\psi) \in \LCP(S,T)$, we define a map:
+ \[\phi \cdot \psi: \tensor{\C}{S}{T} \to \Bs(H) \ , \ \tensor{}{x}{y} \mapsto (\phi \cdot \psi)(\tensor{}{x}{y}) = \phi(x)\psi(y).\]
+Using this, we can define our candidate cones. For each $n \in \N$, we define:
+\[P_n \defeq \{u \in \Mat{n}{n}{\tensor{\C}{S}{T}}|\forall (\phi,\psi) \in \LCP(S,T): \Mat{n}{n}{(\phi \cdot \psi)}(u) \geq 0\}.\]
+This leads us to the following claim. 
+\begin{claim}
+The sequence $(P_n)_{n \in \N}$ produces a matrix ordering on $\tensor{\C}{S}{T}$ with Archimedean matrix order unit $\tensor{}{1_S}{1_T}$. 
+\end{claim}
+By the definition, it is clear that each $P_n$ forms a cone. If $\alpha\in M_{n,m}$ and $u\in P_m$ then
+\[(\phi\cdot\psi)^{(n)}(\alpha u \alpha^*) = \alpha (\phi\cdot\psi)^{(m)}(u)\alpha^* \geq 0,\]
+and hence the family $\{P_n \}_{n=1}^{\infty}$ is compatible.
+%Since $\phi\cdot \psi : \Ss{}\otimes_{\max}\Ts{}\rightarrow \Bs{}(H)$
+%is completely positive, $D_n^{\max}\subseteq P_n$ for each $n\in \N$.
+%It follows that
+Let $\phi\in \States_k(S)$ and $\psi\in \States_m(T)$, and define two maps: 
+\begin{align*}
+\tilde{\phi}: S &\to \tensor{\C}{\Mat{k}{k}{\C}}{\Id_m} \ , \ x \mapsto \tilde{\phi}(x) \defeq \tensor{}{\phi(x)}{\Id_m},\\ 
+\tilde{\psi}: T &\to \tensor{\C}{\Id_k}{\Mat{m}{m}{\C}} \ , \ x \mapsto \tilde{\psi}(y) \defeq \tensor{}{\Id_k}{\psi(y)}.
+\end{align*}
+Then, we see that $(\tilde{\phi},\tilde{\psi})\in \LCP(\Ss{},\Ts{})$ and so:
+\[\forall u \in P_n: \Mat{n}{n}{\tensor{}{\phi}{\psi}}(u) = \Mat{n}{n}{\tilde{\phi}\cdot\tilde{\psi}}(u)\geq 0\]
+Thus $P_n\subseteq C_n^{\min}$ for each $n\in \N$. It now follows that $P_n \cap (-P_n) = \{0\}$ and that $1\otimes 1$ is a matrix order unit for $\{P_n \}_{n=1}^{\infty}$. Finally, we have to prove Archimedeanity. Suppose that $r(1\otimes 1)_n + u\in P_n$ for each $r > 0$. Then $(\phi\cdot\psi)^{(n)}(r(1\otimes 1)_n + u) \geq 0$ for all $(\phi,\psi)\in \LCP(\Ss{},\Ts{})$ and all $r > 0$.
+Thus $r I_{H} + (\phi\cdot\psi)^{(n)}(u) \geq 0$ for all $(\phi,\psi)\in \LCP(\Ss{},\Ts{})$ and all $r > 0$,
+which implies that $u\in P_n$. Hence, $1\otimes 1$ is an Archimediean matrix order unit.
 
+\noindent\rule{8cm}{0.4pt}
+
+From now on, we denote using the notation:
+\[\tensor{c}{S}{T},\]
+this tensor product structure on $\tensor{\C}{S}{T}$. 
 \end{construction}
 
 \begin{construction}{Joint Tensor Product Structure}{const: joint tensor product structure}
 
 \end{construction}
 
+In the next remark, we briefly discuss the plan for the rest of the subsection.
 
-Of course, in these constructions, we have provided \emph{some} structure that we have referred to as an operator system tensor product but the next step is to prove that these actually do give rise to tensor product structures. The proofs are actually rather technical 
+\begin{remark}{}{rem: plan for the rest of the subsection}
+Of course, in these constructions, we have done a fair bit of legwork to check that the resulting objects are actually operator systems. However, the time has come to understand what these constructions are doing on a categorical level. THat is, do they equip $\UniOpSys$ with a nice symmetric monoidal structure or not? We attempt to address this through the rest of this (rather technical) subsection. The reader should skim through the proofs and read the statements in detail, as the statements themselves are quite insightful. The proofs can be revisited later. 
+\end{remark}
+
 
 
 \end{document}

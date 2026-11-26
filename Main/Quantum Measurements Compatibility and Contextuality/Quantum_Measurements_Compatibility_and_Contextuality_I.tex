@@ -1,0 +1,53 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\subsection{POVMs, Dilations and Joint Measurability}\label{sec:quantum_measurements_compatibility_and_contextuality_I}
+
+\begin{definition}{}{def:POVM_and_PVM_special_topics}
+Let $X$ be finite.  A POVM with outcome set $X$ is a family $(E_x)_{x\in X}\subseteq\Bs(H)$ satisfying
+\[
+E_x\geq0,\qquad \sum_{x\in X}E_x=1_H.
+\]
+It is a PVM when every $E_x$ is a projection.  On a state $\rho$, the outcome law is $p(x\mid\rho)=\operatorname{Tr}(\rho E_x)$.
+\end{definition}
+
+Equivalently, a POVM is a unital positive map $\ell^\infty(X)\to\Bs(H)$ sending the characteristic function of $\{x\}$ to $E_x$.  Since the domain is commutative, this map is automatically completely positive.
+
+\begin{theorem}{Naimark's Dilation Theorem}{thm:naimark_dilation_special_topics}
+Let $(E_x)_{x\in X}$ be a POVM on $H$.  There exist a Hilbert space $K$, an isometry $V:H\to K$ and a PVM $(P_x)_{x\in X}$ on $K$ such that
+\[
+E_x=V^*P_xV
+\]
+for every $x\in X$.  A minimal dilation is unique up to a unitary fixing the embedded copy of $H$.
+\end{theorem}
+
+This is the commutative instance of Stinespring dilation; an explicit finite-outcome construction is given in \cite[Prop.~9.6]{HarrisPandeyEntanglement2016}.
+
+\begin{definition}{}{def:joint_measurability}
+POVMs $(E^a_x)_{x\in X_a}$ indexed by $a\in A$ are jointly measurable if there is a POVM $(G_\lambda)_{\lambda\in\prod_aX_a}$ such that
+\[
+E^a_x=\sum_{\lambda:\lambda_a=x}G_\lambda
+\]
+for every $a$ and $x$.  The $E^a$ are then marginals of a single parent measurement.
+\end{definition}
+
+\begin{proposition}{}{prop:two_binary_effects_compatibility}
+Two binary POVMs $(E,1-E)$ and $(F,1-F)$ are jointly measurable if and only if there exists an effect $G$ satisfying
+\[
+0\leq G\leq E,\qquad G\leq F,\qquad E+F-1\leq G.
+\]
+\end{proposition}
+
+\begin{proof}
+If $(G_{ij})_{i,j\in\{0,1\}}$ is a joint POVM, take $G=G_{11}$.  Conversely, define
+\[
+G_{11}=G,\quad G_{10}=E-G,\quad G_{01}=F-G,\quad G_{00}=1-E-F+G.
+\]
+The stated inequalities are exactly the positivity conditions for these four effects.
+\end{proof}
+
+\begin{remark}{}{rem:sharp_compatibility_is_commutativity}
+Two PVMs are jointly measurable if and only if all of their projections commute.  For general POVMs, compatibility is weaker than commutativity and is naturally a feasibility problem in a matrix-ordered vector space.
+\end{remark}
+
+\end{document}

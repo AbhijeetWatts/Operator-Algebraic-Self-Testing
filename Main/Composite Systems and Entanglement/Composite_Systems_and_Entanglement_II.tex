@@ -1,0 +1,55 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+
+\subsection{Separable States, Entanglement Witnesses and Steering}\label{sec:composite_systems_and_entanglement_II}
+
+\begin{definition}{}{def:separable_density_operator}
+A density operator $\rho_{AB}$ is separable if it admits a decomposition
+\[
+\rho_{AB}=\sum_{k=1}^n p_k\rho_k^A\otimes\rho_k^B,
+\qquad p_k\geq0,\quad\sum_kp_k=1.
+\]
+Otherwise it is entangled.  Equivalently, the separable states form the closed convex hull of the product states.
+\end{definition}
+
+\begin{theorem}{Entanglement-Witness Separation}{thm:entanglement_witness_separation}
+A state $\rho_{AB}$ is entangled if and only if there exists a self-adjoint operator $W$ such that
+\[
+\operatorname{Tr}(W\sigma)\geq0
+\]
+for every separable state $\sigma$, while $\operatorname{Tr}(W\rho_{AB})<0$.
+\end{theorem}
+
+\begin{proof}[Idea]
+The separable states form a compact convex subset of the finite-dimensional affine space of density operators.  Apply strict hyperplane separation to a point outside this set and represent the separating functional with the Hilbert--Schmidt pairing.
+\end{proof}
+
+\begin{proposition}{The Partial-Transpose Test}{prop:PPT_test}
+If $\rho_{AB}$ is separable, then its partial transpose
+\[
+\rho_{AB}^{\Gamma_B}\defeq(\Id\otimes\transpose{\cdot})(\rho_{AB})
+\]
+is positive.  In dimensions $2\otimes2$ and $2\otimes3$, this condition is also sufficient for separability.
+\end{proposition}
+
+\begin{definition}{}{def:steering_assemblage}
+Let $\rho_{AB}$ be bipartite and let $(E_{a\mid x})_a$ be Alice's POVM for setting $x$.  Bob's subnormalized conditional states
+\[
+\sigma_{a\mid x}\defeq\operatorname{Tr}_A\bigl((E_{a\mid x}\otimes1)\rho_{AB}\bigr)
+\]
+form an assemblage.  It is unsteerable if there are positive operators $(\tau_\lambda)_\lambda$ and conditional probabilities $p(a\mid x,\lambda)$ such that
+\[
+\sigma_{a\mid x}=\sum_\lambda p(a\mid x,\lambda)\tau_\lambda.
+\]
+\end{definition}
+
+\begin{remark}{}{rem:steering_and_nonunique_ensembles}
+Purification allows Alice to realize different ensemble decompositions of the same reduced state on Bob's side.  Steering packages this nonuniqueness into an experimentally testable family of conditional states.  It lies strictly between entanglement and Bell nonlocality in the usual hierarchy of bipartite quantum correlations.
+\end{remark}
+
+\begin{Question}{}{que:entanglement_and_tensor_norms}
+How do separability, steering and nonlocal correlations depend on the choice of $\dual{C}$-tensor product in infinite-dimensional systems?  This question leads directly to the distinction between tensor-product and commuting-operator correlation models.
+\end{Question}
+
+\end{document}

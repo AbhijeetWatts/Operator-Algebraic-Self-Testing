@@ -1,4 +1,6 @@
-\documentclass[preamble.tex]{subfiles}
+% !TeX root = main.tex
+\documentclass[10pt, twoside]{article}
+\input{preamble.tex}
 
 
 \newcommand{\PreOrdVect}{\text{PreOrdVec}}
@@ -11,9 +13,18 @@
 \newcommand{\ArchOrdStarVect}{\prescript{}{\text{arch}}{\text{Ord}\prescript{\star}{}{\text{Vec}}}}
 \newcommand{\AOU}{\prescript{1}{\text{arch}}{\text{Ord}\prescript{\star}{}{\text{Vec}}}}
 
+\newcommand{\FuncSys}{\text{FuncSys}}
+\newcommand{\UniFuncSys}{\prescript{1}{}{\text{FuncSys}}}
+\newcommand{\expect}[2]{\E_{#1}\left(#2\right)}
+\newcommand{\variance}[2]{\text{Var}_{#1}\left(#2\right)}
+
+\DeclareMathOperator{\CP}{\text{CP}}
+\DeclareMathOperator{\LCP}{\text{cp}}
+
 \begin{document}
 
-\title{\huge\sffamily\bfseries An Operator-Algebraic Approach to Self-Testing}
+\title{\huge\sffamily\bfseries Self-Testing \& Noncommutative Convexity\\ 
+\large A Viewpoint Through Quantum Foundations}
 \author{\large\sffamily Quantum Mathematics Group}
 \date{\sffamily \today}
 
@@ -104,31 +115,101 @@ If $\Cs$ is a pointed category, then the zero object will typically be denoted b
 \end{filingbox}
 
 We also mention that there are several places where we have labeled certain definitions/results with the name of the author. This has only been done just for the sake of clarity about our contributions. In other places where we reprove results or simply extend what is in the literature, we do state that very clearly. Let us also explain \Cref{sec: miscellaneous proofs} a little more. Throughout the thesis, we will have boxes of the following form which appear in the main text but also in proofs:
-\begin{exercise}
-THIS IS A TEST BOX.
+\begin{exercise}\label{ex: test box}THIS IS A TEST BOX\footnote{This is proved on Page \pageref{sol: test box}.}. 
 \end{exercise}
-\begin{solution}
-THIS IS A TEST BOX.
+\begin{solution}\label{sol: test box}THIS IS A TEST BOX.
 \end{solution}
 
 These are supposed to encode claims whose proofs we do want to include but doing so in the main thesis breaks the flow of the exposition. So, instead, we simply include their statements in the main thesis so that the reader will certainly come across them but we place the proofs in \Cref{sec: miscellaneous proofs}. For electronic usage, the box is hyperlinked, so clicking on ``Claim [Number]'' will lead you to proof of the claim and similarly, clicking on ``Proof [Number]'' will lead you back to the claim. For the reader who prefers to use a printed copy, we will state the page number where the proof can be found.
 
 
-\subfile{Main/Matrix Ordered Spaces/Introduction}
-\subfile{Main/Matrix Ordered Spaces/Matrix_Ordered_Spaces_I}
-\subfile{Main/Matrix Ordered Spaces/Matrix_Ordered_Spaces_II}
-\subfile{Main/Matrix Ordered Spaces/Matrix_Ordered_Spaces_III}
+% Operational Foundations of Quantum Mechanics
 
-\subfile{Main/Tensor Products of Operator Systems/Introduction}
-\subfile{Main/Tensor Products of Operator Systems/Tensor_Products_of_Operator_Systems_I}
-\subfile{Main/Tensor Products of Operator Systems/Tensor_Products_of_Operator_Systems_II}
-\subfile{Main/Tensor Products of Operator Systems/Tensor_Products_of_Operator_Systems_III}
+    \subfile{Main/Operational Foundations of Quantum Mechanics/Introduction}
+
+    \subfile{Main/Operational Foundations of Quantum Mechanics/Operational_Foundations_of_Quantum_Mechanics_I}
+
+    \subfile{Main/Operational Foundations of Quantum Mechanics/Operational_Foundations_of_Quantum_Mechanics_II}
+
+
+% Generalized Probability Theories
+
+% Quantum Measurements, Compatibility and Contextuality
+
+    \subfile{Main/Quantum Measurements Compatibility and Contextuality/Introduction}
+
+    \subfile{Main/Quantum Measurements Compatibility and Contextuality/Quantum_Measurements_Compatibility_and_Contextuality_I}
+
+    \subfile{Main/Quantum Measurements Compatibility and Contextuality/Quantum_Measurements_Compatibility_and_Contextuality_II}
+
+% Composite Systems and Entanglement
+
+    \subfile{Main/Composite Systems and Entanglement/Introduction}
+
+    \subfile{Main/Composite Systems and Entanglement/Composite_Systems_and_Entanglement_I}
+
+    \subfile{Main/Composite Systems and Entanglement/Composite_Systems_and_Entanglement_II}
+
+% Bell Nonlocality and Quantum Correlations
+
+    \subfile{Main/Bell Nonlocality and Quantum Correlations/Introduction}
+
+    \subfile{Main/Bell Nonlocality and Quantum Correlations/Bell_Nonlocality_and_Quantum_Correlations_I}
+
+    \subfile{Main/Bell Nonlocality and Quantum Correlations/Bell_Nonlocality_and_Quantum_Correlations_II}
+
+% Quantum Channels, Dilations and Decoherence
+
+    \subfile{Main/Quantum Channels Dilations and Decoherence/Introduction}
+
+    \subfile{Main/Quantum Channels Dilations and Decoherence/Quantum_Channels_Dilations_and_Decoherence_I}
+
+    \subfile{Main/Quantum Channels Dilations and Decoherence/Quantum_Channels_Dilations_and_Decoherence_II}
+
+% Operator-Algebraic Quantum Information Theory
+
+    \subfile{Main/Operator Algebraic Quantum Information Theory/Introduction}
+
+    \subfile{Main/Operator Algebraic Quantum Information Theory/Operator_Algebraic_Quantum_Information_Theory_I}
+
+    \subfile{Main/Operator Algebraic Quantum Information Theory/Operator_Algebraic_Quantum_Information_Theory_II}
+
+
+% Matrix Ordered Spaces 
+
+    \subfile{Main/Matrix Ordered Spaces/Introduction}
+
+    \subfile{Main/Matrix Ordered Spaces/Matrix_Ordered_Spaces_I}
+
+    \subfile{Main/Matrix Ordered Spaces/Matrix_Ordered_Spaces_II}
+
+    \subfile{Main/Matrix Ordered Spaces/Matrix_Ordered_Spaces_III}
+
+% Tensor Products of Operator Systems
+
+    \subfile{Main/Tensor Products of Operator Systems/Introduction}
+
+    \subfile{Main/Tensor Products of Operator Systems/Tensor_Products_of_Operator_Systems_I}
+
+    \subfile{Main/Tensor Products of Operator Systems/Tensor_Products_of_Operator_Systems_II}
+
+    \subfile{Main/Tensor Products of Operator Systems/Tensor_Products_of_Operator_Systems_III}
+
+% The Category of Operator Spaces
+
+    \subfile{Main/The Category of Operator Spaces/Introduction}
+
+    \subfile{Main/The Category of Operator Spaces/The_Category_of_Operator_Spaces_I}
+
+    \subfile{Main/The Category of Operator Spaces/The_Category_of_Operator_Spaces_II}
+
+% Tensor Products of Operator Spaces
+
 
 \newpage 
 \ifPrintSolutionsAtEnd
     \CallToPrintSolutionstrue
-    \part*{Solutions}
-    \addcontentsline{toc}{section}{Solutions}
+    \section{Solutions}
     \printsolutions
 \fi
 

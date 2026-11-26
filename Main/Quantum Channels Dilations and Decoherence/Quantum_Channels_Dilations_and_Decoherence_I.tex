@@ -1,0 +1,41 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+
+\subsection{Channels as Operational Processes}\label{sec:quantum_channels_dilations_and_decoherence_I}
+
+An admissible physical process should depend linearly on statistical mixtures, send density operators to density operators, contain the identity process and remain admissible after adjoining an arbitrary ancillary system.  The first two requirements impose positivity and trace preservation; stability under ancillas is exactly complete positivity.  The structure theory behind this last step, including matrix amplifications, the Choi--Kraus theorem and Stinespring dilation, was developed earlier in \Cref{sec:the_structure_of_CP_maps}; see also \cite[Secs.~5.5--7]{PaulsenOperatorAlgQIT2020}.
+
+\begin{definition}{}{def:quantum_channel_finite_dimensional}
+A finite-dimensional quantum channel is a completely positive trace-preserving map
+\[
+\Phi:\Mat{d}{d}{\C}\to\Mat{r}{r}{\C}.
+\]
+Its Hilbert--Schmidt adjoint $\Phi^\dagger:\Mat{r}{r}{\C}\to\Mat{d}{d}{\C}$ is unital and completely positive and is characterized by
+\[
+\Tr(\Phi(\rho)a)=\Tr(\rho\Phi^\dagger(a)).
+\]
+The first picture evolves states; the adjoint picture pulls observables backwards.
+\end{definition}
+
+\begin{proposition}{}{prop:channel_composition_and_parallel_composition}
+Identity maps are channels, and channels are closed under composition, convex combinations and tensor products.  Consequently they form a symmetric monoidal category whose objects are finite-dimensional quantum systems.
+\end{proposition}
+
+\begin{proof}
+Trace preservation is immediate in each case.  Complete positivity is preserved by composition and positive linear combinations, while the tensor-product assertion follows from the Kraus form established in \Cref{thm:finite_dimensional_choi_kraus_theorem}.
+\end{proof}
+
+\begin{example}{Reversible and Isotropic Processes}{exam:unitary_and_depolarizing_channels}
+A unitary $U:H\to H$ gives the reversible channel $\rho\mapsto U\rho U^*$.  At the opposite extreme, the $d$-dimensional depolarizing channel
+\[
+\Phi_p(\rho)=p\rho+(1-p)\frac{1_d}{d}
+\]
+mixes the input with the maximally mixed state.  Its unitary covariance explains why it is the canonical isotropic noise model.
+\end{example}
+
+\begin{remark}{}{rem:environment_realization_of_channels}
+By \Cref{cor:finite_dimensional_environment_dilation}, every finite-dimensional channel is obtained by an isometric interaction with an environment followed by a partial trace.  After enlarging the environment, the isometry extends to a unitary interaction.  The channel formalism therefore describes reversible dynamics together with inaccessible degrees of freedom, rather than postulating fundamental nonunitarity.
+\end{remark}
+
+\end{document}

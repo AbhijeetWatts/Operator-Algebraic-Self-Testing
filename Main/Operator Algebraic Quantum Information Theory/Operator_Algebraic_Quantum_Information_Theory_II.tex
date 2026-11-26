@@ -1,0 +1,116 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+
+\subsection{Error Correction and Noncommutative Confusability Graphs}\label{sec:operator_algebraic_quantum_information_theory_II}
+
+Let
+\[
+\Phi(\rho)=\sum_{i=1}^mV_i\rho V_i^*
+\]
+be a channel.  The products $V_i^*V_j$ record which errors can interfere after information has passed through the channel.
+
+\begin{theorem}{Knill--Laflamme}{thm:knill_laflamme_special_topics}
+Let $P$ be the orthogonal projection onto a nonzero code subspace $C\subseteq H$.  The channel $\Phi$ is exactly correctable on $C$ if and only if there are scalars $(\lambda_{ij})$ such that
+\[
+PV_i^*V_jP=\lambda_{ij}P
+\]
+for every $i,j$.  Equivalently, every element of the operator system spanned by the $V_i^*V_j$ compresses to a scalar on $C$.
+\end{theorem}
+
+This is the central result of \cite[Thm.~5.1]{HarrisPandeyEntanglement2016}.  The second formulation makes its operator-algebraic content visible.
+
+The classical precursor is worth keeping in view.  For $x,y\in\{0,1\}^n$, let $d_H(x,y)$ be their Hamming distance.  A binary code is a subset $C\subseteq\{0,1\}^n$, and it is linear when it is a vector subspace over $\mathbb{F}_2$.
+
+\begin{proposition}{Classical Distance Criterion}{prop:classical_binary_distance_criterion}
+A binary code corrects every pattern of at most $t$ bit flips if and only if its minimum distance
+\[
+d(C)\defeq\min\{d_H(x,y):x,y\in C,\ x\neq y\}
+\]
+satisfies $d(C)\geq2t+1$.
+\end{proposition}
+
+\begin{proof}
+The radius-$t$ Hamming balls about the codewords are disjoint exactly when no two codewords are at distance at most $2t$.  Disjointness makes nearest-codeword decoding unambiguous; if two such balls meet, some received word can arise from two different codewords after at most $t$ flips.
+\end{proof}
+
+Quantum error correction must handle coherent errors, not only a finite list of classical flips.  The Pauli matrices $1,X,Y,Z$ form a basis of $M_2$, so correcting the single-site Pauli operators already corrects every error acting on one qubit.
+
+\begin{example}{Shor's Nine-Qubit Code}{exam:shor_nine_qubit_code}
+In $(\C^2)^{\otimes9}$ define
+\[
+\lvert0_L\rangle=\left(\frac{\lvert000\rangle+\lvert111\rangle}{\sqrt2}\right)^{\!\otimes3},
+\qquad
+\lvert1_L\rangle=\left(\frac{\lvert000\rangle-\lvert111\rangle}{\sqrt2}\right)^{\!\otimes3}.
+\]
+These vectors are orthonormal, and their span satisfies the Knill--Laflamme relations for the identity and all single-site Pauli errors.  Hence the code corrects an arbitrary error on any one of the nine physical qubits.  This is the concrete protected subspace constructed in \cite[Thm.~5.6]{HarrisPandeyEntanglement2016}.
+\end{example}
+
+\begin{definition}{}{def:noncommutative_confusability_graph}
+The noncommutative confusability graph of $\Phi$ is the operator system
+\[
+S_\Phi\defeq\Span\{V_i^*V_j:1\leq i,j\leq m\}\subseteq\Bs(H).
+\]
+It is independent of the chosen Kraus representation.
+\end{definition}
+
+\begin{proposition}{}{prop:zero_error_code_operator_system}
+Unit vectors $\xi_1,\ldots,\xi_k\in H$ encode pairwise perfectly distinguishable channel outputs if and only if
+\[
+\inp{\xi_s}{a\xi_t}=0
+\]
+for every $a\in S_\Phi$ and every $s\neq t$.  Hence one-shot zero-error capacity is an independence-number problem for an operator system.
+\end{proposition}
+
+\begin{remark}{}{rem:classical_graphs_inside_operator_systems}
+For a classical noisy channel, $S_\Phi$ is the span of matrix units associated with the diagonal and the confusability edges of an ordinary graph.  Noncommutative graphs therefore extend classical zero-error information theory rather than merely borrowing its terminology.
+\end{remark}
+
+More explicitly, the confusability graph $G$ of a classical channel has one vertex for each input symbol, and two distinct inputs are adjacent precisely when both can produce a common output with nonzero probability.  A one-shot zero-error code is therefore an independent set, and its largest size is $\alpha(G)$.
+
+\begin{definition}{}{def:strong_product_and_shannon_capacity}
+For graphs $G$ and $H$, their strong product $G\boxtimes H$ has vertex set $V(G)\times V(H)$; two distinct pairs are adjacent when, in each coordinate, the entries are equal or adjacent.  The Shannon capacity of $G$ is
+\[
+\Theta(G)\defeq\sup_{n\geq1}\alpha(G^{\boxtimes n})^{1/n},
+\]
+and the asymptotic zero-error rate in bits per channel use is $C_0(G)=\log_2\Theta(G)$.
+\end{definition}
+
+The sequence $\log\alpha(G^{\boxtimes n})$ is superadditive, so Fekete's lemma identifies the supremum with the corresponding limit.  This is why repeated uses are not captured merely by $\log_2\alpha(G)$: entangled combinatorics can appear even before quantum theory enters.  The construction is developed in \cite[Sec.~6]{HarrisPandeyEntanglement2016}.
+
+For a quantum channel, tensor powers replace strong graph products.  If
+\[
+\alpha(S)\defeq\max\left\{k:\exists\ \text{orthonormal }\xi_1,\ldots,\xi_k,
+\ \inp{\xi_s}{a\xi_t}=0\ \forall a\in S,\ s\neq t\right\},
+\]
+then the unassisted asymptotic zero-error rate is governed by the growth of $\alpha(S_\Phi^{\otimes n})$.  This is the operator-system analogue of Shannon's construction.
+
+\begin{definition}{}{def:entanglement_assisted_independence_number}
+The entanglement-assisted independence number $\widetilde\alpha(S)$ of an operator system $S\subseteq M_d$ is the largest $M$ for which there are an auxiliary dimension $r$, a unit vector $\varphi\in\C^d\otimes\C^r$, and unitaries $U_1,\ldots,U_M\in M_d\otimes M_r$ satisfying
+\[
+U_m^*\varphi\varphi^*U_n\perp M_r(S)qquad(m\neq n)
+\]
+in the Hilbert--Schmidt inner product.  Operationally, Alice and Bob share $\varphi$, Alice applies a message-dependent encoder, and the channel output together with Bob's share must be perfectly distinguishable.
+\end{definition}
+
+\begin{theorem}{Entanglement-Assisted Zero-Error Capacity}{thm:entanglement_assisted_zero_error_operator_system}
+For a finite-dimensional channel $\Phi$, the largest number of messages transmissible with zero error in one use, assisted by prior entanglement, depends only on $S_\Phi$ and equals $\widetilde\alpha(S_\Phi)$.  In particular,
+\[
+\alpha(S_\Phi)\leq\widetilde\alpha(S_\Phi),
+\]
+and the inequality can be strict.
+\end{theorem}
+
+\begin{proof}[Idea of the operator-system reduction]
+Write the message-dependent encoder in Kraus form and purify the shared resource.  Perfect distinguishability says that the resulting output density operators have orthogonal supports.  Expanding their products through the channel Kraus operators converts that condition into Hilbert--Schmidt orthogonality against the amplification $M_r(S_\Phi)$.  Conversely, the orthogonality data can be dilated to unitary encoders and then read as perfectly distinguishable outputs.  This is the content of \cite[Thm.~8.13]{HarrisPandeyEntanglement2016}.
+\end{proof}
+
+\begin{remark}{}{rem:future_cb_map_topics}
+The next layer of the subject replaces positivity estimates by completely bounded norms.  The diamond norm of a channel difference is the natural operational distinguishability norm, while Wittstock decomposition and operator-space duality provide the corresponding structural tools.  These topics are natural candidates for a later third subsection.
+\end{remark}
+
+\begin{Question}{}{que:codes_as_modules_or_bimodules}
+Can exact and approximate quantum codes be organized as modules, correspondences or bimodules over the error algebra generated by $S_\Phi$?  Such a formulation would connect quantum error correction to the Hilbert-module and Morita-theoretic material in NCG I.
+\end{Question}
+
+\end{document}

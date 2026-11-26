@@ -1,0 +1,49 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\newpage 
+\subsection{Instruments, Environments and Emergent Classicality}\label{sec:quantum_channels_dilations_and_decoherence_II}
+
+\begin{definition}{}{def:quantum_instrument}
+A finite-outcome quantum instrument is a family $(\Phi_x)_{x\in X}$ of completely positive trace-nonincreasing maps such that $\sum_x\Phi_x$ is a channel.  On input $\rho$, the probability of outcome $x$ is $\operatorname{Tr}(\Phi_x(\rho))$, and the normalized posterior state is
+\[
+\frac{\Phi_x(\rho)}{\operatorname{Tr}(\Phi_x(\rho))}
+\]
+whenever the denominator is nonzero.
+\end{definition}
+
+The associated POVM is determined by $E_x=\Phi_x^\dagger(1)$.  Distinct instruments can have the same POVM, so outcome statistics alone do not determine the state-update rule.
+
+\begin{construction}{}{const:channel_from_unitary_environment}
+Let $H_E$ be an environment, let $\eta$ be an environment state and let $U$ be unitary on $H_S\otimes H_E$.  Then
+\[
+\Phi(\rho)=\operatorname{Tr}_E\bigl(U(\rho\otimes\eta)U^*\bigr)
+\]
+is a channel.  Conversely, every finite-dimensional channel has such a realization after enlarging $H_E$.  The apparent irreversibility of $\Phi$ is therefore produced by discarding the environment.
+\end{construction}
+
+\begin{example}{}{exam:dephasing_channel_and_pointer_algebra}
+Fix mutually orthogonal projections $(P_i)_i$ with $\sum_iP_i=1$.  The dephasing channel
+\[
+\mathcal{D}(\rho)=\sum_iP_i\rho P_i
+\]
+deletes coherence between the sectors $P_iH$.  Its Heisenberg adjoint is the conditional expectation
+\[
+\mathcal{D}^\dagger(a)=\sum_iP_iaP_i
+\]
+onto the block-diagonal algebra.  This algebra is the natural candidate for the observables which remain stable under the environmental interaction.
+\end{example}
+
+\begin{theorem}{No-Broadcasting}{thm:no_broadcasting_template}
+A family of density operators can be broadcast by one quantum channel if and only if its members commute pairwise.  Thus a general quantum statistical model cannot be copied even at the level of its reduced states; broadcastable information is precisely classical information contained in a common abelian algebra.
+\end{theorem}
+
+\begin{remark}{}{rem:decoherence_does_not_select_one_outcome}
+Decoherence explains suppression of interference and the stability of an effectively classical subalgebra.  By itself, it does not select a unique outcome in an individual run.  The distinction between an improper reduced mixture and a proper classical ensemble should therefore remain explicit when these notes later discuss the measurement problem.
+\end{remark}
+
+\begin{Question}{}{que:decoherence_and_conditional_expectations}
+Which physically relevant decoherence channels converge to faithful conditional expectations, and how do their fixed-point algebras depend on the Stinespring environment?  This question links open-system dynamics to the structure of completely positive projections and von Neumann subalgebras.
+\end{Question}
+
+\end{document}

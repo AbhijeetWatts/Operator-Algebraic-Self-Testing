@@ -1,0 +1,119 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\newpage 
+\subsection{Correlation Sets, Nonlocal Games and Operator Models}\label{sec:bell_nonlocality_and_quantum_correlations_II}
+
+\begin{definition}{}{def:local_and_quantum_correlation_densities}
+A correlation is \emph{local} if there are a probability space $(\Omega,\mu)$ and response functions $f_x:\Omega\to A$, $g_y:\Omega\to B$ such that
+\[
+p(a,b\mid x,y)=\mu\{\omega:f_x(\omega)=a,\ g_y(\omega)=b\}.
+\]
+It is finite-dimensional quantum if there are finite-dimensional Hilbert spaces, a density operator $\rho$, and local POVMs with
+\[
+p(a,b\mid x,y)=\Tr\bigl(\rho(E_{a\mid x}\otimes F_{b\mid y})\bigr).
+\]
+\end{definition}
+
+Local correlations are precisely convex combinations of deterministic response tables.  In particular, for a finite nonlocal game, a perfect local strategy exists if and only if a perfect deterministic strategy exists.  The essential reason is that only finitely many losing events occur: their union has measure zero, so one shared-randomness value outside that null set gives a deterministic winning table.  This is \cite[Thm.~9.28]{HarrisPandeyEntanglement2016}.
+
+\begin{definition}{}{def:tensor_and_commuting_correlation_models}
+A tensor-product correlation has the form
+\[
+p(a,b\mid x,y)=\inp{\psi}{(E_{a\mid x}\otimes F_{b\mid y})\psi}.
+\]
+A commuting-operator correlation has the form
+\[
+p(a,b\mid x,y)=\inp{\psi}{E_{a\mid x}F_{b\mid y}\psi}
+\]
+on one Hilbert space, where every Alice operator commutes with every Bob operator.
+\end{definition}
+
+\begin{theorem}{Pure-State and Projective Realization}{thm:pure_projective_realization_of_finite_quantum_correlations}
+Every finite-dimensional quantum correlation obtained from a mixed state and local POVMs can also be realized using a pure state on enlarged local Hilbert spaces and local projective measurements.  Consequently, these choices do not change the finite-dimensional quantum correlation set.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Purify the mixed state by adjoining a finite-dimensional environment, assigning that environment to one of the local spaces.  For each local POVM, choose a finite-dimensional Naimark measurement model with an ancillary system in a fixed pure state.  Tensor together the finitely many ancillary systems and extend each projective measurement by the identity on the unused ancillas.  After absorbing the corresponding local unitary into that PVM, all measurement choices act on one enlarged local Hilbert space and reproduce the original probabilities.  The converse follows because pure states and PVMs are special cases of density operators and POVMs.
+\end{proof}
+
+This theorem does not identify the tensor-product and commuting-operator models.  It only shows that, within the finite-dimensional tensor-product model, mixed states and POVMs do not enlarge the correlation set.
+
+\begin{theorem}{POVM--PVM Disambiguation}{thm:povm_pvm_disambiguation_correlation_models}
+Defining $\mathcal C_{\mathrm q}$ with local POVMs or with local PVMs gives the same finite-dimensional tensor-product correlation set.  The same equivalence holds for the spatial model $\mathcal C_{\mathrm{qs}}$ and, by the Paulsen--Todorov dilation theorem, for the commuting model $\mathcal C_{\mathrm{qc}}$.
+\end{theorem}
+
+For the tensor-product models this is Naimark dilation on Alice's and Bob's sides, as in the preceding proof.  The commuting assertion is subtler because the dilations must preserve commutation; see \cite[Props.~9.24--9.25 and Thm.~9.26]{HarrisPandeyEntanglement2016}.
+
+With fixed finite input and output sets, the standard hierarchy is
+\[
+\mathcal C_{\mathrm{loc}}
+\subseteq\mathcal C_{\mathrm q}
+\subseteq\mathcal C_{\mathrm{qs}}
+\subseteq\mathcal C_{\mathrm{qa}}
+\subseteq\mathcal C_{\mathrm{qc}}
+\subseteq\mathcal C_{\mathrm{vect}}
+\subseteq\mathcal C_{\mathrm{ns}}.
+\]
+Here $\mathcal C_{\mathrm{qa}}$ is the closure of finite-dimensional quantum correlations, $\mathcal C_{\mathrm{vect}}$ is the vector relaxation and $\mathcal C_{\mathrm{ns}}$ is the nonsignalling polytope.  This hierarchy separates questions about shared randomness, finite or infinite tensor products, commuting observables and purely probabilistic causality constraints.
+
+\begin{theorem}{Tsirelson's Vector Characterization}{thm:tsirelson_vector_characterization}
+For binary observables, a real matrix $C=(c_{xy})$ is a quantum correlation matrix if and only if there are real unit-ball vectors $u_x,v_y$ such that
+\[
+c_{xy}=\inp{u_x}{v_y}.
+\]
+One may choose the vectors in a dimension bounded linearly in the number of inputs.
+\end{theorem}
+
+The uploaded notes state this as \cite[Thm.~11.6]{HarrisPandeyEntanglement2016}.  It turns a noncommutative optimization problem into a semidefinite one and gives a conceptual route to the $2\sqrt2$ bound.
+
+\begin{definition}{}{def:nonlocal_game}
+A nonlocal game consists of an input distribution $\pi(x,y)$ and a predicate $V(a,b\mid x,y)\in\{0,1\}$.  The value of a correlation model $\mathcal{C}$ is
+\[
+\omega_\mathcal{C}(G)=\sup_{p\in\mathcal{C}}\sum_{a,b,x,y}\pi(x,y)V(a,b\mid x,y)p(a,b\mid x,y).
+\]
+\end{definition}
+
+\begin{example}{The Graph-Colouring Game}{exam:graph_colouring_game}
+Let $G=(V,E)$ and allow $c$ colours.  The referee sends vertices $v,w$ to Alice and Bob.  They must return the same colour when $v=w$ and different colours when $v\sim w$; no restriction is imposed on distinct nonadjacent vertices.  For a correlation model $\mathcal C_t$, define
+\[
+\chi_t(G)=\min\{c:\text{the game has a perfect strategy in }\mathcal C_t\}.
+\]
+Then
+\[
+\chi_{\mathrm{loc}}(G)=\chi(G),
+\qquad
+\chi_{\mathrm q}(G)\leq\chi(G).
+\]
+The first equality follows from the deterministic reduction above.  The second inequality can be strict: quantum measurements can win some colouring games with fewer outputs than any classical colouring.  This turns graph colouring into a concrete witness for the proper inclusion of classical correlations in quantum correlations; compare \cite[Sec.~9.8]{HarrisPandeyEntanglement2016}.
+\end{example}
+
+For a synchronous perfect quantum strategy one may choose projections $e_{a\mid v}$ with $\sum_a e_{a\mid v}=1$.  The losing conditions become the operator orthogonality relations
+\[
+e_{a\mid v}e_{b\mid v}=0\quad(a\neq b),
+\qquad
+e_{a\mid v}e_{a\mid w}=0\quad(v\sim w),
+\]
+evaluated in the appropriate state.  Thus the game is naturally encoded by a universal $\dual{C}$-algebra generated by projections subject to graph relations.
+
+\begin{proposition}{}{prop:synchronous_correlations_and_traces}
+For a synchronous correlation, in which equal questions must receive equal answers, a commuting-operator realization can be encoded by projections $e_{a\mid x}$ in a unital $\dual{C}$-algebra together with a tracial state $\tau$:
+\[
+p(a,b\mid x,y)=\tau(e_{a\mid x}e_{b\mid y}).
+\]
+Conversely, such tracial projection data determine a synchronous commuting correlation.
+\end{proposition}
+
+\begin{remark}{}{rem:status_of_tsirelson_problem}
+The 2016 lecture notes naturally present the equality $\mathcal{C}_{\mathrm{qa}}=\mathcal{C}_{\mathrm{qc}}$ as an open form of Tsirelson's problem.  This must now be updated: the MIP$^{\star}$=RE theorem implies the strict inclusion
+\[
+\mathcal{C}_{\mathrm{qa}}\subsetneq\mathcal{C}_{\mathrm{qc}},
+\]
+and thereby gives a negative solution to Tsirelson's problem \cite{ji2022mipre}.
+\end{remark}
+
+\begin{Question}{}{que:computable_hierarchies_for_correlation_sets}
+Which operator-algebraic relaxations give effective outer approximations to quantum correlation sets, and when do moment-matrix hierarchies converge to the tensor-product rather than the commuting-operator value?
+\end{Question}
+
+\end{document}

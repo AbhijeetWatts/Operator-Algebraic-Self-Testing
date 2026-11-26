@@ -1,0 +1,360 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\subsection{Assumptions of Quantum Mechanics}\label{sec:operational_foundations_of_quantum_mechanics_I}
+
+As we have mentioned brielfy in the preface of these notes, it is not the case that people actually appreciate the significant difficulty that quantum mechanics brings to physics. It is not just that one has simply phenomena that are not described by theories like classical mechanics or classical electrodynamics or general relativity. It is the case that there exist phenomena which \textbf{challenge} our assumptions about how we should be thinking about physical quantities and how they're measured in a laboratory. To be precise, we will first begin by demonstrating the following claim.
+\begin{claim}
+Physical properties do not exist independently of observations.
+\end{claim}
+
+This may seem like an innocent claim but it has rather profound consequences on the way that we think about the sciences. For instance, it's not that the position and momentum of a particle are entangled with one another and one is hard to measure whenever the other isn't. It's that it is simply \emph{wrong} to even think that these are properties of a particle whose values somehow exist independently of the \emph{context}. We will illustrate the proof of the claim above with a thought experiment. Before we proceed, we are obliged to make the following remark for the mathematically sophisticated reader.
+
+\begin{remark}{}{rem: a bit of imprecision whenever we talk about physics}
+In some subsections of these notes, we will be discussing physics and so, this is where mathematical rigor takes a bit of a backseat. Indeed, one can make everything here precise and we will certainly do it but it is important to have it in some kind of imprecise form for the purpose of intuition.
+\end{remark}
+
+With that said, let us proceed with our thought experiment.
+
+\begin{te}{}{te: the monolith}
+In the near future, a mission to the moon uncovers a perfect monolith. The existence of this monolith challenges our understanding of the universe and as scientists, it is our job to investigate it. On the back of the monolith, you discover $N$ windows arranged on the vertices of a regular $N$-gon (we assume that $N$ is odd). Once every 10 seconds, a faint light appears in all of the given windows. After some time interacting with the monolith, you realize that you can only interact with it via a pair of night-vision goggles. Here's what you note:
+\begin{enumerate}
+    \item When you put them on and observe any two windows, you see that they will show either a $+1$ or $-1$ when the glow occurs. This is not fixed throughout different runs of this experiment.
+
+    \item You can only see two consecutive windows at any given time through the goggles.
+
+    \item The two windows you observe will have different signs.
+
+\end{enumerate}
+Let $S_k$, for $k \in \{1,\ldots,N\}$, be the random variable with values in $\{1,-1\}$; we assume cyclicity of these variables in the sense that $S_{N+1} \defeq S_1$. If the experiment is run $m$ times, then we denote by $S_k^{i}$ to be the sign on the $k$-th window in the $i$-th run of the experiment. Of course, cyclicity also holds in this case by definition.
+\end{te}
+
+So, \Cref{te: the monolith} introduces the set-up for the way in which we will disprove the claim. Namely, we will show that there exists a physical dataset which is \textbf{non-contextual}. Let us make this somewhat precise\footnote{Again, we are working in the context of physics here, so this will not fit the usual standards of precision.}.
+
+\begin{terminology}{}{term: contextuality}
+The axiom physical properties exist independently of observations is called non-contextuality. The axiom that physical properties don't exist independently of observations is called contextuality. 
+\end{terminology}
+
+We note that non-contextuality is the classical view of the sciences; we assume that the quantities we wish to measure already have values that we simply must uncover. So, you can see that the claim we've made is rather uncomfortable. Now, we will work towards understanding it and, in particular, proving it. Here are two additional remarks.
+
+\begin{remark}{}{rem: the idea of proof in physics}
+Of course, what we mean by ``proof of claims'' in physics is something different from what we mean in mathematics. Over here, what we need is an experiment which disproves that a certain condition must hold. In this case, to prove contextuality, we will assume non-contextuality and prove some assertions which will ultimately be shown to not hold experimentally.
+\end{remark}
+
+\begin{remark}{}{rem: the failure happens classically and is not mathematical}
+One point we want to emphasize is that the way we prove the claim above has \textbf{nothing} to do with quantum mechanics. In particular, we will see that the classical view of non-contextuality already fails in classical datasets. It just so happens that the experiments conducted where these datasets are physically produced are exactly those coming from quantum mechanics. In other words, the result we will derive that is contradicted by experiment is not written in the language of quantum mechanics. This is good, because it is completely independent of the way we choose to model quantum mechanics. In other words, these problems are \emph{not} mathematically solvable.
+\end{remark}
+
+Now, the way we will prove our claim is by driving a so-called contextuality inequality. There is a more elementary probabilistic argument that one can give but it is not ideal for the presentation of this material. 
+
+\begin{proof}[Proof of Claim]\phantomsection\label{proof: some datasets are contextual}We assume that we are in the $k$-th run of the experiment, so we will drop superscripts just to keep everything neat and tidy. For $i \in \{1,\ldots,N\}$, we define the following function:
+\[X_i \defeq S_i S_{i+1},\]
+which we refer to as the correlator associated to consecutive windows\footnote{For the reader who is more educated in physics, you may have realized that the analysis here is quite similar to that done with the classical Ising model. This is a relevant and important connection which we will study later. }. We have a subclaim.
+\begin{subclaim}
+For any assignment $S_1,\ldots,S_N \in \{1,-1\}$, at most $N-1$ correlators are $-1$.
+\end{subclaim}
+Assume that all of them are $-1$. Then, we may multiply them and since $N$ is odd, the product is $-1$. On the other hand, we see that each $S_i$ occurs twice in this product and this means that the product must be $1$. This is a contradiction.
+
+\noindent\rule{8cm}{0.4pt}
+
+Now, let us consider the average of the correlators for the $k$-th run:
+\[Y_N^{(k)} \defeq \frac{1}{N} \sum_{i=1}^{N} X_i^{(k)}.\]
+Since each $X_i^{(k)} \geq -1$, we see that $Y_N^{(k)} \geq -1$. Now, what we want to do is compute the following limit:
+\[\lim_{m \to \infty} \frac{1}{m} \sum_{k=1}^{m} Y_N^{(k)}.\]
+At this point, we will make the rather mild assumption that this limit converges\footnote{This works effectively because we assume that the Law of Large Numbers holds.}. Since the limit does not depend on $N$, we may simply pass the limit through the summation over $i$ and we see that: 
+\begin{align*}
+\lim_{m \to \infty} \frac{1}{m} \sum_{k=1}^{m} Y_N^{(k)} &= \frac{1}{N} \sum_{i=1}^{N} \lim_{m \to \infty} \frac{1}{m} \sum_{k=1}^{m} X_i^{(k)}\\ 
+&= \frac{1}{N} \sum_{i=1}^{n} E(X_i)\\ 
+&\geq -1,
+\end{align*}
+where the last inequality holds because inequalities are preserved under limits. So, we have shown that, under the assumption of non-contextuality, we obtain the inequality above. Now, we finish the proof by simply pointing out that we can construct an experiment\footnote{We will discuss this a bit more in \Cref{rem: KCBS pentagram}.} which violates this inequality when $N = 5$. 
+\end{proof}
+
+We have two remarks about this proof.
+
+\begin{remark}{}{rem: the proof does not immediately go through for even N}
+Observe that the manner in which the proof has been presented makes it clear where the assumption that $N$ is odd is used. We do not know of an easy and straightforward generalization which applies when $N$ is even.
+\end{remark}
+
+\begin{remark}{}{rem: KCBS pentagram}
+In the proof above, we should say something about the experiment which violates the given inequality. So, in the case of $N = 3$, it is not known if there is an experiment that produces a violation. In the case where $N = 5$, the experiment which does it is the so-called KCBS pentagram, named after Alexander Klyachko, M. Ali Can, Sinem Binicioglu and Alexander Shumovsky\footnote{See \cite{KCBSPentagram}.}. We will discuss this experiment in some detail in a later lecture and what makes it interesting is that this experiment uses quantum mechanics.
+\end{remark}
+
+The proof above gives us a conceptual way of thinking about which assumptions are valid when thinking about datasets obtained from experiments. Namely, the point is that we will use the assumptions to derive inequalities that we will, then, try to violate in experiments to see if those assumptions are justified. One important example of such an inequality is the so-called CHSH inequality, named after John Clauser, Michael Horne, Abner Shimony and Richard Holt.
+
+\begin{proposition}{The CHSH Inequality, \cite{CHSHInequality}}{prop:CHSH_local_bound}
+Let $A_1,A_2,B_1,B_2$ be $\{\pm1\}$-valued non-contextual random variables.  Then
+\[\abs{\E(A_1 B_1) + \E(A_1 B_2) + \E(A_2 B_1) - \E(A_2 B_2)} \leq 2\].
+This is the Clauser-Horne-Shimony-Holt (CHSH) Inequality.
+\end{proposition}
+
+We will prove this result on Page \pageref{proof:CHSH_local_bound}. Before that, we need to give a fair bit of context which explains why this inequality matters and has been so incredibly influential. We will also need to explain the terms in the proposition. Once this is done, the proof will be very simple. We will do this in the following mixture of remarks, terminology and definitions.
+
+\begin{remark}{}{rem: quantum nonlocality}
+The idea of contextuality really goes back as far as the 1940s in the work of von Neumann on hidden-variables models. Such models, which we will introduce later, are an attempt at trying to bring classicality into quantum mechanics and the no-go results of von Neumann, some of which were already present in his 1932 treatise \cite{Neumann}, aimed to show that there is no classicality hidden in quantum mechanical theories. These results were largely unchallenged until the 1960s, when the Irish physicist John Stewart Bell concoted a stronger form of contextuality called quantum non-locality. The basic idea is that we should make it hard for nature to cheat by forcibly delocalizing the choice of context. Now, as a matter of academic honesty, we should mention that there was actually a very early piece of objection to von Neumann's work by Grete Hermann in 1933. However, her paper was not published until rather recently and while we could reference it, we will instead reference a very beautifully written historical account (\cite{dieks2018vonneumannsimpossibilityproof}) of her objection which references her work directly as well as that of Bell's.
+\end{remark}
+
+In the remark above, we talked about quantum non-locality so, now, we present the full thought experiment.
+
+\begin{te}{}{te: quantum nonlocality}
+Consider two experimentalists Alice and Bob, who are on two sides of the laboratory and who are far from each other. In the middle of the laboratory, we have a source which has a button which, when pressed, emits some object\footnote{Maybe a photon or some particle or something else. We don't want to be so specific.} towards both Alice and Bob. Each of them has a measurement device (they may not be the same but they look the same) which has a receptacle for receiving the object and a lever which can be in one of two positions (1 or 2). In addition, each device has two lightbulbs labelled $+$ and $-$. Here's the experiment:
+\begin{enumerate}
+    \item Two objects get emitted from the source, each moving towards Alice and Bob.
+    \item The levers are fixed in a certain position by Alice and Bob before receiving the object.
+    \item Once the object is received, one of the two light bulbs on each device lights up and the result is recorded.
+\end{enumerate}
+Formally, we will let $A_1,A_2,B_1,B_2$ denote four random variables in this situation: the subscripts indicate the numbering of the levers. So, each run of the experiment will record the datum of which light bulb lit up and what the corresponding position of the lever was for that run. In particular, each variable is $\{1,-1\}$-valued.
+\end{te}
+
+You might complain that \Cref{te: quantum nonlocality} is somewhat vague but actually, it is not that vague. The point is that many experimental scenarios can be arranged to match it and this means that it is very general. So, conceptually, it really captures the essence of the problems with quantum mechanics. You will note that the thought experiment actually does a good job at capturing the initial assumptions of \Cref{prop:CHSH_local_bound}. Now, we can prove that result.
+
+\begin{proof}[Proof of \Cref{prop:CHSH_local_bound}]\phantomsection\label{proof:CHSH_local_bound}
+Let's assume non-contextuality in the set-up. Let us consider the expression:
+\[A_1 B_1 + A_1 B_2 + A_2 B_1 - A_2 B_2.\]
+Using the linearity of the expectation and the triangle inequality, it suffices for us to get a reasonable bound on the (absolute value) of the expression above. The first thing we will do is factor it:
+\begin{align*}
+\abs{A_1 B_1 + A_1 B_2 + A_2 B_1-A_2 B_2} &= \abs{A_1 (B_1+B_2) + A_2 (B_1-B_2)}\\ 
+                    &\leq \abs{A_1(B_1+B_2)} + \abs{A_2(B_1-B_2)}\\ 
+                    &= \abs{A_1} \cdot \abs{B_1+B_2} + \abs{A_2} \cdot \abs{B_1-B_2}\\ 
+                    &= \abs{B_1+B_2} + \abs{B_1-B_2},
+\end{align*}
+where we have used the fact that these variables are valued in $\{1,-1\}$. Now, observe that $B_1+B_2$ and $B_1-B_2$ cannot be simultaneously non-zero. Indeed, if $B_1+B_2$ is non-zero, then $B_1$ and $B_2$ cannot be of opposite signs. So they are either both $1$ or both $-1$. In that case, $B_1-B_2$ vanishes. Similarly, if $B_1-B_2$ is non-zero, then we must have that $B_1$ and $B_2$ are of opposite signs. But this means that $B_1+B_2$ is zero. So, in any event, only one of the terms above survives and if we apply the triangle inequality to either of them, we see that the upper bound is just $2$. Now, applying the expectation on both sides and using its monotonicity, we conclude that:
+\begin{align*}
+\abs{\E(A_1 B_1 + A_1 B_2 + A_2 B_1-A_2 B_2)} &\leq \E\left(\abs{A_1 B_1 + A_1 B_2 + A_2 B_1-A_2 B_2}\right)\\ 
+                                        &\leq 2,
+\end{align*}
+as was desired.
+\end{proof}
+
+We have a remark about this result and the proof.
+
+\begin{remark}{}{rem: highlighting free will and locality}
+Of course, this contextuality inequality is not due to Bell; it pre-dates Bell's work. Nevertheless, Bell's work draws significantly on this inequality and indeed, we will spend some time analyzing its consequences. Now, one consequence of the derivation above is that we can point towards more natural assumptions which get disproved by violations of the CHSH Inequality. These two assumptions, which we first describe informally, are listed below:
+\begin{enumerate}
+    \item Free Will\footnote{This is not a particularly good name for this assumption but it is historical and common.}. This means that the choices of the experimentalists and the state of the source are independent.
+    \item Locality. The measurements of the individual experimentalists only depends on locally available data.
+\end{enumerate}
+The difficulty is that \emph{both} of these assumptions seem to be completely natural, so it is rather unnerving that violations of the CHSH inequality force us to give either of them up, either completely or partially. The first assumption is one which underlies all modern sciences so it is hard to give it up, while the second must hold if one accepts the truth of special relativity\footnote{This is particularly important for its role in telling us about the geometry of spacetime.}, which most physicists seem to be completely unwilling to abandon. 
+\end{remark}
+
+Using only the two assumptions of \Cref{rem: highlighting free will and locality}, we will define an extremely general model which encompasses all experiments subject to these assumptions. In that case, we will show that the outcomes of such experiments must be non-contextual. Let's start with some notation, which will also include commentary about why we make these choices.
+
+\begin{notation}{}{nota: notation that gives general non contextuality}
+We have the following choices of notation concerning \Cref{te: quantum nonlocality}:
+\begin{enumerate}
+    \item Let $X$ be a $\{1,2\}$-valued random variable denoting the choice of Alice for the lever position.
+    \item Let $Y$ be a $\{1,2\}$-valued random variable denoting the choice of Bob for the lever position.
+    \item Let $\Lambda$ be a random variable which describes the state of the source\footnote{We want to make absolutely no assumptions about the inner workings of this source. It could be known or only partially known to us. It could be based on some theory we are yet to uncover or understand.}.
+
+    \item Let $A$ and $B$ be the $\{1,-1\}$-valued random variables denoting the measurement outcomes.
+\end{enumerate}
+Moreover, the measurement machines of Alice and Bob are denoted by $\As$ and $\Bs$ respectively. The only assumption we make about them is that the outputs from them depend only on $X$ \& $\Lambda$ (for Alice) and $Y$ \& $\Lambda$ (for Bob).
+\end{notation}
+
+Now, the purpose of introducing this notation is because we want to gain an understanding of the joint probability distribution\footnote{Over here, we abuse notation and conflate the random variables with their values. This will not be a problem.} $p(a,b,x,y)$. At this point, we are ready to define local hidden-variable models.
+
+\begin{definition}{}{def: local hidden variable models}
+In the set-up of \Cref{te: quantum nonlocality} and \Cref{nota: notation that gives general non contextuality}, we say that a joint probability distribution $p(a,b,x,y)$ comes from a local hidden-variable (LHV) model iff it admits the following description:
+\[p(a,b,x,y) = \sum_{\lambda} p(x)p(y)p(\lambda)p(a|x,\lambda) p(b|y,\lambda),\]
+with an integral replacing the sum for a general hidden-variable probability space.
+\end{definition}
+
+We emphasize that the contents of this lecture actually are very rough and that it is possible to make everything above much more mathematically precise. Nevertheless, this level of precision is definitely good enough for all conceptual purposes and for results that we do not have the space to prove here, we will provide detailed references\footnote{The rule is that anything which doesn't admit a detailed reference in the literature will be filled in here.}. Now, the reason for the name above is due to the fact that precise mathematical interpretations of the Free Will and Locality assumptions tell us that any joint probability distribution which satisfy these must also come from a LHV model. To make this precise, here is some terminology. This is a mathematically precise model of these two assumptions\footnote{We will see that it is not very satisfactory from the viewpoint of understanding quantum mechanics.}.
+
+\begin{terminology}{}{term: mathematical meaning of free will and locality}
+Suppose that we are in the set-up of \Cref{te: quantum nonlocality} and \Cref{nota: notation that gives general non contextuality}. Let $p(a,b|x,y)$ be a joint probability distribution associated to the given random variables from this set-up.
+\begin{enumerate}
+    \item This joint probability distribution satisfies Free Will iff $p(\lambda|x,y) = p(x)p(y)p(\lambda)$.
+
+    \item This joint probability distribution satisfies Locality iff $p(a,b|x,y,\lambda) = p(a|x,\lambda)p(b|y,\lambda)$.
+\end{enumerate}
+If the joint probability distribution satisfies both, then we say that it is FWL. 
+\end{terminology}
+
+Now, we can prove the following simple result.
+
+\begin{proposition}{}{prop: FWL joint distributions come from LHV models}
+In the set-up of \Cref{nota: notation that gives general non contextuality}, FWL joint probability distributions come from LHV models.
+\end{proposition}
+\begin{proof}
+The proof is a simple computation:
+\begin{align*}
+p(a,b|x,y) &= \sum_{\lambda} p(\lambda|x,y)p(a,b|x,y,\lambda)\\ 
+           &= \sum_{\lambda} p(x)p(y)p(\lambda)p(a,b|x,y,\lambda)\\ 
+           &= \sum_{\lambda} p(x)p(y)p(\lambda)p(a|x,\lambda) p(b|y,\lambda),
+\end{align*}
+which proves the result.
+\end{proof}
+
+We have two remarks about this proposition.
+
+\begin{remark}{}{rem: reason for the name LHV}
+So, local hidden-variable models are named as such because the local dependencies of the probability distributions and because of the unknown probability distribution of the source $\lambda$. 
+\end{remark}
+
+\begin{remark}{}{rem: the generality of LHV models}
+It is unbelievable that there could be a system which is governed by a joint probability distribution that \emph{doesn't} come from a local hidden-variable model. Indeed, these are extremely general because they effectively already come into place when we implement two extremely natural assumptions. In fact, we will now show that any data which comes from a LHV model must be non-contextual and, in particular, must satisfy the CHSH Inequality. In fact, one can, then, violate this inequality and that has been done in experiments; one can routinely produce data-sets that give a bound of 2.7 and so, one must be ready to give up either Free Will or Locality. This should be understood as a completely negative result which tells us how not to think about nature and there is rather widespread disagreement about how we \emph{should} think about nature. This is where we enter the realm of natural philosophy.
+\end{remark}
+
+Let us make good on the promise of \Cref{rem: the generality of LHV models}.
+
+\begin{theorem}{Fine's Theorem, \cite{FinesTheorem}}{thm:fines_theorem}
+In the set-up of \Cref{nota: notation that gives general non contextuality}, TFAE:
+\begin{enumerate}
+    \item There is a joint probability distribution which comes from a LHV model.
+    \item The experiment is non-contextual.
+\end{enumerate}
+\end{theorem}
+
+We will prove a part of this in just a moment. This is not the same as the result in the cited paper but it is the essential content of the theorem of that paper (which actually proves an equivalence of $5$ statements).
+
+\begin{proof}[Partial Proof of \Cref{thm:fines_theorem}]We will only prove $(1) \implies (2)$. 
+
+\end{proof}
+
+This proof prompts some terminology.
+
+\begin{terminology}{}{term: Bell inequalities}
+Contextuality inequalities that follow from an LHV model are called Bell inequalities.
+\end{terminology}
+
+Now, here is our remark about this result.
+
+\begin{remark}{}{rem: CHSH is a Bell inequality}
+Since the CHSH Inequality holds whenever we have non-contextual binary random variables and since LHV models give rise to non-contextuality, it follows that the CHSH Inequality is a Bell inequality. In particular, it is possible to determine if a given joint probability distribution comes from a LHV model by looking for violations of Bell inequalities and, in particular, the CHSH Inequality. As we have mentioned in \Cref{rem: the generality of LHV models}, such violations can be observed in nature.
+\end{remark}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \begin{theorem}{Tsirelson's CHSH Bound}{thm:tsirelson_CHSH_bound}
+% For self-adjoint unitaries $A_0,A_1$ on $H_A$ and $B_0,B_1$ on $H_B$,
+% \[
+% \norm{A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)}\leq2\sqrt{2}.
+% \]
+% The bound is attained on a maximally entangled pair of qubits with suitable Pauli measurements.
+% \end{theorem}
+
+
+% Ordinary correlations need not be mysterious.  If Bertlmann always wears one pink sock and one green sock, seeing a pink sock on his left foot lets us predict the colour on his right without any influence travelling between his feet.  The preparation is a common cause.  Bell's theorem does not deny such explanations in general; it shows that certain quantum probability tables admit no common-cause explanation satisfying the particular locality and independence assumptions below.
+
+% \begin{definition}{}{def:bell_causal_assumptions}
+% Let $X,Y$ denote the measurement settings, $A,B$ the outcomes and $\Lambda$ a variable describing a common cause in their shared past.  The standard local hidden-variable factorization uses:
+% \begin{enumerate}
+%     \item \emph{measurement independence}:
+%     \[
+%     p(\lambda\mid x,y)=p(\lambda);
+%     \]
+%     \item \emph{local causality}:
+%     \[
+%     p(a,b\mid x,y,\lambda)
+%     =p(a\mid x,\lambda)p(b\mid y,\lambda).
+%     \]
+% \end{enumerate}
+% Together they imply
+% \[
+% p(a,b\mid x,y)=\sum_\lambda p(\lambda)
+% p(a\mid x,\lambda)p(b\mid y,\lambda),
+% \]
+% with an integral replacing the sum for a general hidden-variable space.
+% \end{definition}
+
+% Fine's theorem identifies the conceptual content of this factorization in the $(2,2,2)$ scenario: local response functions can be refined to deterministic response functions, which assign simultaneous values to $A_0,A_1,B_0,B_1$.  The observed distributions are then marginals of one global joint law.  Conversely, a global joint law supplies the hidden variable and local response functions.
+
+% \begin{example}{Dropping Measurement Independence}{exam:measurement_dependence_algebraic_CHSH}
+% Measurement dependence can simulate the algebraic CHSH value.  Let the settings $x,y\in\{0,1\}$ be uniformly distributed, let $R$ be an independent uniform bit and take
+% \[
+% \Lambda=(X,Y,R).
+% \]
+% Define local response functions by $A=R$ and $B=R\mathbin{\oplus}XY$.  Conditioned on the actually chosen settings, they satisfy
+% \[
+% A\mathbin{\oplus}B=XY
+% \]
+% with certainty, so the CHSH value is $4$.  The construction is local only in the narrow response-function sense: the hidden variable already contains both future settings, and therefore violates $p(\lambda\mid x,y)=p(\lambda)$.
+% \end{example}
+
+% This example explains why the free-setting assumption is substantive.  A deterministic universe does not by itself refute Bell's theorem; the relevant issue is whether the variables controlling the settings are statistically independent of the common causes being tested.  Models that deliberately reject this independence are commonly called \emph{superdeterministic} or \emph{measurement-dependent}.
+
+% \begin{filingbox}[NavyBlue]{Three Experimental Loopholes}
+% \begin{enumerate}
+%     \item \textbf{Locality loophole.}  Information about one setting or outcome might reach the other wing before the corresponding measurement is completed.  A Bell test addresses this by choosing settings rapidly and arranging the relevant events to be spacelike separated.
+%     \item \textbf{Detection loophole.}  If only a setting-dependent subset of emitted systems is detected, postselection can change the observed distribution.  High-efficiency detection, event-ready or heralded trials, and analyses that retain ``no click'' as an outcome remove the fair-sampling assumption.
+%     \item \textbf{Freedom-of-choice loophole.}  The setting generators might share relevant causes with the source.  Separating their past light cones and using independently generated settings pushes any such common cause further into the past, although no finite experiment can rule out every logically possible conspiracy.
+% \end{enumerate}
+% \end{filingbox}
+
+% A loophole-free Bell test is therefore not merely a large observed CHSH value.  It is a space-time and statistical protocol designed so that the derivation's assumptions match the events retained in the data analysis.
+
+% The Einstein--Podolsky--Rosen argument begins from perfect prediction rather than from a Bell inequality.  Its purpose is to turn an operational fact into a claim about what a physical theory must represent.
+
+% \begin{definition}{The EPR Criterion}{def:EPR_criterion_of_reality}
+% If, without disturbing a system, one can predict with certainty the value of a physical quantity, then there is an element of physical reality corresponding to that quantity.
+% \end{definition}
+
+% Consider two separated systems with perfectly correlated outcomes for matching measurement choices.  Alice can choose which observable to measure and then predict with certainty the outcome Bob would obtain from the corresponding observable.  If Alice's choice and measurement do not disturb Bob, the EPR criterion assigns Bob a definite value for each such predictable quantity.  When the alternative Bob observables are incompatible, the quantum state does not encode all of these values simultaneously.  EPR therefore concluded that the wavefunction is not a complete description of physical reality.
+
+% \begin{remark}{}{rem:EPR_to_Bell_logical_step}
+% The EPR argument alone does not prove a Bell inequality.  Bell's advance was to show that sufficiently many locally predetermined values impose testable constraints on probability distributions.  Their violation rules out the conjunction of the relevant common-cause, locality and independence assumptions, rather than merely exhibiting strong or surprising correlations.
+% \end{remark}
+
+% Experiments violating Bell inequalities have produced broad agreement on this negative conclusion, but not on a unique positive account of what replaces the local hidden-variable picture.  The lectures organize three recurrent responses as follows.
+
+% \begin{enumerate}
+%     \item \textbf{Reject measurement independence.}  Superdeterministic models correlate the settings with the hidden variables.  This is a logically available escape from the theorem, illustrated in \Cref{exam:measurement_dependence_algebraic_CHSH}.  The principal explanatory burden is to supply a non-fine-tuned mechanism for those correlations while preserving the ordinary practice of treating independently prepared controls as independent evidence.
+
+%     \item \textbf{Permit nonlocal ontology or dynamics.}  Bohmian mechanics provides definite particle configurations guided by a wavefunction on configuration space and reproduces quantum predictions through explicitly nonlocal dynamics.  Its challenge is not empirical disagreement with ordinary quantum mechanics, but the reconciliation of the ontology with relativistic space-time structure and the explanation of operational no-signalling.
+
+%     \item \textbf{Reject counterfactual definiteness.}  An orthodox or operational response declines to assign values to unperformed measurements.  It accepts the quantum formalism as the probability calculus for actual experimental contexts.  This blocks the EPR move to simultaneous values, although by itself it is a restriction on description rather than a detailed dynamical account of individual outcomes.
+% \end{enumerate}
+
+% These positions are interpretive programmes, not three further consequences of Fine's theorem.  Other programmes---including many-worlds, spontaneous-collapse and relational approaches---rearrange the same explanatory commitments in different ways.  For the mathematical development below, the stable point is the operational one: observed Bell-violating distributions lie outside the local polytope while remaining no-signalling.
+
+% We close with an explicit comparison model which shows that relativistic no-signalling is strictly weaker than quantum realizability.
+
+% \begin{definition}{The Popescu--Rohrlich Box}{def:PR_box}
+% For bits $a,b,x,y\in\{0,1\}$, define
+% \[
+% p_{\mathrm{PR}}(a,b\mid x,y)
+% =
+% \begin{cases}
+% \frac12,&a\mathbin{\oplus}b=xy,\\
+% 0,&a\mathbin{\oplus}b\neq xy.
+% \end{cases}
+% \]
+% \end{definition}
+
+% \begin{proposition}{}{prop:PR_box_is_no_signalling_and_maximal}
+% The PR box is normalized and no-signalling.  Its one-party marginals are uniform, and its CHSH value is $4$.
+% \end{proposition}
+
+% \begin{proof}
+% For fixed $x,y$ and either value of $a$, exactly one value of $b$ satisfies $a\mathbin{\oplus}b=xy$, so $p_A(a\mid x,y)=1/2$ independently of $y$.  The same argument applies to Bob.  If outputs are encoded as $(-1)^a$ and $(-1)^b$, then the correlator is $+1$ for $(x,y)\neq(1,1)$ and $-1$ for $(x,y)=(1,1)$.  Hence
+% \[
+% E_{00}+E_{01}+E_{10}-E_{11}=4.
+% \]
+% \end{proof}
+
+% Thus classical correlations stop at $2$, quantum correlations at $2\sqrt2$, and general no-signalling correlations at $4$.  The PR box transmits no usable message through either marginal, yet its correlations exceed Tsirelson's bound.  Quantum theory therefore occupies a strict intermediate position between local hidden-variable models and arbitrary no-signalling behaviours.
+
+
+\end{document}

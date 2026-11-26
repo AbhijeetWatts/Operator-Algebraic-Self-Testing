@@ -1,8 +1,9 @@
-\documentclass[main.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 \newpage 
-\subsection{The Choi--Effros Representation Theorem}
+\subsection{The Dual Objects of Operator Systems}
 \label{subsec:matrix-ordered-spaces-II}
 
 % State the abstract definition of an operator system and prove that every
@@ -10,13 +11,62 @@
 % B(H).  Separate the construction of sufficiently many matrix states from
 % the final concrete representation.
 
-Having discussed the basic theory of abstract operator systems, it is desirable for us to prove the following theorem. 
+Our first goal is to prove the following theorem. 
 
 \begin{theorem}{The Choi-Effros Representation Theorem}{thm: the Choi Effros representation theorem}
-Let $V \in \UniOpSys$. Then, there exists $H \in \Hilb$ and a concrete operator system $S \subseteq \Bs(H)$ such that $V$ and $S$ are isomorphic in $\UniOpSys$. 
+Let $V \in \UniOpSys$. Then, there exists $H \in \Hilb$ and a concrete operator system: 
+\[S \subseteq \Bs(H),\] 
+such that $V$ and $S$ are isomorphic in $\UniOpSys$. 
 \end{theorem}
-\begin{proof}
-The proof is a wacky GNS construction. 
+
+This will be proved on Page \pageref{proof: the Choi Effros representation theorem}. The proof can be best described as a ``wacky GNS construction'' and we will need some preparation for it. The main construction that will be needed is the so-called matrix state space, which we introduce and explain afterwards. 
+
+\begin{construction}{}{const: matrix state space}
+
+\end{construction}
+
+\begin{proof}[Proof of \Cref{thm: the Choi Effros representation theorem}]\phantomsection\label{proof: the Choi Effros representation theorem}
 \end{proof}
+
+So, the theorem above gives us a very useful way of verifying that some matrix ordered vector space is actually a unital operator system. Due to the theorem, we adopt the following terminology. 
+
+\begin{terminology}{}{term: from now on only unital operator system will be used}
+From now on, we will not distinguish between concrete and abstract unital operator systems\footnote{The context will sufficiently convey what we mean.}. 
+\end{terminology}
+
+The title of this subsection indicates that we will deal with a duality theorem and indeed, we will want to deal with \Cref{que: what are the commutative objects of abstract unital operator systems} in a satisfactory. While the duality theorem proved here will not match up with the answer we provided, we will see, in a later section, that there is a duality theorem which does fit nicely with the answer we provided. Now, a first guess at a commutative version of a unital operator system is a \emph{unital function system}.
+
+\begin{definition}{}{def: unital function system}
+A unital function system is a pair: 
+\[(X,S),\]    
+consisting of the following data: 
+\begin{enumerate}
+    \item $X \in \CompHaus$,
+    \item a unital self-adjoint subspace $S \subseteq \Cs(X)$.
+\end{enumerate}
+Sometimes, this is known as a unital Kadison system. 
+\end{definition}
+
+One needs to show that unital function systems can be realized as unital operator systems. 
+
+\begin{exercise}\label{ex: all unital function systems are unital operator systems}Let $(X,S)$ be a unital function system. Then, $(X,S)$ can be realized as a unital operator system. 
+\end{exercise}
+\begin{solution}\label{sol: all unital function systems are unital operator systems}Indeed, let $\mu$ be a fixed Radon measure on $X$. For each $f \in \Cs(X)$, we consider the multiplication operator: 
+\[M_f: L^2(X,\mu) \to L^2(X,\mu) \ , \ g \mapsto M_f(g) \defeq fg,\]
+where we obviously confuse functions with their equivalence classes in $L^2(X,\mu)$. As you know, this defines a representation:
+\[M: \Cs(X) \to \Bs(L^2(X,\mu)) \ , \ f \mapsto M_f,\]    
+which is injective because $\mu$ is finite. Moreover, we note that it is a unital $\star$-homomorphism, so we can composite it with the inclusion $\iota: S \to \Cs(X)$ which is an injective unital $\star$-linear map. This composition produces an injective unital $\star$-linear map and this gives the realization of $S$ as a unital operator system.   
+\end{solution}
+
+So, we may define a category of unital function systems. 
+
+\begin{example}{}{exam: category of unital function systems}
+We define a category: 
+\[\UniFuncSys,\]   
+as the full subcategory of $\UniOpSys$ consisting of unital function systems. 
+\end{example}
+
+However, this is not extremely satisfactory since unital functions are the same kind of objects. Observe that Gelfand duality provides a duality between objects of different types, so we would like to do the same thing here. 
+
 
 \end{document}

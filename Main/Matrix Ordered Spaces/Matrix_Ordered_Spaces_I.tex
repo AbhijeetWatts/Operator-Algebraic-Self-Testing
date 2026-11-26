@@ -1,4 +1,5 @@
-\documentclass[main.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 
@@ -379,7 +380,7 @@ In other words, we apply $f$ entry-wise. A simple calculation\footnote{Do it!} r
 We have a remark about this construction. 
 
 \begin{remark}{}{rem: purpose of matrix amplification construction}
-As you might have guessed, \Cref{const: matrix amplification of a star vector space} will be important because we will eventually use it to define a notion of \emph{complete positivity} in this setting. In other words, the structures of interest to us are precisely those for which this remains a robust notion. These are the so-called abstract operator systems and the main punchline result of the next subsection will be that these are just the concrete operator systems.
+As you might have guessed, \Cref{const: matrix amplification of a star vector space} will be important because we will eventually use it to define a notion of \emph{complete positivity} in this setting. In other words, the structures of interest to us are precisely those for which this remains a robust notion. These are the so-called abstract unital operator systems and the main punchline result of the next subsection will be that these are just the concrete unital operatorsystems.
 \end{remark}
 
 So far, we have introduce (pre)-ordered vector spaces (along with further data and structures on them) and we have introduced $\star$-vector spaces. It is time for us to put them together, as we do in the following definition. 
@@ -422,13 +423,26 @@ In the following list, we will define several categories:
 The verification that these are, indeed, categories is a nice algebraic exercise and we leave it to the reader. 
 \end{example}
 
-If the goal is to define a structure which supports morphisms that satisfy the property of complete positivity, then we need to ensure that matrix amplifications also inherit some ordered structure. To that end, we finally introduce matrix ordered $\star$-vector spaces. 
+It is a good idea for us to orient ourselves with the following example. 
+
+\begin{example}{}{exam: concrete unital operator systems are AOUs}
+Let $S \subseteq \Bs(H)$ be a concrete unital operator system\footnote{Recall that this is just a self-adjoint subspace of $\Bs(H)$ with $\Id_H \in S$.}. 
+\begin{claim}
+$S$ is an AOU.
+\end{claim}
+
+\noindent\rule{8cm}{0.4pt}  
+
+This will be our main example of interest and this verification will be explicitly important later. 
+\end{example}
+
+If we want to define a structure which supports ``complete positivity'' of morphisms, then we need to ensure that matrix amplifications also have some ordered structure. To that end, we finally introduce matrix ordered $\star$-vector spaces. 
 
 \begin{definition}{}{def: matrix ordered star vector spaces and their morphisms}
 Let $V \in \StarVect$. A matrix ordering on $V$ is a sequence $\tau = \left(\Mat{n}{n}{V}^+\right)_{n \in \N}$ of sets such that\footnote{In the second condition, we note that the left and right actions of $\Mat{n}{n}{\C}$ on $\Mat{n}{n}{V}$ are defined in the obvious manner. Moreover, our notation is suggestive but if we have two matrix orderings on the same vector space, then we will use more general notation (for instance, letting $\Mat{n}{n}{V}^+$ be denoted by $C_n$). In all cases, there will be no ambiguity whatsoever.}: 
 \begin{enumerate}
     \item For each $n \in \N$, we have that $(\Mat{n}{n}{V},\Mat{n}{n}{V}^+) \in \OrdStarVect$. 
-    \item $\forall n,m \in \N: \forall X \in \Mat{n}{m}{\C}: \dual{X}C_n X \subseteq C_m$. 
+    \item $\forall n,m \in \N: \forall X \in \Mat{n}{m}{\C}: \dual{X}\Mat{n}{n}{V}^+ X \subseteq \Mat{m}{m}{V}^+$. 
 \end{enumerate}
 A matrix ordered ($\star$-vector) space is, then, a pair: 
 \[(V,(\Mat{n}{n}{V}^+)_{n \in \N}),\] 
@@ -437,7 +451,7 @@ consisting of the following data\footnote{Due to our choice of notation, we may 
     \item $V \in \OrdStarVect$, 
     \item a matrix ordering $\left(\Mat{n}{n}{V}^+\right)_{n \in \N}$ on $V$.
 \end{enumerate}  
-If $V$ and $W$ are matrix ordered spaces, then a morphism $f: V \to W$ is a $\star$-linear map between the underlying $\star$-vector spaces such that for each $n \in \N$, the map $\Mat{n}{n}{f}$ is a morphism of ordered $\star$-vector spaces. We refer to such morphisms as being completely positive. 
+If $V$ and $W$ are matrix ordered spaces, then a morphism $f: V \to W$ is a $\star$-linear map between the underlying $\star$-vector spaces such that for each $n \in \N$, the map $\Mat{n}{n}{f}$ is a morphism of ordered $\star$-vector spaces\footnote{We refer to such morphisms as being completely positive (abbreviated as cp).}. 
 \end{definition}
 
 We have a remark about this definition.  
@@ -446,4 +460,112 @@ We have a remark about this definition.
 Condition $(2)$ of the definition of a matrix ordering is natural and basically allows us to reduce positivity questions for large matrices to smaller ones (where positivity can ostensibly be verified more easily). 
 \end{remark}
 
+Of course, the definition allows us to provide a new category. Given that matrix ordered spaces, in spite of the title of this esction, are not the main objects we wish to study, we won't even give this category a symbol of its own. Nevertheless, it is good to know that we already do have a category at this level. 
+
+\begin{example}{}{exam: category of matrix ordered spaces}
+There is a category consisting of the following data: 
+\begin{enumerate}
+    \item The objects are matrix-ordered spaces. 
+    \item The morphisms are cp maps, with composition being defined as usual. 
+\end{enumerate}
+This forms the category of matrix ordered spaces\footnote{The verification that this is, indeed, a category follows from the fact that compositions of morphisms which are cp must be cp. For this, one relies on the functoriality of the matrix amplification but this has already been shown.}. 
+\end{example}
+
+The actual objects of interest are operator systems and we are finally able to introduce these abstractly. Before we do this, it is useful for us to touch base with an example. 
+
+\begin{example}{}{exam: concrete unital operator systems are abstract unital operator systems}
+Let $H \in \Hilb$ and let $S \subseteq \Bs(H)$ be a concrete unital operator system.
+\begin{claim}
+$S$ is a matrix ordered space, where the matrix ordering is induced from the order on each\footnote{To be precise:
+\[\forall n \in \N: \Mat{n}{n}{S}^+ \defeq \Mat{n}{n}{S} \cap \Mat{n}{n}{\Bs(H)}^+.\]
+This forms our desired sequence of cones.} $\Mat{n}{n}{\Bs(H)}$. 
+\end{claim}
+The only main difficulty is in verifying condition $(2)$ of the definition of a matrix ordering. 
+
+\noindent\rule{8cm}{0.4pt}  
+
+For each $n \in \N$, we want to point out that the following $n \times n$ matrix: 
+\[\Id_{H^n} = \mat{\Id_H,0,\ldots,0}{0,\Id_H,\ldots,0}{\vdots,\vdots,\ddots,\vdots}{0,0,\ldots,\Id_H}.\] 
+plays a special role. The identification above makes sense because $\Mat{n}{n}{\Bs(H)}$ is isomorphic (in $\UCstarAlg$) to $\Bs(H^n)$. As a consequence, the matrix above corresponds to the identity element of $\Bs(H^n)$. As you already know, this gives us that $\Mat{n}{n}{S}$ is a concrete unital operatorsystem realized within $\Bs(H^n)$. Let's proceed towards the following claim. 
+\begin{claim}
+For each $n \in \N$, we have that $(\Mat{n}{n}{S},\Mat{n}{n}{S}^+)$ is an AOU.
+\end{claim}
+We rely on the observation made above alongside the verification in \Cref{exam: concrete unital operator systems are AOUs}. The point is that concrete unital operator systems are AOUs and since $\Mat{n}{n}{S}$ is a concrete unital operator system, it is an AOU. 
+
+
+\noindent\rule{8cm}{0.4pt}  
+
+As we will see in the next subsection, and specifically with  \Cref{thm: the Choi Effros representation theorem}, these are ``all the unital operator systems there are'' in the world. Of course, this is predicated on the idea that we have a definition of an abstract unital operator system and that's something we will get to below.
+\end{example}
+
+With everything said and done, we are finally ready to define abstract unital operator systems. 
+
+\begin{definition}{}{def: abstract unital operator systems}
+Let $V$ be a matrix ordered space. 
+\begin{enumerate}
+    \item An element $e \in \selfadjointpart{V}$ is a matrix order unit iff for each $n \in \N$, the following $n \times n$ matrix: 
+    \[e_n \defeq \mat{e,0,\ldots,0}{0,e,\ldots,0}{\vdots,\vdots,\ddots,\vdots}{0,0,\ldots,e}.\] 
+    is an order-unit for $\Mat{n}{n}{V}$. 
+
+    \item An element $e \in \selfadjointpart{V}$ is an Archimedean matrix order unit iff for each $n \in \N$, we have that:  
+    \[(\Mat{n}{n}{V},\Mat{n}{n}{V}^+,e_n),\] 
+    is an AOU. 
+\end{enumerate}
+Now, let $e \in \selfadjointpart{V}$. Then, the pair:
+\[(V,e),\]  
+is an abstract unital operator system iff $e$ is an Archimedean matrix order unit\footnote{We emphasize that this matrix order unit is addiitonal data and not just structure.}. 
+\end{definition}
+
+Let us provide notation for the category of abstract unital operator systems. 
+
+\begin{example}{}{exam: category of abstract unital operator systems}
+We define a structure:
+\[\UniOpSys,\]  
+consisting of the following data: 
+\begin{enumerate}
+    \item The objects are abstract unital operator systems. 
+    \item The morphisms are unital cp (ucp) maps, with composition being defined as usual.
+\end{enumerate}
+This structure defines a category; it is the category of abstract unital operator systems. 
+\end{example}
+
+In the literature, there is a rather special bit of terminology used for isomorphisms in this category. 
+
+\begin{terminology}{}{term: complete order isomorphisms}
+The isomorphisms of $\UniOpSys$ are called unital complete order isomorphisms. 
+\end{terminology}
+
+Of course, there will also be occasions for us to work with cp maps between abstract unital operator systems (that is, not necessarily unital maps). In that case, it is useful for us to have special notation for the set of such maps. 
+
+\begin{notation}{}{nota: set of cp maps between abstract unital operator systems}
+Let $V,W \in \UniOpSys$. We define: 
+\[\CP(V,W),\]    
+to be the set of cp maps $f: V \to W$. 
+\end{notation}
+
+The definition raises the following question. 
+
+\begin{Question}{}{que: removing the reliance on the order unit}
+Can we remove the reliance of this theory on the order-unit?
+\end{Question}
+\begin{Answer}{}{ans: removing the reliance on the order unit}
+My initial guess was that it would be possible and one would simply need to replace the order unit by some kind of ``approximate order unit''; the analogy is that for $\dual{C}$-algebra, approximate identities are the correct replacement for identities. Upon further inspection of the literature, it does not seem to be the case that this is the approach used. Indeed, the first few sections of \cite{HumeniukKennedyManor} suggest that the way to go is to proceed through operator space theory. If my understanding is correct, then the order for developing the theory roughly follows the scheme below:
+\begin{enumerate}
+    \item Unital operator systems.
+    \item Operator spaces (both unital and non-unital).
+    \item Non-unital operator systems. 
+\end{enumerate}
+We have not yet introduced operator spaces and we will do this later. One of the goals is to provide a clean and conceptual treatment of the basics of these topics, some of which are only available in (well-written) papers. 
+\end{Answer}
+
+In light of a possible positive answer to \Cref{que: removing the reliance on the order unit} which may be obtained in the future, we have decided to add the word ``unital'' in front of every bit of terminology just to emphasize that there is a reliance on order-units in this theory. Now, there is another natural question that one can ask. 
+
+\begin{Question}{}{que: what are the commutative objects of abstract unital operator systems}
+What are the ``commutative '' objects of $\UniOpSys$? That is, what are the classical objects which are quantized by abstract unital operator systems? Do these form a category which embeds fully faithfully into $\UniOpSys$? 
+\end{Question}
+\begin{Answer}{}{ans: what are the commutative objects of abstract unital operator systems}
+My current understanding is that $\UniOpSys$ really should be viewed as a category of ``noncommutative convex sets''. Of course, this must follow from a duality theorem which constructs some category of convex sets and (functorially) produces abstract unital operator systems out of them. These results are available in the literature and we will include an exposition of them here, in the hopes that this will become a readable treatment which only depends on a minimal amount of background\footnote{As a personal goal, it would be desirable to actually introduce algebraic invariants for operator systems. It is for this purpose that such a duality theorem (and its proof) would be explicitly helpful.}.  
+\end{Answer}
+
+Now, we have successfully introduced the main objects of interest and there are arguably a number of interesting questions we can start to try \& address. To do this, we will need to equip ourselves with a selection of tools and those will be discussed in the next subsection. These tools include a concrete characterization of abstract unital operator systems and a duality theorem which gives a somewhat satisfactory answer to \Cref{que: what are the commutative objects of abstract unital operator systems}.
 \end{document}

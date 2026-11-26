@@ -1,0 +1,55 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\subsection{Tensor Products, Partial Traces and Purification}\label{sec:composite_systems_and_entanglement_I}
+
+\begin{definition}{}{def:reduced_density_operators}
+Let $\rho_{AB}$ be a density operator on $H_A\otimes H_B$.  Its reduced density operators are
+\[
+\rho_A\defeq\operatorname{Tr}_B(\rho_{AB}),\qquad
+\rho_B\defeq\operatorname{Tr}_A(\rho_{AB}).
+\]
+They are characterized by
+\[
+\operatorname{Tr}(\rho_Aa)=\operatorname{Tr}(\rho_{AB}(a\otimes1)),\qquad
+\operatorname{Tr}(\rho_Bb)=\operatorname{Tr}(\rho_{AB}(1\otimes b)).
+\]
+\end{definition}
+
+Thus reduction is restriction of a state to a local subalgebra.  The partial-trace formula is the matrix representative of this operator-algebraic statement.
+
+\begin{theorem}{Schmidt Decomposition}{thm:schmidt_decomposition_special_topics}
+For every vector $\psi\in H_A\otimes H_B$, there are orthonormal families $(e_i)_i\subseteq H_A$ and $(f_i)_i\subseteq H_B$ and numbers $s_i\geq0$ such that
+\[
+\psi=\sum_i s_i e_i\otimes f_i.
+\]
+The nonzero $s_i$ are uniquely determined.  If $\psi$ is a unit vector, then $\sum_i s_i^2=1$, and the reduced density operators have the same nonzero spectrum $(s_i^2)_i$.
+\end{theorem}
+
+\begin{corollary}{}{cor:pure_state_entanglement_criteria}
+For a unit vector $\psi\in H_A\otimes H_B$, the following are equivalent:
+\begin{enumerate}
+    \item $\psi$ is a product vector;
+    \item its Schmidt rank is one;
+    \item $\rho_A$ is pure;
+    \item $\rho_B$ is pure.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}{Purification}{thm:purification_special_topics}
+Every density operator $\rho$ on $H_A$ is the reduced density operator of a pure state on $H_A\otimes H_E$ for some ancillary space $H_E$.  Two minimal purifications are related by a unitary on the ancillary factor.
+\end{theorem}
+
+\begin{proof}[Construction]
+Choose a spectral decomposition $\rho=\sum_i\lambda_i |e_i\rangle\!\langle e_i|$ and an orthonormal family $(f_i)_i$ in $H_E$.  Then
+\[
+\Psi_\rho=\sum_i\sqrt{\lambda_i}\,e_i\otimes f_i
+\]
+satisfies $\operatorname{Tr}_E(|\Psi_\rho\rangle\!\langle\Psi_\rho|)=\rho$.
+\end{proof}
+
+\begin{remark}{}{rem:purification_as_GNS_for_matrices}
+Purification is a finite-dimensional shadow of the GNS construction: a positive functional becomes a vector functional in a larger representation.  The analogy becomes exact after identifying Hilbert--Schmidt operators with $H\otimes\overline{H}$.
+\end{remark}
+
+\end{document}

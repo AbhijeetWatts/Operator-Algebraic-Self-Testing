@@ -1,0 +1,59 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\newpage 
+\subsection{Local Models, CHSH and the No-Signalling Polytope}\label{sec:bell_nonlocality_and_quantum_correlations_I}
+
+\begin{definition}{}{def:bipartite_behaviour_models}
+A bipartite behaviour is a family $p(a,b\mid x,y)$ of conditional probabilities.  It is:
+\begin{enumerate}
+    \item local if there are a probability space $(\Lambda,\mu)$ and response functions $p_A(a\mid x,\lambda)$ and $p_B(b\mid y,\lambda)$ such that
+    \[
+    p(a,b\mid x,y)=\int_\Lambda p_A(a\mid x,\lambda)p_B(b\mid y,\lambda)\,d\mu(\lambda);
+    \]
+    \item quantum if there are a state $\rho$ on $H_A\otimes H_B$ and POVMs $(E_{a\mid x})_a$, $(F_{b\mid y})_b$ such that
+    \[
+    p(a,b\mid x,y)=\operatorname{Tr}(\rho(E_{a\mid x}\otimes F_{b\mid y}));
+    \]
+    \item no-signalling if Alice's marginal is independent of $y$ and Bob's marginal is independent of $x$.
+\end{enumerate}
+\end{definition}
+
+The binary bipartite scenario is the smallest nontrivial case of a more general finite correlation experiment.  Writing the general definition first makes clear which constraints are probabilistic, which express no-signalling and which depend on a particular physical model.
+
+\begin{definition}{}{def:mnk_correlation_scenario}
+An $(m,n,k)$ correlation scenario has $m$ parties.  Party $i$ receives an input $x_i\in\{1,\ldots,n\}$ and returns an output $a_i\in\{1,\ldots,k\}$.  A behaviour is a family
+\[
+p(a_1,\ldots,a_m\mid x_1,\ldots,x_m)
+\]
+of nonnegative, normalized conditional probabilities.  It is no-signalling if the marginal distribution of the outputs of any subset of parties is independent of the inputs supplied to its complement.
+\end{definition}
+
+In the bipartite case, the no-signalling constraints read
+\[
+\sum_b p(a,b\mid x,y)=p_A(a\mid x),
+\qquad
+\sum_a p(a,b\mid x,y)=p_B(b\mid y).
+\]
+The right-hand sides do not depend on the distant input.  Marginalization here plays the same bookkeeping role as the partial trace in a quantum realization.
+
+\begin{proposition}{}{prop:global_distribution_implies_no_signalling}
+Suppose there is a single probability distribution for all counterfactual outcomes
+\[
+(A_{i,x})_{1\leq i\leq m,\,1\leq x\leq n}
+\]
+such that every observed behaviour is the appropriate marginal.  Then the behaviour is no-signalling.
+\end{proposition}
+
+\begin{proof}
+The marginal distribution of a chosen subset of variables is obtained by summing one fixed global distribution over the remaining variables.  It therefore cannot depend on which other variables one elects to inspect.
+\end{proof}
+
+The three sets satisfy
+\[
+\mathcal{C}_{\mathrm{loc}}\subseteq\mathcal{C}_{\mathrm{q}}\subseteq\mathcal{C}_{\mathrm{ns}}.
+\]
+For a fixed finite scenario, the first and last sets are polytopes, while the quantum set is a convex body whose boundary is controlled by operator positivity.
+
+
+\end{document}

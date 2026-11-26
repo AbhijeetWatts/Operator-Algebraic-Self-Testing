@@ -1,0 +1,328 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\newpage 
+\subsection{The Classical Picture of Quantum Theory}\label{sec:operational_foundations_of_quantum_mechanics_II}
+
+We will begin by introducing the language in which modern quantum mechanics is understood. Now, it is inaccurate for us to talk about \emph{the language}, because there are actually multiple languages in which this is done. Indeed, one can start at the level of $\C$-Hilbert spaces and operators, and then proceed to the level of $\dual{C}$-algebras and von Neumann algebras, before finally making use of operator systems. While all of these formalisms are closely interconnected, our purpose is to build conceptual bridges between these pieces of math and that will also involve delving into the mathematics at times. One major question that the author would, personally, be happy to find an answer to is phrased below.
+
+\begin{Question}{}{que: why are the formalisms of QIT and QM so different}
+Why are the formalisms of Quantum Information Theory and Quantum Mechanics so different?
+\end{Question}
+\begin{Answer}{}{ans: why are the formalisms of QIT and QM so different}
+Indeed, this is not completely clear to me from the literature. Of course, it is not surprising that different pieces of mathematics would be useful for modelling different phenomena; we do not complain that general relativity is best understood in the context of differential geometry. On the other hand, one of the purposes of formulating noncommutative geometry was to determine if one can present a unified framework which deals with all of these physical theories at once. In the case of quantum theory, it seems that the formalism of unbounded operators and operator algebras in general seem to be the main formalism that one uses. For quantum information theory, the dominant formalism seems to be that of the theory of operator systems and while this does rely on operator algebra theory, they are somewhat independent.
+\end{Answer}
+
+We hope to present some kind of unified answer to this question at some point in this text. With that said, let us start by introducing some terminology that will be fixed whenever we are talking about quantum mechanics.
+
+\begin{terminology}{}{term: some physics terminology associated to QM}
+Let $H \in \Hilb$.
+\begin{enumerate}
+\item A quantum event is a closed subspace $L$ of $H$.
+\item A density operator is a positive trace-class operator $\rho \in \Bs(H)$ such that $\Tr(\rho) = 1$.
+\item A quantum random variable is an element of $\selfadjointpart{\Bs(H)}$.
+\end{enumerate}
+The set of density operators on $H$ will be denoted by $\Ds(H)$.
+\end{terminology}
+
+We have a remark about this piece of terminology.
+
+\begin{remark}{}{rem: reason for these quantum analogous terms}
+The explanation of why these objects are given the names we have chosen will be provided through the first few results of this subsection. The main point is that these should be viewed as the natural ``quantization'' of classical notions, where these things have their ``obvious'' meaning. Let us be precise:
+\begin{enumerate}
+    \item An event is just a measurable subset of a probability space. 
+    \item A classical random variable is a real-valued measurable function on a probability space.
+\end{enumerate}
+If these make sense to you intuitively, then there will be an easy way of translating between this classical language and the language we will introduce here. For the reader who is already acquainted with the logic of noncommutative geometry, the connection should be fairly immediate. Otherwise, please read on ahead as we will explain everything.
+\end{remark}
+
+The first main goal is to show that the probabilistic language of quantum mechanics can be extracted from operator-theoretic data. Of course, the way this is done is a completely standard application of known results. The key point is the physical interpretation.
+
+\begin{proposition}{Construction of Born Measures}{prop: the born measure}
+Let $H \in \Hilb$, let $a \in \selfadjointpart{\Bs(H)}$ and let $\rho \in \Ds(H)$. There exists a unique Radon probability measure:
+\[\mu_{\rho}: \Bor(\spectrum{\Bs(H)}{a}) \to [0,1],\] 
+such that TFSH:
+\begin{enumerate}
+    \item $\forall f \in \Cs(\spectrum{\Bs(H)}{a}): \Tr(\rho f(a)) = \int_{\spectrum{\Bs(H)}{a}} f \ d\mu_{\rho}$,
+    \item $\forall S \in \Bor(\spectrum{\Bs(H)}{a}): \mu_{\rho}(S) = \Tr(\rho 1_S(a))$.
+\end{enumerate}
+The measure $\mu_{\rho}$ is called the Born measure induced by $\rho$.
+\end{proposition}
+\begin{proof}
+We observe that the map:
+\[f \mapsto \Tr(\rho f(a)),\]
+forms a state on $\Cs(\spectrum{\Bs(H)}{a})$ due to the positivity of the trace, positivity of continuous functional calculus and the fact that $\rho$ is a positive operator. So, by the Riesz-Markov Representation Theorem, there exists a unique Radon probability measure $\mu_{\rho}$ such that conditions $(1)$ as stated holds. For condition $(2)$, we will use the following claim.
+\begin{claim}
+
+\end{claim}
+This was proved in [REF]. 
+\end{proof}
+
+Now, we recall a standard construction which lets us produce some density operators from unit vectors. Again, we have already gone through this material mathematically in [REF], so it is not worthwhile repeating the details here.
+
+\begin{construction}{}{const: unit vectors form density operators}
+Let $H \in \Hilb$ and let $x \in \sphere{H}{0}{1}$. We define:
+\[e_x: H \to H \ , \ y \mapsto e_x \defeq \inp{y}{x}x.\]
+We note that this is an orthogonal projection. In fact, we can prove more.
+\begin{claim}
+$e_x \in \Ds(H)$.
+\end{claim}
+This was proved in [REF] and it is essentially just a computation using the definition. This produces a map:
+\[e: \sphere{H}{0}{1} \to \Ds(H) \ , \ x \mapsto e(x) \defeq e_x.\]
+If you have some experience with quantum mechanics, then you may know that the classical way of modelling states is by equivalence classes of unit vectors on a $\C$-Hilbert spaces. We will see that the desired equivalence relation falls out of the desire to prove that the map $e$ is injective\footnote{It is not but something similar is true.}. Indeed, let $x,x' \in \sphere{H}{0}{1}$ so that:
+\[e_{x'} = e_{x}.\]
+In particular, by choosing $y = x$ and $y = x'$, we obtain the following relations:
+\begin{align*}
+x &= \inp{x}{x'}x',\\ 
+x' &= \inp{x'}{x}x.
+\end{align*}
+Substituting the second one into the first, we obtain that:
+\[x = \abs{\inp{x}{x'}}^2 x.\]
+Taking the norm of both sides and using the fact that we are working with unit vectors allows us to conclude that:
+\[\abs{\inp{x}{x'}} = 1.\]
+But note that this absolute value of the inner product has actually achieved the upper bound set by the Cauchy-Schwarz Inequality and we know that this occurs iff $x$ and $x'$ are linearly independent. That is:
+\[x = \lambda x',\]
+where $\lambda \in \sphere{\C}{0}{1}$. So, this motivates a rather standard relation which is introduced in texts. We will not concern ourselves with the resulting construction for the moment, as it is not quite necessary at this stage to do it\footnote{Nevertheless, this little construction should be remembered.}. 
+\end{construction}
+
+So, \Cref{const: unit vectors form density operators} tells us that if we want to think of the states of a quantum system as modelled by unit vectors (up to some phase), then we might as well use density operators. Now, is there a formal relationship between density operators and states on $\dual{C}$-algebras? Indeed, let us recall the following standard result.
+
+\begin{theorem}{}{thm: characterization of states on a von Neumann algebra}
+Let $H \in \Hilb$, let $M \in \vNAlg(H)$ and let $f \in \States(M)$. TFAE:
+\begin{enumerate}
+    \item $f$ is normal.
+    \item $f$ is $\sigma$-weakly continuous.
+    \item There exists a $\rho \in \Ds(H)$ such that:
+    \[\forall a \in M: f(a) = \Tr(\rho a).\]
+    Note that $\rho$ may not lie in $M$.
+\end{enumerate}
+\end{theorem}
+
+In [REF], we made a rather compelling case for why normal states should be viewed as the actual analogues of probability measures. Now, we see that density operators should be thought of as the thing which gives rise to normal unital states. Actually, we can make this precise via the following familiar corollary.
+
+\begin{corollary}{}{cor: density operators and normal unital states are in bijection or close to it}
+Let $H \in \Hilb$, let $M \in \vNAlg(H)$ for each $\rho \in \Ds(H)$, we define:
+\[\omega_{\rho}: M \to \C \ , \ a \mapsto \omega_{\rho}(a) \defeq \Tr(\rho a).\]
+This defines a map:
+\[\Phi_M: \Ds(H) \to \States^1_n(M)  \ , \ \rho \mapsto \Phi_M(\rho) \defeq \omega_{\rho}.\]
+TFSH:
+\begin{enumerate}
+    \item If $M = \Bs(H)$, then $\Phi_M$ is a bijection. 
+    \item If $M \neq \Bs(H)$, then this $\Phi_M$ is surjective.
+\end{enumerate}
+Recall that $\States_n(M)$ refers to the normal states on $M$.
+\end{corollary}
+
+So, conceptually, the state space of any quantum mechanical system is really given by the density operators on its associated $\C$-Hilbert space. With this, we may now state a rather fundamental axiom which gives physical relevance to the Born measure associated with some system in some state.
+
+\begin{axiom}{The Born Rule}{ax: the Born rule}
+If an observable $a$ is measured in a state $\rho$, then the probability $P_{\rho}(a \in \Delta)$ that the outcome of that measurement lies in $\Delta \subseteq \R$ is given by the Born measure $\mu_{\rho}$ defined using $a$ and $\rho$ in \Cref{prop: the born measure}.
+\end{axiom}
+
+We will not be able to do justice to the immense historical discourse surrounding this rule, including huge disagreements about the fundamental nature of these so-called ``Born probabilities''. We direct the reader towards \cite{mehra1982historical}. The important point, now, is that we can start bringing in the language of probability theory into this setting with the Born measure and derive clean formulas for quantities of interest. In the next remark, we provide the relevant motivation.
+
+\begin{remark}{}{rem: motivation for expectation and variance formulas}
+Consider a quantum system with associated $H \in \Hilb$, let $\rho \in \Ds(H)$ be a state and let $\mu_{\rho}$ be the Born measure associated to $\rho$. If $a \in \Bs(H)$ is a quantum random variable, then we may define its expectation as follows:
+\[\expect{\rho}{a} \defeq \int_{\spectrum{\Bs(H)}{a}} x \ d\mu_{\rho}(x).\]
+Well, this is the classical way of defining expectations of a classical random variable. Of course, in terms of a purely operator-theoretic formula, it translates to the following easy formula:
+\[\expect{\rho}{a} = \Tr(\rho a).\]
+Once we have an expectation, we can define the variance and this will be sufficient information for us to already derive the mathematical form of the Heisenberg Uncertainty Relation. This will show that most of the content of that relation is actually mathematical and it will clarify that there is only one step where we impose some physical condition.
+\end{remark}
+
+\Cref{rem: motivation for expectation and variance formulas} prompts the following definition.
+
+\begin{definition}{}{def: expectation and variance of a quantum random variable}
+Consider a quantum system with associated $H \in \Hilb$, let $\rho \in \Ds(H)$ be a state and let $a \in \Bs(H)$ be a quantum random variable. Then, we define the expectation of $a$ in the state $\rho$ as follows:
+\[\expect{\rho}{a} \defeq \Tr(\rho a).\]
+We define the variance of $a$ in the state $\rho$ as follows:
+\[\variance{\rho}{a} \defeq \expect{\rho}{a^2} - \expect{\rho}{a}^2.\]
+These define maps $\Bs(H) \to \C$.
+\end{definition}
+
+
+It is a very useful exercise for one to derive special cases of these formulas as they are constantly used in computations. This provides a clean and conceptual description of where these formulas come from, assuming one actually believes that the formalism is the ``right one''.
+
+\begin{exercise}\label{ex: expectation formulas and so on in the finite dimensional setting}Suppose we are in the set-up of \Cref{def: expectation and variance of a quantum random variable}, with $H$ being finite-dimensional\footnote{This is proved on Page \pageref{sol: expectation formulas and so on in the finite dimensional setting}.}
+\end{exercise}
+\begin{solution}\label{sol: expectation formulas and so on in the finite dimensional setting}
+
+\end{solution}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% The minimal operational datum is not a wavefunction but a rule assigning probabilities to experiments.  Convexity enters because we may choose a preparation by classical randomization.
+
+% \begin{definition}{}{def:finite_operational_experiment}
+% A finite operational experiment consists of a preparation procedure $P$, a measurement choice $x$ from a finite set $X$, and an outcome $a$ from a finite set $A_x$.  Its observable content is the family
+% \[
+% p(a\mid x,P),\qquad p(a\mid x,P)\geq0,
+% \qquad \sum_{a\in A_x}p(a\mid x,P)=1.
+% \]
+% Two preparations $P$ and $P'$ are operationally equivalent if
+% \[
+% p(a\mid x,P)=p(a\mid x,P')
+% \]
+% for every permitted measurement $x$ and every outcome $a$.
+% \end{definition}
+
+% Operational equivalence deliberately ignores the internal construction of a device.  A state is the equivalence class of a preparation under all available tests, and an effect is the equivalence class of a measurement outcome under all available preparations.  This is the laboratory origin of the abstract pairing $e(\omega)$ in the next definition.
+
+% \begin{proposition}{}{prop:finite_operational_state_space_is_convex}
+% If the laboratory permits classical randomization of preparations, then its operational state space is convex.  More precisely, preparing $P$ with probability $t$ and $Q$ with probability $1-t$ produces the state $t\omega_P+(1-t)\omega_Q$ for every $t\in[0,1]$.
+% \end{proposition}
+
+% \begin{proof}
+% For every measurement outcome,
+% \[
+% p(a\mid x,tP+(1-t)Q)
+% =t p(a\mid x,P)+(1-t)p(a\mid x,Q).
+% \]
+% Thus randomization acts affinely on every effect and hence on operational equivalence classes.
+% \end{proof}
+
+% \begin{definition}{}{def:finite_dimensional_GPT}
+% A finite-dimensional generalized probabilistic model consists of a finite-dimensional real vector space $V$, a closed generating pointed cone $V_+\subseteq V$, and a strictly positive linear functional $u\in \dual{V}$ such that the normalized state space
+% \[
+% \Omega(V)\defeq \{\omega\in V_+:u(\omega)=1\}
+% \]
+% is compact.  An effect is a functional $e\in \dual{V}$ satisfying $0\leq e\leq u$, and its probability on $\omega$ is $e(\omega)$.  A measurement with outcomes $1,\ldots,n$ is a family $(e_i)_{i=1}^n$ of effects satisfying $\sum_i e_i=u$.
+% \end{definition}
+
+% \begin{example}{}{exam:classical_and_quantum_GPTs}
+% The classical $n$-level model is $V=\R^n$ with $V_+=\R^n_+$ and $u(p)=\sum_i p_i$; its state space is the simplex of probability vectors.  The $d$-level quantum model is
+% \[
+% V=\Mat{d}{d}{\C}_{\mathrm{sa}},\qquad V_+=\Mat{d}{d}{\C}_+,\qquad u(\rho)=\operatorname{Tr}(\rho).
+% \]
+% Thus its states are the density operators and its effects are precisely the operators $E$ satisfying $0\leq E\leq 1$.  The pairing is the Born rule
+% \[
+% p(E\mid \rho)=\operatorname{Tr}(\rho E).
+% \]
+% This is the first place where the order structure of a matrix algebra, rather than merely its vector-space structure, carries physical content.
+% \end{example}
+
+% \begin{proposition}{}{prop:finite_dimensional_quantum_states_are_density_matrices}
+% Every state $\omega:\Mat{d}{d}{\C}\to\C$ has a unique density operator $\rho_\omega$ such that
+% \[
+% \omega(a)=\operatorname{Tr}(\rho_\omega a)
+% \]
+% for all $a\in\Mat{d}{d}{\C}$.  Moreover, $\omega$ is pure if and only if $\rho_\omega$ has rank one.
+% \end{proposition}
+
+% \begin{proof}[Proof sketch]
+% Use the Hilbert--Schmidt pairing to represent the linear functional by a unique matrix.  Positivity of $\omega$ forces that matrix to be positive, while $\omega(1)=1$ gives trace one.  The extreme points of the positive trace-one matrices are exactly the rank-one projections.
+% \end{proof}
+
+% The distinction between a classical simplex and the quantum state space is structural.  A point in a simplex has a unique decomposition into extreme points, whereas a mixed density operator generally has many inequivalent pure-state decompositions.  This failure of unique decomposition will reappear as steering in \Cref{sec:composite_systems_and_entanglement_II}.
+
+% \begin{definition}{}{def:operational_transformation}
+% An operational transformation $T:V\to W$ is a positive linear map satisfying $u_W\circ T\leq u_V$.  It is deterministic when equality holds.  In the quantum model, physical transformations must remain positive after adjoining an arbitrary ancillary matrix system; this upgrades positivity to complete positivity.
+% \end{definition}
+
+% \begin{remark}{}{rem:why_complete_positivity_is_operational}
+% Complete positivity is not an ornamental strengthening.  If $\Phi$ is applied to one half of a composite state, then $\Phi\otimes\Id_n$ must preserve positivity for every ancillary dimension $n$.  This operational requirement is the bridge from convex probability to the matrix-order theory already developed in NCG I.
+% \end{remark}
+
+% Generalized probabilistic theories are best understood as a comparison language.  They place classical, quantum and hypothetical post-quantum models in one framework and thereby separate consequences of probability theory, convexity and no-signalling from consequences peculiar to Hilbert spaces.  Historically, this viewpoint combines the order-unit and convexity methods developed in mathematical physics in the 1960s and 1970s with the finite-dimensional, information-theoretic approach that grew rapidly with quantum information theory.  The lectures in \cite{GrossFoundationsQM2022} emphasize that both traditions ask the same useful counterfactual question: what might a physical theory have looked like if its state spaces and composition rules had been different?
+
+% \begin{remark}{}{rem:scope_of_reconstruction_programmes}
+% Operational reconstructions attempt to recover complex quantum theory from additional principles such as purification, local tomography, continuous reversible dynamics or information-processing constraints.  Such results clarify which assumptions do the explanatory work, but their conclusions are conditional on the chosen list of principles.  They should not be read as proving that every logically possible physical theory is quantum.  The same caution applies to proposals that infer a theory of quantum gravity merely from low-dimensional correlation data: the framework is a powerful diagnostic of possible probabilistic structures, not by itself a dynamics of spacetime.
+% \end{remark}
+
+% \begin{Question}{}{que:which_operational_axioms_are_rigid}
+% Which operational axioms force the state spaces to be self-dual homogeneous cones, and what additional input is required to select complex matrix algebras rather than real, quaternionic or more general Jordan-algebraic models?
+% \end{Question}
+
+% The opening lecture emphasizes that uncertainty should not be reduced to a defect of a measuring device.  The operator inequality below already constrains the statistics of a state before any particular measurement procedure is chosen.
+
+% \begin{theorem}{Robertson's Uncertainty Relation}{thm:robertson_uncertainty_relation}
+% Let $A,B\in\Bs(H)$ be self-adjoint, let $\psi\in H$ be a unit vector and write
+% \[
+% \Delta_\psi(A)^2\defeq \inp{\psi}{A^2\psi}-\inp{\psi}{A\psi}^2.
+% \]
+% Then
+% \[
+% \Delta_\psi(A)\Delta_\psi(B)\geq \frac{1}{2}\abs{\inp{\psi}{[A,B]\psi}}.
+% \]
+% \end{theorem}
+
+% \begin{proof}
+% Apply the Cauchy--Schwarz inequality to $(A-\inp{\psi}{A\psi})\psi$ and $(B-\inp{\psi}{B\psi})\psi$, and then retain the imaginary part of their inner product.
+% \end{proof}
+
+% \begin{remark}{}{rem:three_notions_of_uncertainty}
+% One should distinguish preparation uncertainty, measurement error and measurement disturbance.  Robertson's inequality concerns the first.  Joint measurability and error--disturbance relations concern the latter two and will be treated in \Cref{sec:quantum_measurements_compatibility_and_contextuality_I}.
+% \end{remark}
+
+% The same distinction between classical alternatives and quantum states becomes especially sharp when one asks whether a measurement can identify an unknown state without error.
+
+% \begin{definition}{}{def:perfect_and_unambiguous_discrimination}
+% Let $\psi_1,\ldots,\psi_N$ be unit vectors.  A POVM $\{E_i\}_{i=1}^N$ \emph{perfectly distinguishes} them if
+% \[
+% \inp{\psi_j}{E_i\psi_j}=\delta_{ij}.
+% \]
+% A POVM $\{E_0,E_1,\ldots,E_N\}$ \emph{unambiguously distinguishes} them if, for every conclusive outcome $i\geq 1$,
+% \[
+% \inp{\psi_j}{E_i\psi_j}>0\quad\Longleftrightarrow\quad i=j.
+% \]
+% The outcome $0$ is inconclusive, but a conclusive outcome is never wrong.
+% \end{definition}
+
+% \begin{theorem}{Perfect and Unambiguous Discrimination}{thm:pure_state_discrimination}
+% Finite pure states are perfectly distinguishable if and only if their representing unit vectors are pairwise orthogonal.  If the vectors are merely linearly independent, then they can still be unambiguously distinguished.
+% \end{theorem}
+
+% \begin{proof}
+% For perfect discrimination, positivity gives $E_i^{1/2}\psi_j=0$ whenever $i\neq j$, whereas $\inp{\psi_i}{E_i\psi_i}=1$ and $0\leq E_i\leq 1$ give $E_i\psi_i=\psi_i$.  Hence
+% $\inp{\psi_i}{\psi_j}=\inp{E_i\psi_i}{\psi_j}=0$ for $i\neq j$.  Conversely, the rank-one projections onto pairwise orthogonal vectors form the conclusive part of a distinguishing POVM.
+
+% For the second statement, let $L_i=\Span\{\psi_j:j\neq i\}$ and let $P_i$ be the projection onto $L_i^\perp$.  Linear independence implies $P_i\psi_i\neq0$, while $P_i\psi_j=0$ for $j\neq i$.  Since $\sum_iP_i\leq N1$, the effects
+% \[
+% E_i=\frac1N P_i,qquad E_0=1-\sum_{i=1}^N E_i
+% \]
+% form the desired POVM.
+% \end{proof}
+
+% This packages \cite[Thms.~3.4 and~3.6]{HarrisPandeyEntanglement2016}: orthogonality is the exact price of certainty, while linear independence is the exact finite-family hypothesis needed to allow an inconclusive answer.
+
+% \begin{theorem}{No-Cloning}{thm:no_cloning}
+% Let $H$ contain two distinct nonorthogonal unit vectors $\psi$ and $\varphi$, and fix a unit vector $\eta\in H$.  There is no isometry $U:H\otimes H\to H\otimes H$ satisfying
+% \[
+% U(\xi\otimes\eta)=\xi\otimes\xi
+% \]
+% for both $\xi=\psi$ and $\xi=\varphi$.
+% \end{theorem}
+
+% \begin{proof}
+% Preservation of inner products would give
+% \[
+% \inp{\psi}{\varphi}=\inp{\psi\otimes\eta}{\varphi\otimes\eta}
+% =\inp{\psi\otimes\psi}{\varphi\otimes\varphi}
+% =\inp{\psi}{\varphi}^2.
+% \]
+% Hence $\inp{\psi}{\varphi}\in\{0,1\}$, contradicting the hypotheses.
+% \end{proof}
+
+% \begin{corollary}{}{cor:perfect_discrimination_and_cloning}
+% Pairwise orthogonal pure states can be perfectly distinguished and cloned on their span.  Thus perfect discrimination and perfect cloning fail for the same genuinely quantum reason: nonorthogonal states cannot be treated as mutually exclusive classical alternatives.
+% \end{corollary}
+
+% \begin{remark}{}{rem:device_independent_direction}
+% The lecture recording uses no-cloning to motivate a stronger, device-independent question: can secrecy or randomness be certified directly from observed correlations without trusting a detailed model of the devices?  The route to such statements passes through contextuality and Bell nonlocality rather than through the no-cloning theorem alone.
+% \end{remark}
+
+% \begin{Question}{}{que:operational_characterization_of_quantum_state_spaces}
+% Which additional operational principles distinguish matrix state spaces from arbitrary compact convex state spaces?  Local tomography, purification, symmetry, spectrality and information-causality principles provide several competing answers; later sections will supply the operator-algebraic data against which these proposals can be tested.
+% \end{Question}
+
+\end{document}
