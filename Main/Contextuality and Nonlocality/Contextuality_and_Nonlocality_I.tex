@@ -1,7 +1,7 @@
 \documentclass[../../../NCG II.tex]{subfiles}
 
 \begin{document}
-\subsection{Assumptions of Quantum Mechanics}\label{sec:operational_foundations_of_quantum_mechanics_I}
+\subsection{Some Assumptions of Quantum Mechanics}\label{sec:contextuality_and_nonlocality_I}
 
 As we have mentioned brielfy in the preface of these notes, it is not the case that people actually appreciate the significant difficulty that quantum mechanics brings to physics. It is not just that one has simply phenomena that are not described by theories like classical mechanics or classical electrodynamics or general relativity. It is the case that there exist phenomena which \textbf{challenge} our assumptions about how we should be thinking about physical quantities and how they're measured in a laboratory. To be precise, we will first begin by demonstrating the following claim.
 \begin{claim}
@@ -208,9 +208,32 @@ In the set-up of \Cref{nota: notation that gives general non contextuality}, TFA
 
 We will prove a part of this in just a moment. This is not the same as the result in the cited paper but it is the essential content of the theorem of that paper (which actually proves an equivalence of $5$ statements).
 
-\begin{proof}[Partial Proof of \Cref{thm:fines_theorem}]We will only prove $(1) \implies (2)$. 
+\begin{proof}[Proof of \Cref{thm:fines_theorem}]
+We make precise the meaning of non-contextuality in this statement: the four potential outcomes $A_1,A_2,B_1,B_2$ admit a single joint law whose $(A_x,B_y)$-marginal is the observed conditional distribution $p(a,b\mid x,y)$ for every $x,y\in\{1,2\}$. We first suppose that the behaviour has a local hidden-variable representation. For fixed $\lambda$, define a probability measure on $\{\pm1\}^4$ by
+\[
+q_\lambda(a_1,a_2,b_1,b_2)
+\defeq p_A(a_1\mid1,\lambda)p_A(a_2\mid2,\lambda)
+          p_B(b_1\mid1,\lambda)p_B(b_2\mid2,\lambda).
+\]
+Each factor is a probability distribution, so $q_\lambda$ is normalized and non-negative. Averaging over $\lambda$ gives a joint distribution $q=\int q_\lambda\,d\mu(\lambda)$. If we sum over the outcomes other than $a_x,b_y$, the corresponding factors sum to $1$ and hence
+\[
+\sum_{a_{3-x},b_{3-y}}q(a_1,a_2,b_1,b_2)
+=\int p_A(a_x\mid x,\lambda)p_B(b_y\mid y,\lambda)\,d\mu(\lambda)
+=p(a_x,b_y\mid x,y).
+\]
+Thus the observed distributions are marginals of one law. This construction is sometimes called a deterministic refinement: the hidden variable can be enlarged to the complete tuple $(a_1,a_2,b_1,b_2)$, after which the response functions merely read off its coordinates.
 
+Conversely, suppose such a joint law $q$ exists. Take $\Lambda=\{\pm1\}^4$, assign $\mu(a_1,a_2,b_1,b_2)=q(a_1,a_2,b_1,b_2)$, and set
+\[
+p_A(a\mid x,\lambda)=\mathbf 1_{\{a=a_x\}},\qquad
+p_B(b\mid y,\lambda)=\mathbf 1_{\{b=b_y\}}.
+\]
+Their local product, averaged against $\mu$, is precisely the $(A_x,B_y)$-marginal of $q$. This is the required LHV model. The argument works for arbitrary finite sets of settings and outcomes; Fine's more specific contribution in the binary two-setting case also identifies the CHSH inequalities, together with the compatibility of the observed marginals, as an equivalent criterion for the existence of $q$.
 \end{proof}
+
+\begin{remark}{}{rem: conditional normalization in the LHV formula}
+There is a minor distinction between the joint law $p(a,b,x,y)$ and the behaviour $p(a,b\mid x,y)$ in the preceding discussion. The factors $p(x)p(y)$ occur in the former when the settings are independent; they do not occur in the latter. Likewise, measurement independence is $p(\lambda\mid x,y)=p(\lambda)$. Whenever we use the LHV formula to discuss Bell inequalities, we use its conditional, normalized form $p(a,b\mid x,y)=\int p_A(a\mid x,\lambda)p_B(b\mid y,\lambda)\,d\mu(\lambda)$.
+\end{remark}
 
 This proof prompts some terminology.
 
@@ -223,6 +246,91 @@ Now, here is our remark about this result.
 \begin{remark}{}{rem: CHSH is a Bell inequality}
 Since the CHSH Inequality holds whenever we have non-contextual binary random variables and since LHV models give rise to non-contextuality, it follows that the CHSH Inequality is a Bell inequality. In particular, it is possible to determine if a given joint probability distribution comes from a LHV model by looking for violations of Bell inequalities and, in particular, the CHSH Inequality. As we have mentioned in \Cref{rem: the generality of LHV models}, such violations can be observed in nature.
 \end{remark}
+
+\subsubsection{The pentagram: a quantum realization}
+
+We now return to the experiment promised in \Cref{rem: KCBS pentagram}. The particularly simple geometric proof below is due to Vahideh Eshaghian \cite{EshaghianPentagramProof}, whose note is linked from the course page of \cite{GrossFoundationsQM2020}. We work in the real subspace $\R^3\subseteq\C^3$. Choose five unit vectors $v_1,\ldots,v_5$ at equal azimuthal intervals of $4\pi/5$ around a fixed axis, all at the same angle $\theta$ to that axis. Choose $\theta$ so that adjacent vectors in this cyclic order are orthogonal:
+\[
+0=\langle v_i,v_{i+1}\rangle
+=\cos^2\theta+\sin^2\theta\cos(4\pi/5),
+\qquad
+\cos^2\theta=\frac{1}{\sqrt5}.
+\]
+The second equality follows from $\cos(4\pi/5)=-(1+\sqrt5)/4$. Put $P_i=|v_i\rangle\langle v_i|$ and prepare the qutrit in the state $|\psi\rangle$ along the axis. Since $P_iP_{i+1}=0$, the two projections can be measured together, and their outcomes cannot both be $1$. On the other hand, symmetry gives
+\[
+\sum_{i=1}^5\langle\psi,P_i\psi\rangle
+=5\cos^2\theta=\sqrt5.
+\]
+To connect this calculation with Eshaghian's spin-one proof, realize the spin-one Hilbert space as $\C^3$ and write $S_v w=-i(v\times w)$ for a real unit vector $v$. The vector triple-product identity gives $S_v^2=1-P_v$, where $P_v=|v\rangle\langle v|$. Thus Eshaghian's binary measurement $A_i=2S_{v_i}^2-1$ is precisely $1-2P_i$. For neighbouring orthogonal directions, $P_iP_{i+1}=0$, and consequently
+\[
+ A_iA_{i+1}=1-2P_i-2P_{i+1},\qquad
+ \langle\psi,A_iA_{i+1}\psi\rangle=1-4\cos^2\theta.
+\]
+The five equalities add to $5-4\sqrt5$. This is the promised violation in the language of the spin measurements used in the handout; the projection argument below also displays the combinatorial reason for the classical bound.
+If the five observables had a single context-independent assignment $p_i\in\{0,1\}$, orthogonality would impose $p_ip_{i+1}=0$. An independent set of a five-cycle has at most two vertices, so $\sum_i p_i\leq2$, and the same bound holds after averaging. The quantum value $\sqrt5>2$ violates it. Equivalently, the $\{\pm1\}$-valued observables $S_i=1-2P_i$ satisfy $\sum_i\langle S_iS_{i+1}\rangle=5-4\sqrt5<-3$, whereas every joint assignment has $\sum_iS_iS_{i+1}\geq-3$. This also exhibits the stronger bound implicit in the parity argument above: the average of the five correlators is at least $-3/5$ under non-contextuality.
+
+The pentagram uses compatible measurements of a single system. In Bell's experiment the same obstruction is distributed between two separated laboratories. We will need the precise quantum value of the latter obstruction.
+
+\subsubsection{Impossible machines and parity proofs}
+
+The phrase ``impossible machine'' has a concrete operational meaning in the lectures. A \emph{classical teleporter} first measures an unknown system, sends only the resulting classical record, and uses that record to prepare a new system which is operationally indistinguishable from the input. This is not the usual quantum teleportation protocol, since no entangled resource is allowed. A \emph{cloner} produces two systems whose joint measurement statistics agree with those of two copies of the input, while a \emph{joint-measurement machine} takes any two measurements and returns both outcomes in a single run, with the correct marginals.
+
+\begin{proposition}{Three Impossible Machines}{prop:three_impossible_machines}
+In any theory admitting contextual correlations, there can be no universal classical teleporter, no universal cloner and no universal joint-measurement machine. More precisely,
+\[
+ \text{classical teleportation}\Longrightarrow\text{cloning}
+ \Longrightarrow\text{joint measurement}
+ \Longrightarrow\text{non-contextuality}.
+\]
+\end{proposition}
+\begin{proof}
+Suppose first that a classical teleporter exists. Its measurement stage produces a classical record $c$. Classical information may be copied, so we may feed the same record into two identical preparation devices. The two output systems then reproduce the statistics of two copies of the input; hence the teleporter gives a cloner.
+
+Given a cloner and two measurements $M$ and $N$, clone the input, perform $M$ on the first output and $N$ on the second, and report the pair of outcomes. This constructs a joint-measurement machine. Finally, if every finite family of measurements can be performed jointly, its outcomes possess a single joint probability distribution. The outcome assigned to a measurement is then independent of which other compatible measurements are requested alongside it. Marginalizing this joint distribution produces every experimentally accessible context, which is precisely a non-contextual model. Thus a contextuality violation rules out the joint-measurement machine and, by contraposition, both machines preceding it in the chain.
+\end{proof}
+
+This argument does not depend on the Hilbert-space formalism: contextuality itself obstructs a universal conversion of an unknown physical system into reproducible classical data. To see the elementary logical obstruction, imagine three binary questions $Q_1,Q_2,Q_3$ which may be asked in pairs and suppose every tested pair always returns opposite answers. Each pair has a perfectly sensible probability distribution, for example the uniform mixture of $(+1,-1)$ and $(-1,+1)$. Yet no assignment of signs to all three questions can make all three pairs opposite: multiplying the three required products gives $(-1)^3=-1$, whereas $(q_1q_2)(q_2q_3)(q_3q_1)=1$. Thus pairwise consistency and even consistent one-question marginals do not guarantee a global joint law. This abstract device need not be realizable by the particular sharp quantum measurements used in the pentagram; it serves to isolate the logical structure before we ask which violations nature actually permits.
+
+There is also a quantum construction where the contradiction does not require selecting a special initial state. Let $X,Y,Z$ denote the Pauli matrices. Arrange the following two-qubit observables in a square:
+\[
+\begin{array}{ccc}
+X\otimes1&1\otimes X&X\otimes X\\
+1\otimes Y&Y\otimes1&Y\otimes Y\\
+X\otimes Y&Y\otimes X&Z\otimes Z.
+\end{array}
+\]
+The three entries in each row or column commute. The product of the entries is $+1$ in each row and in each of the first two columns, but is $-1$ in the last column. A context-independent assignment of signs to the nine observables would have to satisfy all six product equations. Multiplying the equations counts every assigned sign twice and gives $+1$ on the left and $-1$ on the right. This is the Mermin square: its operator identities hold on every state, hence the phrase \emph{state-independent contextuality}. The same symbol appearing in two contexts is exactly where non-contextuality demands the same assigned value.
+
+For comparison, a GHZ argument distributes the parity contradiction across three separated laboratories. On $|\mathrm{GHZ}\rangle=(|000\rangle+|111\rangle)/\sqrt2$, the observable $X\otimes X\otimes X$ has value $+1$ with certainty, while $X\otimes Y\otimes Y$, $Y\otimes X\otimes Y$ and $Y\otimes Y\otimes X$ each have value $-1$ with certainty. Under local predetermined values $x_i,y_i\in\{\pm1\}$, multiplying the last three predictions gives $x_1x_2x_3=-1$, in direct conflict with the first prediction. Unlike the Mermin square, the three factors here refer to measurements at distinct sites; locality supplies the context independence across different choices at the other sites. Experimental imperfections turn the perfect equalities into statistical inequalities, which is why the CHSH formulation remains important.
+
+\subsubsection{Quantum violations and Tsirelson's bound}
+
+Let $A_1,A_2$ and $B_1,B_2$ be self-adjoint unitaries on Hilbert spaces $H_A$ and $H_B$, respectively. The CHSH operator is
+\[
+\mathcal B=A_1\otimes(B_1+B_2)+A_2\otimes(B_1-B_2).
+\]
+For any state $\rho$, the corresponding CHSH value is $\operatorname{Tr}(\rho\mathcal B)$; the inequality in \Cref{prop:CHSH_local_bound} restricts this value to $[-2,2]$ if the behaviour is local.
+
+\begin{theorem}{Tsirelson's CHSH Bound}{thm:tsirelson_bound_foundations}
+With the preceding notation, $\|\mathcal B\|\leq2\sqrt2$, and the bound is attained by a pair of qubits.
+\end{theorem}
+\begin{proof}
+Expanding the square and using $A_i^2=B_j^2=1$ gives
+\[
+\mathcal B^2=4(1\otimes1)-[A_1,A_2]\otimes[B_1,B_2].
+\]
+Now $\|[A_1,A_2]\|\leq2$ and $\|[B_1,B_2]\|\leq2$. Since $\mathcal B$ is self-adjoint, $\|\mathcal B\|^2=\|\mathcal B^2\|\leq8$. For equality take $H_A=H_B=\C^2$, the Bell vector $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$, and Pauli observables $A_1=\sigma_z$, $A_2=\sigma_x$, $B_1=(\sigma_z+\sigma_x)/\sqrt2$, $B_2=(\sigma_z-\sigma_x)/\sqrt2$. Then $\langle\Phi^+,\mathcal B\Phi^+\rangle=2\sqrt2$.
+\end{proof}
+
+This calculation already indicates why the operator viewpoint matters: the obstruction to the classical bound is the noncommutativity of the observables on each side. It will reappear when we regard the span of the measurement operators as an operator system.
+
+\subsubsection{What an experimental violation assumes}
+
+The Bell inequality constrains a distribution of trials rather than a handful of selected coincidences. Three issues are especially relevant. Measurement independence says that the settings are independent of the hidden state of the source. A locality test arranges the choices and detections so that the event on one wing cannot communicate its setting to the other within the experimental time window. Finally, if detection depends on the hidden variable and on the chosen settings, conditioning on a click can bias the sample and falsely raise the observed CHSH value. One may retain no-click as an outcome or justify a sufficiently efficient, appropriately analyzed detection protocol. These are assumptions about the construction and analysis of the data; the algebraic inequality itself remains exact.
+
+For example, let a source secretly draw a target pair $(x_*,y_*)$ uniformly from $\{0,1\}^2$ and an independent uniform bit $r$. Alice's detector clicks only when $x=x_*$, and Bob's clicks only when $y=y_*$. On a double click they output $a=r$ and $b=r\oplus x_*y_*$. These are local response rules, and the source variable is independent of the subsequently chosen settings. But conditional on double clicks the data satisfy $a\oplus b=xy$ exactly, so the retained trials look like the PR box and give CHSH value $4$. Only one quarter of trials for each setting pair survive. The unconditioned experiment includes no-click outcomes and has no violation of the appropriate local inequalities. This is why fair sampling cannot simply be presumed from the selected coincidences.
+
+The EPR criterion of reality asks whether a quantity predictable with certainty without disturbing a distant system must have a pre-existing value. Bell's argument turns such a proposed assignment into constraints on the observable probabilities. A failure of those constraints rules out the joint package of a setting-independent hidden state and local responses. It does not, by itself, select a unique interpretation of quantum mechanics. In the next subsection we set up the classical probabilistic language against which the quantum formalism can be compared.
 
 
 

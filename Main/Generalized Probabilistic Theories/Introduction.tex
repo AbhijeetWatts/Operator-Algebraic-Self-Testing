@@ -1,0 +1,123 @@
+\documentclass[../../../NCG II.tex]{subfiles}
+
+\begin{document}
+\newpage
+\section{Generalized Probabilistic Theories}\label{sec:generalized_probabilistic_theories}
+
+\begin{motivation}{\large Summary}{}
+The preceding section exhibited three different constraints on correlations: a common classical probability space, an operator model, and the impossibility of signalling. Here we temporarily forget the operator model and ask what follows from probability, causality and convexity alone. This separates the principles shared by quantum theory and more general theories from the restrictions special to quantum mechanics. The discussion follows the generalized probability lectures and the accompanying Bell-polytope notebook of \cite{GrossFoundationsQM2020}.
+\end{motivation}
+
+\subsection{States, effects and convexity}
+
+If a preparation can be selected with probability $t$ and another with probability $1-t$, every measurement probability on the mixed preparation must be the corresponding convex combination. This motivates the following finite-dimensional operational model.
+
+\begin{definition}{}{def:gpt_order_unit_model}
+Let $V$ be a finite-dimensional real ordered vector space with a closed, generating, pointed cone $V_+$, and let $u\in V^*$ be strictly positive on $V_+\setminus\{0\}$. The normalized state space is the compact convex base
+\[
+\Omega=\{\omega\in V_+:u(\omega)=1\}.
+\]
+An effect is an affine function $e:\Omega\to[0,1]$. A measurement with outcomes in a finite set $A$ is a family $(e_a)_{a\in A}$ of effects satisfying $\sum_a e_a=u$ on $\Omega$. Its outcome probabilities in state $\omega$ are $e_a(\omega)$.
+\end{definition}
+
+The full effect set consists of all affine functions between $0$ and $u$; one may also consider a restricted effect set, but then it must be specified as part of the theory. Classical probability on $d$ outcomes has a simplex of states, whose vertices are the point masses. Quantum theory on $\C^d$ has the convex set of density matrices, with effects $0\leq E\leq1$ and pairing $e_E(\rho)=\operatorname{Tr}(\rho E)$. The pure quantum states are the rank-one projections. In contrast with a simplex, a mixed density matrix usually has many decompositions into pure states. This observation already prevents us from treating an arbitrary preparation as an undiscovered classical label without imposing additional assumptions.
+
+\begin{proposition}{}{prop:gpt_affine_extreme}
+An affine functional on a compact convex state space attains its maximum and minimum on extreme states.
+\end{proposition}
+\begin{proof}
+Compactness gives an optimizer. The set of all maximizers is a non-empty compact face: if a convex combination maximizes an affine functional, both of its components maximize it. Every non-empty compact convex face in finite dimensions has an extreme point, which is also extreme in the original state space. The argument for the minimum is identical.
+\end{proof}
+
+Thus a linear Bell expression is optimized at an extreme correlation whenever the correlation set is compact and convex. We now determine the relevant convex sets for the simplest Bell experiment.
+
+\subsection{No-signalling and Popescu--Rohrlich boxes}
+
+Take $x,y,a,b\in\{0,1\}$. A behaviour is a table of sixteen numbers $p(a,b\mid x,y)\geq0$, with $\sum_{a,b}p(a,b\mid x,y)=1$ for each $x,y$. It is no-signalling if
+\[
+\sum_b p(a,b\mid x,0)=\sum_b p(a,b\mid x,1),\qquad
+\sum_a p(a,b\mid0,y)=\sum_a p(a,b\mid1,y).
+\]
+Both conditions have operational meaning: the statistics seen on one side do not reveal which input was chosen on the other. They are linear equations, while positivity gives linear inequalities. Consequently the set $\mathcal{NS}_{222}$ of all these behaviours is a polytope.
+
+\begin{definition}{A Popescu--Rohrlich Box}{def:PR_box_gpt}
+The PR behaviour is
+\[
+p_{\mathrm{PR}}(a,b\mid x,y)=
+\begin{cases}
+\frac12,&a\oplus b=xy,\\
+0,&a\oplus b\neq xy,
+\end{cases}
+\]
+where addition in the condition is modulo $2$.
+\end{definition}
+
+\begin{proposition}{}{prop:PR_box_gpt_properties}
+The PR behaviour is no-signalling and has CHSH value $4$. Hence it has no quantum realization.
+\end{proposition}
+\begin{proof}
+For any fixed $a,x,y$, exactly one $b$ satisfies $a\oplus b=xy$. Alice's marginal is therefore $1/2$, independently of $y$; similarly Bob's marginal is $1/2$, independently of $x$. With outcomes encoded as $(-1)^a$ and $(-1)^b$, their product is $(-1)^{xy}$ with certainty. Hence $E_{00}+E_{01}+E_{10}-E_{11}=1+1+1-(-1)=4$. This contradicts \Cref{thm:tsirelson_bound_foundations} for any quantum realization.
+\end{proof}
+
+For clarity, the three bounds for the same CHSH expression are $2$ for local behaviours, $2\sqrt2$ for quantum behaviours and $4$ for no-signalling behaviours. The last value is the algebraic maximum of four correlators in $[-1,1]$. No-signalling constrains marginals, not the strength of the joint correlations.
+
+\subsection{The geometry of Bell inequalities}
+
+For each $\lambda=(a_0,a_1,b_0,b_1)\in\{0,1\}^4$, define the deterministic local behaviour
+\[
+D_\lambda(a,b\mid x,y)=\mathbf1_{\{a=a_x\}}\mathbf1_{\{b=b_y\}}.
+\]
+By the deterministic refinement in \Cref{thm:fines_theorem}, the set $\mathcal L_{222}$ of local behaviours is the convex hull of these sixteen points. Thus it is a polytope. Every linear inequality valid at these points is valid throughout $\mathcal L_{222}$, and conversely a point outside this compact convex set can be separated from it by some linear functional. In this precise sense the complete collection of Bell inequalities characterizes locality. A single CHSH expression is a useful witness, although one must allow all relabellings and the elementary positivity constraints when describing the full behaviour space.
+
+We can see the correlation-only geometry explicitly. Put $\alpha_x=(-1)^{a_x}$ and $\beta_y=(-1)^{b_y}$. The correlator vector of a deterministic strategy is
+\[
+(E_{00},E_{01},E_{10},E_{11})
+=(\alpha_0\beta_0,\alpha_0\beta_1,\alpha_1\beta_0,\alpha_1\beta_1).
+\]
+It has the parity constraint $E_{00}E_{01}E_{10}E_{11}=1$, giving eight distinct correlation vertices. Their convex hull is the four-dimensional cross-polytope after a linear change of coordinates. Its nontrivial facets are the eight CHSH inequalities obtained by sign and input relabellings; the remaining facets are the coordinate bounds $|E_{xy}|\leq1$. This is the geometry computed in the course notebook. Notice that projection to the four correlators discards the one-party marginals; a characterization in the full probability coordinates has to retain them.
+
+\subsection{Fourier coordinates and all no-signalling behaviours}
+
+There is a convenient change of coordinates which makes the preceding distinction transparent. Define
+\[
+A_x=\sum_{a,b}(-1)^a p(a,b\mid x,y),\quad
+B_y=\sum_{a,b}(-1)^b p(a,b\mid x,y),\quad
+E_{xy}=\sum_{a,b}(-1)^{a+b}p(a,b\mid x,y).
+\]
+For a no-signalling behaviour the first expression is independent of $y$ and the second is independent of $x$. Fourier inversion on the two-bit cube yields
+\[
+p(a,b\mid x,y)=\frac14\bigl(1+(-1)^aA_x+(-1)^bB_y+(-1)^{a+b}E_{xy}\bigr).
+\]
+The two $A_x$, two $B_y$ and four $E_{xy}$ give eight affine coordinates. The sixteen non-negativity conditions on the displayed expression give a complete inequality description of $\mathcal{NS}_{222}$. They are useful for checking a proposed box without enumerating its vertices.
+
+For completeness, the polytope has twenty-four vertices: the sixteen deterministic local boxes and eight PR-type boxes obtained from \Cref{def:PR_box_gpt} by reversible relabellings of inputs and outputs. This can be checked by solving the active positivity equations in the eight Fourier coordinates. The vertex description implies that every no-signalling behaviour is a convex combination of these boxes, although such a decomposition need not be unique. The result concerns the $(2,2,2)$ scenario specifically; for more inputs, outputs or parties, the geometry becomes substantially richer.
+
+Relabellings permute the vertices and preserve both the local and the no-signalling sets. The quantum set lies between them, but a symmetry of a probability polytope should not automatically be interpreted as a reversible physical operation on a composite system: the latter must act consistently on every allowed state and effect. This distinction is one reason for studying the symmetries of boxworld rather than taking the PR box as a complete physical theory.
+
+\subsection{Dynamics and the symmetry obstruction}
+
+A dynamical map $T:\Omega\to\Omega$ must commute with probabilistic mixing. Indeed, preparing $\omega$ with probability $t$ and $\tau$ with probability $1-t$, and then applying $T$, is operationally indistinguishable from applying $T$ within each branch before forgetting which branch occurred. Consequently
+\[
+ T(t\omega+(1-t)\tau)=tT(\omega)+(1-t)T(\tau),
+\]
+so physical dynamics are affine. For example, turning a coin exchanges the two pure states and is reversible, whereas tossing it maps every initial state to the uniform distribution and erases the information needed to undo the operation.
+
+\begin{proposition}{}{prop:gpt_reversible_symmetry}
+An affine dynamical map on a compact convex state space is reversible by another affine dynamical map if and only if it is an affine symmetry of the state space.
+\end{proposition}
+\begin{proof}
+If $T$ has a physical inverse $S$, then $S\circ T=T\circ S=\mathrm{id}_\Omega$, so $T$ is an affine bijection of $\Omega$ onto itself. Conversely, the inverse of an affine bijection is affine: if $x=T(\omega)$ and $y=T(\tau)$, then
+\[
+ T^{-1}(tx+(1-t)y)=T^{-1}(T(t\omega+(1-t)\tau))
+ =t\omega+(1-t)\tau.
+\]
+Thus $T^{-1}$ is again an allowed affine map of the state space.
+\end{proof}
+
+The proposition turns geometry into a constraint on dynamics. Classical simplices have a transitive symmetry action on their pure states, and unitary conjugations act transitively on pure quantum states of a fixed finite dimension. The full no-signalling polytope behaves differently. In the $(2,2,2)$ case its sixteen local deterministic vertices and its eight PR vertices are not geometrically equivalent: a local vertex has seventeen adjacent vertices, whereas a PR vertex has eight. Since an affine symmetry preserves the face lattice, and hence the number of adjacent vertices, no reversible dynamics of this state space can transform a local pure state into a PR box. The extremal states therefore split into at least two dynamical types.
+
+This is the ``too kinky'' obstruction from the lectures. Enlarging the correlation set all the way to the no-signalling polytope makes its boundary sufficiently irregular that the reversible symmetry group ceases to act transitively on pure states. PR boxes are kinematically permitted by positivity, normalization and no-signalling, but they cannot be reversibly prepared from the local extremal states inside this maximal model. This does not by itself derive the quantum set, but it shows why no-signalling alone is an unsatisfactory physical principle: a theory also needs a coherent class of transformations and composites.
+
+We can now return to the quantum information viewpoint. The generalized model singles out convex states and affine effects; quantum theory supplies these objects with matrix order and tensor-product structure. The effects of a restricted collection of quantum measurements span an operator system. Completely positive maps, rather than arbitrary affine maps of one state space, govern their physically compatible transformations at every matrix level. This extra structure is what will let the later lectures pass from correlations to channels and ultimately to operator-algebraic self-testing.
+
+\end{document}
