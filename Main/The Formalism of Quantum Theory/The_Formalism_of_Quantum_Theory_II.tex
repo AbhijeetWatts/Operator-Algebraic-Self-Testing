@@ -1,116 +1,190 @@
 \documentclass[../../../NCG II.tex]{subfiles}
 
 \begin{document}
+\newpage 
+\subsection{Finite-Dimensional Quantum Channels}\label{sec:the_formalism_of_quantum_theory_II}
 
-\subsection{The Algebraic Picture}\label{sec:the_formalism_of_quantum_theory_II}
 
-% Let
-% \[
-% \Phi(\rho)=\sum_{i=1}^mV_i\rho V_i^*
-% \]
-% be a channel.  The products $V_i^*V_j$ record which errors can interfere after information has passed through the channel.
+Let us now ask a question which looks simpler than it is: what is a physically admissible transformation of a quantum system? It should depend linearly on statistical mixtures, send density operators to density operators, and contain unitary evolution as a special case. Positivity and trace preservation appear to capture exactly these requirements. The problem is that a system which looks isolated to the device may nevertheless be entangled with an untouched ancilla. A transformation which is physically admissible on the system must remain so when tensored with the identity on \emph{every} such ancilla. This is the point at which positivity becomes complete positivity.
 
-% \begin{theorem}{Knill--Laflamme}{thm:knill_laflamme_special_topics}
-% Let $P$ be the orthogonal projection onto a nonzero code subspace $C\subseteq H$.  The channel $\Phi$ is exactly correctable on $C$ if and only if there are scalars $(\lambda_{ij})$ such that
-% \[
-% PV_i^*V_jP=\lambda_{ij}P
-% \]
-% for every $i,j$.  Equivalently, every element of the operator system spanned by the $V_i^*V_j$ compresses to a scalar on $C$.
-% \end{theorem}
+We give the finite-dimensional Choi--Kraus argument because it explains why the physical definition has precisely this form; the abstract operator-system structure will be developed later. The presentation follows Lectures 33--36 of \cite{GrossFoundationsQM2020}; see also \cite[Secs.~5.5--7]{PaulsenOperatorAlgQIT2020}.
 
-% This is the central result of \cite[Thm.~5.1]{HarrisPandeyEntanglement2016}.  The second formulation makes its operator-algebraic content visible.
+The original motivation is the state left behind by a measurement.  A device receives $\rho$, produces a classical outcome $x$, and may return a quantum system in a conditional state $\rho_x$.  By storing the classical output in a fixed orthonormal basis $(e_x)_x$, the entire process becomes one map
+\[
+\rho\longmapsto\sum_xp(x\mid\rho)e_xe_x^*\otimes\rho_x.
+\]
+It is therefore enough to classify the admissible linear maps between matrix algebras.
 
-% The classical precursor is worth keeping in view.  For $x,y\in\{0,1\}^n$, let $d_H(x,y)$ be their Hamming distance.  A binary code is a subset $C\subseteq\{0,1\}^n$, and it is linear when it is a vector subspace over $\mathbb{F}_2$.
+The distinction we need can now be stated cleanly. Positivity tests the map on states of the system by itself. Complete positivity tests the same map while allowing arbitrary entanglement with a spectator system on which nothing is done.
 
-% \begin{proposition}{Classical Distance Criterion}{prop:classical_binary_distance_criterion}
-% A binary code corrects every pattern of at most $t$ bit flips if and only if its minimum distance
-% \[
-% d(C)\defeq\min\{d_H(x,y):x,y\in C,\ x\neq y\}
-% \]
-% satisfies $d(C)\geq2t+1$.
-% \end{proposition}
+\begin{definition}{}{def:positive_and_completely_positive_operations}
+Let $\Phi:M_d\to M_r$ be linear.  It is \emph{positive} iff $\Phi(a)\geq0$ whenever $a\geq0$.  It is \emph{completely positive} iff
+\[
+\Phi\otimes\Id_{M_n}:M_d\otimes M_n\longrightarrow M_r\otimes M_n
+\]
+is positive for every $n\in\N$.
+\end{definition}
 
-% \begin{proof}
-% The radius-$t$ Hamming balls about the codewords are disjoint exactly when no two codewords are at distance at most $2t$.  Disjointness makes nearest-codeword decoding unambiguous; if two such balls meet, some received word can arise from two different codewords after at most $t$ flips.
-% \end{proof}
+The word ``completely'' refers to the entire tower of matrix amplifications. In finite dimensions it is enough to test $n=d$, but the all-$n$ formulation is the one which makes sense for general operator systems and makes stability under tensor products transparent. One should keep the physical picture in mind: $M_n$ is not a technical nuisance; it is the algebra of the ancilla.
 
-% Quantum error correction must handle coherent errors, not only a finite list of classical flips.  The Pauli matrices $1,X,Y,Z$ form a basis of $M_2$, so correcting the single-site Pauli operators already corrects every error acting on one qubit.
+We should now verify that this extra requirement is doing real work. Positivity alone is not stable under adjoining an idle ancillary system. The standard counterexample is transposition. It preserves the spectrum of an individual density matrix and hence looks harmless on one system, but it produces a negative operator when applied to half of an entangled state. We include the computation in full because the same calculation also underlies the partial-transpose entanglement test.
 
-% \begin{example}{Shor's Nine-Qubit Code}{exam:shor_nine_qubit_code}
-% In $(\C^2)^{\otimes9}$ define
-% \[
-% \lvert0_L\rangle=\left(\frac{\lvert000\rangle+\lvert111\rangle}{\sqrt2}\right)^{\!\otimes3},
-% \qquad
-% \lvert1_L\rangle=\left(\frac{\lvert000\rangle-\lvert111\rangle}{\sqrt2}\right)^{\!\otimes3}.
-% \]
-% These vectors are orthonormal, and their span satisfies the Knill--Laflamme relations for the identity and all single-site Pauli errors.  Hence the code corrects an arbitrary error on any one of the nine physical qubits.  This is the concrete protected subspace constructed in \cite[Thm.~5.6]{HarrisPandeyEntanglement2016}.
-% \end{example}
+\begin{proposition}{Partial Transpose Is Not Positive}{prop:partial_transpose_not_positive}
+The transpose $\transpose{\cdot}:M_2\to M_2$ is positive, but
+\[
+\transpose{\cdot}\otimes\Id_{M_2}
+\]
+is not positive.  In particular, the transpose is not completely positive and cannot be a quantum channel.
+\end{proposition}
 
-% \begin{definition}{}{def:noncommutative_confusability_graph}
-% The noncommutative confusability graph of $\Phi$ is the operator system
-% \[
-% S_\Phi\defeq\Span\{V_i^*V_j:1\leq i,j\leq m\}\subseteq\Bs(H).
-% \]
-% It is independent of the chosen Kraus representation.
-% \end{definition}
+\begin{proof}
+If $a\geq0$, write $a=b^*b$.  Then
+\[
+a^{\mathsf T}=b^{\mathsf T}\overline b
+=(\overline b)^*\overline b\geq0,
+\]
+so transposition is positive.  Now let
+\[
+\Phi^+=\frac1{\sqrt2}(e_0\otimes e_0+e_1\otimes e_1).
+\]
+Expanding its rank-one projection in matrix units gives
+\[
+\Phi^+\Phi^{+*}=\frac12\sum_{i,j=0}^1E_{ij}\otimes E_{ij}.
+\]
+Partial transposition on the first factor yields
+\[
+(\transpose{\cdot}\otimes\Id)(\Phi^+\Phi^{+*})
+=\frac12\sum_{i,j=0}^1E_{ji}\otimes E_{ij}
+=\frac12F,
+\]
+where $F(\xi\otimes\eta)=\eta\otimes\xi$ is the flip.  The flip acts by $-1$ on the singlet vector
+\[
+\Psi^-=\frac1{\sqrt2}(e_0\otimes e_1-e_1\otimes e_0).
+\]
+Hence $F/2$ has eigenvalue $-1/2$ and is not positive.
+\end{proof}
 
-% \begin{proposition}{}{prop:zero_error_code_operator_system}
-% Unit vectors $\xi_1,\ldots,\xi_k\in H$ encode pairwise perfectly distinguishable channel outputs if and only if
-% \[
-% \inp{\xi_s}{a\xi_t}=0
-% \]
-% for every $a\in S_\Phi$ and every $s\neq t$.  Hence one-shot zero-error capacity is an independence-number problem for an operator system.
-% \end{proposition}
+The negative eigenvalue is not a defect of the Bell state; it is the certificate that transposition cannot be localized to one tensor factor as a physical process. This is precisely the phenomenon which the word ``completely'' is designed to exclude.
 
-% \begin{remark}{}{rem:classical_graphs_inside_operator_systems}
-% For a classical noisy channel, $S_\Phi$ is the span of matrix units associated with the diagonal and the confusability edges of an ordinary graph.  Noncommutative graphs therefore extend classical zero-error information theory rather than merely borrowing its terminology.
-% \end{remark}
+There is also a useful dynamical interpretation of why transposition looked plausible in the first place.
 
-% More explicitly, the confusability graph $G$ of a classical channel has one vertex for each input symbol, and two distinct inputs are adjacent precisely when both can produce a common output with nonzero probability.  A one-shot zero-error code is therefore an independent set, and its largest size is $\alpha(G)$.
+\begin{remark}{}{rem:partial_transpose_and_time_reversal}
+In a basis in which the Hamiltonian is real, complex conjugation reverses the Schr\"odinger evolution in time; on density operators this is transposition.  The proposition says that such a reversal may be meaningful for an entire closed system, but it cannot be applied selectively to one member of an entangled pair as a physical operation.
+\end{remark}
 
-% \begin{definition}{}{def:strong_product_and_shannon_capacity}
-% For graphs $G$ and $H$, their strong product $G\boxtimes H$ has vertex set $V(G)\times V(H)$; two distinct pairs are adjacent when, in each coordinate, the entries are equal or adjacent.  The Shannon capacity of $G$ is
-% \[
-% \Theta(G)\defeq\sup_{n\geq1}\alpha(G^{\boxtimes n})^{1/n},
-% \]
-% and the asymptotic zero-error rate in bits per channel use is $C_0(G)=\log_2\Theta(G)$.
-% \end{definition}
+Complete positivity is operationally correct, but the definition still asks us to check infinitely many amplifications. We therefore want an intrinsic description of these maps. The Choi--Kraus theorem supplies two of them at once: complete positivity is equivalent to positivity of one canonically associated matrix, and it is also equivalent to an operator-sum formula.
 
-% The sequence $\log\alpha(G^{\boxtimes n})$ is superadditive, so Fekete's lemma identifies the supremum with the corresponding limit.  This is why repeated uses are not captured merely by $\log_2\alpha(G)$: entangled combinatorics can appear even before quantum theory enters.  The construction is developed in \cite[Sec.~6]{HarrisPandeyEntanglement2016}.
+The canonical matrix is obtained by applying $\Phi$ to one half of the maximally entangled vector. This is exactly the state on which a failure of complete positivity ought to be visible, so the Choi construction is not an arbitrary trick.
 
-% For a quantum channel, tensor powers replace strong graph products.  If
-% \[
-% \alpha(S)\defeq\max\left\{k:\exists\ \text{orthonormal }\xi_1,\ldots,\xi_k,
-% \ \inp{\xi_s}{a\xi_t}=0\ \forall a\in S,\ s\neq t\right\},
-% \]
-% then the unassisted asymptotic zero-error rate is governed by the growth of $\alpha(S_\Phi^{\otimes n})$.  This is the operator-system analogue of Shannon's construction.
+\begin{theorem}{Finite-Dimensional Choi--Kraus Theorem}{thm:choi_kraus_operations_lectures}
+For a linear map $\Phi:M_d\to M_r$, TFAE:
+\begin{enumerate}
+    \item $\Phi$ is completely positive;
+    \item the Choi operator
+    \[
+    C_\Phi\defeq\sum_{i,j=1}^d\Phi(E_{ij})\otimes E_{ij}
+    \]
+    is positive;
+    \item there are operators $A_1,\ldots,A_m:\C^d\to\C^r$ such that
+    \[
+    \Phi(a)=\sum_{k=1}^mA_kaA_k^*
+    \]
+    for every $a\in M_d$.
+\end{enumerate}
+The operators $A_k$ are called Kraus operators.
+\end{theorem}
 
-% \begin{definition}{}{def:entanglement_assisted_independence_number}
-% The entanglement-assisted independence number $\widetilde\alpha(S)$ of an operator system $S\subseteq M_d$ is the largest $M$ for which there are an auxiliary dimension $r$, a unit vector $\varphi\in\C^d\otimes\C^r$, and unitaries $U_1,\ldots,U_M\in M_d\otimes M_r$ satisfying
-% \[
-% U_m^*\varphi\varphi^*U_n\perp M_r(S)qquad(m\neq n)
-% \]
-% in the Hilbert--Schmidt inner product.  Operationally, Alice and Bob share $\varphi$, Alice applies a message-dependent encoder, and the channel output together with Bob's share must be perfectly distinguishable.
-% \end{definition}
+\begin{proof}
+Suppose first that the operator-sum formula holds.  For $x\geq0$ in $M_d\otimes M_n$,
+\[
+(\Phi\otimes\Id_n)(x)
+=\sum_k(A_k\otimes1_n)x(A_k^*\otimes1_n)\geq0,
+\]
+so $\Phi$ is completely positive.  This proves that the third condition implies the first.
 
-% \begin{theorem}{Entanglement-Assisted Zero-Error Capacity}{thm:entanglement_assisted_zero_error_operator_system}
-% For a finite-dimensional channel $\Phi$, the largest number of messages transmissible with zero error in one use, assisted by prior entanglement, depends only on $S_\Phi$ and equals $\widetilde\alpha(S_\Phi)$.  In particular,
-% \[
-% \alpha(S_\Phi)\leq\widetilde\alpha(S_\Phi),
-% \]
-% and the inequality can be strict.
-% \end{theorem}
+Conversely, let $\Omega=\sum_{i=1}^de_i\otimes e_i$ and form the Choi operator
+\[
+C_\Phi=(\Phi\otimes\Id_d)(\Omega\Omega^*)
+=\sum_{i,j=1}^d\Phi(E_{ij})\otimes E_{ij}.
+\]
+Complete positivity gives $C_\Phi\geq0$, proving that the first condition implies the second.  Conversely, suppose that $C_\Phi\geq0$ and choose vectors $v_1,\ldots,v_m\in\C^r\otimes\C^d$ such that
+\[
+C_\Phi=\sum_{k=1}^mv_kv_k^*.
+\]
+Write $v_k=\sum_{\alpha,i}(A_k)_{\alpha i}f_\alpha\otimes e_i$; this reshapes each $v_k$ into an operator $A_k:\C^d\to\C^r$.  Comparing the coefficient of $E_{ij}$ in the second tensor factor gives
+\[
+\Phi(E_{ij})=\sum_kA_kE_{ij}A_k^*.
+\]
+Since the matrix units form a basis, the formula holds for every $a\in M_d$.
+\end{proof}
 
-% \begin{proof}[Idea of the operator-system reduction]
-% Write the message-dependent encoder in Kraus form and purify the shared resource.  Perfect distinguishability says that the resulting output density operators have orthogonal supports.  Expanding their products through the channel Kraus operators converts that condition into Hilbert--Schmidt orthogonality against the amplification $M_r(S_\Phi)$.  Conversely, the orthogonality data can be dilated to unitary encoders and then read as perfectly distinguishable outputs.  This is the content of \cite[Thm.~8.13]{HarrisPandeyEntanglement2016}.
-% \end{proof}
+The theorem replaces an infinite family of positivity tests by a concrete list of operators. Conversely, every Kraus formula is manifestly stable under adjoining an ancilla, since amplification simply replaces $A_k$ by $A_k\otimes1$. This is why the operator-sum representation is the natural working description of a finite-dimensional quantum operation.
 
-% \begin{remark}{}{rem:future_cb_map_topics}
-% The next layer of the subject replaces positivity estimates by completely bounded norms.  The diamond norm of a channel difference is the natural operational distinguishability norm, while Wittstock decomposition and operator-space duality provide the corresponding structural tools.  These topics are natural candidates for a later third subsection.
-% \end{remark}
+We have so far classified complete positivity but have not imposed the normalization appropriate to deterministic or probabilistic processes. The trace condition becomes an elementary identity among the Kraus operators.
 
-% \begin{Question}{}{que:codes_as_modules_or_bimodules}
-% Can exact and approximate quantum codes be organized as modules, correspondences or bimodules over the error algebra generated by $S_\Phi$?  Such a formulation would connect quantum error correction to the Hilbert-module and Morita-theoretic material in NCG I.
-% \end{Question}
+\begin{corollary}{}{cor:kraus_trace_conditions}
+For $\Phi(a)=\sum_kA_kaA_k^*$, TFSH:
+\begin{enumerate}
+    \item $\Phi$ is trace-preserving iff $\sum_kA_k^*A_k=1_d$;
+    \item $\Phi$ is trace-nonincreasing on positive elements iff $\sum_kA_k^*A_k\leq1_d$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Cyclicity of the trace gives
+\[
+\Tr(\Phi(a))=\Tr\!\left(a\sum_kA_k^*A_k\right).
+\]
+Testing against all positive $a$ proves both assertions.
+\end{proof}
+
+Thus equality corresponds to a process which always occurs, while the inequality corresponds to one branch of a process which occurs only with some probability. This distinction will become the difference between a channel and one outcome of an instrument.
+
+We can now give the definition we were aiming for. It is important that it comes \emph{after} the ancilla discussion: ``positive and trace-preserving'' would have been an attractive but incorrect definition.
+
+\begin{definition}{}{def:quantum_channel_finite_dimensional}
+A finite-dimensional quantum channel is a completely positive trace-preserving map
+\[
+\Phi:\Mat{d}{d}{\C}\to\Mat{r}{r}{\C}.
+\]
+Its Hilbert--Schmidt adjoint $\Phi^\dagger:\Mat{r}{r}{\C}\to\Mat{d}{d}{\C}$ is unital and completely positive and is characterized by
+\[
+\Tr(\Phi(\rho)a)=\Tr(\rho\Phi^\dagger(a)).
+\]
+The first picture evolves states; the adjoint picture pulls observables backwards.
+\end{definition}
+
+The two pictures contain the same information but emphasize different questions. In the Schr\"odinger picture we ask how preparations change; in the Heisenberg picture we ask which initial observable has the same expectation as a given final observable. The adjoint of trace preservation is unitality, and complete positivity survives taking the adjoint.
+
+Before proceeding to examples, we should check that these transformations can actually be organized into a sensible theory of processes. We must be able to do nothing, perform processes sequentially, choose one at random, and apply independent processes in parallel.
+
+\begin{proposition}{}{prop:channel_composition_and_parallel_composition}
+Identity maps are channels, and channels are closed under composition, convex combinations and tensor products.  Consequently they form a symmetric monoidal category whose objects are finite-dimensional quantum systems.
+\end{proposition}
+
+\begin{proof}
+Trace preservation is immediate in each case.  Complete positivity is preserved by composition and positive linear combinations, while the tensor-product assertion follows from the Kraus form established in \Cref{thm:choi_kraus_operations_lectures}.
+\end{proof}
+
+This elementary closure statement is the categorical reason that channels are the morphisms of finite-dimensional quantum information theory. Composition is sequential execution, tensor product is parallel execution, and convex combination is external classical randomization.
+
+Here are the two basic examples one should keep in mind. The first preserves all information; the second erases directional information in a maximally symmetric way.
+
+\begin{example}{Reversible and Isotropic Processes}{exam:unitary_and_depolarizing_channels}
+A unitary $U:H\to H$ gives the reversible channel $\rho\mapsto U\rho U^*$.  At the opposite extreme, the $d$-dimensional depolarizing channel
+\[
+\Phi_p(\rho)=p\rho+(1-p)\frac{1_d}{d}
+\]
+mixes the input with the maximally mixed state.  Its unitary covariance explains why it is the canonical isotropic noise model.
+\end{example}
+
+The depolarizing map is useful precisely because it introduces noise without selecting a preferred basis. Between unitary evolution and complete depolarization lie the irreversible processes encountered in open systems. Their apparent irreversibility has a very specific origin.
+
+We record that origin now, although the explicit environment construction will be given in the next subsection.
+
+\begin{remark}{}{rem:environment_realization_of_channels}
+By \Cref{const:channel_from_unitary_environment}, every finite-dimensional channel is obtained by an isometric interaction with an environment followed by a partial trace.  After enlarging the environment, the isometry extends to a unitary interaction.  The channel formalism therefore describes reversible dynamics together with inaccessible degrees of freedom, rather than postulating fundamental nonunitarity.
+\end{remark}
+
 
 \end{document}

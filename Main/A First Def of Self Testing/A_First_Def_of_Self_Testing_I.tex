@@ -1,0 +1,174 @@
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\subsection{The Category of Quantum Models}
+\label{subsec:a_first_def_of_self_testing_I}
+
+We will use the input and output sets of \Cref{nota: finite bipartite correlations} throughout this subsection. For the objects we follow \cite[Section~3, pp.~6--7, and Section~6]{PaddockEtAlSelfTesting}, allowing arbitrary Hilbert spaces. Our choice of intertwining morphisms is additional structure.\footnote{The page and definition numbers for \cite{PaddockEtAlSelfTesting} refer to the second arXiv version.}
+
+\begin{definition}{POVM quantum models and intertwining morphisms}{def: POVM quantum model}
+Let $X,Y,A,B\in\FinSet$ be non-empty. A \emph{POVM quantum model} on $X,Y,A,B$ is a quintuple
+\[\Hs = (H_A, H_B, (M_a^x)_{(a,x) \in A \times X}, (N_b^y)_{(b,y) \in B \times Y},u),\]
+where $H_A,H_B\in\Hilb$ and $u\in\tensor{}{H_A}{H_B}$ is a unit vector. For each $x\in X$, $(M_a^x)_{a\in A}$ is a POVM on $H_A$ and, for each $y\in Y$, $(N_b^y)_{b\in B}$ is a POVM on $H_B$.
+A morphism $\phi\colon\Hs\to\tilde{\Hs}$ consists of contractions $\phi_A\colon H_A\to\tilde H_A$ and $\phi_B\colon H_B\to\tilde H_B$ which preserve the preparation and intertwine the measurement operators in the following sense.
+\begin{align*}
+(\tensor{}{\phi_A}{\phi_B})(u) &= \tilde{u},\\ 
+\forall (a,x) \in A \times X: \phi_A M_a^x &= \tilde{M}_a^x \phi_A,\\ 
+\forall (b,y) \in B \times Y: \phi_B N_b^y &= \tilde{N}_b^y \phi_B.
+\end{align*}
+We shall also refer to the pair $\phi=(\phi_A,\phi_B)$ as an \emph{intertwining morphism}.
+\end{definition}
+
+The first instinct is for us to form a category of quantum models. However, it will be useful for us to first introduce some terminology so we may introduce interesting subcategories of the aforementioned category. 
+
+\begin{terminology}{}{term: special properties of quantum models}
+Let $\Hs$ be a quantum model on $X,Y,A,B$. We recall the terminology of \cite[Section~3, p.~6]{PaddockEtAlSelfTesting}.
+\begin{enumerate}
+    \item $\Hs$ is finite-dimensional iff its underlying $\C$-Hilbert spaces are finite-dimensional.
+
+    \item $\Hs$ is projective iff its underlying measurements are projective.
+\end{enumerate}
+A finite-dimensional $\Hs$ has \emph{full rank} iff the Schmidt rank of $u$ equals $\dim H_A=\dim H_B$.
+\end{terminology}
+
+Now, we can introduce our required categories; we will do this all at once in the following example.
+
+\begin{example}{}{exam: categories of quantum models}
+For fixed $X,Y,A,B$, let $\QuMod$ denote the category of quantum models and intertwining morphisms. Indeed, the identity on $\Hs$ is $(1_{H_A},1_{H_B})$ and, given morphisms $\phi\colon\Hs\to\tilde{\Hs}$ and $\psi\colon\tilde{\Hs}\to\Hs'$, the pair
+\[\psi\circ\phi\defeq(\psi_A\circ\phi_A,\psi_B\circ\phi_B)\]
+again satisfies the three identities in \Cref{def: POVM quantum model}. We write $\FinDimQuMod$ and $\ProjQuMod$ for the full subcategories of finite-dimensional and projective quantum models, respectively.
+\end{example}
+
+We can already ask a few questions about these categories, even before fixing a correlation.
+
+\begin{Question}{}{que: what are the basic properties of categories of quantum models}
+What are the basic properties of the categories in \Cref{exam: categories of quantum models}?
+\end{Question}
+
+\begin{Question}{}{que: is it possible to define paths and homotopies in these categories}
+Is it possible to define a weaker notion of equivalence for the categories in \Cref{exam: categories of quantum models}?
+\end{Question}
+
+\begin{Question}{}{que: algebraic invariants of quantum models}
+Can we define a nice \& reasonable algebraic invariant of quantum models which plays well with a reasonable notion of homotopy (assuming it exists as a positive answer to \Cref{que: is it possible to define paths and homotopies in these categories})?
+\end{Question}
+
+Of course, we introduced these models in order to account for experimental data. Given a table of probabilities, which of the objects of $\QuMod$ could have produced it? Let us first recall how we described the data of a bipartite experiment.
+
+\begin{terminology}{Bipartite correlations, \cite[Section~3, p.~6]{PaddockEtAlSelfTesting}}{term: bipartite correlation functions}
+By \Cref{nota: finite bipartite correlations}, a \emph{bipartite correlation} or \emph{behaviour} on $X,Y,A,B$ is a stochastic map $p\colon X\times Y\rightsquigarrow A\times B$. Equivalently, it is a function
+\[A\times B\times X\times Y\longrightarrow[0,1],\qquad (a,b,x,y)\longmapsto p(a,b\mid x,y)\]
+satisfying $\sum_{(a,b)\in A\times B}p(a,b\mid x,y)=1$ for every $(x,y)\in X\times Y$. Thus $\Corr(A,B,X,Y)=\operatorname{FinStoch}(X\times Y,A\times B)$, where we list the output sets $A,B$ before the input sets $X,Y$ in the notation for correlations.
+\end{terminology}
+
+The notation suggests conditional probabilities. To obtain the joint distribution of the experimental record, we must also specify how the inputs are chosen. The definition of a correlation itself does not require us to make this choice.
+
+\begin{Question}{}{que: generalizing the definition of a bipartite correlation function}
+How can one generalize \Cref{term: bipartite correlation functions} to arbitrary measure spaces?
+\end{Question}
+
+
+\begin{remark}{}{rem: generalizing bipartite correlation functions is reasonable}
+This question is physically reasonable, because we are assuming that we are only working with finite inputs and finite outputs. On the other hand, this model would not account for a continuous in-flow of data; this is what we have from analog devices as opposed to digital ones.  
+\end{remark}
+
+Now, the right category for us to work with is the category of quantum models for a given bipartite correlation function.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Models for a correlation, cf.~\cite[Section~3, pp.~6--7]{PaddockEtAlSelfTesting}}{def: quantum models for a given bipartite correlation function}
+Let $p\in\Corr(A,B,X,Y)$. A quantum model $\Hs\in\QuMod$ is a \emph{model for $p$} iff
+\[\forall(a,b,x,y)\in A\times B\times X\times Y\colon\qquad p(a,b\mid x,y)=\inp{(\tensor{}{M^x_a}{N^y_b})(u)}{u}.\]
+We denote the set of these correlations by $C_q(A,B,X,Y)$. In \cite[Section~3, pp.~6--7]{PaddockEtAlSelfTesting} this set is denoted by $C_{qs}(X,Y,A,B)$ and $C_q(X,Y,A,B)$ is reserved for finite-dimensional models.
+\end{definition}
+
+We can now restrict attention to those models which give us the prescribed experimental data.
+
+\begin{example}{}{exam: category of quantum models for a fixed bipartite correlation function}
+Let $p\in\Corr(A,B,X,Y)$. We denote by $\QuMod_p$ the full subcategory of $\QuMod$ consisting of models for $p$. The full subcategories of finite-dimensional and projective models for $p$ are, respectively,
+\[\FinDimQuMod_p\defeq\FinDimQuMod\cap\QuMod_p,\qquad
+\ProjQuMod_p\defeq\ProjQuMod\cap\QuMod_p.\]
+\end{example}
+
+Now, in relation to this category, we may ask a number of natural questions akin to those asked previously.
+
+\begin{Question}{}{que: what are the basic properties of categories of quantum models wrt a fixed correlation}
+What are the basic properties of the categories in \Cref{exam: category of quantum models for a fixed bipartite correlation function}?
+\end{Question}
+
+\begin{Question}{}{que: is it possible to define paths and homotopies in these categories wrt a fixed correlation}
+Is it possible to define a weaker notion of equivalence for the categories in \Cref{exam: category of quantum models for a fixed bipartite correlation function}?
+\end{Question}
+
+\begin{Question}{}{que: algebraic invariants of quantum models wrt a fixed correlation}
+Can we define a nice \& reasonable algebraic invariant of quantum models which plays well with a reasonable notion of homotopy (assuming it exists as a positive answer to \Cref{que: is it possible to define paths and homotopies in these categories wrt a fixed correlation})?
+\end{Question}
+
+
+\begin{remark}{}{rem: reasons for believing that such ideas might have some merit}
+Of course, any such notion of homotopy should have some kind of physical meaning and it is genuinely not clear what this should entail in this case. On the other hand, there is a meta-reason for believing that such a definition should exist. Indeed, the meta-reason is that our examples of self-testing, to be discussed later, will be enormously affected by conextuality inequalities and questions from the foundations of quantum theory. As we have previously discussed, these notions CAN be understood in the language of sheaf theory and in particular, obstructions to the vanishing of cohomology can be used to characterize obstructions to contextuality. Since sheaf theory is homotopical, one might hope to already see that homotopy-theoretic behavior at this level.  
+\end{remark}
+
+We have to simply introduce one more general notion before we can introduce the standard definition of self-testing for quantum models. Actually, the definition we will give will be slightly more general.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Local dilation, cf.~\cite[Definition~3.1]{PaddockEtAlSelfTesting}}{def: local dilation of quantum models}
+Let $\Hs,\tilde{\Hs}\in\QuMod$. We say that $\tilde{\Hs}$ is a \emph{local dilation} of $\Hs$ iff there exist $K_A,K_B\in\Hilb$, a unit vector $v\in\tensor{}{K_A}{K_B}$ and isometries $I_A\colon H_A\to\tensor{}{\tilde H_A}{K_A}$ and $I_B\colon H_B\to\tensor{}{\tilde H_B}{K_B}$ such that, under the canonical identification of $(\tilde H_A\otimes K_A)\otimes(\tilde H_B\otimes K_B)$ with $(\tilde H_A\otimes\tilde H_B)\otimes(K_A\otimes K_B)$, we have
+\[\forall (a,b,x,y) \in A \times B \times X \times Y: (\tensor{}{I_A}{I_B})(\tensor{}{M_a^x}{N_b^y})(u) = \tensor{}{(\tensor{}{\tilde{M}^x_a}{\tilde{N}^y_b})(\tilde{u})}{v}.\]
+We denote this by writing $\tilde{\Hs} \leq \Hs$. If $\Hs,\tilde{\Hs} \in \FinDimQuMod$, then we will require that $K_A,K_B$ are finite-dimensional.
+\end{definition}
+
+It is natural to ask how this relation interacts with the intertwining morphisms introduced above.
+
+\begin{Question}{}{que: can we define local dilations of morphisms of quantum models}
+Can we define local dilations of morphisms of quantum models?
+\end{Question}
+
+In particular, we can compare quantum models by means of the following preorder.
+
+\begin{exercise}\label{ex: local dilation of quantum models is reflexive and transitive}In the set-up of \Cref{def: local dilation of quantum models}, the relation $\leq$ is reflexive and transitive\footnote{This is proved on Page \pageref{sol: local dilation of quantum models is reflexive and transitive}.}.
+\end{exercise}
+\begin{solution}\label{sol: local dilation of quantum models is reflexive and transitive}
+
+\end{solution}
+
+We can now ask whether a correlation determines a model up to local dilation.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Self-testing, cf.~\cite[Definition~3.2]{PaddockEtAlSelfTesting}}{def: standard self testing}
+Let $p\in\Corr(A,B,X,Y)$ and let $\Cs\subseteq\QuMod$ be a subcategory. We say that $p$ is a \emph{self-test} for $\Cs$ iff there exists $\Hs_p\in\QuMod_p$ such that $\Hs_p\leq\Hs$ for every $\Hs\in\QuMod_p\cap\Cs$. In \cite[Definition~3.2]{PaddockEtAlSelfTesting} one further requires $\Hs_p\in\Cs$. This distinction matters, for instance, if $\QuMod_p\cap\Cs$ is empty, in which case our comparison condition is vacuous.
+\end{definition}
+
+In relation to \Cref{que: can we define local dilations of morphisms of quantum models}, we can ask the following question.
+
+\begin{Question}{}{que: can we define self testing for categories of morphisms of quantum models}
+Can we define self-testing for some category $\Cs \subseteq \arrowcat{\QuMod}$?
+\end{Question}
+
+
+\begin{remark}{}{rem: physical relevance of self testing of morphisms of quantum models}
+The idea I had in mind for the physical relevance of \Cref{que: can we define self testing for categories of morphisms of quantum models} is that we would like to use the given correlation function to remember how exactly Alice and Bob move from one quantum model to another one.
+\end{remark}
+
+Our description of a model involves a choice of two Hilbert spaces and two families of POVMs. The data available to us consist entirely of the numbers $p(a,b\mid x,y)$. Can we ask what these numbers determine without first choosing a representation? This is precisely where the universal property of the following algebras comes into play.
+
+\begin{construction}{Universal measurement algebras, \cite[Section~3, pp.~7--8]{PaddockEtAlSelfTesting}}{const: universal POVM and PVM algebras}
+For non-empty $X,A\in\FinSet$, let $\POVMAlg{\As}{X}{A}$ be the universal unital $\dual{C}$-algebra generated by positive contractions $(e_a^x)_{(a,x)\in A\times X}$ subject to the relations $\sum_{a\in A}e_a^x=1$ for each $x\in X$. This is the \emph{universal POVM algebra}. The quotient of this algebra obtained by imposing the additional relations $(e_a^x)^2=e_a^x$ for all $(a,x)\in A\times X$ is the \emph{universal PVM algebra} $\PVMAlg{\As}{X}{A}$.
+
+\noindent\rule{8cm}{0.4pt}
+
+Given $\Hs\in\QuMod$, the universal property gives us unital $\star$-representations $\phi_A$ and $\phi_B$ determined by $\phi_A(e_a^x)=M_a^x$ and $\phi_B(e_b^y)=N_b^y$, respectively. Taking their spatial tensor product gives the representation
+\[\mintensor{\phi_A}{\phi_B}: \mintensor{\POVMAlg{\As}{X}{A}}{\POVMAlg{\As}{Y}{B}} \to \Bs(\tensor{}{H_A}{H_B}).\]
+Taking the vector state associated to the preparation $u$ gives us the following functional.
+\[f_{\Hs}: \mintensor{\POVMAlg{\As}{X}{A}}{\POVMAlg{\As}{Y}{B}} \to \C \ , \ x \mapsto f_{\Hs}(x) \defeq \inp{(\mintensor{\phi_A}{\phi_B})(x)(u)}{u}.\]
+Since the representation is unital and $\norm{u}=1$, the functional $f_{\Hs}$ is a state.
+\end{construction} 
+
+Where does the correlation enter this construction? By \Cref{def: quantum models for a given bipartite correlation function}, $\Hs$ is a model for $p$ iff $f_{\Hs}(e_a^x\otimes e_b^y)=p(a,b\mid x,y)$ for all $a,b,x,y$. Do the values of the state on these elementary tensors determine its values on the whole algebra?
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Abstract state self-testing, \cite[Definition~3.3]{PaddockEtAlSelfTesting}}{def: abstract self test}
+Let $p\in\Corr(A,B,X,Y)$ and let $S\subseteq\States\left(\mintensor{\POVMAlg{\As}{X}{A}}{\POVMAlg{\As}{Y}{B}}\right)$. We say that $p$ is an \emph{abstract state self-test} for $S$ iff there exists a unique state $f\in S$ with the prescribed values on the elementary tensors, i.e.,
+\[\forall(a,b,x,y)\in A\times B\times X\times Y\colon\qquad f(e_a^x\otimes e_b^y)=p(a,b\mid x,y).\]
+\end{definition}
+
+
+
+\end{document}

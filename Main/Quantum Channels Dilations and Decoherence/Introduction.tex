@@ -7,7 +7,7 @@
 \markboth{\MakeUppercase{\thesection\quad Channels and Decoherence}}{}
 
 \begin{motivation}{\large Summary}{}
-The structure theory of completely positive maps, including Choi matrices, Kraus operators and Stinespring dilation, has already been developed in \Cref{sec:the_structure_of_CP_maps}.  This lecture uses those results without repeating them.  We first read channels as admissible physical processes, then pass to instruments and explain how discarding an environment produces decoherence.  The physical interpretation follows \cite{PaulsenOperatorAlgQIT2020,HarrisPandeyEntanglement2016}.
+The structure theory of completely positive maps, including Choi matrices, Kraus operators and finite-dimensional dilations, is developed in \Cref{sec:quantum_channels_dilations_and_decoherence_I}.  The physical problem which forces complete positivity is that a transformation must remain positive when it is applied to one half of an arbitrarily entangled system.  We first read channels as admissible physical processes, then pass to Kraus operators and instruments, and finally model the measurement apparatus itself as a quantum system.  This produces the movable Heisenberg cut and clarifies both the practical success and the conceptual limitation of decoherence.  The lecture narrative follows Lectures 31--36 of \cite{GrossFoundationsQM2020}; the operator-algebraic interpretation follows \cite{PaulsenOperatorAlgQIT2020,HarrisPandeyEntanglement2016}.
 \end{motivation}
 
 \begin{filingbox}[NavyBlue]{Conventions}
@@ -16,7 +16,9 @@ The Schr\"odinger picture acts on density operators and uses completely positive
 
 Let's start with some motivation.
 
-\begin{motiv}
+If a system is isolated, its dynamics is unitary.  If part of a larger system is inaccessible, its effective dynamics is generally not.  Quantum channels reconcile these statements: one evolves system and environment unitarily and then takes a partial trace.  The same formalism also separates two questions which are conflated in the elementary projection postulate: what is the probability of an outcome, and what conditional state remains after that outcome is recorded?
 
+\begin{motiv}
+Why must a positive transformation be completely positive, and how far can a unitary model of the measuring apparatus reproduce the collapse rule without postulating collapse at the microscopic level?
 \end{motiv}
 \end{document}

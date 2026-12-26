@@ -6,7 +6,7 @@
 \markboth{\MakeUppercase{\thesection\quad Entanglement}}{}
 
 \begin{motivation}{\large Summary}{}
-Quantum theory departs most sharply from classical probability when systems are composed.  Tensor products create pure states whose local restrictions are mixed, and this phenomenon drives entanglement, steering and nonlocality.  Since tensor products of $\dual{C}$-algebras were developed in NCG I, we can separate the genuinely quantum statements from the tensor-product technology supporting them.  We first treat Schmidt decomposition, partial traces and purification, then move to separable states and elementary entanglement criteria.  The detailed finite-dimensional model follows \cite[Secs.~8--9]{HarrisPandeyEntanglement2016}.
+Quantum theory departs most sharply from classical probability when systems are composed.  Tensor products create pure states whose local restrictions are mixed, and this phenomenon drives entanglement, steering and nonlocality.  Since tensor products of $\dual{C}$-algebras were developed in NCG I, we can separate the genuinely quantum statements from the tensor-product technology supporting them.  We begin with the operational and convex-geometric meaning of a density operator, pass to tensor products, partial traces and purification, and then explain how the non-uniqueness of ensemble decompositions becomes quantum steering.  The lecture narrative comes from Lectures 20--26 of \cite{GrossFoundationsQM2020}; the detailed finite-dimensional model follows \cite[Secs.~8--9]{HarrisPandeyEntanglement2016}.
 \end{motivation}
 
 \begin{filingbox}[NavyBlue]{Conventions}
@@ -15,9 +15,11 @@ For finite-dimensional systems $A$ and $B$, the composite Hilbert space is $H_A\
 
 \newpage 
 
-Let's start with some motivation.
+Let's start with some motivation.  Bell nonlocality is formulated entirely in terms of classical input-output data: one asks whether the observed probabilities admit a local hidden-variable explanation.  Entanglement theory takes the opposite point of view and assumes the quantum formalism on both sides from the outset.  Steering lies between these extremes.  Alice's laboratory is described only through a classical choice and a classical outcome, while Bob's laboratory is described by conditional quantum states.  In the memorable phrase used in the lecture, steering is therefore ``half classical and half quantum.''
+
+This intermediate position is exactly why steering belongs here.  It forces us to understand what a mixed state means, why its pure-state decomposition is non-unique, and how conditional states of a composite system are formed.  At the same time, it leads directly toward quantum information theory: assemblages are convex objects, measurements are ucp maps out of commutative algebras, and local-hidden-state models become factorization problems for positive data.
 
 \begin{motiv}
-
+How can Alice's choice of measurement alter the ensemble by which Bob describes his system without altering Bob's unconditional reduced state and hence without permitting signalling?
 \end{motiv}
 \end{document}

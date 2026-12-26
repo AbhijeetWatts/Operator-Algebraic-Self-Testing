@@ -1,0 +1,247 @@
+% !TeX root = Locality_and_Contextuality.tex
+% Build from the project root with latexmk -pdf Locality_and_Contextuality.tex
+\documentclass[10pt,twoside]{article}
+\input{preamble.tex}
+\addbibresource{Locality_and_Contextuality.bib}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\huge\sffamily\bfseries Locality, freedom of choice and non-contextuality\par}
+\smallskip
+{\large\sffamily Classical models through Gelfand duality}
+\end{center}
+
+Suppose Alice measures the same quantity twice, once when Bob chooses $y$ and once when he chooses $y'$. What should be the same in these two experiments? We could ask for the same observed distribution, the same response given a hidden variable, or the same distribution of the hidden variable itself. Each requirement gives a different equation.
+
+\smallskip
+We develop these equations for finite measurement scenarios. The algebra of the source may be infinite-dimensional. Our aim is to recover the classical definitions in \cite[Ch.~6]{Landsman} and \cite[\S8]{abramsky-brandenburger-2011}, and then to explain what extra assumption leads to the decomposable states of Baez \cite{baez-bell-1987}. This is a synthesis of these formulations. We use unital algebras and write ucp for unital completely positive.
+
+\section{Choosing a context and preparing a source}
+Let $M$ be a finite set of measurement labels, each with a finite nonempty outcome set $O_m$. A context $C$ is a set of labels that can be measured together. We fix a finite cover $\mathcal K$ of $M$ by such contexts. Write
+\[
+  \Omega_U\defeq\prod_{m\in U}O_m,\qquad
+  F_U\defeq C(\Omega_U),\qquad Q\defeq C(\mathcal K).
+\]
+For $U\subseteq V$, write $j_U^V:F_U\to F_V$ for pullback by restriction of assignments. In a Bell experiment the labels are $A_x,B_y$ and the contexts are $\{A_x,B_y\}$. In this case $Q=C(X\times Y)$ for setting sets $X,Y$.
+
+\begin{definition}{A classical model}{def:classical-data}
+Fix a commutative unital source algebra $D$. A model consists of a state $\eta$ on $Q\otimes D$ and, for each $C\in\mathcal K$, a ucp map $R_C:F_C\to D$. Put $h_C=1_{\{C\}}\in Q$, assume $q_C=\eta(h_C\otimes1)>0$ for every $C$, and define
+\[
+    \tau_C(d)=\frac{\eta(h_C\otimes d)}{q_C},\qquad
+    \tau(d)=\eta(1\otimes d),\qquad p_C=\tau_C\circ R_C .
+\]
+Thus $p_C$ is the observed state on $F_C$. The state $q$ on $Q$ has weights $q_C$.
+\end{definition}
+
+The map $R_C$ describes a conditional experiment. Indeed $D=C(\Lambda)$ for $\Lambda=\Spec{D}$, and for $o\in\Omega_C$ the functions $R_C(1_{\{o\}})$ are positive and sum to $1$. Thus
+\[
+ r_C(o\mid\lambda)=R_C(1_{\{o\}})(\lambda),\qquad
+ p_C(o)=\int_\Lambda r_C(o\mid\lambda)\,d\mu_C(\lambda),
+\]
+where $\mu_C$ represents $\tau_C$. Conversely, continuous probability kernels define these maps by taking expectations. Positivity suffices for complete positivity here. A response is deterministic exactly when $R_C$ is a unital $*$-homomorphism, since characters of $F_C$ are evaluations.
+
+\begin{proposition}{Statistical freedom of choice}{prop:freedom}
+The product-state condition $\eta=q\otimes\tau$ is equivalent to $\tau_C=\tau$ for every $C$, hence to $\mu_C=\mu$ for the measure $\mu$ of $\tau$. In the Bell case this reads $P(d\lambda\mid x,y)=\mu(d\lambda)$.
+\end{proposition}
+\begin{proof}
+Test both states on the spanning tensors $h_C\otimes d$. Their values are $q_C\tau_C(d)$ and $q_C\tau(d)$. Cancel $q_C$ and apply uniqueness in the Riesz representation theorem.
+\end{proof}
+
+Consequently $P(x,y,d\lambda)=q(x,y)\mu(d\lambda)$. Factoring $q(x,y)$ further as $q_X(x)q_Y(y)$ is a separate assumption. We use \enquote{freedom} only in this statistical sense unless explicitly qualified.
+
+
+\medskip
+\textbf{One algebra for the whole experiment.} We can collect the choices, hidden values and recorded outcomes in
+\[
+  \mathcal E=\bigoplus_{C\in\mathcal K}(D\otimes F_C),\qquad
+  Q\otimes D\ \subseteq\ \mathcal E,\quad (d_C)_C\longmapsto(d_C\otimes1)_C .
+\]
+There is a conditional expectation $P:\mathcal E\to Q\otimes D$. On the $C$-th summand its formula is $P_C(d\otimes f)=dR_C(f)$. Indeed, evaluation at $(C,\lambda)$ integrates $f$ against $r_C(\cdot\mid\lambda)$ and multiplies by $d(\lambda)$. This proves positivity. The map fixes the subalgebra and respects multiplication by its elements on either side. Conversely every such conditional expectation recovers the responses by $R_C(f)=P_C(1\otimes f)$.
+
+\smallskip
+The joint state is $\widehat\eta=\eta P$. For outcome $o$ and a test function $d$ of the hidden value, its value on the element supported in summand $C$ with entry $d\otimes1_{\{o\}}$ is
+\[
+   q_C\int_\Lambda d(\lambda)\,r_C(o\mid\lambda)\,d\mu_C(\lambda).
+\]
+In particular $\mathcal E$ only records the outcomes of the chosen context. A single assignment to \emph{all} labels is an additional construction whose existence we address in Section~3.
+\newpage
+\section{Locality and the meaning of a shared measurement}
+Which part of a model describes the influence of a distant knob? We can ask this question before averaging over the source. Fix a Bell scenario. For simplicity each party has the same outcome set at each of its settings, denoted by $O_A$ and $O_B$, respectively. We write $R_{xy}$ for the response on $C(O_A)\otimes C(O_B)$.
+
+\begin{definition}{Bell locality}{def:locality}
+A model is Bell local if there are ucp maps $L_x:C(O_A)\to D$ and $T_y:C(O_B)\to D$ with
+\[
+        R_{xy}(f\otimes g)=L_x(f)T_y(g)
+        \qquad (f\in C(O_A),\ g\in C(O_B)).
+\]
+Equivalently, $R_{xy}=m_D\circ(L_x\otimes T_y)$, where $m_D:D\otimes D\to D$ is pullback along the diagonal $\Lambda\to\Lambda\times\Lambda$.
+\end{definition}
+
+Evaluating at a character $\lambda$ and taking outcome indicators gives exactly
+\[
+ r_{xy}(a,b\mid\lambda)=r_A(a\mid x,\lambda)\,r_B(b\mid y,\lambda).
+\]
+The reverse implication follows by linearity since the indicators form bases. The diagonal is crucial. Both observers use the \emph{same} $\lambda$. With statistical freedom, integration gives the usual Bell-local table.
+
+\smallskip
+We can separate the two restrictions contained in this equation.
+\begin{enumerate}
+\item \textbf{Parameter independence.} $R_{xy}(f\otimes1)$ depends only on $x$ and $R_{xy}(1\otimes g)$ only on $y$. Call the marginal maps $L_x,T_y$.
+\item \textbf{Outcome independence.} For each $x,y$,
+\[
+ R_{xy}(f\otimes g)=R_{xy}(f\otimes1)\,R_{xy}(1\otimes g).
+\]
+\end{enumerate}
+Their conjunction is Bell locality. In a deterministic model the second equality follows from multiplicativity. For a stochastic model we must impose it separately.
+
+\begin{definition}{Responses on overlapping contexts}{def:overlap}
+For a general cover, impose the following consistency condition on the response maps. If $U=C\cap C'$, require
+\[
+                  R_C j_U^C=R_{C'}j_U^{C'} .
+\]
+This gives a single response $R_m:F_{\{m\}}\to D$ for each label $m$. We call the model \emph{factorizable} if there are such single-label maps satisfying
+\[
+ R_C\Big(\bigotimes_{m\in C} f_m\Big)=\prod_{m\in C} R_m(f_m).
+\]
+\end{definition}
+
+Factorization implies consistency by setting the unused arguments equal to $1$. On a Bell cover these conditions recover Bell locality and parameter independence, respectively. For deterministic responses, consistency alone implies factorization. The chosen labels specify which measurements count as the same across different contexts.
+
+\medskip
+\textbf{What can be seen in the data?} Under freedom, composing consistency with $\tau$ gives $p_C j_U^C=p_{C'}j_U^{C'}$, called no-disturbance, or no-signalling for Bell covers. Agreement of these averages need not hold before averaging. For instance, let $\lambda$ be a fair bit independent of the settings and set $a=\lambda+y\bmod 2$, $b=0$. Alice's output is uniform at every setting, yet her response at fixed $\lambda$ depends on $y$.
+
+\medskip
+\textbf{A second separation.} Consistency of stochastic responses can itself hold without factorization. Set $D=\C$. Take $x,y,a,b\in\{0,1\}$ and give probability $1/2$ to each pair with $a+b=xy\bmod 2$. All one-site marginals are uniform. The joint probability of $(0,0)$ at $(0,0)$ is $1/2$, whereas the product of the marginals is $1/4$. The next section rules out \emph{every} free, factorizable realization of these data.
+
+\medskip
+\textbf{Possible choices and their probabilities.} In Landsman's deterministic formulation \cite[eq.~(6.31)]{Landsman}, every setting and source value can occur together. For a compact world space $W$ and continuous map $k:W\to\mathcal K\times\Lambda$, this means $k^*:Q\otimes D\to C(W)$ is injective. Indeed $k(W)$ is closed, and a proper closed image is annihilated by a nonzero continuous function. Even a strictly positive joint law on two bits can favour equal bits. Surjectivity alone therefore does not imply statistical freedom.
+
+\newpage
+\section{Non-contextuality as a state-extension problem}
+For the observed data the question is one of existence. Write $j_C=j_C^M$. Call a family of states $(p_C)$ \emph{non-contextual} in the sense of global assignments if a state $\rho$ of $F_M$ satisfies $\rho j_C=p_C$ for every $C$. Under Gelfand duality this is precisely a joint distribution on all measurement outcomes with the prescribed marginals. A character of $F_M$ is one deterministic assignment. The state $\rho$ can be a mixture of many of them.
+
+\begin{theorem}{From local responses to global assignments}{thm:global}
+For the finite cover above and any fixed strictly positive law $q$ of contexts, the following are equivalent.
+\begin{enumerate}
+\item The states $(p_C)$ admit a statistically free, factorizable model.
+\item They admit a global state $\rho$ on $F_M$.
+\item They admit a statistically free, deterministic model with consistent responses on overlaps.
+\item The prescription $\ell(j_C f)=p_C(f)$ gives a well-defined positive linear functional on the concrete operator system $\mathcal R=\sum_{C\in\mathcal K}j_C(F_C)\subseteq F_M$.
+\end{enumerate}
+\end{theorem}
+This is the finite probability case of \cite[Thm.~8.1]{abramsky-brandenburger-2011} in function algebras, with an operator-system reformulation. Compare \cite[Prop.~3.18 and Thm.~6.5]{act-contextuality}.
+\begin{proof}
+\textbf{(1) implies (2).} Define $R:F_M\to D$ on the indicators of complete assignments $s$ by
+\[
+ R(1_{\{s\}})=\prod_{m\in M} R_m(1_{\{s_m\}}).
+\]
+These products are positive by commutativity and sum to $1$ by distributivity. Summing out the missing labels gives $Rj_C=R_C$. Freedom supplies one state $\tau$ for every context, so $\rho=\tau R$ works.
+
+\smallskip
+\textbf{(2) implies (3).} Take $D=F_M$, $\eta=q\otimes\rho$ and $R_C=j_C$. All maps are deterministic and agree on overlaps. \textbf{(3) implies (1)} by multiplicativity.
+
+\smallskip
+\textbf{(2) and (4).} Restrict $\rho$ to $\mathcal R$. Conversely, $\ell(1)=1$ and positivity gives a norm-one functional. A norm-preserving Hahn--Banach extension to $F_M$ is positive since it takes $1$ to $1$.
+\end{proof}
+
+\textbf{Why the linear functional exists.} If the observed states agree on overlaps, well-definedness in (4) is automatic. Choose a basis of each $F_{\{m\}}$ containing $1$. The product basis of $F_M$ restricts to a basis of each $j_C(F_C)$ by keeping only tensors whose nonconstant factors lie in $C$. A basis element shared by two contexts lies in the span for their intersection. Its prescribed values agree, so they define $\ell$ on the union of the bases. Positivity on the whole span is the remaining test.
+
+\medskip
+Arbitrary measurable hidden spaces give the same criterion. For finitely many labels, push a hidden-variable law forward by the tuple of response probabilities into the compact product of probability simplices. Coordinate evaluations give continuous responses there. Alternatively integrate the finite products in the proof directly. This preserves the data, with no assertion that the original space is compact.
+
+\medskip
+\textbf{The odd cycle.} For $N$ odd, consider signs $u_1,\ldots,u_N$ on the global assignment space and take neighbouring pairs as contexts, with $u_{N+1}=u_1$. Since $\prod_i u_i u_{i+1}=1$, at least one pair agrees. Hence
+\[
+  \sum_{i=1}^{N}u_i u_{i+1}\ \geq\ (2-N)1.
+\]
+Uniform opposite signs on each edge agree on overlaps, yet give $-N$ for the sum. This violates positivity. The lower bound is sharp since alternating signs leave only one agreeing edge.
+
+\medskip
+\textbf{CHSH.} Encode bits as signs $u_x=(-1)^{a_x},v_y=(-1)^{b_y}$. The function
+$H=u_0v_0+u_0v_1+u_1v_0-u_1v_1$ satisfies $H^2=4$ on every assignment. Thus $2\cdot1-H\geq0$. The parity table on the previous page gives $\ell(H)=4$, which excludes a global state. Yet dropping freedom allows even this table. Choose $\lambda=(a,b)$ with law conditional on $(x,y)$ equal to the specified table, and have each observer report the corresponding coordinate. The responses are deterministic and local. The distribution of $\lambda$ now depends on the setting pair.
+
+\newpage
+\section{What changes for a quantum observable algebra?}
+The classical source and the physical observables play different roles. We illustrate this first for a finite set of sharp measurements, then for all commutative subalgebras of a fixed system. The distinction concerns which relations we demand of a classical explanation.
+
+\begin{proposition}{A test using abelianization}{prop:ab}
+Let $\mathcal U$ be the universal unital $C^*$-algebra generated by projections $e_{m,a}$ with $\sum_{a\in O_m} e_{m,a}=1$ for each $m$. Require projections with jointly measurable labels to commute, imposing no further relations. Write
+\[
+ e_{C,o}=\prod_{m\in C}e_{m,o_m},\qquad
+ \mathcal V=\operatorname{span}\{e_{C,o}:C\in\mathcal K,\ o\in\Omega_C\}.
+\]
+The abelianization map $b:\mathcal U\to\mathcal U_{\mathrm{ab}}$ identifies its target with $F_M$. For a state $\omega$ on $\mathcal U$, the data $p_C(o)=\omega(e_{C,o})$ are non-contextual exactly when
+\[
+                \omega|_{\mathcal V}=(\rho\circ b)|_{\mathcal V}
+                \quad\text{for some state }\rho\text{ on }F_M .
+\]
+\end{proposition}
+\begin{proof}
+The generators are contractions and there are scalar realizations for each assignment, so the universal algebra exists. Each character selects exactly one answer per label. Conversely every assignment determines a character. This identifies the spectrum of the abelianization with $\Omega_M$, and $b(e_{C,o})=j_C(1_{\{o\}})$. Agreement on the displayed span now says precisely that $\rho$ has the required marginals.
+\end{proof}
+
+In particular it suffices that \emph{some} extending state factors through $b$. The state originally used to produce the table need not do so. For example, take two binary labels measured only separately. In $M_2$ represent their sign observables by the anticommuting Pauli matrices $X,Z$ and take normalized trace. The two observed laws are uniform and admit an independent joint distribution. Yet the induced state on $\mathcal U$ gives $-1$ on the word $XZXZ$ in this representation, whereas every abelian realization gives $+1$.
+
+\medskip
+\textbf{Locality in a concrete algebra.} In a Bell cover, commutation across the two parties is built into $\mathcal U$. In a physical representation it expresses compatibility across parties. It ensures no-signalling by summing the projections of the remote party to $1$. Bell locality with freedom asks in addition for the classical extension above. For a state $p$ on $\mathcal V$ obtained from a commuting realization, set
+\[
+  K_p=\{\sigma\in S(\mathcal U):\sigma|_{\mathcal V}=p\}.
+\]
+Classical realizability asks whether $K_p\cap b^*S(F_M)$ is nonempty, where $b^*\rho=\rho b$. In a unique-state formulation of self-testing one asks whether $K_p$ is a singleton. If $p$ violates a Bell inequality and $K_p$ is a singleton, that unique state cannot factor through $b$.
+
+\begin{definition}{Valuations on a fixed algebra}{def:valuation}
+For a unital $C^*$-algebra $A$, let $\mathcal C(A)$ be its poset of unital commutative $C^*$-subalgebras. A deterministic non-contextual valuation is a point of
+\[
+ \Gamma_A=\{(\chi_E)_E\in\prod_{E\in\mathcal C(A)}\Spec{E}:
+                     \chi_F|_E=\chi_E\ \text{whenever }E\subseteq F\}.
+\]
+\end{definition}
+
+The restriction equations cut out a closed, hence compact, space. They enforce every functional relation within a context. If $\Gamma_A$ is nonempty, define $i_E:E\to C(\Gamma_A)$ by $i_E(a)(\chi)=\chi_E(a)$. These unital $*$-homomorphisms agree on intersections. A state $\omega$ has a common distribution of such valuations precisely if one state $\rho$ of $C(\Gamma_A)$ satisfies $\omega|_E=\rho i_E$ for all $E$. This follows by integrating the displayed evaluations. If $\Gamma_A$ is empty there is no such model.
+
+\medskip
+For $A=C(X)$ the largest context is $A$ itself. Restriction identifies $\Gamma_A$ homeomorphically with $X$, and $\rho$ is just the original probability law. In general a compatible family need only be multiplicative within contexts. Replacing $\Gamma_A$ by the characters of $A$ would impose relations even between incompatible observables. This is why we used a universal algebra with specified relations in the finite experiment.
+
+\medskip
+\textbf{A two-dimensional example.} In $M_2$ each nonscalar self-adjoint matrix has two distinct eigenvalues. Its eigenbasis singles out a unique maximal commutative subalgebra, the diagonal matrices in that basis. Distinct maximal contexts intersect only in the scalars. Choosing either character independently on each of them therefore gives a compatible family. However, $M_2$ has no character, since any unital $*$-homomorphism into $\C$ would be injective by simplicity.
+
+\newpage
+\section{Baez's decomposable states and measurement effects}
+When a detector effect belongs to two different POVMs, ordinary Bell locality allows its response to depend on the local POVM. We now require the same response for that effect in both measurements. This is the measurement part of operational non-contextuality \cite{spekkens-contextuality-2005}, with effects identified by equality in the algebra. We assume all local states are available to distinguish effects. No axiom about equivalence of preparations is imposed.
+
+\smallskip
+Let $A,B$ be unital $C^*$-algebras, $\alpha$ a $C^*$-tensor norm and $\omega$ a state on $A\otimes_\alpha B$. A finite POVM is a finite list of positive elements summing to the unit. Here $S(A)$ denotes the state space of $A$. The following formulation explains the strength of the classical explanation in \cite[pp.~135--136]{baez-bell-1987}.
+
+\begin{theorem}{One source for all effects}{thm:baez}
+The following are equivalent.
+\begin{enumerate}
+\item $\omega$ lies in the weak-$*$ closed convex hull of product states.
+\item For a commutative unital $C^*$-algebra $D$, ucp maps $\Phi:A\to D$, $\Psi:B\to D$ and a state $\tau$ on $D$,
+\[
+              \omega(a\otimes b)=\tau\big(\Phi(a)\Psi(b)\big)
+              \qquad(a\in A,\ b\in B).
+\]
+\item One Bell-local model with a fixed source law reproduces every pair of finite local POVMs. At each hidden value the response to an outcome depends only on its effect.
+\end{enumerate}
+In (3) responses are measurable in the hidden value and normalized for all POVMs on a common set of full measure. Settings may be treated as external parameters here.
+\end{theorem}
+\begin{proof}
+\textbf{(1) implies (2).} Put $\Lambda=S(A)\times S(B)$ in the weak-$*$ topologies and $D=C(\Lambda)$. Use $\Phi(a)(\varphi,\psi)=\varphi(a)$ and $\Psi(b)(\varphi,\psi)=\psi(b)$. These maps are ucp by pointwise positivity. Each finite mixture gives a finitely supported probability measure on $\Lambda$. Take a weak-$*$ cluster point of the corresponding net of measures approximating $\omega$. Evaluation on the continuous functions $\Phi(a)\Psi(b)$ proves the assertion.
+
+\smallskip
+\textbf{(2) implies (3).} Evaluate the images of local effects at characters of $D$. Linearity and unitality give normalized response probabilities for each POVM. Integrating their products against the law of $\tau$ recovers $\omega$.
+
+\smallskip
+\textbf{(3) implies (1).} Fix a hidden value and one local response $r$. Comparing $(E,F,1-E-F)$ with $(E+F,1-E-F)$ gives $r(E+F)=r(E)+r(F)$ whenever $E,F\geq0$ and $E+F\leq1$. Equal subdivisions give rational homogeneity. Monotonicity then gives real homogeneity on each effect interval. Thus $a\mapsto t\,r(a/t)$ for $a\geq0$, $t>\|a\|$, is independent of $t$ and additive by using a common $t$. Extension by differences and complex linearity gives a state. Apply this on both sides. The observed functional is their average product on elementary tensors, hence on the completion by uniform norm bounds. It belongs to the closed convex hull since no self-adjoint element can separate an average from the set of values being averaged.
+\end{proof}
+
+For $A=C(X)$ and $B=C(Y)$, use $D=C(X\times Y)$ and the two coordinate pullbacks. Any joint law works, even the law of a perfectly shared random bit. Freedom concerns independence of the settings from that bit. In the quantum case, dropping the effect requirement changes the conclusion. Barrett \cite{barrett-povm-2002} gives entangled states with local models for all single-round POVMs.
+
+\smallskip
+{\small\textit{Preparation.} This AI-assisted note uses Martin Raum's MathInery research workflow \cite{raum-mathinery-2026}.}
+\begingroup
+\small
+\setlength{\bibitemsep}{1pt}
+\printbibliography
+\endgroup
+\end{document}

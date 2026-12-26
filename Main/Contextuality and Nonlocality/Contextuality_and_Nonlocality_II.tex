@@ -2,26 +2,472 @@
 
 \begin{document}
 \newpage 
-\subsection{The Classical Picture of Quantum Theory}\label{sec:contextuality_and_nonlocality_II}
+\subsection{An Overview of Generalized Probabilistic Theories}\label{sec:contextuality_and_nonlocality_II}
 
-The two kinds of experiments above are best compared at the level of their probability tables. We begin with ordinary random variables, because it is here that the phrase ``one joint distribution'' has a precise meaning. Let $(\Omega,\Sigma,\mu)$ be a probability space. An event is an element of $\Sigma$ and a real random variable is a measurable function $f:\Omega\to\R$. A family $f_1,\ldots,f_n$ has a joint distribution, namely the push-forward of $\mu$ along $\omega\mapsto(f_1(\omega),\ldots,f_n(\omega))$. Each smaller collection is obtained by marginalization. This simple construction is exactly what the non-contextual model of \Cref{thm:fines_theorem} asks for, even when the laboratory permits only certain pairs of measurements.
+Let us recall the three questions we asked about a correlation $p\in\Corr(A,B,X,Y)$. Does it admit a local hidden-variable model? Can it be realized by measurements on a bipartite quantum system? Does it satisfy no-signalling?
+We would like to know which conclusions follow from probability, causality and convexity. Conversely, if quantum theory occupies a strict region inside the set of all operationally consistent theories, then we may ask which further physical principles cut out that region. This is the basic motivation for a \emph{generalized probabilistic theory}, or GPT. We follow \cite{WilceGeneralizedProbabilityTheory2024,BarrettGPT2007,PlavalaGPT2023} and the lectures and Bell-polytope notebook of \cite{GrossFoundationsQM2020}.
 
-\begin{remark}{}{rem: compatibility versus joint assignments}
-The existence of observed distributions for each compatible pair does not imply that they are the marginals of one distribution on all possible outcomes. The five orthogonal pairs in the pentagram have perfectly legitimate joint measurements, yet their probabilities cannot arise from a single assignment to all five projectors. Similarly, no one measures both of Alice's settings in a single Bell trial, and Fine's theorem concerns a hypothetical joint law whose measurable marginals reproduce the four actual contexts.
+\begin{remark}{}{rem: some realistic motivation for GPTs}
+For the reader who already has some experience with quantum mechanics, the standard formalism of quantum theory involves $\C$-Hilbert spaces and operators on them. As we have mentioned previously, the systematic mathematical formulation of this formalism was the crowning achievement of von Neumann's work \cite{Neumann}, and we will certainly discuss it in \Cref{sec:the_formalism_of_quantum_theory}. However, the key observation is that in a laboratory all we really see is a table of conditional probabilities obtained from preparations, transformations and measurements. There is no visible $\C$-Hilbert space, wavefunction or algebra of observables. Thus, any proposed physical theory should at least admit an inherently probabilistic description. Moreover, classical and quantum probabilities\footnote{We have not yet formally introduced the latter. Nevertheless, the phrase should have a reasonably clear meaning after the preceding subsection: quantum experiments produce datasets which, unlike classical datasets, can violate contextuality and Bell inequalities.}, however they are eventually defined, should both be expressible within it. This is precisely what GPTs are meant to accomplish. The framework allows us to determine which familiar conclusions of quantum theory are consequences of probabilistic and operational structure alone, since many such conclusions continue to hold in theories with measurement statistics different from those of quantum mechanics.\\  
+
+There is also a more ambitious, realistic and necessarily speculative motivation. It is possible that the difficulty of quantum gravity does not arise merely because we have not yet found the correct way to quantize gravity while leaving the rest of quantum theory unchanged. One may instead take gravity to be the phenomenon which reveals that ordinary quantum mechanics is itself only an effective theory. On this view, a successful theory of quantum gravity might have to be \emph{post-quantum}: it would complicate or extend the probabilistic structure of quantum mechanics so that features associated with gravity---for example, dynamical spacetime or causal structure---are built into the more general theory, while ordinary quantum mechanics is recovered in an appropriate non-gravitational regime. GPTs provide a disciplined setting in which one can investigate this possibility. Rather than guessing a complete theory of quantum gravity at once, one can ask which probabilistic, compositional and information-theoretic principles survive beyond quantum theory and which additional principles might encode the effects of gravity. This is a hope motivating the study of post-quantum theories, not a theorem that quantum mechanics must be modified or that a GPT by itself constitutes a theory of quantum gravity.\\ 
+
+The formalism has developed since the 1950s and 1960s and has been independently rediscovered several times. Its earliest general ideas are usually traced to Segal's postulates for a general quantum mechanics and to Mackey's lectures on the mathematical foundations of quantum mechanics \cite{10.2307/1969387,Mackey1960MathematicalFoundationsQM}. A first sustained and mathematically rigorous treatment of quantum mechanics together with more general physical theories was then developed at the University of Marburg by G\"unther Ludwig, G\"unter D\"ahn and Peter Stolz \cite{Ludwig1964AxiomaticFoundation,Ludwig1967AxiomaticFoundationII,Ludwig1968AxiomaticFoundationIII,Dahn1968AxiomaticFoundationIV,Stolz1969AxiomaticFoundationV,Stolz1971AxiomaticFoundationVI}. By the beginning of the 1970s, the Marburg programme had matured toward the ordered-linear and operational language recognizable in present-day GPTs; Ludwig's refinement and the independent operational approach of Davies and Lewis were especially important in this transition \cite{Ludwig1972ImprovedAxioms,DaviesLewis1970OperationalApproach}. Ludwig's monograph and the proceedings of the 1973 Marburg institute give comprehensive accounts of this stage of the subject \cite{Ludwig1985AxiomaticBasisQM,HartkamperNeumann1974Foundations}. The name \emph{generalized probabilistic theory} itself is much more recent: Barrett introduced it in its modern quantum-information usage \cite{BarrettGPT2007}, building on the framework used by Hardy in his reconstruction of quantum theory from physically motivated axioms \cite{Hardy2001FiveAxioms}. Thus the contemporary subject combines a much older axiomatic and ordered-linear tradition with the newer operational concerns of quantum information.
 \end{remark}
 
-There is also an algebraic presentation of classical probability which will be useful later. For a finite sample space $\Omega$, an observable is a real-valued function in the commutative $\dual{C}$-algebra $\ell^\infty(\Omega)$, an effect is a function $e$ with $0\leq e\leq1$, and a probability measure is the state
-\[
-\varphi_\mu(f)=\sum_{\omega\in\Omega}\mu(\omega)f(\omega).
-\]
-The probability of an event $E$ is $\varphi_\mu(1_E)$. A finite measurement is a family of effects $(e_a)_a$ with $\sum_a e_a=1$; it returns outcome $a$ with probability $\varphi_\mu(e_a)$. When all the relevant observables lie in a single commutative algebra, their joint functional calculus supplies the ordinary joint law. The operator-algebraic question suggested by contextuality is what happens when a single commutative algebra no longer contains all the observables we wish to compare.
+With this context in place, we are ready to start explaining the basic features of GPT and some of the results that are interesting. Note that part of the mathematical formalism we will describe also will come up in later work, so working through this subsection even as a leisurely read is very helpful.
 
-For a finite-dimensional quantum system we replace $\ell^\infty(\Omega)$ by $\Bs(H)$. A state is represented by a density operator $\rho$, an effect by an operator $0\leq E\leq1$, and the outcome probability by $\operatorname{Tr}(\rho E)$. A measurement is a family $(E_a)_a$ with $\sum_a E_a=1$. A projection-valued measurement is the special case of mutually orthogonal projections. The two neighbouring pentagram projections commute because their product is zero; non-neighbouring ones need not commute. For two systems the tensor product gives the Born probabilities
-\[
-p(a,b\mid x,y)=\operatorname{Tr}\bigl(\rho(E_{a\mid x}\otimes F_{b\mid y})\bigr).
-\]
-Summing over Bob's outcomes yields $\operatorname{Tr}(\rho(E_{a\mid x}\otimes1))$, independent of $y$. This is the elementary reason why tensor-product quantum correlations obey no-signalling even though they may violate CHSH.
+We begin at the level of an experiment. A laboratory permits us to prepare a system, possibly transform it, and finally perform a test. The outcome of the test is random, so repeating the procedure produces a collection of relative frequencies. These frequencies, rather than any particular mathematical representation of the apparatus, are the primitive data of the theory.
 
-Notice the successive levels of structure. A probability table only records input-output frequencies. A local model represents it by one classical probability space and local response functions. A quantum model represents it by a state and operators, while preserving the independence of each marginal from the distant choice. A general no-signalling table need not have either representation. The next section examines this last possibility through convex geometry. Afterwards we can turn to mixed states, measurements and channels, and eventually to the operator systems generated by the measurement effects. In that language a correlation is obtained by evaluating a state on products or tensor products of specified generators; self-testing asks how much of their representation is forced by the values of these evaluations.
+\begin{terminology}{}{term:gpt_operational_primitives}
+A \emph{preparation} is a reproducible laboratory procedure which produces a system. A \emph{test} is an experimental choice together with a collection of mutually exclusive outcomes. A \emph{transformation} is a procedure performed after a preparation and before a test.
+\end{terminology}
+
+The word ``reproducible'' should not be confused with ``deterministic''. It means that the same procedure can be performed repeatedly and thereby assigned stable outcome probabilities. Two different pieces of laboratory equipment may nevertheless give exactly the same probabilities in every experiment. Since no allowed experiment distinguishes them, a probabilistic theory should represent them by the same mathematical object.
+
+\begin{definition}{}{def:gpt_operational_equivalence}
+Two preparations $P$ and $Q$ are \emph{operationally equivalent} if every allowed test assigns the same outcome probabilities to $P$ and $Q$. The corresponding equivalence class is called a \emph{state}.
+
+Two outcomes $x$ and $y$ are operationally equivalent if they have the same probability in every state. The corresponding equivalence class is called an \emph{effect}.
+\end{definition}
+
+Thus, a state is not initially a vector, a probability measure or a density operator. It is everything that can be learned about a preparation by performing the tests admitted by the theory. Similarly, an effect is everything that can be learned about an outcome by applying it to the preparations admitted by the theory. The basic pairing is consequently
+\[
+    (e,\omega)\longmapsto e(\omega)\in[0,1],
+\]
+where $e(\omega)$ is the probability of observing the effect $e$ when the state is $\omega$. The familiar mathematical representations of classical and quantum states will appear as two particular realizations of this pairing.
+
+We now give a first formal model of these ideas. It is useful because it keeps the possible tests visible instead of replacing them immediately by an abstract convex set.
+
+\begin{definition}{}{def:gpt_test_space_state}
+Let $X$ be a set and let $\mathcal M$ be a collection of subsets of $X$ whose union is $X$.
+\begin{enumerate}
+    \item The pair $(X,\mathcal M)$ is called a \emph{test space}; the elements of $X$ are its \emph{outcomes}, and the elements of $\mathcal M$ are its \emph{tests}.
+    \item A \emph{probability weight} on $(X,\mathcal M)$ is a function $\omega:X\to[0,1]$ such that
+    \[
+        \sum_{x\in E}\omega(x)=1
+        \qquad\text{for every }E\in\mathcal M.
+    \]
+    \item A \emph{probabilistic model} is a triple
+    \[
+        A=(X(A),\mathcal M(A),\Omega_A),
+    \]
+    where $(X(A),\mathcal M(A))$ is a test space and $\Omega_A$ is a specified collection of probability weights, called the \emph{states} of $A$.
+\end{enumerate}
+\end{definition}
+
+If the same outcome belongs to two tests, the definition assigns it the same probability in both tests. This records the operational decision that the two occurrences represent the same laboratory event. Notice also that normalization does not require us to include every probability weight in $\Omega_A$. The choice of physically preparable states is part of the theory.
+
+\begin{example}{A Single Test}{exam:gpt_single_test}
+Suppose that $X=E=\{1,\ldots,n\}$ and $\mathcal M=\{E\}$. If every probability weight is allowed, then
+\[
+    \Omega_A=\Delta_n
+    \defeq
+    \left\{p\in\R^n:p_i\geq0\text{ and }\sum_{i=1}^np_i=1\right\}.
+\]
+Thus, one test by itself produces an ordinary probability simplex. More general state spaces arise only when the theory contains several tests whose statistics are constrained relative to one another.
+\end{example}
+
+The next structural property comes directly from an operation which is available before we know anything about the microscopic physics: we may use an ordinary random device to decide which preparation to perform.
+
+\begin{proposition}{}{prop:gpt_state_space_convex}
+Suppose that the laboratory allows classical randomization of preparations. Then $\Omega_A$ is convex.
+\end{proposition}
+\begin{proof}
+Let $\omega,\tau\in\Omega_A$ and let $t\in[0,1]$. Use a classical random device which selects a preparation of $\omega$ with probability $t$ and a preparation of $\tau$ with probability $1-t$. For every outcome $x$, the law of total probability gives
+\[
+    \Pr(x)=t\omega(x)+(1-t)\tau(x).
+\]
+The randomized procedure therefore prepares the probability weight $t\omega+(1-t)\tau$. By assumption this procedure is allowed, and hence $t\omega+(1-t)\tau\in\Omega_A$.
+\end{proof}
+
+This proof is elementary, but it explains why convexity is physically unavoidable in the usual formulation of a GPT. Convexity is not being imposed because convex sets are convenient mathematical objects; it is the record left by classical control of the preparation device.
+
+\begin{terminology}{}{term:gpt_pure_mixed_states}
+A state $\omega\in\Omega_A$ is \emph{pure} if it is an extreme point of $\Omega_A$. Equivalently, whenever
+\[
+    \omega=t\omega_1+(1-t)\omega_2
+\]
+for $0<t<1$ and $\omega_1,\omega_2\in\Omega_A$, we have $\omega_1=\omega_2=\omega$. A state which is not pure is called \emph{mixed}.
+\end{terminology}
+
+Purity is an operational notion: a pure state cannot be produced by non-trivially randomizing distinct states of the theory. It does \emph{not} mean that every measurement outcome is deterministic. For example, a vector state of a qubit is pure even though most measurements have genuinely random outcomes on it.
+
+\begin{remark}{}{rem:gpt_nonunique_decompositions}
+The convex decomposition of a state need not be unique. In a finite classical theory the state space is a simplex, and each state has a unique decomposition into its perfectly distinguishable pure states. The state space of a quantum system is not a simplex: a density operator can generally be written as a convex combination of rank-one density operators in several different ways. Failure of unique decomposition is therefore an important non-classical phenomenon, although it is not by itself characteristically quantum.
+\end{remark}
+
+Randomization also dictates the mathematical form of an effect. Suppose that $e$ is a fixed outcome and $\omega=t\omega_1+(1-t)\omega_2$ is prepared using an external random device. Another application of the law of total probability gives
+\[
+    e(\omega)=t e(\omega_1)+(1-t)e(\omega_2).
+\]
+Consequently, effects must be affine functions on the state space.
+
+\begin{definition}{}{def:gpt_effect_measurement_overview}
+Let $\Omega_A$ be a convex state space.
+\begin{enumerate}
+    \item An \emph{effect} on $A$ is an allowed affine function $e:\Omega_A\to[0,1]$.
+    \item The \emph{unit effect} is the constant affine function $u_A$ defined by
+    \[
+        u_A(\omega)=1
+        \qquad(\omega\in\Omega_A).
+    \]
+    \item A finite \emph{measurement} with outcome set $O$ is a family $(e_a)_{a\in O}$ of allowed effects satisfying
+    \[
+        \sum_{a\in O}e_a=u_A.
+    \]
+\end{enumerate}
+For a state $\omega$, the number $e_a(\omega)$ is the probability of observing the outcome $a$.
+\end{definition}
+
+The equality in the third condition is exactly the normalization of the outcome probabilities. The complement $u_A-e$ represents failure of the yes--no experiment associated with $e$, while $e+f$ represents the coarse-graining of two outcomes belonging to the same measurement. Hence complementation and partial addition of effects also have direct operational meanings.
+
+At this point there is a subtlety which is easy to miss. A convex set supplies many affine functions into $[0,1]$, but it does not follow that the laboratory contains a measurement apparatus for every such function.
+
+\begin{terminology}{}{term:gpt_no_restriction_overview}
+The assertion that every affine function $e:\Omega_A\to[0,1]$ is a physically allowed effect is called the \emph{no-restriction hypothesis}.
+\end{terminology}
+
+The no-restriction hypothesis is often convenient, but it is an additional physical postulate. Without it, the allowed effect set is independent data, subject to the closure properties required by randomization, complementation and coarse-graining. A convex body by itself is therefore not a complete physical theory: one must also specify which questions may be asked, which transformations may be performed and how different systems may be composed.
+
+We can already see why ordered vector spaces will appear later in these notes. For the moment, we derive the underlying order from the operational model rather than postulating it abstractly. Let
+\[
+    V_A\defeq\Span_{\R}(\Omega_A)\subseteq\R^{X(A)}
+\]
+and define
+\[
+    V_{A,+}\defeq\{t\omega:t\geq0,\ \omega\in\Omega_A\}.
+\]
+The elements of $V_{A,+}$ may be interpreted as subnormalized states. The zero vector represents an impossible preparation, while $t\omega$ has total weight $t$.
+
+\begin{proposition}{}{prop:gpt_base_ordered_space}
+Let $A$ be a probabilistic model whose state space is convex. Then:
+\begin{enumerate}
+    \item $V_{A,+}$ is a pointed generating cone in $V_A$;
+    \item there is a positive linear functional $u_A:V_A\to\R$ such that
+    \[
+        \Omega_A=\{v\in V_{A,+}:u_A(v)=1\};
+    \]
+    \item every outcome $x\in X(A)$ defines a positive linear functional $\widehat x:V_A\to\R$ satisfying
+    \[
+        0\leq\widehat x\leq u_A,
+        \qquad
+        \sum_{x\in E}\widehat x=u_A
+        \quad(E\in\mathcal M(A)).
+    \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If $s\omega,t\tau\in V_{A,+}$ and $s+t>0$, then convexity gives
+\[
+    s\omega+t\tau
+    =(s+t)\left(\frac{s}{s+t}\omega+\frac{t}{s+t}\tau\right)\in V_{A,+}.
+\]
+The remaining cone axioms are immediate. Since $V_A$ is the linear span of $\Omega_A$, the cone is generating. Moreover, every state is a non-negative function on $X(A)$. Thus, if both $v$ and $-v$ belong to $V_{A,+}$, then $v=0$, proving that the cone is pointed.
+
+Fix any test $E\in\mathcal M(A)$ and set
+\[
+    u_A(v)\defeq\sum_{x\in E}v(x)
+    \qquad(v\in V_A).
+\]
+Every $\omega\in\Omega_A$ has total weight one on every test, so the restriction to $V_A$ is independent of the chosen test. This gives a linear functional satisfying $u_A(t\omega)=t$. It follows immediately that $u_A$ is positive and that its normalized base is $\Omega_A$.
+
+Finally, define $\widehat x(v)=v(x)$. This functional is positive because elements of $V_{A,+}$ are non-negative functions. If $x\in E$, then
+\[
+    (u_A-\widehat x)(t\omega)
+    =t\sum_{y\in E\setminus\{x\}}\omega(y)\geq0,
+\]
+so $0\leq\widehat x\leq u_A$. The normalization identity for a test follows from the definition of $u_A$.
+\end{proof}
+
+The preceding proposition is the first appearance of an ordered vector space with a distinguished normalization functional. It also explains the change of language which will occur later: states lie in a positive cone, normalized states form a base of that cone, and effects lie in an order interval of the dual space.
+
+\begin{remark}{}{rem:gpt_ordered_structure_deferred}
+This proposition is meant to motivate, rather than replace, the systematic theory developed later. We will study cones, order units, base-norm spaces, duality and matrix ordering in their own right. For the present discussion, the physical interpretation is the important part: positivity records which unnormalized preparations can occur, while the unit effect records normalization. In quantum theory, requiring a transformation to remain positive after adjoining arbitrary ancillary systems leads from positivity to complete positivity. Thus, matrix order is not an ornamental strengthening of ordinary order; it records compositional information.
+\end{remark}
+
+Let us now identify the two examples which any proposed generalization must contain.
+
+\begin{example}{A Finite Classical System}{exam:gpt_classical_system_overview}
+For a classical system with $n$ mutually exclusive configurations, the normalized state space is the simplex
+\[
+    \Delta_n=\left\{p\in\R^n:p_i\geq0,\ \sum_{i=1}^np_i=1\right\}.
+\]
+The positive cone is $\R_+^n$, and the unit functional is $u(p)=\sum_i p_i$. An effect is determined by a vector $e\in[0,1]^n$ and is evaluated according to
+\[
+    e(p)=\sum_{i=1}^n e_i p_i.
+\]
+The pure states are the point masses $\delta_1,\ldots,\delta_n$, and the normalization-preserving positive transformations are stochastic maps. Hence finite classical probability theory is a GPT whose state spaces are simplices.
+\end{example}
+
+\begin{example}{A Finite-Dimensional Quantum System}{exam:gpt_quantum_system_overview}
+Let $H$ be a finite-dimensional Hilbert space. The normalized state space is
+\[
+    \Omega_H=\{\rho\in\Bs(H):\rho\geq0,\ \Tr(\rho)=1\}.
+\]
+The positive cone consists of the positive operators and the unit functional is the trace. An effect is represented by an operator $E$ satisfying $0\leq E\leq1$, with evaluation
+\[
+    E(\rho)=\Tr(\rho E).
+\]
+A measurement is therefore a family $(E_a)_a$ of positive operators such that $\sum_aE_a=1$. The pure states are the rank-one density operators, and the deterministic transformations are the completely positive trace-preserving maps. Thus, finite-dimensional quantum theory is also a GPT, but its state spaces are generally not simplices.
+\end{example}
+
+There are many other possibilities. A classical bit has a line segment as its state space, whereas a qubit has a three-dimensional ball. Polygons and higher-dimensional convex bodies also define single-system state spaces once an allowed effect set is supplied.
+
+\begin{example}{The Square Bit}{exam:gpt_square_bit}
+Consider two binary tests $E=\{e_0,e_1\}$ and $F=\{f_0,f_1\}$ with no common outcomes. If every normalized probability weight is allowed, then a state is determined by
+\[
+    p=\omega(e_0)
+    \qquad\text{and}\qquad
+    q=\omega(f_0),
+\]
+with $(p,q)\in[0,1]^2$. The state space is therefore a square. Its four vertices assign deterministic outcomes to both tests, but the theory need not contain a single joint test whose outcomes reveal both assignments simultaneously. This example is often called a \emph{square bit} or \emph{gbit}.
+\end{example}
+
+The square bit illustrates a basic departure from elementary classical probability. A GPT need not assume that every collection of measurements is jointly implementable or that all measurements are marginals of one universal experiment. Once that tacit classical assumption is removed, normalized state spaces need not be simplices and composite systems may possess entangled states.
+
+We next incorporate dynamics. If the preparation of a convex mixture is followed by a transformation, the result must agree with first transforming each possible preparation and then forgetting the value of the external random variable. A physical transformation must therefore be affine.
+
+\begin{definition}{}{def:gpt_transformation}
+A \emph{deterministic transformation} from a system $A$ to a system $B$ is an allowed affine map
+\[
+    T:\Omega_A\longrightarrow\Omega_B.
+\]
+A transformation is \emph{reversible} if it admits an allowed affine inverse.
+\end{definition}
+
+\begin{proposition}{}{prop:gpt_linear_extension}
+Every affine map $T:\Omega_A\to\Omega_B$ has a unique positive linear extension
+\[
+    \widetilde T:V_A\longrightarrow V_B
+\]
+which preserves normalization. Conversely, every positive linear map $S:V_A\to V_B$ satisfying $u_B\circ S=u_A$ restricts to an affine map from $\Omega_A$ to $\Omega_B$.
+\end{proposition}
+\begin{proof}
+For $t\geq0$ and $\omega\in\Omega_A$, define
+\[
+    \widetilde T(t\omega)=tT(\omega).
+\]
+If $t>0$, then $t=u_A(t\omega)$, so the scalar and the normalized state in this expression are determined by $t\omega$. Hence the definition is unambiguous. Affineness of $T$ shows that $\widetilde T$ is additive on $V_{A,+}$, and positive homogeneity is immediate. Since $V_{A,+}$ generates $V_A$, it extends uniquely to a linear map on $V_A$. The extension is positive and satisfies
+\[
+    u_B(\widetilde T(t\omega))=t=u_A(t\omega).
+\]
+The converse follows because a positive normalization-preserving linear map sends the normalized base of $V_{A,+}$ into the normalized base of $V_{B,+}$, and every linear map is affine on that base.
+\end{proof}
+
+The proposition explains why affine and ordered-linear descriptions of a GPT are two versions of the same formalism. It does not, however, say that every positive normalization-preserving map is physically available. Just as with effects, the collection of allowed transformations remains part of the physical specification of the theory.
+
+We now turn to composite systems. At a minimum, independently prepared states $\omega\in\Omega_A$ and $\tau\in\Omega_B$ must determine a product state $\omega\otimes\tau$, and independently performed effects must satisfy
+\[
+    (e\otimes f)(\omega\otimes\tau)=e(\omega)f(\tau).
+\]
+Classical randomization of independent preparations then produces all convex combinations of product states.
+
+\begin{definition}{}{def:gpt_separable_entangled}
+A state of a composite system $AB$ is \emph{separable} if it can be written in the form
+\[
+    \omega_{AB}=\sum_{i=1}^n t_i\,\omega_i\otimes\tau_i,
+    \qquad
+    t_i\geq0,
+    \qquad
+    \sum_{i=1}^nt_i=1.
+\]
+A state which is not separable is called \emph{entangled}.
+\end{definition}
+
+Entanglement in this definition is a consequence of the chosen rule for composing systems and is not peculiar to quantum mechanics. Many non-quantum GPTs also possess states outside the convex hull of product states.
+
+Let us return to the bipartite experiments of \Cref{nota: finite bipartite correlations}. The compatibility condition encountered there has a particularly simple formulation in terms of stochastic maps.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{No-signalling, \cite[Equation~(7)]{BrunnerEtAlBell2014}}{def:gpt_no_signalling}
+Let $X,Y,A,B\in\FinSet$ be non-empty and let $p\in\Corr(A,B,X,Y)$. We say that $p$ is \emph{no-signalling} iff there exist stochastic maps $u\colon X\rightsquigarrow A$ and $v\colon Y\rightsquigarrow B$ such that
+\[\forall a,b,x,y\colon\qquad
+\sum_{b'\in B}p(a,b'\mid x,y)=u(a\mid x),\qquad
+\sum_{a'\in A}p(a',b\mid x,y)=v(b\mid y).\]
+Equivalently, the first marginal factors through the projection $X\times Y\to X$ and the second through $X\times Y\to Y$.
+\end{definition}
+
+These equations do not assert that Alice's and Bob's outcomes are independent. They say only that the marginal state in either laboratory is well-defined without reference to the choice of test in the other laboratory.
+
+\begin{proposition}{}{prop:gpt_composite_no_signalling}
+Suppose that a joint state $\omega_{AB}$ is a normalized bilinear pairing of local effects and that local measurements satisfy
+\[
+    \sum_a e_{a\mid x}=u_A
+    \qquad\text{and}\qquad
+    \sum_b f_{b\mid y}=u_B.
+\]
+Then the behaviour
+\[
+    p(a,b\mid x,y)
+    =\omega_{AB}(e_{a\mid x},f_{b\mid y})
+\]
+is no-signalling.
+\end{proposition}
+\begin{proof}
+Bilinearity and normalization give
+\[
+    \sum_b p(a,b\mid x,y)
+    =\omega_{AB}\left(e_{a\mid x},\sum_bf_{b\mid y}\right)
+    =\omega_{AB}(e_{a\mid x},u_B),
+\]
+which is independent of $y$. The analogous calculation for Bob's marginal is independent of $x$.
+\end{proof}
+
+This proof shows that no-signalling is built naturally into a compositional theory with bilinear probabilities and a common unit effect. It does not show that no-signalling singles out quantum theory. Indeed, there is generally considerable room between the smallest and largest composite compatible with the local systems.
+
+\begin{remark}{}{rem:gpt_minimal_maximal_composites}
+The convex hull of the product states is the smallest composite state space compatible with independent preparation and classical randomization. At the opposite extreme, one may admit every normalized bilinear functional which is non-negative on pairs of allowed local effects. These constructions motivate the minimal and maximal ordered tensor products, with
+\[
+    \Omega_A\otimes_{\min}\Omega_B
+    \subseteq
+    \Omega_{AB}
+    \subseteq
+    \Omega_A\otimes_{\max}\Omega_B.
+\]
+The minimal composite has no entangled states. The maximal composite contains every joint state consistent with the chosen local effect spaces and no-signalling. A physical theory must select composites coherently for all systems and transformations; choosing an isolated convex set is not enough.
+\end{remark}
+
+There is one further assumption hidden in the bilinear description. We have treated a joint state as though its values on product effects completely determine it.
+
+\begin{terminology}{}{term:gpt_local_tomography}
+A composite theory is \emph{locally tomographic} if two joint states which agree on every product effect are equal. Equivalently, joint states are completely determined by local measurement statistics and their correlations.
+\end{terminology}
+
+Complex finite-dimensional quantum theory is locally tomographic, whereas real quantum theory is not. Local tomography is consequently an additional physical principle, not a consequence of ordinary probability or no-signalling.
+
+We are now in a position to compare the three classes of correlations encountered in the preceding subsection. We specialize to the $(2,2,2)$ scenario, with $X=Y=A=B=\{0,1\}$. As in \Cref{rem: detection loophole}, the two positions are now numbered $0,1$ and the signs corresponding to $a,b$ are $(-1)^a,(-1)^b$.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Bipartite correlations, \cite[Section~II.A, Equations~(7), (11)--(13)]{BrunnerEtAlBell2014}}{def:gpt_three_correlation_sets}
+Let $p\in\Corr(A,B,X,Y)$ in the $(2,2,2)$ scenario.
+\begin{enumerate}
+    \item It is \emph{local} iff it admits an LHV model as in \Cref{def: local hidden variable models}. We denote the set of such behaviours by $\mathcal L_{222}$.
+    \item It is \emph{quantum} iff there exist $H_A,H_B\in\Hilb$, a density operator $\rho$ on $H_A\otimes H_B$ and, for each $x\in X$ and $y\in Y$, POVMs $(M_a^x)_{a\in A}$ on $H_A$ and $(N_b^y)_{b\in B}$ on $H_B$ such that
+    \[
+        p(a,b\mid x,y)
+        =\Tr\bigl(\rho(M_a^x\otimes N_b^y)\bigr).
+    \]
+    We denote the set of correlations admitting such a realization by $\mathcal Q_{222}$.
+    \item It is \emph{no-signalling} iff it satisfies \Cref{def:gpt_no_signalling}. The set of such behaviours is denoted by $\mathcal{NS}_{222}$.
+\end{enumerate}
+\end{definition}
+
+Positivity, normalization and no-signalling are all given by finitely many linear equalities and inequalities. It follows that $\mathcal{NS}_{222}$ is a polytope. Locality also gives a polytope, although for a different reason.
+
+\begin{proposition}{}{prop:gpt_local_polytope}
+For $\lambda=(a_0,a_1,b_0,b_1)\in\{0,1\}^4$, let $D_\lambda\in\Corr(A,B,X,Y)$ be the deterministic correlation given by
+\[
+    D_\lambda(a,b\mid x,y)
+    =\mathbf1_{\{a=a_x\}}\mathbf1_{\{b=b_y\}}.
+\]
+Then the set of local correlations is the convex hull of these deterministic correlations, i.e.,
+\[
+    \mathcal L_{222}
+    =\Conv\{D_\lambda:\lambda\in\{0,1\}^4\}.
+\]
+In particular, $\mathcal L_{222}$ is a polytope with sixteen deterministic vertices.
+\end{proposition}
+\begin{proof}
+Each $D_\lambda$ is implemented by a deterministic local strategy, and classical randomization of such strategies gives every point in their convex hull. Conversely, the deterministic refinement in \Cref{thm:fines_theorem} expresses every local behaviour as a convex combination of deterministic response functions. In the present scenario these response functions are precisely the sixteen $D_\lambda$. Each $D_\lambda$ is extreme. Indeed, any convex decomposition of $D_\lambda$ would give, at each input pair, a convex decomposition of a point mass, which is necessarily trivial.
+\end{proof}
+
+Since a linear functional attains its maximum over a polytope at a vertex, any Bell functional may be optimized over $\mathcal L_{222}$ by checking the deterministic behaviours. Conversely, a point outside this compact convex set is separated from it by a linear functional. In this sense the totality of Bell inequalities characterizes the local set.
+
+The quantum region is convex but is not a polytope. In the present scenario one obtains strict inclusions
+\[
+    \mathcal L_{222}
+    \subsetneq
+    \mathcal Q_{222}
+    \subsetneq
+    \mathcal{NS}_{222}.
+\]
+For the CHSH functional, the corresponding maximal values are $2$, $2\sqrt2$ and $4$. These are the extrema of one operational statistic over three different hypotheses about the physical realization.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{A Popescu--Rohrlich box, \cite[Equation~(36)]{BrunnerEtAlBell2014}}{def:PR_box_gpt}
+The \emph{Popescu--Rohrlich behaviour}, or \emph{PR box}, is defined by
+\[
+    p_{\mathrm{PR}}(a,b\mid x,y)=
+    \begin{cases}
+        \frac12,&a\oplus b=xy,\\
+        0,&a\oplus b\neq xy,
+    \end{cases}
+\]
+where the addition in the condition is modulo $2$.
+\end{definition}
+
+\begin{proposition}{}{prop:PR_box_gpt_properties}
+The PR box is no-signalling and has CHSH value $4$. Consequently, it has no quantum realization.
+\end{proposition}
+\begin{proof}
+Fix $a,x,y$. There is exactly one value of $b$ satisfying $a\oplus b=xy$, so Alice's marginal is $1/2$ and is independent of $y$. The same argument shows that Bob's marginal is $1/2$ and is independent of $x$. Thus the behaviour is no-signalling.
+
+If the outputs are encoded by $(-1)^a$ and $(-1)^b$, their product is $(-1)^{xy}$ with certainty. Hence
+\[
+    E_{00}+E_{01}+E_{10}-E_{11}
+    =1+1+1-(-1)=4.
+\]
+This violates the Tsirelson bound in \Cref{thm:tsirelson_bound_foundations}, and therefore no quantum realization exists.
+\end{proof}
+
+The PR box is important precisely because its local outputs are completely random. Neither party can use the box to infer the distant input, yet the joint correlations are stronger than quantum theory allows. Relativistic no-signalling therefore does not characterize the quantum set. The PR box should be understood as a diagnostic example: it shows that positivity, normalization and no-signalling still leave too much freedom.
+
+The geometry becomes especially transparent after changing coordinates. For a no-signalling behaviour, define
+\[
+\begin{split}
+    A_x&=\sum_{a,b}(-1)^a p(a,b\mid x,y),\\
+    B_y&=\sum_{a,b}(-1)^b p(a,b\mid x,y),\\
+    E_{xy}&=\sum_{a,b}(-1)^{a+b}p(a,b\mid x,y).
+\end{split}
+\]
+No-signalling makes $A_x$ independent of $y$ and $B_y$ independent of $x$. Fourier inversion on $\{0,1\}^2$ gives
+\[
+    p(a,b\mid x,y)
+    =\frac14\bigl(1+(-1)^aA_x+(-1)^bB_y+(-1)^{a+b}E_{xy}\bigr).
+\]
+Thus the two numbers $A_x$, the two numbers $B_y$ and the four correlators $E_{xy}$ provide eight affine coordinates. The sixteen conditions asserting that the displayed quantities are non-negative give a complete inequality description of $\mathcal{NS}_{222}$.
+
+\begin{proposition}{}{prop:gpt_ns_vertices}
+The polytope $\mathcal{NS}_{222}$ has twenty-four vertices: the sixteen deterministic local behaviours and eight PR-type behaviours obtained from \Cref{def:PR_box_gpt} by relabelling inputs and outputs.
+\end{proposition}
+
+The proposition can be verified by solving the systems obtained by saturating independent positivity inequalities together with the normalization and no-signalling equalities. It follows that every no-signalling behaviour in this scenario is a convex combination of deterministic local and PR-type behaviours, although the decomposition need not be unique. This vertex description is special to the $(2,2,2)$ scenario; additional inputs, outputs or parties lead to much richer polytopes.
+
+We have so far discussed which states and correlations are kinematically allowed. A physical theory must also specify which of them can be transformed reversibly into one another. Convex geometry gives a necessary condition.
+
+\begin{proposition}{}{prop:gpt_reversible_symmetry}
+Let $\Omega$ be a compact convex set. An affine endomorphism $T:\Omega\to\Omega$ is invertible in the category of compact convex sets and affine maps if and only if it is an affine symmetry of $\Omega$.
+\end{proposition}
+\begin{proof}
+If $T$ has an affine inverse, then it is plainly an affine bijection. Conversely, suppose that $T$ is an affine bijection. If $x=T(\omega)$ and $y=T(\tau)$, then
+\[
+\begin{split}
+    T^{-1}(tx+(1-t)y)
+    &=T^{-1}\bigl(T(t\omega+(1-t)\tau)\bigr)\\
+    &=t\omega+(1-t)\tau.
+\end{split}
+\]
+Thus $T^{-1}$ is affine, and $T$ is invertible in the stated category.
+\end{proof}
+
+This is only a geometric statement. A concrete theory may allow a proper subgroup of the affine symmetries as its reversible dynamics, but it cannot contain a reversible physical transformation which fails to be an affine symmetry.
+
+\begin{remark}{The ``Too Kinky'' Obstruction}{rem:gpt_too_kinky}
+The full no-signalling polytope illustrates why kinematics alone is insufficient. Its sixteen deterministic local vertices and eight PR vertices are not geometrically equivalent: in its one-skeleton, a local vertex is adjacent to seventeen vertices, while a PR vertex is adjacent to eight. An affine symmetry preserves the face lattice and therefore preserves the number of adjacent vertices. No affine symmetry can consequently carry a local vertex to a PR vertex.
+
+Thus, even though both kinds of states are extremal, no reversible dynamics of the maximal convex model can transform one kind into the other. This is the ``too kinky'' obstruction discussed in the lectures: the boundary of the no-signalling polytope has inequivalent kinds of corners, so its reversible symmetry group is not transitive on pure states. No-signalling is a necessary consistency condition, but it is not by itself a satisfactory physical dynamics.
+\end{remark}
+
+We conclude by returning to the purpose of these notes. In a Bell experiment one observes a point in a correlation region, not a Hilbert space. A quantum self-test begins by assuming that this point has a quantum realization and then proves that every such realization contains a prescribed state and measurements, up to the appropriate local equivalences and irrelevant degrees of freedom. If the ambient theory were enlarged to all no-signalling GPTs, the same probabilities could have additional non-quantum realizations, and the quantum uniqueness statement would not follow automatically.
+
+\begin{remark}{}{rem:gpt_membership_optimization_rigidity}
+It is useful to separate the following three questions.
+\begin{enumerate}
+    \item \emph{Membership:} does a behaviour belong to the local, quantum or no-signalling region?
+    \item \emph{Optimization:} does it attain, or nearly attain, the extremal value of a Bell functional?
+    \item \emph{Rigidity:} among realizations in the chosen physical theory, does this extremality determine the underlying state and effects?
+\end{enumerate}
+Bell inequalities primarily address the first two questions. Self-testing addresses the third.
+\end{remark}
+
+The operational development in this subsection has led naturally from laboratory procedures to convex states, from probabilities to affine effects, from subnormalized states to ordered vector spaces, and from the composition of laboratories to tensor products and no-signalling correlations. Quantum theory supplies additional structure: matrix order, complete positivity and a particular rule for forming composites. The later lectures will develop these structures formally. The point of the GPT perspective is that we can then distinguish the consequences of general probabilistic reasoning from the genuinely quantum ingredients on which operator-algebraic self-testing depends.
 
 \end{document}

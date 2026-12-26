@@ -1,0 +1,82 @@
+% !TeX root = Bipartite-Models.tex
+% Optional continuation of Models.tex.
+\subsection[The EPR Experiment]{The Einstein--Podolsky--Rosen Experiment}\label{subsec:hv-epr}
+
+Let us now do something which, in light of our discussion so far, seems rather silly. We will take the levers off both the machines. In particular, Alice and Bob have absolutely no choice about which measurement they are going to perform. What difficulty could possibly arise in this situation?
+
+\begin{te}{}{te:hv-epr}
+The source emits two particles, one moving towards Alice and the other towards Bob. Both experimentalists measure the spin along the same fixed axis. Whenever the $+$ light bulb on Alice's machine lights up, the $-$ light bulb on Bob's machine lights up and conversely. Either light bulb on Alice's machine lights up with probability $1/2$. So, with $X=Y=\{\ast\}$ and $A=B=\{1,-1\}$, we obtain the following table, in which the rows are indexed by Alice's answers.
+\[
+\begin{array}{c|cc}
+     p(a,b\mid\ast,\ast)&1&-1\\ \hline
+      1&0&1/2\\
+     -1&1/2&0
+\end{array}
+\]
+\end{te}
+
+If you like, take $H_A=H_B=\C^2$, let $e_+,e_-$ be an orthonormal basis and take the two rank-one projections onto these vectors on either side. For the state
+\[
+ u\defeq\frac{1}{\sqrt{2}}\big(\tensor{}{e_+}{e_-}-\tensor{}{e_-}{e_+}\big),
+\]
+the two equal-sign projections annihilate $u$ and the other two give vectors of squared norm $1/2$. Hence, this is an empirical quantum model.
+
+Before Alice looks at her machine, she assigns probability $1/2$ to Bob having seen a $-$. After she sees a $+$, she assigns probability $1$ to the very same event. What has changed at Bob's end of the laboratory? Let us first state precisely what we can deduce from this computation, following \cite[Theorem~4.1]{hvBY}.
+
+\begin{proposition}{The probabilistic version of EPR}{prop:hv-epr}
+There is no hidden-variable model for \Cref{te:hv-epr} satisfying both single-valuedness and outcome independence.
+\end{proposition}
+\begin{proof}
+Suppose $\Lambda=\{\lambda_0\}$. Suppressing the unique settings, we must have
+\[
+    P(1,-1\mid\lambda_0)=\frac12,\qquad
+    P(U=1\mid L=\lambda_0)=P(V=-1\mid L=\lambda_0)=\frac12.
+\]
+By \Cref{lem:hv-oi}, the first number would have to be the product of the other two, i.e., $1/4$. This is absurd.
+\end{proof}
+
+\begin{remark}{}{rem:hv-epr-both}
+What if we drop one of the hypotheses? If we drop outcome independence, use the table itself with a single hidden value. If we drop single-valuedness, toss a fair coin, let Alice display its result $\lambda\in\{1,-1\}$ and let Bob display $-\lambda$. This is a strongly deterministic model and $\lambda$-independence is automatic. Even a pair of envelopes containing slips of paper with opposite signs would have done the job. Opening Alice's envelope changes what she knows about the contents of Bob's envelope. It hardly changes the contents of his envelope!
+\end{remark}
+
+In fact, if we retain outcome independence, there is very little choice as to what the hidden variable has to accomplish in this example.
+
+\begin{claim}
+Every outcome-independent model for \Cref{te:hv-epr} is strongly deterministic.
+\end{claim}
+\begin{proof}
+For $\mu(\lambda)>0$, put $s_\lambda\defeq P(U=1\mid L=\lambda)$ and $t_\lambda\defeq P(V=1\mid L=\lambda)$. By outcome independence and the two zeros in the table,
+\[
+    0=\sum_\lambda\mu(\lambda)s_\lambda t_\lambda,\qquad
+    0=\sum_\lambda\mu(\lambda)(1-s_\lambda)(1-t_\lambda),
+\]
+where the sums are over $\supp(\mu)$. Every summand is non-negative. Hence $s_\lambda t_\lambda=(1-s_\lambda)(1-t_\lambda)=0$, which leaves exactly the possibilities $(1,0)$ and $(0,1)$ for $(s_\lambda,t_\lambda)$. Each occurs on a set of $\mu$-measure $1/2$, since Alice's marginal is uniform.
+\end{proof}
+
+\begin{remark}{}{rem:hv-epr-scope}
+The original paper of Einstein, Podolsky and Rosen \cite{hvEPR} concerns the completeness of the quantum-mechanical description. In their argument one has a \emph{choice} of which of two quantities to measure on the first system and, consequently, of which quantity on the second system one can predict with certainty. The issue is whether, in the absence of a disturbance of the second system, one can ascribe reality to both quantities. We have followed \cite[\S 4]{hvBY} in isolating a single probability-theoretic obstruction in the spin version of the experiment. Our calculation with the envelopes should make it quite clear why \Cref{prop:hv-epr} alone settles neither the original question of completeness nor the question of Bell nonlocality.
+\end{remark}
+
+There is a rather nice way of seeing how little information we have about the quantum model, even though we can predict Bob's answer with certainty. We include it since it pertains directly to self-testing.
+
+\begin{proposition}{}{prop:hv-no-self-test}
+The correlation $p$ in \Cref{te:hv-epr} is not a self-test for $\FinDimQuMod\cap\ProjQuMod$.
+\end{proposition}
+\begin{proof}
+If $p$ were a self-test, there would exist a $\widetilde{\Hs}\in\QuMod_p$ such that $\widetilde{\Hs}\leq\Hs$ for every finite-dimensional projective model $\Hs$ for $p$. Recall the part of the definition of a local dilation which we will need. If $\widetilde{\Hs}\leq\Hs$, then there are local isometries $I_A,I_B$ and an auxiliary unit vector $v$ such that
+\[
+       (\tensor{}{I_A}{I_B})(u)=\tensor{}{\tilde u}{v},
+\]
+where we have made the usual identification of the tensor factors. Indeed, sum the defining equality for the measured vectors over both outcomes and use the fact that each measurement adds up to the identity.
+
+We have already exhibited a projective model with a state of Schmidt rank $2$. Here is another one. On each side take $\C^3$ with orthonormal basis $e_1,e_2,e_3$ and put
+\[
+ w\defeq \frac{1}{\sqrt 2}\tensor{}{e_1}{e_1}
+      +\frac12\tensor{}{e_2}{e_2}+\frac12\tensor{}{e_3}{e_3}.
+\]
+On Alice's side, take the projections onto $\C e_1$ and its orthogonal complement, in this order, for the outcomes $1,-1$. On Bob's side, reverse the order. The first summand accounts for $(1,-1)$ and the remaining two for $(-1,1)$. Their respective probabilities are $1/2$ and $1/4+1/4=1/2$. The Schmidt rank of $w$ is $3$.
+
+Now, local isometries preserve Schmidt rank and the Schmidt rank of a tensor product, with the two Alice factors grouped together, is the product of the Schmidt ranks\footnote{Apply the isometries to the two orthonormal families in a Schmidt decomposition for the first assertion. For the second, tensor the two Schmidt decompositions and observe that the resulting families are again orthonormal.}. Consequently, the Schmidt rank of the state of a common local dilation would divide both $2$ and $3$. It must therefore be $1$. But a product vector gives a product distribution for any pair of local measurements, whereas the table in \Cref{te:hv-epr} is not a product distribution. This proves the assertion.
+\end{proof}
+
+So, knowing Alice's answer tells us Bob's answer and yet the entire table doesn't even tell us whether the Schmidt rank of the state is even or odd. We can now put the levers back on the two machines. For each fixed pair of positions we can always prepare two envelopes with the required distribution of answers. Can we prepare them \emph{before} we are told which pair of positions Alice and Bob intend to use, with instructions which each of them can read without consulting the other? This is the question which leads us to Bell's theorem.

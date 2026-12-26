@@ -1,7 +1,51 @@
 \documentclass[../../../NCG II.tex]{subfiles}
 
 \begin{document}
-\subsection{POVMs, Dilations and Joint Measurability}\label{sec:quantum_measurements_compatibility_and_contextuality_I}
+\subsection{POVMs, Projective Measurements and Dilations}\label{sec:quantum_measurements_compatibility_and_contextuality_I}
+
+Introductory quantum mechanics packages a measurement into one self-adjoint operator
+\[
+a=\sum_x\lambda_xP_x.
+\]
+This notation is efficient, but it hides three logically distinct pieces of information: the outcome labels $\lambda_x$, the probabilities encoded by the projections $P_x$, and---if one adds a projection postulate---a state-update rule. There is no reason, before doing the analysis, to assume that all three pieces must be controlled by one self-adjoint operator.
+
+So, let us begin again from the operational side. A measurement receives a state and returns an ordinary classical outcome. For each outcome $x$, it therefore determines a function $\rho\mapsto p(x\mid\rho)$. If we randomize the preparation of $\rho$, the resulting outcome probability must randomize in the same way. Thus these functions are affine. The only other requirements are the painfully obvious ones: probabilities are non-negative and sum to one. The question is whether these modest assumptions already force an operator representation. Lectures 27--30 of \cite{GrossFoundationsQM2020} answer this question before imposing any state-update rule.
+
+\begin{proposition}{Operational Derivation of POVMs}{prop:operational_derivation_of_POVMs}
+Let $H$ be finite-dimensional.  Suppose a $k$-outcome measurement assigns to every $\rho\in\Ds(H)$ probabilities $p(x\mid\rho)$ such that:
+\begin{enumerate}
+    \item $p(x\mid\rho)\geq0$ for every $x$ and $\rho$;
+    \item $\sum_{x=1}^kp(x\mid\rho)=1$ for every $\rho$;
+    \item $\rho\mapsto p(x\mid\rho)$ is affine for every $x$.
+\end{enumerate}
+Then there are unique operators $E_1,\ldots,E_k\in\Bs(H)$ such that
+\[
+E_x\geq0,\qquad \sum_xE_x=1_H,
+\qquad p(x\mid\rho)=\Tr(\rho E_x).
+\]
+\end{proposition}
+
+\begin{proof}
+An affine functional on the trace-one hyperplane extends uniquely to a linear functional on the real vector space $\Bs(H)_{\mathrm{sa}}$.  The Hilbert--Schmidt pairing therefore gives a unique self-adjoint $E_x$ satisfying $p(x\mid\rho)=\Tr(\rho E_x)$.  If $e$ is a unit eigenvector of $E_x$ with eigenvalue $\lambda$, then
+\[
+\lambda=\Tr(ee^*E_x)=p(x\mid ee^*)\geq0,
+\]
+so $E_x\geq0$.  Finally,
+\[
+\Tr\!\left(\rho\sum_xE_x\right)=1=\Tr(\rho)
+\]
+for every density operator $\rho$.  Testing on rank-one projections gives $\sum_xE_x=1_H$.
+\end{proof}
+
+This is a satisfying result because the operator description was not placed into the assumptions. Positivity of $E_x$ is simply the statement that the $x$th probability is never negative, while $\sum_xE_x=1$ is simply the statement that some outcome occurs. In other words, a POVM is not an exotic generalization invented for convenience; it is the mathematical object forced upon us by the convexity of the state space.
+
+There is a distinction here which introductory presentations tend to blur, so let us make it explicit before introducing the standard terminology.
+
+\begin{remark}{}{rem:effects_not_instruments}
+The operators $E_x$ describe outcome probabilities and are called \emph{effects}.  We reserve the word \emph{instrument} for the completely positive state-update maps introduced in \Cref{def:quantum_instrument}.  This distinction becomes essential: a POVM does not, by itself, determine a post-measurement state.
+\end{remark}
+
+Having derived the operators, we can now give the usual definition without making it look arbitrary.
 
 \begin{definition}{}{def:POVM_and_PVM_special_topics}
 Let $X$ be finite.  A POVM with outcome set $X$ is a family $(E_x)_{x\in X}\subseteq\Bs(H)$ satisfying
@@ -11,7 +55,26 @@ E_x\geq0,\qquad \sum_{x\in X}E_x=1_H.
 It is a PVM when every $E_x$ is a projection.  On a state $\rho$, the outcome law is $p(x\mid\rho)=\operatorname{Tr}(\rho E_x)$.
 \end{definition}
 
-Equivalently, a POVM is a unital positive map $\ell^\infty(X)\to\Bs(H)$ sending the characteristic function of $\{x\}$ to $E_x$.  Since the domain is commutative, this map is automatically completely positive.
+Equivalently, a POVM is a unital positive map $\ell^\infty(X)\to\Bs(H)$ sending the characteristic function of $\{x\}$ to $E_x$. Since the domain is commutative, this map is automatically completely positive. This formulation is the first hint that measurement theory belongs naturally to operator systems: the classical outcome algebra is commutative, while the effects live in a generally noncommutative operator system.
+
+Before dealing with general POVMs, let us clarify what the familiar projective measurements actually amount to. A PVM need not consist of rank-one projections, but this does not produce a genuinely new sharp measurement. It merely groups together several outcomes of a basis measurement.
+
+\begin{proposition}{}{prop:projective_measurement_from_basis_measurement}
+Every finite PVM can be implemented by an orthonormal-basis measurement followed by classical coarse-graining of outcomes.
+\end{proposition}
+
+\begin{proof}
+Let $(P_x)_{x\in X}$ be a PVM.  Choose an orthonormal basis $(e_{x,j})_j$ of $\ran(P_x)$ for every $x$.  The mutual orthogonality of the projections and the identity $\sum_xP_x=1$ imply that the union of these bases is an orthonormal basis of $H$.  Measure in this basis and report only $x$, forgetting $j$.  The probability of the coarse-grained outcome is
+\[
+\sum_j\Tr(\rho e_{x,j}e_{x,j}^*)
+=\Tr\!\left(\rho\sum_je_{x,j}e_{x,j}^*\right)
+=\Tr(\rho P_x).
+\]
+\end{proof}
+
+Thus a PVM is a basis measurement together with classical forgetting. A general POVM is not, in general, obtained by coarse-graining a basis measurement on the \emph{same} Hilbert space. One might therefore worry that POVMs describe measurements with no sharp physical realization at all. The correct response is to enlarge the system.
+
+Here is the question we want the next theorem to answer. Given positive operators $(E_x)_x$ which sum to the identity, can we regard them as the shadows of mutually orthogonal projections after adjoining an auxiliary system? Naimark's theorem says yes. In this sense, an unsharp measurement on a system is a sharp measurement on a larger system whose extra degrees of freedom have been ignored.
 
 \begin{theorem}{Naimark's Dilation Theorem}{thm:naimark_dilation_special_topics}
 Let $(E_x)_{x\in X}$ be a POVM on $H$.  There exist a Hilbert space $K$, an isometry $V:H\to K$ and a PVM $(P_x)_{x\in X}$ on $K$ such that
@@ -21,33 +84,95 @@ E_x=V^*P_xV
 for every $x\in X$.  A minimal dilation is unique up to a unitary fixing the embedded copy of $H$.
 \end{theorem}
 
-This is the commutative instance of Stinespring dilation; an explicit finite-outcome construction is given in \cite[Prop.~9.6]{HarrisPandeyEntanglement2016}.
-
-\begin{definition}{}{def:joint_measurability}
-POVMs $(E^a_x)_{x\in X_a}$ indexed by $a\in A$ are jointly measurable if there is a POVM $(G_\lambda)_{\lambda\in\prod_aX_a}$ such that
-\[
-E^a_x=\sum_{\lambda:\lambda_a=x}G_\lambda
-\]
-for every $a$ and $x$.  The $E^a$ are then marginals of a single parent measurement.
-\end{definition}
-
-\begin{proposition}{}{prop:two_binary_effects_compatibility}
-Two binary POVMs $(E,1-E)$ and $(F,1-F)$ are jointly measurable if and only if there exists an effect $G$ satisfying
-\[
-0\leq G\leq E,\qquad G\leq F,\qquad E+F-1\leq G.
-\]
-\end{proposition}
-
 \begin{proof}
-If $(G_{ij})_{i,j\in\{0,1\}}$ is a joint POVM, take $G=G_{11}$.  Conversely, define
+Let $(e_x)_{x\in X}$ be the standard basis of $\C^X$ and put $K=H\otimes\C^X$.  Define
 \[
-G_{11}=G,\quad G_{10}=E-G,\quad G_{01}=F-G,\quad G_{00}=1-E-F+G.
+V:H\to K,
+\qquad
+V\xi=\sum_{x\in X}E_x^{1/2}\xi\otimes e_x.
 \]
-The stated inequalities are exactly the positivity conditions for these four effects.
+Then
+\[
+V^*V=\sum_xE_x=1_H,
+\]
+so $V$ is an isometry.  Let $P_x=1_H\otimes e_xe_x^*$.  The $P_x$ are mutually orthogonal projections whose sum is $1_K$, and
+\[
+V^*P_xV=E_x^{1/2}E_x^{1/2}=E_x.
+\]
+Thus the original POVM is obtained by embedding the system into a larger one and performing the sharp measurement $(P_x)_x$ there.
+
+For completeness, restrict $K$ to the closed linear span of the vectors $P_xV\xi$.  If $(K,V,P)$ and $(K',V',P')$ are two such minimal dilations, the prescription
+\[
+\sum_xP_xV\xi_x\longmapsto\sum_xP_x'V'\xi_x
+\]
+preserves inner products because $V^*P_xV=V'^*P_x'V'=E_x$.  It therefore extends to the required intertwining unitary.
 \end{proof}
 
-\begin{remark}{}{rem:sharp_compatibility_is_commutativity}
-Two PVMs are jointly measurable if and only if all of their projections commute.  For general POVMs, compatibility is weaker than commutativity and is naturally a feasibility problem in a matrix-ordered vector space.
-\end{remark}
+This is the commutative instance of Stinespring dilation; an explicit finite-outcome construction is given in \cite[Prop.~9.6]{HarrisPandeyEntanglement2016}. The square roots $E_x^{1/2}$ are not a clever guess pulled from nowhere: they are exactly what makes $V^*V=\sum_xE_x=1$ and hence turns the embedding into an isometry.
+
+The dilation theorem shows that POVMs are physically no more mysterious than sharp measurements on a larger system. They are nevertheless operationally more flexible on the system of interest. Let us see that flexibility in a problem for which projective measurements are provably inadequate.
+
+Suppose that a source promises to send one state from a known finite list. Orthogonal states can be identified perfectly by a PVM, while nonorthogonal states cannot. There is, however, an intermediate task between perfect discrimination and ordinary minimum-error guessing: we may permit the apparatus to answer ``I do not know'', but whenever it gives a conclusive answer it must be correct. This relaxation leads to the following definition.
+
+\begin{definition}{}{def:unambiguous_state_discrimination}
+Let $\psi_1,\ldots,\psi_n$ be unit vectors.  A POVM $(E_{?},E_1,\ldots,E_n)$ \emph{unambiguously discriminates} these states iff
+\[
+\inp{\psi_j}{E_i\psi_j}=0\quad(i\neq j),
+\qquad
+\inp{\psi_i}{E_i\psi_i}>0.
+\]
+The outcome $?$ is inconclusive.  Thus a conclusive answer is never wrong, although the measurement need not always give one.
+\end{definition}
+
+The zero-error conditions say that $E_i$ must annihilate every state except the $i$th. The positive-success condition says that it must not annihilate the $i$th as well. This makes linear independence the natural obstruction: a vector lying in the span of the others cannot be singled out by a linear operator which kills all of them.
+
+\begin{theorem}{Unambiguous Discrimination of Pure States}{thm:unambiguous_discrimination_linear_independence}
+A finite family of pure states can be unambiguously discriminated iff its representing vectors are linearly independent.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $\psi_1,\ldots,\psi_n$ are linearly independent.  Put
+\[
+L_i=\Span\{\psi_j:j\neq i\}
+\]
+and let $P_i$ be the orthogonal projection onto $L_i^\perp$.  Then $P_i\psi_j=0$ for $j\neq i$, while $P_i\psi_i\neq0$.  Choose
+\[
+0<c\leq\left\|\sum_{i=1}^nP_i\right\|^{-1}
+\]
+and set $E_i=cP_i$ and $E_{?}=1-\sum_iE_i$.  These operators form the desired POVM.
+
+Conversely, suppose $\sum_i\alpha_i\psi_i=0$.  Fix $k$.  Since $E_k\geq0$ and $\inp{\psi_j}{E_k\psi_j}=0$ for $j\neq k$, we have $E_k^{1/2}\psi_j=0$ for $j\neq k$.  Applying $E_k^{1/2}$ to the linear relation gives
+\[
+\alpha_kE_k^{1/2}\psi_k=0.
+\]
+The conclusive-probability condition makes the second factor nonzero, so $\alpha_k=0$.  This holds for every $k$.
+\end{proof}
+
+The proof gives more than an existence criterion. It constructs a conclusive effect by projecting onto the orthogonal complement of all the \emph{other} states, and then scales the effects just enough that their sum remains below the identity. The missing positive operator is precisely the inconclusive outcome.
+
+Let us now return to the pair used in the lecture. It is the smallest example in which the projective and POVM descriptions visibly differ.
+
+\begin{example}{Two Nonorthogonal Qubit States}{exam:unambiguous_zero_plus_discrimination}
+Suppose Alice promises to send either $e_0$ or $e_+=(e_0+e_1)/\sqrt2$.  No PVM on $\C^2$ can unambiguously detect both with nonzero probability: the conclusive projections would have to be supported on $\C e_-$ and $\C e_1$, respectively, and these lines are not orthogonal.
+
+Put
+\[
+c=\frac{1}{1+1/\sqrt2},\qquad
+E_0=ce_-e_-^*,\qquad E_+=ce_1e_1^*,
+\qquad E_{?}=1-E_0-E_+.
+\]
+The first two effects never make an error.  Moreover, the eigenvalues of
+\[
+e_-e_-^*+e_1e_1^*
+\]
+are $1\pm1/\sqrt2$, so $E_{?}\geq0$.  Thus this is a POVM.  For equal prior probabilities its success probability is
+\[
+\frac12\Tr(E_0e_0e_0^*)+\frac12\Tr(E_+e_+e_+^*)
+=1-\frac1{\sqrt2}.
+\]
+This is optimal; the positivity of the inconclusive effect forces the coefficient of each symmetric conclusive effect to be at most $c$.
+\end{example}
+
+There is a useful moral here. The price of never making an error is a nonzero probability of learning nothing, and a POVM lets us distribute this price in a way no PVM on the original qubit can reproduce. Naimark's theorem assures us that this additional flexibility still comes from an ordinary sharp measurement once the appropriate ancilla is included.
 
 \end{document}

@@ -1,0 +1,176 @@
+% !TeX root = Brandenburger_Yanofsky.tex
+% From the project root run latexmk -pdf Brandenburger_Yanofsky.tex
+\documentclass[10pt,twoside]{article}
+\input{preamble.tex}
+\addbibresource{Locality_and_Contextuality.bib}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\huge\sffamily\bfseries Hidden variables through Gelfand duality\par}
+\smallskip
+{\large\sffamily The definitions and two propositions of Brandenburger and Yanofsky}
+\end{center}
+
+What information may we discard when we condition on a measurement setting? In Proposition 2.1 the question concerns the other settings and outcomes at a fixed hidden value. In Proposition 2.2 we average out that value. We shall see that the first proof uses multiplication and the second uses a commuting square of conditional expectations.
+
+\smallskip
+This companion to \emph{Locality, freedom of choice and non-contextuality} follows the numbering of \cite[\S2, pp.~5--10]{brandenburger-yanofsky-2008}, abbreviated BY. We retain their finite spaces and allow settings of probability zero. In particular, BY's empirical non-contextuality tests individual marginals. The existence of a distribution over all possible measurement outcomes is a stronger requirement.
+
+\section{Joint states and conditioning on their supports}
+For $n$ parties, let $X_i$ and $O_i$ be the nonempty finite sets of settings and outcomes at site $i$. Put $X=\prod_i X_i$, $O=\prod_i O_i$, and let $\Lambda$ be a nonempty finite set. We write $x=(x_i)_i$ and $a=(a_i)_i$. All tensor products in this note are of finite-dimensional commutative $C^*$-algebras.
+
+\begin{definition}{Models and empirical equivalence \textnormal{(BY 2.1--2.3)}}{def:by-models}
+Write $Q_i=C(X_i)$, $F_i=C(O_i)$, $Q=C(X)$, $F=C(O)$ and $D=C(\Lambda)$. The two models are states
+\[
+  q\in S(Q\otimes F),\qquad p\in S(Q\otimes D\otimes F).
+\]
+For either state $r$ let $S_r=\{x:r(1_{\{x\}})>0\}$, with omitted tensor factors equal to $1$, and form the observed channel
+\[
+ K_r:F\longrightarrow C(S_r),\qquad
+ K_r(f)(x)=\frac{r(1_{\{x\}} f)}{r(1_{\{x\}})} .
+\]
+An empirical model and a hidden-variable model are equivalent if $S_q=S_p$ and $K_q=K_p$. The same test compares two hidden-variable models, even with different hidden spaces.
+\end{definition}
+
+By finite Gelfand duality each state assigns masses to the minimal projections. Evaluating $K_r$ on $1_{\{a\}}$ gives $r(a\mid x)$. Thus equivalent models can weight the possible settings differently. Equality of $q$ with the marginal of $p$ on $Q\otimes F$ would impose an extra assumption.
+
+\medskip
+\textbf{The algebra on which we condition.} Put $W=\{(x,\lambda,a):p(x,\lambda,a)>0\}$ and work in $C(W)$, where $p$ is faithful. For any tuple $U$ of coordinates let $C(U)$ denote the subalgebra of functions of those coordinates on $W$. Write $E_U$ for the $p$-preserving conditional expectation onto this subalgebra. Explicitly,
+\[
+ (E_U h)(w)=
+ \frac{\sum_{v\in W:\,U(v)=U(w)}p(v)h(v)}
+      {\sum_{v\in W:\,U(v)=U(w)}p(v)}.
+\]
+Every denominator is positive. Grouping by fibres proves the tower identity $E_U E_V=E_U$ whenever $C(U)\subseteq C(V)$. Equivalently, these expectations are orthogonal projections for the inner product of $L^2(W,p)$.
+
+\medskip
+Write $\mathcal Q=C(x)$, $\mathcal Q_i=C(x_i)$, $\mathcal H=C(x,\lambda)$ and $\mathcal H_i=C(x_i,\lambda)$ for the four conditioning algebras. We use $E_{\mathcal H}$, etc., for the corresponding projections. Functions $f_i\in F_i$ are pulled back along $w\mapsto a_i(w)$, and likewise for $f\in F$. These pullbacks may have kernels.
+
+\medskip
+\textbf{Connection with the response maps.} Set $R(f)=E_{\mathcal H}f$. At a fixed possible setting $x$, this is a function of $\lambda$ on $\{\lambda:p(x,\lambda)>0\}$. In the preceding note this was $R_x(f)$. The observed map is
+\[
+ K_p(f)=E_{\mathcal Q}R(f),\qquad
+ K_p(f)(x)=\sum_{\lambda:\,p(x,\lambda)>0} p(\lambda\mid x)\,R(f)(x,\lambda).
+\]
+Here and below we identify $C(S_p)$ with $\mathcal Q$ by pullback. This is the law of total probability without any choice of conditional law on a null event.
+
+\medskip
+\textbf{Why the joint state is useful.} Suppose two setting pairs $(x,0)$ and $(x,1)$ occur with probabilities $1/4$ and $3/4$, respectively, and Alice reports the second coordinate. Then $K_p(1_{\{a_1=1\}})$ has values $0,1$ at the two pairs. The conditional probability given only Alice's setting is $3/4$. Swapping the two weights preserves the channel but changes this last probability to $1/4$. BY's definitions use both kinds of conditioning.
+
+\newpage
+\section{The response maps and Proposition 2.1}
+Keep the joint state $p$ fixed. The following three unital completely positive maps distinguish the information available to one observer from that of the whole experiment.
+\[
+ R:F\to\mathcal H,\quad R(f)=E_{\mathcal H}f,\qquad
+ R_i:F_i\to\mathcal H,\quad R_i(f_i)=E_{\mathcal H} f_i,\qquad
+ L_i:F_i\to\mathcal H_i,\quad L_i(f_i)=E_{\mathcal H_i} f_i .
+\]
+Thus $R_i$ is the $i$-th marginal of $R$, and $L_i=E_{\mathcal H_i}R_i$. We regard the target of $L_i$ as a subalgebra of $\mathcal H$ when comparing the maps.
+
+\begin{definition}{The hidden-variable properties \textnormal{(BY 2.4--2.10)}}{def:by-properties}
+All identities below hold for every site $i$ and every choice of $f_i\in F_i$.
+\begin{enumerate}[label=\textnormal{2.\arabic*.},start=4,leftmargin=3em]
+\item \textbf{Single-valuedness.} $D\cong\C$ before restricting to $W$.
+\item \textbf{$\lambda$-independence.} $p|_{Q\otimes D}=p|_Q\otimes p|_D$. Equivalently $E_{\mathcal Q}d=p(d)1$ for every $d\in D$.
+\item \textbf{Strong determinism.} Every $L_i$ is a unital $*$-homomorphism.
+\item \textbf{Weak determinism.} $R$ is a unital $*$-homomorphism.
+\item \textbf{Outcome independence (OI).} $R(\bigotimes_i f_i)=\prod_i R_i(f_i)$.
+\item \textbf{Parameter independence (PI).} $R_i(f_i)=L_i(f_i)$, equivalently $R_i(F_i)\subseteq\mathcal H_i$.
+\item \textbf{Locality.} $R(\bigotimes_i f_i)=\prod_i L_i(f_i)$.
+\end{enumerate}
+\end{definition}
+
+\textbf{Checking the translation.} The single-valuedness condition counts possible labels in the original set $\Lambda$, even if some have mass zero. For 2.5, testing $E_{\mathcal Q}d$ on indicators gives $p(\lambda\mid x)=p(\lambda)$ for $x\in S_p$. If the conditional laws are all equal, their weighted average is this common law, proving equivalence with BY's pairwise comparison. Testing the product state on elementary tensors gives the same condition.
+
+\smallskip
+For 2.6 and 2.7 a unital positive map between finite function algebras is multiplicative exactly when evaluation at each target point gives a character, hence a point mass. Strong determinism therefore means $a_i$ is a function of $(x_i,\lambda)$ on $W$. Weak determinism allows each outcome to depend on $(x,\lambda)$. This proves strong implies weak and PI. Multiplicativity of $R$ gives OI. These are BY's Lemmas 2.1, 2.4 and 2.3.
+
+\smallskip
+For 2.8 their original conditioning equation is $E_{(x,\lambda,a_{-i})}f_i=E_{\mathcal H}f_i$, with $a_{-i}$ all the other outcomes. Multiply by $\prod_{j\ne i}f_j$ and condition on $\mathcal H$. This extracts $R_i(f_i)$ from the joint expectation. Repeating with the remaining sites gives OI. Conversely, OI gives the conditioning equation by testing against functions of $(x,\lambda,a_{-i})$ spanned by $h\prod_{j\ne i}f_j$ with $h\in\mathcal H$. This proves BY's Lemma 2.2, including null outcomes. For 2.9 the range criterion follows from $L_i=E_{\mathcal H_i}R_i$. Finally, on outcome indicators 2.10 reads
+\[
+  p(a\mid x,\lambda)=\prod_i p(a_i\mid x_i,\lambda)
+  \qquad\text{whenever }p(x,\lambda)>0.
+\]
+
+\begin{proposition*}{BY 2.1 \textnormal{(Jarrett's decomposition)}}
+Locality holds if and only if both outcome independence and parameter independence hold.
+\end{proposition*}
+\begin{proof}
+Under locality, set every argument except $f_i$ equal to $1$. Unitality gives $R_i(f_i)=L_i(f_i)$, proving PI. Substitute this into locality to get OI. Conversely, replace each $R_i$ in OI by $L_i$ using PI.
+\end{proof}
+The proof uses the unit to take marginals. It makes no assumption on the dependence between the settings and the source.
+
+\medskip
+\textbf{In the two-party notation.} At each supported $(x,y,\lambda)$ write $R_{xy}(f\otimes g)(\lambda)$ for the value of $R(f\otimes g)$ there. The two factorizations differ in the information available to the factors.
+\[
+\begin{aligned}
+ \text{OI}\quad & R_{xy}(f\otimes g)(\lambda)=R_{xy}(f\otimes1)(\lambda)\,R_{xy}(1\otimes g)(\lambda),\\
+ \text{Locality}\quad & R_{xy}(f\otimes g)(\lambda)=L_{A}(f)(x,\lambda)\,L_{B}(g)(y,\lambda).
+\end{aligned}
+\]
+PI is exactly what permits the passage from the first line to the second, factor by factor.
+
+\newpage
+\section{Averaging out the source and Proposition 2.2}
+Once we pass to the empirical model there is no hidden coordinate. For a setting support $S\subseteq X$, let $C_i(S)\subseteq C(S)$ consist of functions depending only on $x_i$. Equivalently, it is the range of pullback from the projection of $S$ onto $X_i$.
+
+\begin{definition}{Empirical non-contextuality \textnormal{(BY 2.11)}}{def:by-nc}
+The state $q$ is non-contextual in BY's sense if $K_q(F_i)\subseteq C_i(S_q)$ for every $i$. In coordinates,
+\[
+ q(a_i\mid x)=q(a_i\mid x')\qquad (x,x'\in S_q,\ x_i=x'_i).
+\]
+Here $F_i$ is included in $F$ by inserting units at all other sites.
+\end{definition}
+
+For two parties this is no-signalling on the settings that occur. For three or more parties it only tests individual marginals. Full multipartite no-signalling tests the marginal of every group of parties.
+
+\begin{proposition*}{BY 2.2}
+If $p$ satisfies $\lambda$-independence and PI, every empirically equivalent $q$ satisfies BY 2.11.
+\end{proposition*}
+\begin{proof}
+\textbf{Step 1.} We claim that $\lambda$-independence makes the following square commute, where the horizontal arrows are inclusions and the vertical arrows are restrictions of conditional expectations.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\mathcal H_i \arrow[r,hook] \arrow[d,"E_{\mathcal Q_i}"'] &
+\mathcal H \arrow[d,"E_{\mathcal Q}"] \\
+\mathcal Q_i \arrow[r,hook] & \mathcal Q
+\end{tikzcd}
+\qquad\qquad
+ E_{\mathcal Q}E_{\mathcal H_i}=E_{\mathcal Q_i}
+ \quad\text{on } C(W).
+\]
+Indeed $\mathcal H_i$ is spanned by $u d$ with $u\in\mathcal Q_i$ and $d$ a function of $\lambda$. By the module property and BY 2.5,
+\[
+ E_{\mathcal Q}(ud)=uE_{\mathcal Q}(d)=u\,p(d)\in\mathcal Q_i.
+\]
+Applying $E_{\mathcal Q_i}$ and using the tower identity proves commutativity. Precomposing with $E_{\mathcal H_i}$ gives the stated operator identity. Taking adjoints in $L^2(W,p)$ gives the same identity in the opposite order.
+
+\smallskip
+\textbf{Step 2.} Identify $C(S_q)=C(S_p)$ with $\mathcal Q$ by empirical equivalence. For $f_i\in F_i$ we have
+\[
+  K_q(f_i)=K_p(f_i)=E_{\mathcal Q} R_i(f_i)
+  =E_{\mathcal Q} L_i(f_i)=E_{\mathcal Q_i}f_i\in\mathcal Q_i .
+\]
+The third equality uses PI. The last expectation is taken with respect to $p$, even if $q$ has different setting weights. Membership in $\mathcal Q_i$ is the desired assertion.
+\end{proof}
+
+For Alice in a two-party experiment the last line says exactly
+\[
+    q(a\mid x,y)=\sum_{\lambda:\,p(\lambda)>0}
+                    p(a\mid x,\lambda)\,p(\lambda).
+\]
+The right-hand side is independent of $y$. Neither outcome independence nor determinism was used.
+
+\medskip
+\textbf{Why the source law matters.} Choose independent uniform settings $x,y\in\{0,1\}$, set $\lambda=y$, and output $a=\lambda$, $b=0$. Each response is deterministic given its own setting and $\lambda$. Nevertheless $p(a=1\mid x,y)=y$. Here $E_{\mathcal Q}\lambda=y$ while $E_{\mathcal Q_A}\lambda=1/2$, where $\mathcal Q_A=C(x)$.
+
+\medskip
+\textbf{Why the conclusion stops at the marginals.} Give equal weight to all setting pairs. At each pair give probability $1/2$ to each bit pair satisfying $a+b=xy\bmod 2$. With a singleton hidden space, PI and freedom hold since each marginal is uniform. Yet a simultaneous assignment would satisfy four parity equations whose sum gives $0=1\bmod 2$. Thus BY 2.11 does not imply the global extension condition in \cite[Thm.~8.1]{abramsky-brandenburger-2011}.
+
+\smallskip
+{\small\textit{Preparation.} This AI-assisted note uses Martin Raum's MathInery research workflow \cite{raum-mathinery-2026}.}
+\begingroup\small
+\setlength{\bibitemsep}{1pt}
+\printbibliography
+\endgroup
+\end{document}

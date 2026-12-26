@@ -1,49 +1,156 @@
 \documentclass[../../../NCG II.tex]{subfiles}
 
 \begin{document}
-\newpage 
+\newpage
 \subsection{Instruments, Environments and Emergent Classicality}\label{sec:quantum_channels_dilations_and_decoherence_II}
 
+A POVM answers the question ``with what probability does outcome $x$ occur?'' It does not answer the equally important question ``what state is left after outcome $x$ has occurred?'' The projection postulate gives one answer for a sharp measurement, but general measurements admit many different state-update rules with exactly the same outcome statistics. We therefore need an object which keeps the classical outcome and the corresponding quantum transformation together.
+
+For each outcome $x$, let $\Phi_x(\rho)$ be the \emph{unnormalized} posterior state. Its trace should be the probability of $x$, while division by that trace should give the normalized posterior state. This is precisely the same bookkeeping device used for steering assemblages.
+
 \begin{definition}{}{def:quantum_instrument}
-A finite-outcome quantum instrument is a family $(\Phi_x)_{x\in X}$ of completely positive trace-nonincreasing maps such that $\sum_x\Phi_x$ is a channel.  On input $\rho$, the probability of outcome $x$ is $\operatorname{Tr}(\Phi_x(\rho))$, and the normalized posterior state is
+A finite-outcome quantum instrument is a family $(\Phi_x)_{x\in X}$ of completely positive trace-nonincreasing maps such that $\sum_x\Phi_x$ is a channel. On input $\rho$, the probability of outcome $x$ is $\Tr(\Phi_x(\rho))$, and the normalized posterior state is
 \[
-\frac{\Phi_x(\rho)}{\operatorname{Tr}(\Phi_x(\rho))}
+\frac{\Phi_x(\rho)}{\Tr(\Phi_x(\rho))}
 \]
 whenever the denominator is nonzero.
 \end{definition}
 
-The associated POVM is determined by $E_x=\Phi_x^\dagger(1)$.  Distinct instruments can have the same POVM, so outcome statistics alone do not determine the state-update rule.
+The associated POVM is determined by $E_x=\Phi_x^\dagger(1)$ because
+\[
+\Tr(\Phi_x(\rho))=\Tr(\rho\Phi_x^\dagger(1)).
+\]
+Thus an instrument contains a POVM but generally contains more information. Distinct instruments can have the same effects $E_x$, so outcome statistics alone do not determine the state-update rule.
+
+We would now like to know exactly how much freedom is hidden behind a fixed POVM. The Kraus theorem makes the answer almost immediate: the Kraus operators associated to the outcome $x$ may vary, provided that their quadratic sum remains the effect $E_x$.
+
+\begin{proposition}{Instruments Associated to a POVM}{prop:instruments_associated_to_a_POVM}
+Let $E=(E_x)_{x\in X}$ be a POVM. If operators $A_{x,\alpha}$ satisfy
+\[
+\sum_\alpha A_{x,\alpha}^*A_{x,\alpha}=E_x,
+\]
+then
+\[
+\Phi_x(\rho)=\sum_\alpha A_{x,\alpha}\rho A_{x,\alpha}^*
+\]
+defines an instrument whose associated POVM is $E$. Conversely, every finite-dimensional instrument with POVM $E$ has this form.
+\end{proposition}
+
+\begin{proof}
+The maps $\Phi_x$ are completely positive. Moreover,
+\[
+\Tr(\Phi_x(\rho))
+=\Tr\!\left(\rho\sum_\alpha A_{x,\alpha}^*A_{x,\alpha}\right)
+=\Tr(\rho E_x),
+\]
+and summing over $x$ gives a trace-preserving map because $\sum_xE_x=1$. The converse follows by choosing a Kraus representation for each completely positive map $\Phi_x$ and using $\Phi_x^\dagger(1)=E_x$.
+\end{proof}
+
+So, the effect $E_x$ remembers only $\sum_\alpha A_{x,\alpha}^*A_{x,\alpha}$ and forgets how the individual Kraus operators act on the state. There is one particularly economical choice: take one positive Kraus operator for each outcome. The resulting update is called the \emph{L\"uders instrument}:
+\[
+\Phi_x^{\mathrm L}(\rho)=E_x^{1/2}\rho E_x^{1/2}.
+\]
+Replacing $E_x^{1/2}$ by $U_xE_x^{1/2}$ for arbitrary unitaries $U_x$ leaves the outcome probabilities unchanged while changing the posterior states. This is the cleanest way to see why an effect and a state update are different pieces of data: the same detector can be followed by different conditional dynamics.
+
+\subsubsection*{The Measurement Problem and the Heisenberg Cut}
+
+We are now in a position to formulate the measurement problem rather than merely gesture at it. The usual textbook formalism contains two apparently different dynamical rules. Closed systems evolve unitarily, whereas a measurement is said to collapse the state randomly. If the apparatus is itself a physical system, then it seems unreasonable to exempt it from unitary quantum dynamics. Let us therefore model the measurement interaction and see what unitary evolution actually produces.
+
+Consider an orthonormal basis $(e_i)_i$ for the measured system and orthonormal pointer states $(m_i)_i$ for an apparatus. An ideal measurement interaction is a unitary satisfying
+\[
+U(e_i\otimes m_0)=e_i\otimes m_i.
+\]
+By linearity, it sends a superposition to
+\[
+U\left(\sum_ic_ie_i\otimes m_0\right)
+=\sum_ic_i e_i\otimes m_i.
+\]
+The right-hand side is not one definite pointer value. It is an entangled superposition of macroscopically distinguishable records. This is the elementary form of the measurement problem emphasized in Lectures 31--32 of \cite{GrossFoundationsQM2020}.
+
+Why, then, does the collapse description work so well in practice? The first answer is that an observer with access only to the system or only to the pointer cannot see the off-diagonal terms distinguishing the entangled vector from the corresponding classical mixture. Let us state this carefully.
+
+\begin{proposition}{Local Indistinguishability of the Coherent and Collapsed Descriptions}{prop:measurement_model_local_indistinguishability}
+Let
+\[
+\Psi=\sum_ic_ie_i\otimes m_i,
+\qquad
+\omega=\sum_i\abs{c_i}^2e_ie_i^*\otimes m_im_i^*.
+\]
+Then $\Psi\Psi^*$ and $\omega$ have the same reduced state on both the measured system and the pointer. More generally, they give the same expectation values on the algebra generated by the pointer projections $m_im_i^*$ and the corresponding diagonal system observables.
+\end{proposition}
+
+\begin{proof}
+Expanding the coherent state gives
+\[
+\Psi\Psi^*=\sum_{i,j}c_i\overline{c_j}
+e_ie_j^*\otimes m_im_j^*.
+\]
+The partial trace over either tensor factor annihilates every term with $i\neq j$, leaving the same reduced density operator as $\omega$. The same computation shows that diagonal observables do not see the off-diagonal terms.
+\end{proof}
+
+This proposition explains the empirical success of moving the system--apparatus boundary, but it does not identify the two global states. Their equality on a restricted algebra of observables is an operational equivalence relative to that restriction, not an equality of density operators.
+
+Thus one may move the \emph{Heisenberg cut}: one may describe the apparatus quantum mechanically and postpone collapse, or describe it classically and use an instrument at the earlier stage, without changing the predicted pointer statistics. The two global states are nevertheless different. The coherent state contains the off-diagonal operators
+\[
+c_i\overline{c_j}\,e_ie_j^*\otimes m_im_j^*,\qquad i\neq j,
+\]
+and a sufficiently well-controlled global interference experiment could in principle distinguish it from $\omega$. Treating the apparatus as quantum therefore does not derive collapse; it relocates the place where a definite outcome is inserted into the description.
+
+The same calculation belongs to the general theory of open systems. Whenever we model a system together with an environment and subsequently forget the environment, the effective evolution on the system is a channel. This gives the standard dilation construction.
 
 \begin{construction}{}{const:channel_from_unitary_environment}
-Let $H_E$ be an environment, let $\eta$ be an environment state and let $U$ be unitary on $H_S\otimes H_E$.  Then
+Let $H_E$ be an environment, let $\eta$ be an environment state and let $U$ be unitary on $H_S\otimes H_E$. Then
 \[
-\Phi(\rho)=\operatorname{Tr}_E\bigl(U(\rho\otimes\eta)U^*\bigr)
+\Phi(\rho)=\Tr_E\bigl(U(\rho\otimes\eta)U^*\bigr)
 \]
-is a channel.  Conversely, every finite-dimensional channel has such a realization after enlarging $H_E$.  The apparent irreversibility of $\Phi$ is therefore produced by discarding the environment.
+is a channel. Conversely, every finite-dimensional channel has such a realization after enlarging $H_E$. The apparent irreversibility of $\Phi$ is therefore produced by discarding the environment.
 \end{construction}
 
+The construction tells us where nonunitarity enters: not in the dynamics of the larger closed system, but in the act of discarding part of it. Conversely, the Kraus representation builds an environment basis and an isometry, so every finite-dimensional channel arises from this recipe. This is the dynamical analogue of Naimark dilation.
+
+This dilation also explains why the cut is operationally movable. Couple the system unitarily to an ancilla, measure a sharp pointer PVM $(Q_x)_x$ on the ancilla, and then discard whatever degrees of freedom are no longer observed. The maps
+\[
+\Phi_x(\rho)
+=\Tr_E\!\left[(1\otimes Q_x)U(\rho\otimes\eta)U^*(1\otimes Q_x)\right]
+\]
+form an instrument. Conversely, a Kraus representation of an instrument builds such a unitary model after enlarging the ancilla. The collapse rule is therefore a convenient effective description of the conditional state relative to a classical record.
+
+In a realistic apparatus, the pointer is continuously monitored by an enormous environment. The environment rapidly suppresses interference between macroscopically distinct pointer sectors. The simplest algebraic model of this suppression is the following channel.
+
 \begin{example}{}{exam:dephasing_channel_and_pointer_algebra}
-Fix mutually orthogonal projections $(P_i)_i$ with $\sum_iP_i=1$.  The dephasing channel
+Fix mutually orthogonal projections $(P_i)_i$ with $\sum_iP_i=1$. The dephasing channel
 \[
 \mathcal{D}(\rho)=\sum_iP_i\rho P_i
 \]
-deletes coherence between the sectors $P_iH$.  Its Heisenberg adjoint is the conditional expectation
+deletes coherence between the sectors $P_iH$. Its Heisenberg adjoint is the conditional expectation
 \[
 \mathcal{D}^\dagger(a)=\sum_iP_iaP_i
 \]
-onto the block-diagonal algebra.  This algebra is the natural candidate for the observables which remain stable under the environmental interaction.
+onto the block-diagonal algebra. This algebra is the natural candidate for the observables which remain stable under the environmental interaction.
 \end{example}
 
+The Heisenberg-picture formula is especially revealing. Decoherence is not merely ``noise''; it is a projection of the observable algebra onto the block-diagonal, effectively classical part selected by the interaction. The off-diagonal observables needed to reveal interference are exactly the ones removed by the conditional expectation.
+
+There is a closely related information-theoretic boundary between classical and quantum data. Classical information can be copied, whereas arbitrary noncommuting states cannot even be broadcast with both marginals preserved. We record the result here because it makes precise the sense in which a common abelian algebra is the information which survives as classical data.
+
 \begin{theorem}{No-Broadcasting}{thm:no_broadcasting_template}
-A family of density operators can be broadcast by one quantum channel if and only if its members commute pairwise.  Thus a general quantum statistical model cannot be copied even at the level of its reduced states; broadcastable information is precisely classical information contained in a common abelian algebra.
+A family of density operators can be broadcast by one quantum channel if and only if its members commute pairwise. Thus a general quantum statistical model cannot be copied even at the level of its reduced states; broadcastable information is precisely classical information contained in a common abelian algebra.
 \end{theorem}
 
+We postpone the proof until the information-theoretic formalism is in place. For the moment, the point is the characterization: commutativity is not merely sufficient for broadcasting; it is the exact condition. This is another appearance of the principle that classical structure inside quantum theory is encoded by an abelian operator algebra.
+
+It is tempting at this stage to say that decoherence has solved the measurement problem. That conclusion is too quick, and the following warning is important enough to separate from the surrounding discussion.
+
 \begin{remark}{}{rem:decoherence_does_not_select_one_outcome}
-Decoherence explains suppression of interference and the stability of an effectively classical subalgebra.  By itself, it does not select a unique outcome in an individual run.  The distinction between an improper reduced mixture and a proper classical ensemble should therefore remain explicit when these notes later discuss the measurement problem.
+Decoherence explains suppression of interference and the stability of an effectively classical subalgebra. By itself, it does not select a unique outcome in an individual run. The reduced state obtained by tracing out an environment is an \emph{improper mixture}: it agrees locally with a classical ensemble, but it arose from one global coherent state. The distinction between this object and a proper classical ensemble is precisely what the movable-cut argument does not eliminate.
 \end{remark}
 
+So decoherence explains why interference is inaccessible and why a preferred classical algebra becomes stable. It does not explain why one particular pointer value, rather than the global superposition, is realized in an individual run. This is the exact boundary between the dynamical calculation and the interpretive problem.
+
+The operator-algebraic language suggests a natural direction for the later theory. If decoherence acts asymptotically like a conditional expectation, then its fixed points and its range should encode the emergent classical observables. This leads us to the following structural question.
+
 \begin{Question}{}{que:decoherence_and_conditional_expectations}
-Which physically relevant decoherence channels converge to faithful conditional expectations, and how do their fixed-point algebras depend on the Stinespring environment?  This question links open-system dynamics to the structure of completely positive projections and von Neumann subalgebras.
+Which physically relevant decoherence channels converge to faithful conditional expectations, and how do their fixed-point algebras depend on the Stinespring environment? This question links open-system dynamics to the structure of completely positive projections and von Neumann subalgebras.
 \end{Question}
 
 \end{document}

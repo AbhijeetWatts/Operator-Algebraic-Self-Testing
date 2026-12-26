@@ -1,0 +1,633 @@
+% !TeX root = Bipartite-Models.tex
+% This file can also be read by \input from the project root.
+\subsection[Determinism and Locality]{What Does It Mean for an Experiment to Be Deterministic?}\label{subsec:hv-models}
+
+Suppose that, having finished our experiment, we go over to Alice's side of the laboratory and ask her the following question. On the seventeenth run, say, she had her lever in position $1$ and the $+$ light bulb lit up. Had Bob put his lever in position $2$ instead of position $1$, would the $+$ light bulb on \emph{her} machine still have lit up? One would imagine that Alice would be rather puzzled by our question. After all, what business does the position of Bob's lever have determining which of the two light bulbs on Alice's machine lights up?
+
+Well, let us suppose that Alice is sufficiently obliging to go through the records of the experiment with us. She separates out all those runs on which her lever was in position $1$. Of these, she gives us two lists, depending on the position of Bob's lever. On going through either list, we find that, roughly half the time, the $+$ light bulb lit up. Has she answered our question?
+
+\begin{te}{}{te:hv-two-machines}
+Let us manufacture two pairs of machines. In either case, the source tosses a fair coin and sends a copy of the result $\lambda \in \{1,-1\}$ to each machine. We choose the positions of the levers independently of this toss.
+\begin{enumerate}
+    \item In the first pair, both machines simply display $\lambda$.
+    \item In the second pair, if Bob's lever is in position $1$, both machines display $\lambda$. If his lever is in position $2$, both machines display $-\lambda$.
+\end{enumerate}
+For the moment, we allow ourselves to run a wire from Bob's lever to Alice's machine\footnote{You might object that we have defeated the whole purpose of putting Alice and Bob far away from each other. Indeed, we have! The question is whether you can detect the presence of the wire by looking at the data.}. Alice's lever does absolutely nothing in either pair.
+\end{te}
+
+Whatever positions $x,y$ we choose, the probabilities of observing $(1,1)$ and $(-1,-1)$ are both $1/2$ and the other two probabilities are $0$. So, even if Alice had given us \emph{both} her records and Bob's records and we knew the probabilities exactly, we wouldn't have been able to distinguish the two pairs. On the other hand, keeping the result of the toss fixed and changing the position of Bob's lever changes Alice's answer on \emph{every} run in the second case. There is a rather important distinction here between a property of a particular description of an experiment and the \emph{existence} of a description having that property.
+
+\begin{Question}{}{que:hv-main}
+Given the probabilities of the various outcomes for each choice of the positions of the levers, can we account for them by assuming that the source supplied each of Alice and Bob with instructions telling them what to do for each position of their own lever? What, if anything, do we have to assume about the manner in which these instructions were chosen?
+\end{Question}
+
+Our discussion of this question is based on \cite[\S\S 1--3]{hvBY}, due to Adam Brandenburger and Noson Yanofsky. We will work with bipartite systems throughout. There is a slight discrepancy in the use of the word \enquote{non-contextual} which will be of some importance to us and which we will explain when we come to it.
+
+\subsubsection{What is the Probability Space?}\label{subsubsec:hv-record}
+
+Let us first get rid of the restriction that the levers have only two positions and that each machine has only two light bulbs. We will also have occasion to use the letters $A$ and $B$ to denote sets. So, we make the following choices of notation.
+
+\begin{notation}{}{nota:hv-record}
+Let $X,Y,A,B \in \FinSet$ be non-empty. The positions of Alice's and Bob's levers are indexed by $X$ and $Y$, respectively, and their light bulbs are indexed by $A$ and $B$, respectively. We write
+\[
+    \Psi \defeq A\times B\times X\times Y
+\]
+and denote the four coordinate functions by $U,V,I,J$, respectively. On the $k$-th run, we record the two answers $U^{(k)},V^{(k)}$ and the two settings $I^{(k)},J^{(k)}$. For a probability measure $q$ on $\Psi$, we write, for instance,
+\[
+ q(x,y) \defeq q(I=x,J=y), \qquad
+ q(a,b\mid x,y) \defeq q(U=a,V=b\mid I=x,J=y).
+\]
+We only condition on events of strictly positive probability. Similarly, $q(a,x)$ will stand for $q(U=a,I=x)$.
+\end{notation}
+
+Here is a minor nuisance. Suppose that Alice decides to use the first position of her lever twice as often as the second one. We would hardly want to change our description of the pair of machines on this account. Nevertheless, we have certainly changed the probability of recording some of the quadruples in $\Psi$. Which of these two pieces of information do we want to retain? As it turns out, it is convenient to retain both of them.
+
+\begin{definition}{}{def:hv-empirical}
+A \emph{bipartite empirical model} on $X,Y,A,B$ is a pair $\Es=(\Psi,q)$, where $q$ is a probability measure on $\Psi$. We put
+\[
+    \pi(x,y) \defeq q(x,y),\qquad D \defeq \supp(\pi),\qquad
+    p(a,b\mid x,y) \defeq \frac{q(a,b,x,y)}{\pi(x,y)}\quad ((x,y)\in D).
+\]
+If $D=X\times Y$, we refer to $p\in\Corr(A,B,X,Y)$ as the \emph{bipartite correlation} or \emph{behaviour} associated to $\Es$.
+\end{definition}
+
+Recall that an element $p\in\Corr(A,B,X,Y)$ is simply a map from $A\times B\times X\times Y$ to $[0,1]$ such that $\sum_{a,b}p(a,b\mid x,y)=1$ for each $(x,y)$. In particular, the vertical line in the notation for $p$ needn't have had any probabilistic significance to begin with. Given \emph{any} probability distribution $\pi$ of full support on $X\times Y$, putting
+\begin{equation}\label{eq:hv-record}
+    q(a,b,x,y) \defeq \pi(x,y)p(a,b\mid x,y)
+\end{equation}
+makes it a conditional probability in precisely the sense of \Cref{nota:hv-record}. Indeed, summing over $a,b$ gives $\pi(x,y)$ and dividing by this number gives us back $p(a,b\mid x,y)$. If some pair of positions is never used, the experiment tells us absolutely nothing about the corresponding row of $p$. We will therefore work on $D$ and say explicitly when we need all the pairs.
+
+At this point, the reader may quite reasonably wonder where exactly quantum mechanics has entered the picture. So far, it hasn't. Let us explain where it does enter, so that we can subsequently forget about it for a little while.
+
+\begin{definition}{}{def:hv-empirical-quantum}
+We say that $\Es$ is a \emph{bipartite empirical quantum model} iff there is a POVM quantum model
+\[
+ \Hs=\big(H_A,H_B,(M_a^x)_{(a,x)\in A\times X},(N_b^y)_{(b,y)\in B\times Y},u\big)\in\QuMod
+\]
+such that, for every $(x,y)\in D$ and $(a,b)\in A\times B$,
+\begin{equation}\label{eq:hv-born}
+    p(a,b\mid x,y)=\inp{(\tensor{}{M_a^x}{N_b^y})(u)}{u}.
+\end{equation}
+Here $H_A,H_B\in\Hilb$, $u$ is a unit vector in $\tensor{}{H_A}{H_B}$ and, for each $x$ and $y$, the $M_a^x$ and $N_b^y$ are positive operators adding up to $1_{H_A}$ and $1_{H_B}$, respectively.
+\end{definition}
+
+\begin{remark}{}{rem:hv-quantum}
+The distinction between $\Es$ and $\Hs$ is quite deliberate. If $D=X\times Y$, the assertion in \Cref{def:hv-empirical-quantum} is simply that $p\in C_q(A,B,X,Y)$, in the notation of these notes. If $D$ is smaller, we are asking for a \emph{single} quantum model which works on all of $D$, i.e., for a quantum extension of the table. In neither case have we specified which $\Hs$ we used. If we were handed the Hilbert spaces, the state and the measurements along with the data, a good deal of our work in self-testing would already have been done for us!
+\end{remark}
+
+\subsubsection{What is Hidden?}\label{subsubsec:hv-hidden}
+
+In \Cref{te:hv-two-machines}, we have been rather unfair to Alice. We knew the result of the toss and she didn't. Suppose that the source had also kept a record of the results of the tosses and that, at the end of the experiment, we were allowed to go through its records. There would now be a fifth entry against the seventeenth run. How should we go about modelling this situation?
+
+\begin{definition}{}{def:hv-extension}
+A \emph{bipartite hidden-variable model} on $X,Y,A,B$ is a pair $\Ls=(\Omega,P)$, where $\Omega\defeq\Psi\times\Lambda$, $\Lambda\in\FinSet$ is non-empty and $P$ is a probability measure on $\Omega$. The last coordinate $L$ is the \emph{hidden variable}. The empirical model underlying $\Ls$ is $(\Psi,q_{\Ls})$, where
+\[
+ q_{\Ls}(a,b,x,y)\defeq\sum_{\lambda\in\Lambda}P(a,b,x,y,\lambda).
+\]
+We call $\Ls$ a \emph{hidden-variable quantum model} iff $(\Psi,q_{\Ls})$ is an empirical quantum model.
+\end{definition}
+
+\begin{remark}{}{rem:hv-word-quantum}
+A word of caution about our terminology is in order. The adjective \emph{quantum} in the last sentence qualifies the probabilities we have to account for. The additional variable in \Cref{def:hv-extension} is an ordinary random variable. In particular, we have made no assumption whatsoever that, on restricting ourselves to the runs on which $L=\lambda$, the resulting probabilities are given by a pair of POVMs. We will see shortly why one would be rather unhappy to have made this assumption inadvertently.
+\end{remark}
+
+Let us now suppose that you and I have each come up with a theory describing Alice's and Bob's experiment. I could quite conceivably have decided that the source tosses a coin and you could have decided that it throws a die. It makes very little sense to ask if we agree about the probability that the result of the toss was a head. Here is what we \emph{can} ask.
+
+\begin{definition}{}{def:hv-equivalence}
+Let $\Es=(\Psi,q)$ and $\Ls=(\Psi\times\Lambda,P)$ be as above. We say that $\Ls$ is \emph{empirically equivalent} to $\Es$, or that $\Ls$ is a hidden-variable model for $\Es$, iff
+\begin{enumerate}
+    \item $P(x,y)>0$ iff $q(x,y)>0$ and
+    \item for every $(x,y)\in D$ and $(a,b)\in A\times B$, $P(a,b\mid x,y)=p(a,b\mid x,y)$.
+\end{enumerate}
+Two hidden-variable models are \emph{empirically equivalent} iff their underlying empirical models have the same set $D$ and the same conditional probabilities on $D$. We use the same terminology for two empirical models.
+\end{definition}
+
+For a fixed POVM quantum model $\Hs$, we will also speak of a hidden-variable model \emph{for $\Hs$}. This means that it reproduces \eqref{eq:hv-born} for every pair of settings, all pairs being available. In particular, two objects of $\QuMod_p$ give rise to precisely the same question about the existence of such models. We have made no assertion about an intertwiner between these two objects.
+
+\begin{remark}{}{rem:hv-weights}
+The two experimentalists may use different rules for choosing the settings in two repetitions of an experiment. This is the reason for (1) in \Cref{def:hv-equivalence} in lieu of $P(x,y)=q(x,y)$. If we insist that even the frequencies of the settings agree, we can replace $P$ on each $(x,y)\in D$ by
+\[
+    P'(a,b,x,y,\lambda)\defeq \pi(x,y)P(a,b,\lambda\mid x,y)
+\]
+and put it equal to $0$ elsewhere. Summing over $\lambda$ gives $q(a,b,x,y)$. Thus, we can arrange for $q_{\Ls}=q$ in our constructions.
+\end{remark}
+
+Here is the computation which will occur in practically every proof in this discussion. Fix $(x,y)\in D$ and write
+\[
+    \mu_{xy}(\lambda)\defeq P(\lambda\mid x,y),\qquad
+    \Lambda_{xy}\defeq\supp(\mu_{xy}),\qquad
+    r^\lambda_{xy}(a,b)\defeq P(a,b\mid x,y,\lambda)\quad(\lambda\in\Lambda_{xy}).
+\]
+If $\Ls$ is a model for $\Es$, then
+\begin{align}
+ p(a,b\mid x,y)
+ &=\frac{\sum_{\lambda\in\Lambda} P(a,b,x,y,\lambda)}{P(x,y)}\notag\\
+ &=\sum_{\lambda\in\Lambda_{xy}}
+       \frac{P(a,b,x,y,\lambda)}{P(x,y,\lambda)}
+       \frac{P(x,y,\lambda)}{P(x,y)}
+   =\sum_{\lambda\in\Lambda_{xy}}\mu_{xy}(\lambda)r^\lambda_{xy}(a,b).
+ \label{eq:hv-average}
+\end{align}
+Conversely, if we have chosen probability distributions $\mu_{xy}$ and $r^\lambda_{xy}$ satisfying \eqref{eq:hv-average}, put
+\begin{equation}\label{eq:hv-reconstruct}
+    P(a,b,x,y,\lambda)\defeq\pi(x,y)\mu_{xy}(\lambda)r^\lambda_{xy}(a,b)
+\end{equation}
+on the indicated support and $0$ elsewhere. Summing first over $a,b$, then over $\lambda$ and finally over $x,y$ gives $1$. Summing only over $\lambda$ gives \eqref{eq:hv-record}. This explains why we can go back and forth between the two descriptions. It also explains why we took the trouble of specifying the set $\Lambda_{xy}$. There is no reason for $P(x,y,\lambda)$ to be non-zero merely because $P(x,y)$ and $P(\lambda)$ are non-zero.
+
+\subsubsection{Two Assumptions About the Source}\label{subsubsec:hv-source}
+
+The reader might already have an objection to \Cref{que:hv-main}. Surely, if we are allowed to put as much information as we please into $\lambda$, we can simply put the answers into it! We will do exactly this. Let us first consider the opposite extreme.
+
+\begin{terminology}{}{term:hv-source}
+Let $\Ls=(\Psi\times\Lambda,P)$ be a hidden-variable model. We say that $\Ls$ satisfies
+\begin{enumerate}
+    \item \emph{single-valuedness} iff $\Lambda$ is a singleton,
+    \item \emph{$\lambda$-independence} or \emph{measurement independence} iff, for each $\lambda\in\Lambda$ and any two available pairs $(x,y),(x',y')$,
+    \[
+        P(\lambda\mid x,y)=P(\lambda\mid x',y').
+    \]
+\end{enumerate}
+\end{terminology}
+
+Every empirical model has a single-valued model. Simply take $\Lambda=\{\ast\}$ and put $P(a,b,x,y,\ast)=q(a,b,x,y)$. This amounts to adding a column to our records and writing the same thing in every entry of this column. Clearly, single-valuedness implies $\lambda$-independence.
+
+\begin{proposition}{}{prop:hv-free}
+Let $\Ls$ be a hidden-variable model and put $\mu(\lambda)\defeq P(L=\lambda)$. TFAE.
+\begin{enumerate}
+    \item $\Ls$ satisfies $\lambda$-independence.
+    \item $\mu_{xy}=\mu$ for each available pair $(x,y)$.
+    \item $P(x,y,\lambda)=P(x,y)\mu(\lambda)$ for every $x,y,\lambda$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If (1) holds, fix an available pair $(x_0,y_0)$. Then
+\[
+ \mu(\lambda)=\sum_{(x,y)\in D}P(x,y)\mu_{xy}(\lambda)
+   =\mu_{x_0y_0}(\lambda)\sum_{(x,y)\in D}P(x,y)=\mu_{x_0y_0}(\lambda),
+\]
+where $D$ is the support of the setting distribution of $\Ls$. This proves (2). Multiplying by $P(x,y)$ gives (3), since both sides vanish off $D$. Dividing on $D$ gives (1).
+\end{proof}
+
+\begin{remark}{}{rem:hv-free-will}
+This assumption is often referred to as \emph{Free Will}. We don't propose to settle the question of free will by proving \Cref{prop:hv-free}. For instance, Alice and Bob might agree beforehand to use the same position of their levers on every run, by tossing a single coin quite independently of the source. Then $I=J$ and $\lambda$-independence holds. Conversely, let $I,J$ be independent fair bits and put $L=I+J$ modulo $2$. Either experimentalist, on being told the value of $L$, still has absolutely no information about the position of his or her own lever. Yet, $P(L=0\mid I=0,J=0)=1$ and $P(L=0)=1/2$. We need independence of $L$ from the \emph{pair} $(I,J)$. Independence of $I$ and $J$ is a separate matter.
+\end{remark}
+
+\subsubsection{Determinism and Locality}\label{subsubsec:hv-locality}
+
+Let us go back to the two pairs of machines of \Cref{te:hv-two-machines}. We built both pairs ourselves and, given the result of the toss and the positions of the levers, we know exactly what each of the machines is going to do. So, presumably, both of these descriptions are deterministic. Now, give Alice the result of the toss, but withhold Bob's records. Can she still tell us which of \emph{her} light bulbs was going to light up, knowing only the position of her own lever? This leads to two definitions of determinism.
+
+\begin{definition}{}{def:hv-determinism}
+Let $\Ls=(\Psi\times\Lambda,P)$ be a hidden-variable model.
+\begin{enumerate}
+    \item $\Ls$ is \emph{strongly deterministic} iff, whenever $P(x,\lambda)>0$, there is an $a\in A$ such that $P(a\mid x,\lambda)=1$ and, whenever $P(y,\lambda)>0$, there is a $b\in B$ such that $P(b\mid y,\lambda)=1$.
+    \item $\Ls$ is \emph{weakly deterministic} iff, whenever $P(x,y,\lambda)>0$, there is an $(a,b)\in A\times B$ such that $P(a,b\mid x,y,\lambda)=1$.
+\end{enumerate}
+\end{definition}
+
+So, if we denote by $\delta_c$ the point mass at $c$, weak determinism allows us to write $r^\lambda_{xy}=\delta_{F_\lambda(x,y)}$ for some $F_\lambda:X\times Y\to A\times B$. We simply fill in the values of $F_\lambda$ arbitrarily at pairs which cannot occur with $\lambda$. The point of strong determinism is that we should be able to choose $F_\lambda$ to be of the form
+\[
+             F_\lambda(x,y)=\big(f_\lambda(x),g_\lambda(y)\big).
+\]
+There is a small point to check here. In (1) of \Cref{def:hv-determinism}, we conditioned on fewer variables than in (2). Let us dispose of it once and for all.
+
+\begin{lemma}{}{lem:hv-conditioning}
+Let $E,F,G$ be events in a probability space with $G\subseteq F$ and $\bP(G)>0$. If $\bP(E\mid F)=1$, then $\bP(E\mid G)=1$.
+\end{lemma}
+\begin{proof}
+Indeed, $0\leq\bP(G\cap E^c)\leq\bP(F\cap E^c)=0$. Divide by $\bP(G)$.
+\end{proof}
+
+\begin{proposition}{}{prop:hv-read-off}
+$\Ls$ is strongly deterministic iff there are functions $f_\lambda:X\to A$ and $g_\lambda:Y\to B$ for each $\lambda\in\Lambda$ such that
+\[
+ P(x,y,\lambda)>0 \quad\implies\quad
+ r^\lambda_{xy}(a,b)=\delta_{f_\lambda(x)}(a)\delta_{g_\lambda(y)}(b)
+ \quad\text{for all }a,b.
+\]
+In particular, strong determinism implies weak determinism.
+\end{proposition}
+\begin{proof}
+Choose the two functions using (1) of \Cref{def:hv-determinism}, extending them arbitrarily wherever necessary. Fix $x,y,\lambda$ with $P(x,y,\lambda)>0$. Apply \Cref{lem:hv-conditioning} to the event that $U=f_\lambda(x)$, first conditioning on $I=x,L=\lambda$ and then also on $J=y$. Do the same for $V=g_\lambda(y)$. The intersection of two events of conditional probability $1$ has conditional probability $1$, which proves the desired equality.
+
+Conversely, fix $x,\lambda$ with $P(x,\lambda)>0$. We have
+\[
+ P(a\mid x,\lambda)
+  =\sum_{\{y:P(x,y,\lambda)>0\}} P(y\mid x,\lambda)
+       \sum_{b\in B}r^\lambda_{xy}(a,b)
+  =\delta_{f_\lambda(x)}(a).
+\]
+The computation for Bob is identical.
+\end{proof}
+
+For the second pair of machines in \Cref{te:hv-two-machines}, take both levers to be chosen independently and uniformly. Given $x,\lambda$, the probability that Alice sees $\lambda$ is $1/2$. Given $x,y,\lambda$, it is either $0$ or $1$. Thus, even for a source which satisfies $\lambda$-independence, the converse of the last assertion is false.
+
+Now, it is very easy to smuggle determinism into a discussion of locality. For instance, if we insist that Alice's light bulb is determined by the position of her lever and the state of the source, we have already imposed half of (1) in \Cref{def:hv-determinism}. Why shouldn't Alice's machine be allowed to toss a coin of its own? Let us ask what Bob could tell Alice which would be of some use to her in computing a \emph{probability}.
+
+\begin{notation}{}{nota:hv-marginals}
+Whenever $P(x,y,\lambda)>0$, we put
+\[
+ r^\lambda_{xy,A}(a)\defeq \sum_b r^\lambda_{xy}(a,b),\qquad
+ r^\lambda_{xy,B}(b)\defeq \sum_a r^\lambda_{xy}(a,b).
+\]
+We also write $\alpha_x^\lambda(a)\defeq P(a\mid x,\lambda)$ and $\beta_y^\lambda(b)\defeq P(b\mid y,\lambda)$ whenever these are defined.
+\end{notation}
+
+Bob could tell Alice where he put his lever. Having done so, he could also tell her which of his light bulbs lit up. These are two quite different pieces of information.
+
+\begin{definition}{}{def:hv-independences}
+Let $\Ls$ be a hidden-variable model. In each of the following conditions, we consider all $x,y,\lambda$ with $P(x,y,\lambda)>0$.
+\begin{enumerate}
+    \item $\Ls$ satisfies \emph{parameter independence} iff, for each $a,b$,
+    \[
+        r^\lambda_{xy,A}(a)=\alpha_x^\lambda(a),\qquad
+        r^\lambda_{xy,B}(b)=\beta_y^\lambda(b).
+    \]
+    \item $\Ls$ satisfies \emph{outcome independence} iff
+    \begin{align*}
+        P(a\mid b,x,y,\lambda)&=r^\lambda_{xy,A}(a) &&\text{whenever }r^\lambda_{xy,B}(b)>0,\\
+        P(b\mid a,x,y,\lambda)&=r^\lambda_{xy,B}(b) &&\text{whenever }r^\lambda_{xy,A}(a)>0.
+    \end{align*}
+    \item $\Ls$ satisfies \emph{locality}, in the sense of Bell, iff
+    \[
+        r^\lambda_{xy}(a,b)=\alpha_x^\lambda(a)\beta_y^\lambda(b)
+        \qquad\text{for every }(a,b)\in A\times B.
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{remark}{}{rem:hv-row-independence}
+For fixed $x,\lambda$, it suffices to check that $r^\lambda_{xy,A}$ is the same for every $y$ which can occur with $x,\lambda$. Indeed, $\alpha_x^\lambda$ is the weighted average of precisely these distributions, as we saw in the proof of \Cref{prop:hv-read-off}. The same observation applies to Bob. If there is only one such $y$, this places no restriction at all on Alice's distribution. We have good reason to keep track of the support!
+\end{remark}
+
+Let us verify that the last condition in \Cref{def:hv-independences} says precisely that neither piece of information is of any use to the other experimentalist, once the appropriate conditioning has been done.
+
+\begin{lemma}{}{lem:hv-oi}
+$\Ls$ satisfies outcome independence iff, for each $x,y,\lambda$ with $P(x,y,\lambda)>0$,
+\[
+        r^\lambda_{xy}(a,b)=r^\lambda_{xy,A}(a)r^\lambda_{xy,B}(b)
+        \qquad\text{for every }a,b.
+\]
+Consequently, a weakly deterministic model satisfies outcome independence.
+\end{lemma}
+\begin{proof}
+Fix $x,y,\lambda$ and suppress them from the notation. If $r_B(b)>0$, multiply the first equality in (2) of \Cref{def:hv-independences} by $r_B(b)$. If $r_B(b)=0$, then $0\leq r(a,b)\leq r_B(b)=0$ and the equality still holds. Conversely, divide by the appropriate non-zero marginal to obtain either of the two equalities. Finally, the point mass at $(a_0,b_0)$ is the product of the point masses at $a_0$ and $b_0$.
+\end{proof}
+
+We can now prove the following result of Jarrett \cite[p.~582]{hvJarrett}.
+
+\begin{proposition}{Jarrett}{prop:hv-jarrett}
+A hidden-variable model satisfies locality iff it satisfies parameter independence and outcome independence.
+\end{proposition}
+\begin{proof}
+Suppose that $\Ls$ satisfies locality. Sum the equality in (3) of \Cref{def:hv-independences} over $b$. Since $\sum_b\beta_y^\lambda(b)=1$, this gives $r^\lambda_{xy,A}(a)=\alpha_x^\lambda(a)$. Summing over $a$ gives $r^\lambda_{xy,B}(b)=\beta_y^\lambda(b)$. So, we have parameter independence. Substituting these two equalities back into (3) gives outcome independence by \Cref{lem:hv-oi}. The converse follows by making the same substitutions in the opposite direction.
+\end{proof}
+
+\begin{corollary}{}{cor:hv-strong}
+For a hidden-variable model $\Ls$, TFAE.
+\begin{enumerate}
+    \item $\Ls$ is strongly deterministic.
+    \item $\Ls$ is weakly deterministic and satisfies parameter independence.
+    \item $\Ls$ is weakly deterministic and satisfies locality.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The formula in \Cref{prop:hv-read-off} gives (1) $\implies$ (3), and \Cref{prop:hv-jarrett} gives (3) $\implies$ (2). Suppose (2) holds and $P(x,\lambda)>0$. Pick \emph{one} $y$ for which $P(x,y,\lambda)>0$. Weak determinism tells us that $r^\lambda_{xy,A}$ is a point mass and parameter independence tells us that this is precisely $\alpha_x^\lambda$. Interchanging Alice and Bob proves (1).
+\end{proof}
+
+\begin{example}{}{exam:hv-separate}
+Take the first pair of machines in \Cref{te:hv-two-machines} and suppress the information about the coin altogether, i.e., use the single-valued model. The probability of a $+$ on Alice's side is $1/2$ irrespective of Bob's setting. If he tells her that he saw a $+$, the probability becomes $1$. Thus, parameter independence holds and outcome independence fails. For the second pair, \emph{retain} the information about the coin. Then outcome independence holds and parameter independence fails. Finally, if each machine tosses a separate, independent fair coin, independently of the settings, the single-valued model is local without being weakly deterministic. These examples also explain why the issue of what we include in $\lambda$ cannot be swept under the rug.
+\end{example}
+
+For a measure-theoretic treatment of the preceding results, see \cite[Propositions~4.6 and~4.14--4.16]{hvBK}. In our finite setting, \Cref{lem:hv-conditioning} and the law of total probability did practically all the work.
+
+\subsubsection{In What Sense is the Experiment Non-Contextual?}\label{subsubsec:hv-context}
+
+There is an obvious difficulty with the definitions we have just given. How are we supposed to check parameter independence if the source is uncooperative and refuses to give us its records? Well, we could try to perform the same computation using only the two lists which Alice gave us at the very beginning of this subsection. Let us see exactly what we would be checking.
+
+\begin{definition}{}{def:hv-ns}
+An empirical model $\Es$ is \emph{no-signalling} iff
+\begin{align*}
+    \sum_{b\in B}p(a,b\mid x,y)&=\sum_{b\in B}p(a,b\mid x,y')
+         &&\text{for all }a\text{ and }(x,y),(x,y')\in D,\\
+    \sum_{a\in A}p(a,b\mid x,y)&=\sum_{a\in A}p(a,b\mid x',y)
+         &&\text{for all }b\text{ and }(x,y),(x',y)\in D.
+\end{align*}
+\end{definition}
+
+\begin{proposition}{}{prop:hv-ns}
+An empirical model is no-signalling iff it admits an empirically equivalent hidden-variable model satisfying $\lambda$-independence and parameter independence.
+\end{proposition}
+\begin{proof}
+Suppose we are given such a hidden-variable model. By \Cref{prop:hv-free}, for every $(x,y)\in D$ we have $\Lambda_{xy}=\supp(\mu)$. Consequently, by \eqref{eq:hv-average},
+\begin{align*}
+    \sum_b p(a,b\mid x,y)
+    &=\sum_{\lambda\in\supp(\mu)}\mu(\lambda)\sum_b r^\lambda_{xy}(a,b)\\
+    &=\sum_{\lambda\in\supp(\mu)}\mu(\lambda)\alpha_x^\lambda(a).
+\end{align*}
+Neither the summand nor the set over which we are summing depends on $y$. Interchange the roles of the experimentalists to obtain the other equality.
+
+Conversely, take the single-valued model. The distribution of $U$ given $I=x$ is the average, with weights $q(y\mid x)$, of the distributions of $U$ given $I=x,J=y$. By no-signalling, all the distributions being averaged are the same. Apply \Cref{rem:hv-row-independence} on both sides. Finally, $\lambda$-independence is automatic.
+\end{proof}
+
+\begin{remark}{}{rem:hv-necessity}
+We emphasize the word \emph{admits}. The second pair of machines in \Cref{te:hv-two-machines} gives a model of no-signalling data which fails parameter independence. To see where $\lambda$-independence was used, take independent fair bits $I,J$, put $L=J$ and let Alice display $L$ and Bob display $0$. The model is strongly deterministic and hence local. Nevertheless, $P(U=1\mid I=x,J=y)=y$. The distribution over which we averaged in the proof now depends on $y$.
+\end{remark}
+
+Well, what if we know that the probabilities were obtained from a quantum model? Can we check no-signalling without having to say anything about hidden variables?
+
+\begin{proposition}{}{prop:hv-quantum-ns}
+Every bipartite empirical quantum model is no-signalling.
+\end{proposition}
+\begin{proof}
+Fix a quantum model as in \Cref{def:hv-empirical-quantum}. Summing \eqref{eq:hv-born} over $b$ gives
+\[
+  \sum_b p(a,b\mid x,y)
+  =\inp{\left(\tensor{}{M_a^x}{\sum_b N_b^y}\right)(u)}{u}
+  =\inp{(\tensor{}{M_a^x}{1_{H_B}})(u)}{u}.
+\]
+Similarly, summing over $a$ gives $\inp{(\tensor{}{1_{H_A}}{N_b^y})(u)}{u}$.
+\end{proof}
+
+Let us go back to the second pair of machines in \Cref{te:hv-two-machines}, using all four pairs of settings. Given that $\lambda=1$, Alice sees a $+$ with probability $1$ or $0$ according as Bob chooses position $1$ or $2$. By \Cref{prop:hv-quantum-ns}, this conditional table cannot come from a quantum model. We will see in a moment that the table obtained on forgetting the toss does come from one.
+
+\begin{remark}{}{rem:hv-two-contexts}
+In the bipartite set-up, \cite[Definition~2.11]{hvBY} calls the condition in \Cref{def:hv-ns} \emph{non-contextuality}. With this terminology, the implication from the two independence assumptions to no-signalling in \Cref{prop:hv-ns} is precisely \cite[Proposition~2.2]{hvBY}. On the other hand, recall the difficulty with the odd number of windows on the monolith. We could arrange for a given window to display a $+$ with probability $1/2$ irrespective of which of its two neighbours we observed along with it. Our problem was to assign signs to \emph{all} the windows at once so that adjacent signs were always different. In fact, if we used the terminology of the paper without any qualification, we would just have proved that every empirical quantum model is non-contextual! Let us spell out the condition corresponding to the one we imposed on the monolith.
+\end{remark}
+
+\begin{definition}{}{def:hv-global}
+Put $\Gamma\defeq A^X\times B^Y$. We say that $\Es$ is \emph{non-contextual} iff there is a probability measure $\nu$ on $\Gamma$ such that
+\begin{equation}\label{eq:hv-global}
+   p(a,b\mid x,y)=
+   \nu\big(\{(f,g)\in\Gamma:f(x)=a,\ g(y)=b\}\big)
+   \qquad ((x,y)\in D).
+\end{equation}
+Otherwise, we say that $\Es$ is \emph{contextual}.
+\end{definition}
+
+If $X=Y=\{1,2\}$, this amounts to asking for four random variables $A_1,A_2,B_1,B_2$ on the same probability space. The functions in question are $A_x(f,g)\defeq f(x)$ and $B_y(f,g)\defeq g(y)$. We hope you appreciate the difference between $\Psi$ and $\Gamma$. A point of $\Psi$ tells us which two measurements we made and what we saw. A point of $\Gamma$ doesn't even tell us which two measurements we made! It tells us what we would see for \emph{any} choice of the two measurements.
+
+Let us now answer \Cref{que:hv-main} under the assumption that the instructions were chosen independently of the levers. We include the proof since the same construction will come up again in a slightly different guise.
+
+\begin{theorem}{A finite version of Fine's theorem}{thm:hv-fine}
+Let $\Es$ be a bipartite empirical model. TFAE.
+\begin{enumerate}
+    \item $\Es$ is non-contextual.
+    \item $\Es$ admits a strongly deterministic hidden-variable model satisfying $\lambda$-independence.
+    \item $\Es$ admits a local hidden-variable model satisfying $\lambda$-independence.
+    \item There are a finite probability space $(\Lambda,\mu)$ and probability distributions $\alpha_x^\lambda$ on $A$ and $\beta_y^\lambda$ on $B$ such that
+    \begin{equation}\label{eq:hv-lhv}
+        p(a,b\mid x,y)=\sum_{\lambda\in\Lambda}\mu(\lambda)\alpha_x^\lambda(a)\beta_y^\lambda(b)
+        \qquad ((x,y)\in D).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$(1)\implies(2)$. Take $\Lambda=\Gamma$. Choose $(f,g)$ according to $\nu$ independently of $(x,y)$ and let Alice and Bob read off $f(x)$ and $g(y)$, respectively. More explicitly, put
+\[
+    P(a,b,x,y,(f,g))\defeq\pi(x,y)\nu(f,g)\delta_{f(x)}(a)\delta_{g(y)}(b).
+\]
+Summing over $a,b$ proves $\lambda$-independence. Summing over $(f,g)$ and using \eqref{eq:hv-global} gives $q(a,b,x,y)$. Strong determinism follows from \Cref{prop:hv-read-off}.
+
+$(2)\implies(3)$ follows from \Cref{cor:hv-strong}. For $(3)\implies(4)$, substitute the locality condition in \eqref{eq:hv-average} and use \Cref{prop:hv-free}. We may discard the values of $\lambda$ of probability $0$ and choose the response distributions arbitrarily at positions of the levers which never occur.
+
+$(4)\implies(1)$. Here is the only slightly interesting part of the proof. Alice has told us the distribution of her answer for each $x$, given $\lambda$. She hasn't told us how her answers for \emph{different} $x$'s are correlated. Well, why don't we simply make them independent, conditionally on $\lambda$? Let us do the same for Bob and put
+\[
+ \nu(f,g)\defeq \sum_{\lambda\in\Lambda}\mu(\lambda)
+   \prod_{s\in X}\alpha_s^\lambda(f(s))\prod_{t\in Y}\beta_t^\lambda(g(t)).
+\]
+For a fixed $\lambda$, we are taking a product of probability measures and, subsequently, a convex combination of these product measures. So, $\nu$ is a probability measure. Now, for $(x,y)\in D$,
+\begin{align*}
+ \sum_{\substack{f(x)=a\\g(y)=b}}\nu(f,g)
+ &=\sum_\lambda\mu(\lambda)\alpha_x^\lambda(a)\beta_y^\lambda(b)
+   \prod_{s\neq x}\left(\sum_{c\in A}\alpha_s^\lambda(c)\right)
+   \prod_{t\neq y}\left(\sum_{d\in B}\beta_t^\lambda(d)\right)\\
+ &=\sum_\lambda\mu(\lambda)\alpha_x^\lambda(a)\beta_y^\lambda(b)=p(a,b\mid x,y).
+\end{align*}
+This is precisely what we wanted.
+\end{proof}
+
+\begin{remark}{}{rem:hv-fine}
+Fine's result \cite{hvFine} deals with the two-setting, two-outcome situation and also relates the existence of the joint law to inequalities. We have used only the joint distribution aspect of the result. For a substantially more general formulation, see \cite[Proposition~3.1 and Theorem~8.1]{hvAB}. Notice that the independence we introduced in the last part of the proof is a \emph{choice} of a joint distribution for answers which are never recorded together. It is not a further physical assumption about the machines.
+\end{remark}
+
+\begin{remark}{}{rem:hv-lhv-normalization}
+To recover the formula for a local hidden-variable (LHV) model for the entire record of the experiment, multiply \eqref{eq:hv-lhv} by $\pi(x,y)$. If, in addition, the choices of the two experimentalists are independent, this gives
+\[
+    q(a,b,x,y)=q(x)q(y)\sum_\lambda\mu(\lambda)\alpha_x^\lambda(a)\beta_y^\lambda(b).
+\]
+The factors $q(x)q(y)$ occur in the joint law. Including them in \eqref{eq:hv-lhv} would give $q(x)q(y)$ on summing over $a,b$, when we should have obtained $1$.
+\end{remark}
+
+We have been going to some trouble to get rid of the Hilbert spaces. Let us put them back in. What does it mean, in terms of the operators on these spaces, to be able to write down all the answers at once?
+
+\begin{proposition}{}{prop:hv-commuting}
+An empirical model is non-contextual iff it admits a projective quantum model in which all of Alice's projections commute amongst themselves and all of Bob's projections commute amongst themselves. In this case, we may take both Hilbert spaces to be finite-dimensional.
+\end{proposition}
+\begin{proof}
+Given $\nu$ as in \Cref{def:hv-global}, take $H_A=H_B=\ell^2(\Gamma)$ and put
+\[
+ u\defeq\sum_{\gamma\in\Gamma}\sqrt{\nu(\gamma)}\,\tensor{}{e_\gamma}{e_\gamma},
+ \qquad M_a^x e_{(f,g)}\defeq\delta_{f(x)}(a)e_{(f,g)},\qquad
+ N_b^y e_{(f,g)}\defeq\delta_{g(y)}(b)e_{(f,g)}.
+\]
+All the projections are diagonal. Applying $\tensor{}{M_a^x}{N_b^y}$ to $u$ simply retains the summands for which $f(x)=a$ and $g(y)=b$. By orthonormality, the squared norm of the resulting vector is precisely \eqref{eq:hv-global}.
+
+Conversely, given such a quantum model, put $P_f\defeq\prod_{x\in X}M_{f(x)}^x$ and $Q_g\defeq\prod_{y\in Y}N_{g(y)}^y$. It is here that we need commutativity. The $P_f$ are mutually orthogonal projections adding up to $1_{H_A}$, since summing over $f$ gives $\prod_x\big(\sum_a M_a^x\big)$. Similarly for the $Q_g$. Thus
+\[
+    \nu(f,g)\defeq\inp{(\tensor{}{P_f}{Q_g})(u)}{u}
+\]
+defines a probability measure. Now, $\sum_{f(x)=a}P_f=M_a^x$ and $\sum_{g(y)=b}Q_g=N_b^y$, whence \eqref{eq:hv-global} follows on summing.
+\end{proof}
+
+In particular, for either pair of machines in \Cref{te:hv-two-machines}, give mass $1/2$ to each of the two assignments in which all the answers have the same sign. This settles the question we left open about the second pair. Notice also that the proposition says that we can \emph{find} such a model. It says absolutely nothing about the commutativity of the projections in the model which the experimentalists actually used.
+
+Now, it is perfectly legitimate to ask if we really needed to make such a fuss about the two meanings of non-contextuality. Could it be that, for the probabilities which actually come from quantum models, they amount to the same thing? Here is a small example which the reader can check without knowing any of the theory of Bell inequalities.
+
+\begin{example}{Hardy's argument, cf.~\cite{hvHardy}}{exam:hv-hardy}
+Let $X=Y=\{1,2\}$, $A=B=\{0,1\}$ and take all four pairs of settings to have positive probability. Suppose that
+\begin{equation}\label{eq:hv-hardy}
+ p(1,1\mid 1,1)=p(1,0\mid 2,1)=p(0,1\mid 1,2)=0,
+ \qquad p(1,1\mid 2,2)>0.
+\end{equation}
+If we had a joint law as in \Cref{def:hv-global}, we could pick an assignment of positive probability for which $A_2=B_2=1$. Since $A_2=1$, the second zero forces $B_1=1$. Since $B_2=1$, the third zero forces $A_1=1$. This contradicts the first zero.
+
+Well, can we manufacture these four probabilities? Let $H_A=H_B=\C^2$ with orthonormal basis $e_0,e_1$, write $e_{ij}\defeq\tensor{}{e_i}{e_j}$ and put
+\[
+    u\defeq\frac{e_{00}+e_{01}+e_{10}}{\sqrt{3}},
+    \qquad e_\pm\defeq\frac{e_0\pm e_1}{\sqrt{2}}.
+\]
+Use the same two projective measurements on both sides. For position $1$, take the projections onto $e_0,e_1$ in this order and, for position $2$, take the projections onto $e_+,e_-$ in this order. The three vectors
+\[
+     e_{11},\qquad \tensor{}{e_-}{e_0},\qquad \tensor{}{e_0}{e_-}
+\]
+are orthogonal to $u$. On the other hand,
+\[
+  p(1,1\mid 2,2)=\abs{\inp{u}{\tensor{}{e_-}{e_-}}}^2
+       =\left|\frac{1-1-1}{2\sqrt{3}}\right|^2=\frac{1}{12}.
+\]
+So, \eqref{eq:hv-hardy} holds. By \Cref{prop:hv-quantum-ns}, this is a no-signalling experiment. We have just shown that it is contextual in the sense of \Cref{def:hv-global}.
+\end{example}
+
+\subsubsection{Can We Always Get Rid of the Randomness?}\label{subsubsec:hv-existence}
+
+In light of \Cref{exam:hv-hardy}, you might be tempted to conclude that there is some randomness in a quantum experiment which we could never hope to account for by simply pleading ignorance about the state of the source. Before coming to any such conclusion, let us see how far we can get with this plea. We owe the reader two constructions, corresponding to \cite[Theorems~3.1 and~3.2]{hvBY}.
+
+\begin{theorem}{}{thm:hv-e1}
+Every bipartite empirical model admits an empirically equivalent, strongly deterministic hidden-variable model. We can take $\Lambda=A\times B$ and recover the original joint distribution of the records.
+\end{theorem}
+\begin{proof}
+We will do precisely what we threatened to do earlier. Put the answers into the hidden variable! More explicitly, put
+\[
+ P(a,b,x,y,(c,d))\defeq q(a,b,x,y)\delta_c(a)\delta_d(b).
+\]
+For any given $a,b,x,y$, exactly one term can contribute to the sum over $c,d$, and this sum is $q(a,b,x,y)$. In particular, $P$ is a probability measure. If we are told that the value of the hidden variable is $(c,d)$, we know that Alice saw $c$ and Bob saw $d$. Formally, whenever $P(x,(c,d))>0$,
+\[
+ P(a\mid x,(c,d))=\frac{\delta_c(a)\sum_y q(c,d,x,y)}{\sum_y q(c,d,x,y)}=\delta_c(a).
+\]
+The computation for Bob gives $\delta_d(b)$, as desired.
+\end{proof}
+
+\begin{remark}{}{rem:hv-e1}
+Brandenburger and Yanofsky record the whole quadruple $(a,b,x,y)$ in the hidden variable. The two outcomes suffice, as in \cite[Theorem~5.2]{hvBK}. The price we have paid is particularly easy to see in this version. We have
+\[
+               P(L=(c,d)\mid I=x,J=y)=p(c,d\mid x,y).
+\]
+So, \emph{this particular} model satisfies $\lambda$-independence iff the joint distribution of the two answers is the same at every available pair of settings. We have no business inferring that the source knew in advance how Alice and Bob were going to place their levers. The construction is a joint probability law and by itself makes no assertion about the order in which the data were produced.
+\end{remark}
+
+Let us insist, then, that the instructions be chosen independently of the levers. We will allow one slight modification. Instead of giving Alice a list indexed by $X$ and Bob a list indexed by $Y$, we will give them one list indexed by $D$. So, in order to read the appropriate entry, we may need to know the positions of \emph{both} levers. Is this really such a significant modification?
+
+\begin{theorem}{}{thm:hv-e2}
+Every bipartite empirical model admits an empirically equivalent, weakly deterministic hidden-variable model satisfying $\lambda$-independence. The space of hidden variables can be taken to be finite, even if some of the probabilities are irrational.
+\end{theorem}
+\begin{proof}
+We need to choose a list $\lambda$ which, against each pair $(x,y)\in D$, has an entry $\lambda(x,y)\in A\times B$. How often should the entry against $(x,y)$ be $(a,b)$? With probability $p(a,b\mid x,y)$, of course. As in the proof of \Cref{thm:hv-fine}, nothing has been prescribed about the dependence of the different entries on one another. So, let us just put
+\[
+    \Lambda\defeq(A\times B)^D,\qquad
+    \mu(\lambda)\defeq\prod_{(s,t)\in D}p\big(\lambda(s,t)\mid s,t\big).
+\]
+Here $p((c,d)\mid s,t)$ means $p(c,d\mid s,t)$. This is a product probability measure. Choose $\lambda$ according to $\mu$ independently of $(x,y)$ and read off $\lambda(x,y)$. In other words, for $(x,y)\in D$, put
+\[
+    P(a,b,x,y,\lambda)\defeq
+    \pi(x,y)\mu(\lambda)\delta_{\lambda(x,y)}(a,b)
+\]
+and put $P=0$ off $D$. Summing over $a,b$ gives $\pi(x,y)\mu(\lambda)$ and, wherever this is positive, the conditional law of the pair of outcomes is $\delta_{\lambda(x,y)}$. Thus, we have $\lambda$-independence and weak determinism. Finally,
+\begin{align*}
+ P(a,b\mid x,y)
+ &=\sum_{\{\lambda:\lambda(x,y)=(a,b)\}}\mu(\lambda)\\
+ &=p(a,b\mid x,y)
+   \prod_{\substack{(s,t)\in D\\(s,t)\ne(x,y)}}
+       \left(\sum_{(c,d)\in A\times B}p(c,d\mid s,t)\right)
+ =p(a,b\mid x,y).
+\end{align*}
+Multiplying by $\pi(x,y)$ shows that we have even recovered $q$.
+\end{proof}
+
+\begin{remark}{}{rem:hv-two-products}
+If you compare the proofs of \Cref{thm:hv-fine,thm:hv-e2}, it may well look as though we have proved the same thing twice. Let us write down a typical list for two positions of each lever, assuming all four pairs are available. The list on the left is what we have just constructed. The one on the right is what we would have needed in \Cref{thm:hv-fine}.
+\[
+\begin{array}{c|cc}
+     &1&2\\ \hline
+  1 &(a_{11},b_{11})&(a_{12},b_{12})\\
+  2 &(a_{21},b_{21})&(a_{22},b_{22})
+\end{array}
+\qquad\qquad
+\begin{array}{c|cc}
+     &1&2\\ \hline
+  1 &(a_1,b_1)&(a_1,b_2)\\
+  2 &(a_2,b_1)&(a_2,b_2)
+\end{array}
+\]
+For instance, on the left we might have $a_{11}\ne a_{12}$. How is Alice supposed to know which answer to give if she has no idea where Bob put his lever? On the right this difficulty simply doesn't arise.
+\end{remark}
+
+In fact, we can give a rather precise formulation of the objection in the preceding remark. Consider the map
+\[
+  \rho:A^X\times B^Y\longrightarrow (A\times B)^D,\qquad
+  \rho(f,g)(x,y)\defeq(f(x),g(y)).
+\]
+A list is in the image of $\rho$ iff its first entries agree along each row and its second entries agree down each column, wherever the entries are specified. Indeed, read off each row and column and fill in unused settings arbitrarily. By \Cref{def:hv-global}, we are asking whether \emph{some} distribution on lists with the prescribed one-entry marginals is supported on $\rho(A^X\times B^Y)$. To see the reverse implication, choose one preimage of each such list and give it the mass of that list. The product distribution in \Cref{thm:hv-e2} need not have this property even when a suitable distribution exists.
+
+\begin{example}{}{exam:hv-list}
+For the two pairs in \Cref{te:hv-two-machines}, a list obtained by choosing the four entries independently is constant with probability $2(1/2)^4=1/8$. Since each entry is either $(1,1)$ or $(-1,-1)$, agreement along rows and columns forces the entire list to be constant. Yet, putting probability $1/2$ on each of the two constant lists does the job perfectly well. Thus, finding a bad list in the support of \emph{one} construction proves very little. For the probabilities in \Cref{exam:hv-hardy}, we proved that \emph{every} choice of the distribution encounters this difficulty.
+\end{example}
+
+We have one more point to address. The statement of \cite[Theorem~3.2]{hvBY} has a rationality hypothesis. Where did this hypothesis disappear in our proof?
+
+\begin{proposition}{}{prop:hv-uniform}
+There exists a weakly deterministic model for $\Es$ satisfying $\lambda$-independence with $L$ uniformly distributed on a finite set iff every $p(a,b\mid x,y)$, $(x,y)\in D$, is rational.
+\end{proposition}
+\begin{proof}
+If there are $N$ equally likely lists, the probability of getting $(a,b)$ at $(x,y)$ is the number of lists giving this answer divided by $N$. Conversely, take a common denominator $N$ of the finitely many conditional probabilities. For each $(x,y)$ separately, partition $\{1,\ldots,N\}$ into sets indexed by $(a,b)$ of cardinalities $Np(a,b\mid x,y)$. These are non-negative integers adding up to $N$. Choose a number uniformly and independently of the settings and return the label of the set containing it in the partition for $(x,y)$. This gives the required model.
+\end{proof}
+
+\begin{remark}{}{rem:hv-interval}
+One can also perform the construction of \cite[\S 3]{hvBY} with a number chosen uniformly in $[0,1)$. Fix an ordering $z_1,\ldots,z_m$ of $A\times B$. For each $(x,y)$, form the partial sums $c^{xy}_0=0$ and $c^{xy}_j=\sum_{i=1}^j p(z_i\mid x,y)$. On obtaining $t$, return $z_j$ iff $c^{xy}_{j-1}\leq t<c^{xy}_j$. The length of this interval is precisely the desired probability.
+
+Now, there are only \emph{finitely many} end points altogether. Arrange the distinct ones in increasing order $0=t_0<\cdots<t_k=1$. On each $[t_{i-1},t_i)$, all the answers, for \emph{every} choice of the levers, are constant. So we may replace the whole interval by the single value $i$ with probability $t_i-t_{i-1}$. This gives a second proof of \Cref{thm:hv-e2}, with at most $1+\abs{D}(\abs{A}\abs{B}-1)$ hidden values. In particular, requiring finitely many values and requiring finitely many \emph{equally likely} values are quite different requirements.
+\end{remark}
+
+\begin{corollary}{}{cor:hv-replacement}
+Given any finite hidden-variable model, there is an empirically equivalent strongly deterministic model and there is an empirically equivalent weakly deterministic model satisfying $\lambda$-independence. If its empirical model is quantum, both replacements are hidden-variable quantum models.
+\end{corollary}
+\begin{proof}
+Forget the last coordinate as in \Cref{def:hv-extension} and apply \Cref{thm:hv-e1,thm:hv-e2} to the resulting empirical model. The same $\Hs$ which worked for the initial table works for either replacement.
+\end{proof}
+
+\subsubsection{Which of These Assumptions Can We Make Simultaneously?}\label{subsubsec:hv-summary}
+
+Suppose that, having gone through all of this, we hand the reader a table of probabilities. How is one to decide which of our assumptions one can make about a hidden-variable model for this table? Let us first dispose of a slight ambiguity in the word \enquote{independent}. Consider the following two assertions.
+\begin{enumerate}
+    \item For each $(x,y)\in D$, there are probability measures $\alpha_{xy},\beta_{xy}$ on $A,B$, respectively, such that $p(a,b\mid x,y)=\alpha_{xy}(a)\beta_{xy}(b)$.
+    \item There are probability measures $\alpha_x,\beta_y$ on $A,B$, respectively, such that $p(a,b\mid x,y)=\alpha_x(a)\beta_y(b)$ for every $(x,y)\in D$.
+\end{enumerate}
+We will say that the table is a \emph{product at each setting} in (1) and a \emph{local product} in (2). The difference is precisely no-signalling, since we recover the two factors by summing over $b$ and $a$, respectively. Likewise, if every row is a point mass, its location may depend on both settings. We call the table \emph{locally deterministic} if that location has the form $(f(x),g(y))$.
+
+Pick a row and a column in the following table. The corresponding entry is the necessary and sufficient condition on $\Es$ for there to exist \emph{one and the same} hidden-variable model for $\Es$ satisfying both requirements. An entry of \enquote{Always} means that we don't have to check anything at all.
+\begin{center}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\hline
+\textbf{Requirement} & \textbf{Unrestricted source} & \textbf{$\lambda$-independence} & \textbf{Single-valuedness}\\ \hline
+None & Always & Always & Always\\
+Parameter independence & Always & No-signalling & No-signalling\\
+Outcome independence & Always & Always & Product at each setting\\
+Locality & Always & Non-contextuality & Local product\\
+Weak determinism & Always & Always & Point mass at each setting\\
+Strong determinism & Always & Non-contextuality & Locally deterministic\\ \hline
+\end{tabular*}
+\endgroup
+\end{center}
+
+Let us verify that we haven't left anything out. Single-valuedness implies $\lambda$-independence. Hence the three columns exhaust the possibilities for imposing conditions on the source. As for the rows, strong determinism implies all the other requirements. Weak determinism already gives outcome independence and adding parameter independence gives strong determinism. Finally, imposing both independence conditions on the responses amounts to imposing locality, by \Cref{prop:hv-jarrett}. Thus, any conjunction of our requirements reduces to a choice of a row and a column.
+
+For the first column of answers, use \Cref{thm:hv-e1} throughout. For the second, the single-valued model gives the first entry and \Cref{prop:hv-ns} gives the second. The third and fifth entries follow from \Cref{thm:hv-e2,lem:hv-oi}, while the fourth and sixth are precisely \Cref{thm:hv-fine}. In the last column, we can simply erase $\lambda$ from the definitions, since $r^{\lambda}_{xy}(a,b)=p(a,b\mid x,y)$ for the unique $\lambda$. This also explains why we went to the trouble of distinguishing (1) and (2) above.
+
+We can now say exactly what the difficulty with the two qubits of \Cref{exam:hv-hardy} was. For an empirical quantum model we may always impose any two of weak determinism, parameter independence and $\lambda$-independence. For instance, for the last two, simply use \Cref{prop:hv-quantum-ns} and the single-valued model. Imposing all three is equivalent to asking for non-contextuality. The three zeros and the one strictly positive probability in \eqref{eq:hv-hardy} rule this out.
+
+There is a rather amusing point about this example. Suppose that Bob tells us that, by an unfortunate oversight, the two levers were never simultaneously in position $2$. One might imagine that it would suffice to find a cleverer argument using the remaining three pairs of settings. Let us see why this is impossible.
+
+\begin{proposition}{}{prop:hv-three}
+Let $X=Y=\{1,2\}$ and $D=\{(1,1),(1,2),(2,1)\}$. An empirical model on $D$ is non-contextual iff it is no-signalling.
+\end{proposition}
+\begin{proof}
+One implication follows by taking marginals in \eqref{eq:hv-global}. Conversely, suppose we have no-signalling. We would like to write down the four answers $A_1,A_2,B_1,B_2$ on the same piece of paper. Let us first write down $A_1,B_1$ according to $p(\cdot,\cdot\mid 1,1)$. Now, how should we choose $A_2$? We already have $B_1$ and we know the distribution of the pair $(A_2,B_1)$. So, use the conditional distribution of $A_2$ given $B_1$! Similarly for $B_2$ given $A_1$.
+
+More explicitly, put $s(a)=\sum_b p(a,b\mid 1,1)$, $t(b)=\sum_a p(a,b\mid 1,1)$ and define
+\[
+ \nu(a_1,a_2,b_1,b_2)\defeq p(a_1,b_1\mid 1,1)
+       \frac{p(a_2,b_1\mid 2,1)}{t(b_1)}
+       \frac{p(a_1,b_2\mid 1,2)}{s(a_1)}
+\]
+when $s(a_1)t(b_1)>0$ and $0$ otherwise. By no-signalling, each fraction sums to $1$ over the answer we have just added. Thus the $(A_1,B_1)$-marginal is the desired one. Summing over $b_2$ and then $a_1$ cancels $t(b_1)$ when it is positive. If it vanishes, $p(a_2,b_1\mid 2,1)=0$ anyway. This gives the $(A_2,B_1)$-marginal. Interchange Alice and Bob to finish the proof.
+\end{proof}
+
+In particular, the first three rows of the experiment in \Cref{exam:hv-hardy} admit a joint law. They force \emph{every} such law to give probability $0$ to $A_2=B_2=1$. It is precisely here that the fourth measurement, giving us $1/12$, becomes indispensable.
+
+\begin{remark}{}{rem:hv-many}
+Let us briefly point out what is special about having two experimentalists. The two constructions work verbatim for finitely many of them. One takes either the tuple of answers or a list of tuples indexed by the available joint settings. Likewise, in the proof of \Cref{thm:hv-fine}, take one product over all the settings of all the experimentalists. No symmetry of their measurements is needed.
+
+There is, however, a small trap here. For three experimentalists, independence of every \emph{pair} of outcomes, given the settings and $\lambda$, will no longer suffice. Take two independent fair bits $U,V$ and put $W=U+V$ modulo $2$. Any two of the three are independent, whereas the probability of $(0,0,0)$ is $1/4$ instead of $1/8$. One asks for independence of each outcome from the \emph{tuple} of all the others, conditionally on the settings and $\lambda$. This gives the product formula by successively factoring off one variable and marginalizing. Similarly, no-signalling for several parties concerns the joint marginal of \emph{every subset} of the parties. For instance, if a third party chooses $z\in\{0,1\}$, taking $U$ fair, $V=U+z$ modulo $2$ and $W=0$ leaves every individual marginal unchanged, although the first two parties together can recover $z$.
+\end{remark}

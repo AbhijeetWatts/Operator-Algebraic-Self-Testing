@@ -1,342 +1,701 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
-\subsection{Some Assumptions of Quantum Mechanics}\label{sec:contextuality_and_nonlocality_I}
+\subsection{Some Questionable Assumptions}\label{sec:contextuality_and_nonlocality_I}
 
-As we have mentioned brielfy in the preface of these notes, it is not the case that people actually appreciate the significant difficulty that quantum mechanics brings to physics. It is not just that one has simply phenomena that are not described by theories like classical mechanics or classical electrodynamics or general relativity. It is the case that there exist phenomena which \textbf{challenge} our assumptions about how we should be thinking about physical quantities and how they're measured in a laboratory. To be precise, we will first begin by demonstrating the following claim.
+As we have mentioned briefly in the preface of these notes, it is not the case that people actually appreciate the significant difficulty that quantum mechanics brings to physics. It is not just that one has simply phenomena that are not described by theories like classical mechanics or classical electrodynamics or general relativity. It is the case that there exist phenomena which \textbf{challenge} our assumptions about how we should be thinking about physical quantities and how they're measured in a laboratory. To be precise, we will first begin by demonstrating the following claim.
 \begin{claim}
-Physical properties do not exist independently of observations.
+The probabilities observed in different measurement contexts can agree on every overlap without being the marginals of any probability distribution on assignments of one value to each physical quantity.
 \end{claim}
 
-This may seem like an innocent claim but it has rather profound consequences on the way that we think about the sciences. For instance, it's not that the position and momentum of a particle are entangled with one another and one is hard to measure whenever the other isn't. It's that it is simply \emph{wrong} to even think that these are properties of a particle whose values somehow exist independently of the \emph{context}. We will illustrate the proof of the claim above with a thought experiment. Before we proceed, we are obliged to make the following remark for the mathematically sophisticated reader.
+This may seem like an innocent claim but it has rather profound consequences on the way that we think about the sciences. For instance, suppose that we can measure a quantity $A$ along with $B$ and we can also measure $A$ along with $C$. What could be more natural than to assume that, had we chosen to measure $C$ instead of $B$ on a given run of the experiment, we would have obtained the very same value for $A$? It is precisely this assumption that we wish to investigate. We will illustrate the proof of the claim above with a thought experiment. Before we proceed, we are obliged to make the following two remarks for the mathematically sophisticated reader.
 
 \begin{remark}{}{rem: a bit of imprecision whenever we talk about physics}
-In some subsections of these notes, we will be discussing physics and so, this is where mathematical rigor takes a bit of a backseat. Indeed, one can make everything here precise and we will certainly do it but it is important to have it in some kind of imprecise form for the purpose of intuition.
+Let us distinguish two questions right at the outset. Can we assign a value to each quantity on a given run of the experiment? Of course, we can write down any list of values we please. The question is whether we can choose \emph{one probability distribution} on such lists which accounts for the results of every experiment we can perform.
 \end{remark}
 
-With that said, let us proceed with our thought experiment.
+Let us see what this question amounts to in the following thought experiment.
 
 \begin{te}{}{te: the monolith}
-In the near future, a mission to the moon uncovers a perfect monolith. The existence of this monolith challenges our understanding of the universe and as scientists, it is our job to investigate it. On the back of the monolith, you discover $N$ windows arranged on the vertices of a regular $N$-gon (we assume that $N$ is odd). Once every 10 seconds, a faint light appears in all of the given windows. After some time interacting with the monolith, you realize that you can only interact with it via a pair of night-vision goggles. Here's what you note:
+In the near future, a mission to the moon uncovers a perfect monolith. The existence of this monolith challenges our understanding of the universe and as scientists, it is our job to investigate it. On the back of the monolith, you discover $N$ windows arranged on the vertices of a regular $N$-gon (we assume that $N \geq 3$ and that $N$ is odd). Once every 10 seconds, a faint light appears in all of the given windows. You find that you can only examine the windows through a pair of night-vision goggles, and you make the following observations.
 \begin{enumerate}
-    \item When you put them on and observe any two windows, you see that they will show either a $+1$ or $-1$ when the glow occurs. This is not fixed throughout different runs of this experiment.
+    \item When you put them on, each of the two windows you observe shows either a $+1$ or a $-1$ when the glow occurs. This is not fixed throughout different runs of this experiment.
 
     \item You can only see two consecutive windows at any given time through the goggles.
 
-    \item The two windows you observe will have different signs.
+    \item Whichever pair of consecutive windows you choose to observe, the two signs are different with probability $1$.
 
 \end{enumerate}
-Let $S_k$, for $k \in \{1,\ldots,N\}$, be the random variable with values in $\{1,-1\}$; we assume cyclicity of these variables in the sense that $S_{N+1} \defeq S_1$. If the experiment is run $m$ times, then we denote by $S_k^{i}$ to be the sign on the $k$-th window in the $i$-th run of the experiment. Of course, cyclicity also holds in this case by definition.
+Let us number the windows cyclically, so that the $(N+1)$-st window is simply the first window. On each run, we choose $\textbf{I}$ uniformly from $\{1,\ldots,N\}$ and observe the $\textbf{I}$-th and $(\textbf{I}+1)$-st windows. Let $\textbf{U}$ and $\textbf{V}$ denote the signs we see, in that order. So, the entire record of the $k$-th run of the experiment is the triple $(\textbf{I}^{(k)},\textbf{U}^{(k)},\textbf{V}^{(k)})$.
 \end{te}
 
-So, \Cref{te: the monolith} introduces the set-up for the way in which we will disprove the claim. Namely, we will show that there exists a physical dataset which is \textbf{non-contextual}. Let us make this somewhat precise\footnote{Again, we are working in the context of physics here, so this will not fit the usual standards of precision.}.
+So, what exactly are the probabilities that we have access to in \Cref{te: the monolith}? Here is some notation.
 
-\begin{terminology}{}{term: contextuality}
-The axiom physical properties exist independently of observations is called non-contextuality. The axiom that physical properties don't exist independently of observations is called contextuality. 
+\begin{notation}{}{nota: notation for the monolith thought experiment}
+In the setup of \Cref{te: the monolith}, we let $\bP$ for the law of $(\textbf{I},\textbf{U},\textbf{V})$ on $\{1,\ldots,N\}\times\{1,-1\}^2$ and $\E$ for the corresponding expectation. Now, we define:
+\[\forall i \in \{1,\ldots,N\}: \forall a,b \in \{1,-1\}: p_i(a,b) \defeq \bP(\textbf{U}=a,\textbf{V}=b \mid \textbf{I}=i).\]
+For instance, to estimate $p_i(1,-1)$, we restrict ourselves to the runs on which we observed the $i$-th and $(i+1)$-st windows. What proportion of \emph{these} runs gave us $(1,-1)$? If we had counted the same occurrences amongst \emph{all} the runs, we would have been estimating $\bP(\textbf{I}=i,\textbf{U}=1,\textbf{V}=-1)=p_i(1,-1)/N$.
+\end{notation}
+
+Now, the $i$-th window can be observed in two ways. It is the second window of the pair $(i-1,i)$ and the first window of the pair $(i,i+1)$. Suppose, for instance, that each of the two pairs of opposite signs in (3) occurs with probability $\frac{1}{2}$. We then see a $+1$ on the $i$-th window with probability $1/2$ in either case. Does it follow that the sign on this window was fixed independently of which neighbour we chose to observe along with it? We will encounter precisely the same question in Bell's experiment. To formulate it without any reference to windows, we need some notation for the operation of forgetting part of an experimental record. We will need terminology, notation and an example which is inspired by \cite[Section~2.3]{AbramskyBrandenburger2011}.
+
+\begin{terminology}{}{term: probability distribution}
+Let $X\in\FinSet$. A probability distribution on $X$ is a map $p:X\to\R$ such that:
+\begin{itemize}
+    \item $\forall x\in X:0\leq p(x)\leq1$.
+    \item $\sum_{x\in X}p(x)=1$.
+\end{itemize}
+We also refer to $p$ as a probability measure on $X$.
 \end{terminology}
 
-We note that non-contextuality is the classical view of the sciences; we assume that the quantities we wish to measure already have values that we simply must uncover. So, you can see that the claim we've made is rather uncomfortable. Now, we will work towards understanding it and, in particular, proving it. Here are two additional remarks.
+With this terminology, we may now introduce the distribution functor.
+
+\begin{example}{}{exam: distribution functor}
+We define a map of categories:
+\[\Delta:\FinSet\to\Set,\]
+as follows:
+\begin{itemize}
+    \item If $X\in\FinSet$, then $\Delta(X)$ is the set of all probability distributions on $X$.
+    \item If $X,Y\in\FinSet$ and $f\in\Mor{\FinSet}{X}{Y}$, then we may define a morphism:
+    \[\Delta(f):\Delta(X)\to\Delta(Y) \ ,\ p\mapsto \Delta(f)(p),\]
+    where $\Delta(f)(p)$ is defined as follows:
+    \[\Delta(f)(p):Y\to\R \ ,\ y\mapsto \sum_{x\in \preim{f}{\{y\}}}p(x).\]
+    This is known as the pushforward of $f$.
+\end{itemize}
+This map of categories is a functor; it is known as the distribution functor.
+\end{example}
+Finally, let us introduce some notation.
+\begin{notation}{}{nota: finite probability theory}
+Let $X\in\FinSet$, let $p\in\Delta(X)$ and let $D\subseteq X$. We define:
+\[p(D)\defeq\sum_{x\in D}p(x),\]
+as the probability of $D$. Now if $f:X\to\R$, then we define:
+\[\E_p(f)\defeq\sum_{x\in X}f(x)p(x),\]
+as the expectation of $f$ with respect to $p$.
+\end{notation}
+
+To see what fails in the thought experiment on the monolith (\Cref{te: the monolith}), we need to define contextuality formally. Our basic exposition of finite probability theory above will be a helpful step in this direction. But beyond that, we need a characterization of measurements and a finer understanding of what they actually are mathematically. One point that we wish to emphasize is that it may not be possible to perform all measurements in an experiment together. Indeed, this is already visible in our thought experiment, where we are limited to simply recording the results of two windows as opposed to all three at the same time. At a later point, we will be discussing a physical experiment, where the agents are spatially separated and the measurements which each performs are localized to their own site. But even in that situation, the individual agents will have measurements at the different parts which can be performed jointly. Eventually, we will need to allow for more complex situations, but this is a good starting point for us to introduce the notion of measurement cover, which formalizes the idea that only certain measurements can be performed jointly.
+
+\begin{terminology}{}{term: measurement cover}
+Let $X$ be a set. A measurement cover $\Ms$ on $X$ is a family of subsets of $X$ such that:
+\begin{itemize}
+    \item $\bigcup\Ms=X$.
+    \item $\Ms$ is an anti-chain, i.e. $C,C'\in\Ms$ and $C\subseteq C'$ implies $C=C'$.
+\end{itemize}
+An element of $\Ms$ is called a measurement context.
+\end{terminology}
+
+Here is a remark about this piece of terminology.
+\begin{remark}{}{rem: measurement cover}
+The set $X$ should be thought of as the set of measurements. In that case, the whole set $X$ is just the entire context of a given experiment. The anti-chain condition has been introduced so that we may focus on the maximally compatible sets of measurements.
+\end{remark}
+
+Here are some notable examples of measurement covers \cite[Sections~2.4, 2.6, 6, and 7]{AbramskyBrandenburger2011}:
+\begin{example}{}{exam: Bell-type covers}
+For a finite nonempty index set $I$ and pairwise disjoint finite nonempty sets $(X_i)_{i\in I}$, take $X=\bigcup_{i\in I}X_i$ and $\mathcal M=\{\{x_i:i\in I\}:x_i\in X_i\}$. This will model Bell-type covers.
+\end{example}
+\begin{example}{}{exam: bipartite cover}
+Let $X=\{a,a',b,b'\}$ and $\mathcal M=\{\{a,b\},\{a',b\},\{a,b'\},\{a',b'\}\}$. This is the cover for the Bell--CHSH scenario \cite{CHSHInequality}.
+\end{example}
+\begin{example}{}{exam: GHZ cover}
+For $n\geq 3$, let $X=\{X^{(i)},Y^{(i)}:1\leq i\leq n\}$ and $\mathcal M=\{\{z_i:1\leq i\leq n\}:z_i\in\{X^{(i)},Y^{(i)}\}\}$. This is the cover for the GHZ scenario \cite{GreenbergerHorneZeilinger1989,GreenbergerHorneShimonyZeilinger1990}.
+\end{example}
+\begin{example}{}{exam: triangle cover}
+Let $X=\{a,b,c\}$ and $\mathcal M=\{\{a,b\},\{b,c\},\{a,c\}\}$. This is the triangle cover.
+\end{example}
+\begin{example}{}{exam: graph covers}
+For a finite graph $G$, take $X=V(G)$ and let $\mathcal M$ be the set of maximal cliques of $G$. This is a graph cover.
+\end{example}
+\begin{example}{}{exam: 18-vector KS cover}
+Let $X$ be the 18 vectors of the Kochen--Specker construction, and let $\mathcal M$ be its nine orthogonal 4-element subsets. Each vector lies in exactly two members of $\mathcal M$. This is the cover for the 18-vector Kochen--Specker proof \cite{CabelloEstebaranzGarciaAlcaine1996}.
+\end{example}
+
+Let us now define contextuality formally. This definition was inspired by the discussion in \cite[Sections~2.4--2.5 and~3]{AbramskyBrandenburger2011}, though we do not believe that its exact formulation is in any text.
+
+\begin{definition}{}{def: contextuality}
+Let $M\in\FinSet$ and let $(O_m)_{m\in M}$ be a family of finite non-empty sets. We introduce the following terminology:
+\begin{itemize}
+    \item The elements of $M$ are called measurements.
+    \item For each $m\in M$, $O_m$ is the set of outcomes of the measurement $m$.
+\end{itemize}
+A context is a pair $(C,p_C)$ consisting of the following data:
+\begin{itemize}
+    \item $C\subseteq M$
+    \item $p_C$ is a probability distribution on $C$
+\end{itemize}
+It is the set of outcomes of the measurement $m\in M$. A \emph{context} is a set of measurements which we can perform jointly. Fix a cover $\mathcal C$ of $M$ by contexts. For $D\subseteq C\subseteq M$, write
+\[\Omega_C\defeq\prod_{m\in C}O_m,\qquad
+\pi^C_D\colon\Omega_C\to\Omega_D,\quad s\mapsto s|_D.\]
+For a fixed preparation, let $p_C\in\Delta(\Omega_C)$ denote the distribution observed in context $C$. We say that $(p_C)_{C\in\mathcal C}$ is \emph{non-contextual} iff the $p_C$ are the marginals of a single $q\in\Delta(\Omega_M)$, i.e.,
+\[\forall C\in\mathcal C\colon\qquad (\pi^M_C)_\star q=p_C,\qquad\text{i.e.}\qquad
+p_C(t)=\sum_{\substack{s\in\Omega_M\\ s|_C=t}}q(s)\quad(t\in\Omega_C).\]
+A family which agrees on overlaps but admits no such $q$ is called \emph{contextual}.
+\end{definition}
+
+Why insist on \emph{one and the same} $q$? Suppose that $m\in C\cap D$. In each list $s\in\Omega_M$ there is just one entry $s_m$, whether we read it in $s|_C$ or in $s|_D$. The list may change from run to run, but its law must be independent of our choice of context. In particular, restricting first to $C$ or to $D$ and then to $F=C\cap D$ gives
+\[(\pi^C_F)_\star p_C=(\pi^M_F)_\star q=(\pi^D_F)_\star p_D.\]
+Equality of the two outer terms for all $C,D\in\mathcal C$ is called \emph{agreement on overlaps}. We shall see that this necessary condition is insufficient. In the formulation of \cite[Sections~2.4--2.5]{AbramskyBrandenburger2011} one takes maximal contexts and a common outcome set. We have allowed $O_m$ to depend on $m$ and included the possibility of recording smaller contexts as well.
+
+Here is a useful way of applying \Cref{def: contextuality}. For each $C\in\mathcal C$, let $f_C\colon\Omega_C\to\R$. If the family is non-contextual, then
+\begin{equation}\label{eq: averaging over a common assignment}
+\sum_{C \in \mathcal C} \E_{p_C}(f_C)
+=\sum_{C \in \mathcal C}\sum_{s \in \Omega_M} f_C(s|_C)q(s)
+=\sum_{s \in \Omega_M} q(s)\left(\sum_{C \in \mathcal C} f_C(s|_C)\right).
+\end{equation}
+The first equality follows by grouping the assignments $s$ according to their restriction to $C$. The second is simply an interchange of two finite sums. Thus, any bound we can prove for the sum in parentheses, for \emph{each individual assignment}, gives us a bound on a sum of expectations which we can determine experimentally. We will use this observation twice.
+
+In \Cref{te: the monolith}, $M=\{1,\ldots,N\}$, $O_i=\{1,-1\}$ and $C_i=\{i,i+1\}$, with indices taken cyclically. Reading the entries in the order $i,i+1$, even when $i=N$, we may identify $p_{C_i}$ with $p_i$.
 
 \begin{remark}{}{rem: the idea of proof in physics}
-Of course, what we mean by ``proof of claims'' in physics is something different from what we mean in mathematics. Over here, what we need is an experiment which disproves that a certain condition must hold. In this case, to prove contextuality, we will assume non-contextuality and prove some assertions which will ultimately be shown to not hold experimentally.
+Of course, what we mean by ``proof of claims'' in physics is something different from what we mean in mathematics. We will assume non-contextuality and derive an inequality involving only the probabilities $p_i(a,b)$. We can then ask whether the probabilities obtained in an experiment satisfy this inequality.
 \end{remark}
 
 \begin{remark}{}{rem: the failure happens classically and is not mathematical}
-One point we want to emphasize is that the way we prove the claim above has \textbf{nothing} to do with quantum mechanics. In particular, we will see that the classical view of non-contextuality already fails in classical datasets. It just so happens that the experiments conducted where these datasets are physically produced are exactly those coming from quantum mechanics. In other words, the result we will derive that is contradicted by experiment is not written in the language of quantum mechanics. This is good, because it is completely independent of the way we choose to model quantum mechanics. In other words, these problems are \emph{not} mathematically solvable.
+One point we want to emphasize is that the derivation of the inequality has \textbf{nothing} to do with quantum mechanics. Indeed, each $p_i$ is an ordinary probability distribution on a four-element set. The difficulty lies entirely in deciding whether these $N$ distributions are the marginals of a single probability distribution on $\{1,-1\}^N$. Quantum mechanics will enter the picture when we want to produce a physical example for which the answer is negative.
 \end{remark}
 
-Now, the way we will prove our claim is by driving a so-called contextuality inequality. There is a more elementary probabilistic argument that one can give but it is not ideal for the presentation of this material. 
+It is clear that we cannot alternate signs all the way around an odd polygon. But what if, once in a while, we saw two equal signs? How often would this have to happen for our argument to break down?
 
-\begin{proof}[Proof of Claim]\phantomsection\label{proof: some datasets are contextual}We assume that we are in the $k$-th run of the experiment, so we will drop superscripts just to keep everything neat and tidy. For $i \in \{1,\ldots,N\}$, we define the following function:
-\[X_i \defeq S_i S_{i+1},\]
-which we refer to as the correlator associated to consecutive windows\footnote{For the reader who is more educated in physics, you may have realized that the analysis here is quite similar to that done with the classical Ising model. This is a relevant and important connection which we will study later. }. We have a subclaim.
+\begin{proof}[Proof of Claim]\phantomsection\label{proof: some datasets are contextual}
+Let us forget about (3) in \Cref{te: the monolith} for the moment. For each $i\in\{1,\ldots,N\}$, the probability of agreement when we look at the $i$-th and $(i+1)$-st windows is
+\[r_i\defeq\bP(\textbf{U}=\textbf{V}\mid \textbf{I}=i)=p_i(1,1)+p_i(-1,-1).\]
+We claim that every non-contextual family $(p_i)_{i=1}^N$ satisfies the following \emph{contextuality inequality} \cite[Theorem~1]{AraujoEtAlCycles2013}.
+\[\sum_{i=1}^N r_i \geq 1.\]
+
+Put $\Omega=\{1,-1\}^N$, $S_i(s)=s_i$ and $S_{N+1}=S_1$. By \Cref{def: contextuality} there exists $q\in\Delta(\Omega)$ with
+\[(S_i,S_{i+1})_\star q=p_i,\qquad\text{whence}\qquad r_i=q(\{S_i=S_{i+1}\})\quad(1\leq i\leq N).\]
+Here is the point of non-contextuality. We may now count the pairs of equal neighbours in a \emph{single} assignment.
+
 \begin{subclaim}
-For any assignment $S_1,\ldots,S_N \in \{1,-1\}$, at most $N-1$ correlators are $-1$.
+For every $s=(s_1,\ldots,s_N) \in \Omega$, at least one pair of consecutive windows has equal signs.
 \end{subclaim}
-Assume that all of them are $-1$. Then, we may multiply them and since $N$ is odd, the product is $-1$. On the other hand, we see that each $S_i$ occurs twice in this product and this means that the product must be $1$. This is a contradiction.
+Indeed, if $s_i s_{i+1}=-1$ for every $i$, we obtain the following contradiction, since $N$ is odd.
+\[-1=\prod_{i=1}^N s_i s_{i+1}=(s_1s_2)(s_2s_3)\cdots(s_Ns_1)=\prod_{i=1}^N s_i^2=1.\]
 
 \noindent\rule{8cm}{0.4pt}
 
-Now, let us consider the average of the correlators for the $k$-th run:
-\[Y_N^{(k)} \defeq \frac{1}{N} \sum_{i=1}^{N} X_i^{(k)}.\]
-Since each $X_i^{(k)} \geq -1$, we see that $Y_N^{(k)} \geq -1$. Now, what we want to do is compute the following limit:
-\[\lim_{m \to \infty} \frac{1}{m} \sum_{k=1}^{m} Y_N^{(k)}.\]
-At this point, we will make the rather mild assumption that this limit converges\footnote{This works effectively because we assume that the Law of Large Numbers holds.}. Since the limit does not depend on $N$, we may simply pass the limit through the summation over $i$ and we see that: 
-\begin{align*}
-\lim_{m \to \infty} \frac{1}{m} \sum_{k=1}^{m} Y_N^{(k)} &= \frac{1}{N} \sum_{i=1}^{N} \lim_{m \to \infty} \frac{1}{m} \sum_{k=1}^{m} X_i^{(k)}\\ 
-&= \frac{1}{N} \sum_{i=1}^{n} E(X_i)\\ 
-&\geq -1,
-\end{align*}
-where the last inequality holds because inequalities are preserved under limits. So, we have shown that, under the assumption of non-contextuality, we obtain the inequality above. Now, we finish the proof by simply pointing out that we can construct an experiment\footnote{We will discuss this a bit more in \Cref{rem: KCBS pentagram}.} which violates this inequality when $N = 5$. 
+The pair given to us by the subclaim may depend on $s$. So, which of the $r_i$ are we supposed to estimate? This is precisely why we took their sum. Applying \eqref{eq: averaging over a common assignment} to the indicator functions of the events $\{S_i=S_{i+1}\}$, we obtain
+\[\sum_{i=1}^N r_i
+=\sum_{s\in\Omega}q(s)\,\abs{\{i\in\{1,\ldots,N\}\mid s_i=s_{i+1}\}}
+\geq\sum_{s\in\Omega}q(s)=1.\]
+The bound is sharp. For $s_i=(-1)^{i-1}$, the only equal neighbours are the last and the first.
+
+Since we choose the pair uniformly, the probability of seeing equal signs on a given run is
+\[\bP(\textbf{U}=\textbf{V})=\sum_{i=1}^N \bP(\textbf{I}=i)r_i=\frac{1}{N}\sum_{i=1}^N r_i \geq \frac{1}{N}.\]
+Uniformity was used only in this last step. By (3) in \Cref{te: the monolith}, the probability on the left is zero. Taking the two opposite pairs with equal probabilities gives us agreement on every overlap, as required in the claim.
+
+Of course, we have made up the monolith. Is there a physical example? Take $N=5$. We shall see in \Cref{rem: KCBS pentagram} that we can prepare a particle and perform five measurements for which the probability of agreement is
+\[\bP(\textbf{U}=\textbf{V})=1-\frac{2}{\sqrt{5}}<\frac{1}{5}.\]
+Thus, the five pairs need not be perfectly anticorrelated for the conclusion to hold. The probabilities of this experiment already rule out a context-independent assignment of values, as claimed.
 \end{proof}
 
-We have two remarks about this proof.
+Let us rewrite the inequality in a form which will make it easier to recognize when we come across it again. For two signs, the \emph{correlator} is the expectation of their product \cite[Equation~(10)]{BrunnerEtAlBell2014}. In our case,
+\[E_i \defeq \E(\textbf{U}\textbf{V} \mid \textbf{I}=i)=\sum_{a,b \in \{1,-1\}}ab\,p_i(a,b)=r_i-(1-r_i)=2r_i-1.\]
+Hence, our contextuality inequality takes the equivalent forms
+\[\sum_{i=1}^N E_i \geq 2-N,\qquad
+\E(\textbf{U}\textbf{V})=\frac{1}{N}\sum_{i=1}^N E_i \geq -1+\frac{2}{N}.\]
+On $m$ independent repetitions with the same law, we estimate $\E(\textbf{U}\textbf{V})$ by $\frac{1}{m}\sum_{k=1}^m \textbf{U}^{(k)}\textbf{V}^{(k)}$. Since $(\textbf{U}\textbf{V})^2=1$, this average has expectation $\E(\textbf{U}\textbf{V})$ and variance $(1-\E(\textbf{U}\textbf{V})^2)/m$. The inequality concerns the expectation. Even for a non-contextual family, the average in a finite sample may fall below the bound.
+
+Let us explain why we required $N$ to be odd and why we singled out the case $N=5$.
 
 \begin{remark}{}{rem: the proof does not immediately go through for even N}
-Observe that the manner in which the proof has been presented makes it clear where the assumption that $N$ is odd is used. We do not know of an easy and straightforward generalization which applies when $N$ is even.
+If $N$ is even, $s_i=(-1)^{i-1}$ gives different signs on \emph{every} pair of consecutive windows, including the last and the first. Choosing $s$ and $-s$ with equal probabilities gives a fair sign on each window.
 \end{remark}
 
 \begin{remark}{}{rem: KCBS pentagram}
-In the proof above, we should say something about the experiment which violates the given inequality. So, in the case of $N = 3$, it is not known if there is an experiment that produces a violation. In the case where $N = 5$, the experiment which does it is the so-called KCBS pentagram, named after Alexander Klyachko, M. Ali Can, Sinem Binicioglu and Alexander Shumovsky\footnote{See \cite{KCBSPentagram}.}. We will discuss this experiment in some detail in a later lecture and what makes it interesting is that this experiment uses quantum mechanics.
+Why did we choose $N=5$ when our proof already works for $N=3$? For $N=3$, \emph{every} pair of windows is consecutive. If we model the windows by projective measurements, as we will do below, the three measurements would then commute pairwise. Hence, they could all be measured together\footnote{Indeed, the products of their commuting spectral projections give a joint projective measurement.} and we would have our joint distribution. For $N=5$, we no longer have this difficulty. The experiment in question is the so-called KCBS pentagram, named after Alexander Klyachko, M. Ali Can, Sinem Binicio\u{g}lu and Alexander Shumovsky \cite[Figure~1 and Equations~(5), (7)--(8)]{KCBSPentagram}. We will give the construction in \Cref{te: Klyachko pentagram} on Page \pageref{proof: KCBS pentagram construction}. For the moment, let us simply record the joint distribution obtained for each of the five consecutive pairs of windows, namely
+\[p_i(-1,-1)=0,\qquad p_i(-1,1)=p_i(1,-1)=\frac{1}{\sqrt{5}},\qquad p_i(1,1)=1-\frac{2}{\sqrt{5}}.\]
+In particular, the probability of seeing a $-1$ on any given window is $1/\sqrt{5}$ in either context. Nevertheless, the probability of seeing two equal signs is too small for these five distributions to be the marginals of a single probability distribution. In terms of the correlators, the very same violation reads
+\[\sum_{i=1}^5 \E(\textbf{U}\textbf{V} \mid \textbf{I}=i)=5-4\sqrt{5}<-3.\]
 \end{remark}
 
-The proof above gives us a conceptual way of thinking about which assumptions are valid when thinking about datasets obtained from experiments. Namely, the point is that we will use the assumptions to derive inequalities that we will, then, try to violate in experiments to see if those assumptions are justified. One important example of such an inequality is the so-called CHSH inequality, named after John Clauser, Michael Horne, Abner Shimony and Richard Holt.
+Now, \Cref{rem: the proof does not immediately go through for even N} might give the impression that we cannot do anything interesting with four windows. Let us change the question slightly. Can we arrange for the signs to agree on three edges of a square and disagree on the remaining edge? Label two opposite vertices by Alice's measurements and the other two by Bob's. Thus, to choose an edge of the square is precisely to choose one measurement in each laboratory.
 
-\begin{proposition}{The CHSH Inequality, \cite{CHSHInequality}}{prop:CHSH_local_bound}
-Let $A_1,A_2,B_1,B_2$ be $\{\pm1\}$-valued non-contextual random variables.  Then
-\[\abs{\E(A_1 B_1) + \E(A_1 B_2) + \E(A_2 B_1) - \E(A_2 B_2)} \leq 2\].
-This is the Clauser-Horne-Shimony-Holt (CHSH) Inequality.
-\end{proposition}
-
-We will prove this result on Page \pageref{proof:CHSH_local_bound}. Before that, we need to give a fair bit of context which explains why this inequality matters and has been so incredibly influential. We will also need to explain the terms in the proposition. Once this is done, the proof will be very simple. We will do this in the following mixture of remarks, terminology and definitions.
-
-\begin{remark}{}{rem: quantum nonlocality}
-The idea of contextuality really goes back as far as the 1940s in the work of von Neumann on hidden-variables models. Such models, which we will introduce later, are an attempt at trying to bring classicality into quantum mechanics and the no-go results of von Neumann, some of which were already present in his 1932 treatise \cite{Neumann}, aimed to show that there is no classicality hidden in quantum mechanical theories. These results were largely unchallenged until the 1960s, when the Irish physicist John Stewart Bell concoted a stronger form of contextuality called quantum non-locality. The basic idea is that we should make it hard for nature to cheat by forcibly delocalizing the choice of context. Now, as a matter of academic honesty, we should mention that there was actually a very early piece of objection to von Neumann's work by Grete Hermann in 1933. However, her paper was not published until rather recently and while we could reference it, we will instead reference a very beautifully written historical account (\cite{dieks2018vonneumannsimpossibilityproof}) of her objection which references her work directly as well as that of Bell's.
-\end{remark}
-
-In the remark above, we talked about quantum non-locality so, now, we present the full thought experiment.
-
-\begin{te}{}{te: quantum nonlocality}
-Consider two experimentalists Alice and Bob, who are on two sides of the laboratory and who are far from each other. In the middle of the laboratory, we have a source which has a button which, when pressed, emits some object\footnote{Maybe a photon or some particle or something else. We don't want to be so specific.} towards both Alice and Bob. Each of them has a measurement device (they may not be the same but they look the same) which has a receptacle for receiving the object and a lever which can be in one of two positions (1 or 2). In addition, each device has two lightbulbs labelled $+$ and $-$. Here's the experiment:
-\begin{enumerate}
-    \item Two objects get emitted from the source, each moving towards Alice and Bob.
-    \item The levers are fixed in a certain position by Alice and Bob before receiving the object.
-    \item Once the object is received, one of the two light bulbs on each device lights up and the result is recorded.
-\end{enumerate}
-Formally, we will let $A_1,A_2,B_1,B_2$ denote four random variables in this situation: the subscripts indicate the numbering of the levers. So, each run of the experiment will record the datum of which light bulb lit up and what the corresponding position of the lever was for that run. In particular, each variable is $\{1,-1\}$-valued.
-\end{te}
-
-You might complain that \Cref{te: quantum nonlocality} is somewhat vague but actually, it is not that vague. The point is that many experimental scenarios can be arranged to match it and this means that it is very general. So, conceptually, it really captures the essence of the problems with quantum mechanics. You will note that the thought experiment actually does a good job at capturing the initial assumptions of \Cref{prop:CHSH_local_bound}. Now, we can prove that result.
-
-\begin{proof}[Proof of \Cref{prop:CHSH_local_bound}]\phantomsection\label{proof:CHSH_local_bound}
-Let's assume non-contextuality in the set-up. Let us consider the expression:
-\[A_1 B_1 + A_1 B_2 + A_2 B_1 - A_2 B_2.\]
-Using the linearity of the expectation and the triangle inequality, it suffices for us to get a reasonable bound on the (absolute value) of the expression above. The first thing we will do is factor it:
-\begin{align*}
-\abs{A_1 B_1 + A_1 B_2 + A_2 B_1-A_2 B_2} &= \abs{A_1 (B_1+B_2) + A_2 (B_1-B_2)}\\ 
-                    &\leq \abs{A_1(B_1+B_2)} + \abs{A_2(B_1-B_2)}\\ 
-                    &= \abs{A_1} \cdot \abs{B_1+B_2} + \abs{A_2} \cdot \abs{B_1-B_2}\\ 
-                    &= \abs{B_1+B_2} + \abs{B_1-B_2},
-\end{align*}
-where we have used the fact that these variables are valued in $\{1,-1\}$. Now, observe that $B_1+B_2$ and $B_1-B_2$ cannot be simultaneously non-zero. Indeed, if $B_1+B_2$ is non-zero, then $B_1$ and $B_2$ cannot be of opposite signs. So they are either both $1$ or both $-1$. In that case, $B_1-B_2$ vanishes. Similarly, if $B_1-B_2$ is non-zero, then we must have that $B_1$ and $B_2$ are of opposite signs. But this means that $B_1+B_2$ is zero. So, in any event, only one of the terms above survives and if we apply the triangle inequality to either of them, we see that the upper bound is just $2$. Now, applying the expectation on both sides and using its monotonicity, we conclude that:
-\begin{align*}
-\abs{\E(A_1 B_1 + A_1 B_2 + A_2 B_1-A_2 B_2)} &\leq \E\left(\abs{A_1 B_1 + A_1 B_2 + A_2 B_1-A_2 B_2}\right)\\ 
-                                        &\leq 2,
-\end{align*}
-as was desired.
-\end{proof}
-
-We have a remark about this result and the proof.
-
-\begin{remark}{}{rem: highlighting free will and locality}
-Of course, this contextuality inequality is not due to Bell; it pre-dates Bell's work. Nevertheless, Bell's work draws significantly on this inequality and indeed, we will spend some time analyzing its consequences. Now, one consequence of the derivation above is that we can point towards more natural assumptions which get disproved by violations of the CHSH Inequality. These two assumptions, which we first describe informally, are listed below:
-\begin{enumerate}
-    \item Free Will\footnote{This is not a particularly good name for this assumption but it is historical and common.}. This means that the choices of the experimentalists and the state of the source are independent.
-    \item Locality. The measurements of the individual experimentalists only depends on locally available data.
-\end{enumerate}
-The difficulty is that \emph{both} of these assumptions seem to be completely natural, so it is rather unnerving that violations of the CHSH inequality force us to give either of them up, either completely or partially. The first assumption is one which underlies all modern sciences so it is hard to give it up, while the second must hold if one accepts the truth of special relativity\footnote{This is particularly important for its role in telling us about the geometry of spacetime.}, which most physicists seem to be completely unwilling to abandon. 
-\end{remark}
-
-Using only the two assumptions of \Cref{rem: highlighting free will and locality}, we will define an extremely general model which encompasses all experiments subject to these assumptions. In that case, we will show that the outcomes of such experiments must be non-contextual. Let's start with some notation, which will also include commentary about why we make these choices.
-
-\begin{notation}{}{nota: notation that gives general non contextuality}
-We have the following choices of notation concerning \Cref{te: quantum nonlocality}:
-\begin{enumerate}
-    \item Let $X$ be a $\{1,2\}$-valued random variable denoting the choice of Alice for the lever position.
-    \item Let $Y$ be a $\{1,2\}$-valued random variable denoting the choice of Bob for the lever position.
-    \item Let $\Lambda$ be a random variable which describes the state of the source\footnote{We want to make absolutely no assumptions about the inner workings of this source. It could be known or only partially known to us. It could be based on some theory we are yet to uncover or understand.}.
-
-    \item Let $A$ and $B$ be the $\{1,-1\}$-valued random variables denoting the measurement outcomes.
-\end{enumerate}
-Moreover, the measurement machines of Alice and Bob are denoted by $\As$ and $\Bs$ respectively. The only assumption we make about them is that the outputs from them depend only on $X$ \& $\Lambda$ (for Alice) and $Y$ \& $\Lambda$ (for Bob).
+\begin{notation}{Bipartite correlations, \cite[Section~II.A]{BrunnerEtAlBell2014}}{nota: finite bipartite correlations}
+Let $X,Y,A,B\in\FinSet$ be non-empty. Alice and Bob choose inputs $x\in X$, $y\in Y$ and obtain outputs $a\in A$, $b\in B$, respectively. A \emph{bipartite correlation} or \emph{behaviour} is a map
+\[p\colon X\times Y\longrightarrow\Delta(A\times B),\qquad (x,y)\longmapsto p_{xy}.\]
+We write $p(a,b\mid x,y)\defeq p_{xy}(a,b)$ and denote the set of these maps by $\Corr(A,B,X,Y)$. The corresponding measurements are labelled $\mathsf A_x$ and $\mathsf B_y$. The contexts are $C_{xy}=\{\mathsf A_x,\mathsf B_y\}$, with Alice's outcome listed first.
 \end{notation}
 
-Now, the purpose of introducing this notation is because we want to gain an understanding of the joint probability distribution\footnote{Over here, we abuse notation and conflate the random variables with their values. This will not be a problem.} $p(a,b,x,y)$. At this point, we are ready to define local hidden-variable models.
+The particular case of the square gives us the following inequality of Clauser, Horne, Shimony and Holt.
 
-\begin{definition}{}{def: local hidden variable models}
-In the set-up of \Cref{te: quantum nonlocality} and \Cref{nota: notation that gives general non contextuality}, we say that a joint probability distribution $p(a,b,x,y)$ comes from a local hidden-variable (LHV) model iff it admits the following description:
-\[p(a,b,x,y) = \sum_{\lambda} p(x)p(y)p(\lambda)p(a|x,\lambda) p(b|y,\lambda),\]
-with an integral replacing the sum for a general hidden-variable probability space.
-\end{definition}
-
-We emphasize that the contents of this lecture actually are very rough and that it is possible to make everything above much more mathematically precise. Nevertheless, this level of precision is definitely good enough for all conceptual purposes and for results that we do not have the space to prove here, we will provide detailed references\footnote{The rule is that anything which doesn't admit a detailed reference in the literature will be filled in here.}. Now, the reason for the name above is due to the fact that precise mathematical interpretations of the Free Will and Locality assumptions tell us that any joint probability distribution which satisfy these must also come from a LHV model. To make this precise, here is some terminology. This is a mathematically precise model of these two assumptions\footnote{We will see that it is not very satisfactory from the viewpoint of understanding quantum mechanics.}.
-
-\begin{terminology}{}{term: mathematical meaning of free will and locality}
-Suppose that we are in the set-up of \Cref{te: quantum nonlocality} and \Cref{nota: notation that gives general non contextuality}. Let $p(a,b|x,y)$ be a joint probability distribution associated to the given random variables from this set-up.
-\begin{enumerate}
-    \item This joint probability distribution satisfies Free Will iff $p(\lambda|x,y) = p(x)p(y)p(\lambda)$.
-
-    \item This joint probability distribution satisfies Locality iff $p(a,b|x,y,\lambda) = p(a|x,\lambda)p(b|y,\lambda)$.
-\end{enumerate}
-If the joint probability distribution satisfies both, then we say that it is FWL. 
-\end{terminology}
-
-Now, we can prove the following simple result.
-
-\begin{proposition}{}{prop: FWL joint distributions come from LHV models}
-In the set-up of \Cref{nota: notation that gives general non contextuality}, FWL joint probability distributions come from LHV models.
+\begin{proposition}[before title={\hypersetup{citecolor=.}}]{The CHSH inequality, \cite{CHSHInequality}, \cite[Equation~(4)]{BrunnerEtAlBell2014}}{prop:CHSH_local_bound}
+Let $X=Y=\{1,2\}$, $A=B=\{1,-1\}$ and $p\in\Corr(A,B,X,Y)$. For $(x,y)\in X\times Y$, put
+\[E_{xy}\defeq\sum_{(a,b)\in A\times B}ab\,p(a,b\mid x,y),\qquad
+S(p)\defeq E_{11}+E_{12}+E_{21}-E_{22}.\]
+If $(p_{xy})_{x,y}$ is non-contextual for the contexts $C_{xy}$, then $\abs{S(p)}\leq 2$.
 \end{proposition}
-\begin{proof}
-The proof is a simple computation:
+
+Let us explain why we would be interested in performing these measurements in two distant laboratories.
+
+\begin{remark}{}{rem: quantum nonlocality}
+One of the earliest objections to von Neumann's argument against hidden variables \cite[Chapter~IV]{Neumann} was raised by Grete Hermann in an unpublished manuscript of 1933 and developed in her work of 1935. For a historical account of her objection and Bell's later criticism, see \cite[Sections~4--5]{dieks2018vonneumannsimpossibilityproof}. What interests us here is a rather different question of Bell's. Suppose that the two measurements in each context are performed so far apart that the choice made in one laboratory cannot be communicated to the other in time. Which assumptions about the source and the two devices would then lead us to expect a non-contextual model?
+\end{remark}
+
+Let us spell out the experiment, paying particular attention to what is actually recorded on a given run.
+
+\begin{te}{Bell's experiment, \cite[Section~II.A]{BrunnerEtAlBell2014}}{te: quantum nonlocality}
+Alice and Bob are in two distant laboratories. A source between them emits a pair of particles, one moving towards each laboratory. Each experimentalist has an apparatus with a lever admitting two positions, labelled $1$ and $2$, and two light bulbs, labelled $+1$ and $-1$.
+\begin{enumerate}
+    \item Before receiving their particles, Alice and Bob put their respective levers in positions $x$ and $y$.
+    \item One bulb lights up in each laboratory. Alice and Bob record the corresponding signs $a$ and $b$.
+\end{enumerate}
+We denote the four random variables so recorded by $(\textbf{X},\textbf{Y},\textbf{A},\textbf{B})$. Their sets of values are $X,Y,A,B$, respectively. We assume that every pair of settings occurs with positive probability.
+\end{te}
+
+Sorting the runs in \Cref{te: quantum nonlocality} according to the positions of the levers gives us precisely the data which occur in \Cref{prop:CHSH_local_bound}. Indeed, for each $(x,y)\in X\times Y$ we have
+\[p(a,b\mid x,y)=\bP(\textbf{A}=a,\textbf{B}=b\mid\textbf{X}=x,\textbf{Y}=y),\qquad
+E_{xy}=\E(\textbf{A}\textbf{B}\mid\textbf{X}=x,\textbf{Y}=y).\]
+There is as yet no assumption of non-contextuality. On each run we have recorded two positions and two answers. For instance, if Alice chose position $1$, we have no record of what she would have obtained had she chosen position $2$.
+
+\begin{proof}[Proof of \Cref{prop:CHSH_local_bound}]\phantomsection\label{proof:CHSH_local_bound}
+Assume non-contextuality. By \Cref{def: contextuality}, there is a $q\in\Delta(A^X\times B^Y)$. Write $A_1,A_2,B_1,B_2$ for the four coordinate functions on $A^X\times B^Y$ in that order. The defining property of $q$ is that
+\[\forall(x,y)\in X\times Y\colon\qquad
+(A_x,B_y)_\star q=p_{xy},\qquad\text{whence}\qquad \E_q(A_xB_y)=E_{xy}.\]
+Thus, by \eqref{eq: averaging over a common assignment}, we may write all four correlators as a single expectation,
+\[S(p)=\E_q(A_1B_1+A_1B_2+A_2B_1-A_2B_2).\]
+Let us pause here for a moment. We want to factor $A_1$ out of the first two terms. But Bob has his lever in position $1$ in the first experiment and in position $2$ in the second. Why are we entitled to use the \emph{same} $A_1$ in both terms?
+
+Can we not simply take the product of the four distributions? Of course, we can. Denoting the pair coming from $C_{xy}$ by $(A^{xy},B^{xy})$, the first two terms inside the expectation would then read $A^{11}B^{11}+A^{12}B^{12}$.
+Even if $A^{11}$ and $A^{12}$ have the same distribution, there may be a positive probability that they differ. What non-contextuality gives us is a choice of joint law for which $A^{x1}=A^{x2}$ for each $x$ and $B^{1y}=B^{2y}$ for each $y$, \emph{all at once}. Indeed, on $(A^X\times B^Y,q)$ we simply take $(A^{xy},B^{xy})=(A_x,B_y)$. This is what justifies the factorization.
+
+Now, fix $s=(a_1,a_2,b_1,b_2)\in A^X\times B^Y$. The calculation is particularly simple. We have
 \begin{align*}
-p(a,b|x,y) &= \sum_{\lambda} p(\lambda|x,y)p(a,b|x,y,\lambda)\\ 
-           &= \sum_{\lambda} p(x)p(y)p(\lambda)p(a,b|x,y,\lambda)\\ 
-           &= \sum_{\lambda} p(x)p(y)p(\lambda)p(a|x,\lambda) p(b|y,\lambda),
+\abs{a_1b_1+a_1b_2+a_2b_1-a_2b_2}
+&=\abs{a_1(b_1+b_2)+a_2(b_1-b_2)}\\
+&\leq\abs{b_1+b_2}+\abs{b_1-b_2}=2.
 \end{align*}
-which proves the result.
+Indeed, if $b_1=b_2$, then $b_1-b_2=0$ and $\abs{b_1+b_2}=2$. Otherwise, $b_1=-b_2$ and the roles of the two terms are interchanged. Taking the expectation with respect to $q$ gives
+\[\abs{S(p)}\leq\E_q\big(\abs{A_1B_1+A_1B_2+A_2B_1-A_2B_2}\big)\leq2.\]
 \end{proof}
 
-We have two remarks about this proposition.
+\begin{remark}{}{rem: CHSH and the monolith}
+We can also give the proof on Page \pageref{proof: some datasets are contextual} almost verbatim. Arrange the four measurements around a square in the cyclic order $\mathsf A_1,\mathsf B_1,\mathsf A_2,\mathsf B_2$.
+The four edges are precisely the four contexts. In the case of the monolith we wanted opposite signs on every edge. Here we want equal signs on three edges and opposite signs on the edge joining $\mathsf A_2$ and $\mathsf B_2$. For any assignment, the four products, with the sign on this last edge reversed, satisfy
+\[(a_1b_1)(a_2b_1)(-a_2b_2)(a_1b_2)=-1.\]
+Indeed, each of $a_1,a_2,b_1,b_2$ occurs twice, just as in the subclaim. Thus, either one or three of the four factors are negative. Their sum is therefore either $2$ or $-2$. Averaging with respect to $q$ gives the CHSH inequality once again. This also explains the otherwise rather curious minus sign in its statement\footnote{For the general inequality associated to a cycle, see \cite[Theorem~1]{AraujoEtAlCycles2013}.}.
+
+To see concretely what could go wrong, give probability $1/2$ to each of $(1,1)$ and $(-1,-1)$ in the contexts $C_{11},C_{12},C_{21}$, and probability $1/2$ to each of $(1,-1)$ and $(-1,1)$ in $C_{22}$. Each individual measurement gives a fair sign in either context. Yet $S(p)=1+1+1-(-1)=4$, so there is no such $q$. This is the Popescu--Rohrlich box \cite[Section~2.6]{AbramskyBrandenburger2011}.
+\end{remark}
+
+The example we have just given makes it particularly important to distinguish two uses of the word \emph{non-contextuality}.
+
+\begin{remark}{}{rem: highlighting free will and locality}
+In a bipartite experiment, agreement on overlaps says that Alice's distribution is independent of Bob's setting and vice versa. This is precisely \emph{no-signalling} \cite[Equation~(7)]{BrunnerEtAlBell2014}. Brandenburger and Yanofsky use the term \emph{Non-Contextuality} for this condition in \cite[Definition~2.11]{BrandenburgerYanofsky2008}. In \Cref{def: contextuality} we require a common distribution on assignments. The Popescu--Rohrlich box satisfies no-signalling and is contextual.
+\end{remark}
+
+We proved the CHSH inequality without once referring to the distance between the laboratories. Why, then, did we take the trouble of separating Alice and Bob? We would like to know when we can explain their data by instructions sent out with the two particles, each apparatus having access only to its own instructions and lever position.
+
+\begin{notation}{Stochastic maps, \cite[Example~2.5 and Equation~(2.8)]{FritzMarkovKernels2020}}{nota: notation that gives general non contextuality}
+For $U,V\in\FinSet$, we write $K\colon U\rightsquigarrow V$ for a map $U\to\Delta(V)$ and denote its value at $u$ by $K(\,\cdot\mid u)$. These are the morphisms in the category $\operatorname{FinStoch}$ of finite sets and stochastic maps. For $K\colon U\rightsquigarrow V$ and $H\colon V\rightsquigarrow W$, their composite is given by
+\[(H\circ K)(w\mid u)\defeq\sum_{v\in V}H(w\mid v)K(v\mid u).\]
+We identify $g\colon V\to W$ in $\FinSet$ with $v\mapsto\delta_{g(v)}$ in $\operatorname{FinStoch}$. Thus $(g\circ K)(\,\cdot\mid u)=g_\star K(\,\cdot\mid u)$. In particular, composing with a coordinate projection gives us the corresponding marginal.
+\end{notation}
+
+In this notation $\Corr(A,B,X,Y)=\operatorname{FinStoch}(X\times Y,A\times B)$. In order to recover the law of the experimental record, we must also specify a distribution $\nu\in\Delta(X\times Y)$ on the settings. We then have
+\[\bP(\textbf{X}=x,\textbf{Y}=y,\textbf{A}=a,\textbf{B}=b)=\nu(x,y)\,p(a,b\mid x,y).\]
+In what follows $\nu(x,y)>0$ for every $(x,y)$. We make no assumption that the two settings are independent.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Local hidden variables, \cite[Equations~(11), (17)--(18)]{BrunnerEtAlBell2014}}{def: local hidden variable models}
+Let $X,Y,A,B\in\FinSet$ be non-empty. A correlation $p\in\Corr(A,B,X,Y)$ is \emph{local}, or \emph{admits a local hidden-variable model} (LHV model), iff there exist $L\in\FinSet$, $\mu\in\Delta(L)$ and stochastic maps
+\[p_A\colon X\times L\rightsquigarrow A,\qquad p_B\colon Y\times L\rightsquigarrow B\]
+such that the following equality holds for all $(a,b,x,y)\in A\times B\times X\times Y$,
+\[p(a,b\mid x,y)=\sum_{\lambda\in L}\mu(\lambda)\,p_A(a\mid x,\lambda)\,p_B(b\mid y,\lambda).\]
+\end{definition}
+
+The product and the weights in this formula express two different physical assumptions. Why may we multiply the two response probabilities once we know $\lambda$? Why may we use the same weights $\mu(\lambda)$ for every pair of settings?
+
+\begin{terminology}{Free Will and Locality, \cite[Definitions~2.5 and~2.10]{BrandenburgerYanofsky2008}}{term: mathematical meaning of free will and locality}
+Let $L\in\FinSet$ and extend the law of $(\textbf{X},\textbf{Y},\textbf{A},\textbf{B})$ by a hidden variable $\Lambda$ taking values in $L$. Denote its law and its conditional law given the settings by
+\[\mu(\lambda)=\bP(\Lambda=\lambda),\qquad
+\mu_{xy}(\lambda)=\bP(\Lambda=\lambda\mid\textbf{X}=x,\textbf{Y}=y).\]
+\begin{enumerate}
+    \item The extension satisfies \emph{Free Will} (measurement independence) iff $\mu_{xy}=\mu$ for all $(x,y)\in X\times Y$.
+    \item It satisfies \emph{Locality} iff there exist response maps $p_A,p_B$ as in \Cref{def: local hidden variable models} such that, whenever $\mu_{xy}(\lambda)>0$,
+    \[\bP(\textbf{A}=a,\textbf{B}=b\mid\textbf{X}=x,\textbf{Y}=y,\Lambda=\lambda)
+      =p_A(a\mid x,\lambda)\,p_B(b\mid y,\lambda)\quad(a\in A,\ b\in B).\]
+\end{enumerate}
+We call such an extension an \emph{FWL extension} if it satisfies both conditions. Free Will is precisely the independence of $\Lambda$ and the pair $(\textbf{X},\textbf{Y})$, called $\lambda$-Independence in \cite[Definition~2.5]{BrandenburgerYanofsky2008}.
+\end{terminology}
+
+The advantage of separating these two assumptions is that we can see exactly where each enters the calculation.
+
+\begin{proposition}{Local hidden-variable models and FWL extensions}{prop: FWL joint distributions come from LHV models}
+Let $p\in\Corr(A,B,X,Y)$ and let $\nu\in\Delta(X\times Y)$ have full support. Then $p$ admits an LHV model iff the law of the experimental record determined by $\nu$ and $p$ admits an FWL extension.
+\end{proposition}
+\begin{proof}
+Suppose first that we have an FWL extension. For fixed $(x,y)$, put $L_{xy}=\{\lambda\in L\mid\mu_{xy}(\lambda)>0\}$. Conditioning on the possible values of $\Lambda$ and applying the law of total probability, we get
+\begin{align*}
+p(a,b\mid x,y)
+&=\sum_{\lambda\in L_{xy}}\mu_{xy}(\lambda)\,
+  \bP(\textbf{A}=a,\textbf{B}=b\mid\textbf{X}=x,\textbf{Y}=y,\Lambda=\lambda)\\
+&=\sum_{\lambda\in L_{xy}}\mu_{xy}(\lambda)\,p_A(a\mid x,\lambda)p_B(b\mid y,\lambda)\\
+&=\sum_{\lambda\in L}\mu(\lambda)\,p_A(a\mid x,\lambda)p_B(b\mid y,\lambda).
+\end{align*}
+We used Locality in the second equality and Free Will in the last, where we also restored the terms of weight zero.
+
+Conversely, given an LHV model, assign to $(x,y,a,b,\lambda)$ the probability
+\[\nu(x,y)\,\mu(\lambda)\,p_A(a\mid x,\lambda)p_B(b\mid y,\lambda).\]
+Summing over $\lambda$ recovers the law of the experimental record. Summing over $a,b$ gives $\nu(x,y)\mu(\lambda)$, which proves Free Will. Dividing by this last quantity whenever it is positive proves Locality.
+\end{proof}
+
+We can now return to the question which led us to introduce the state of the source.
 
 \begin{remark}{}{rem: reason for the name LHV}
-So, local hidden-variable models are named as such because the local dependencies of the probability distributions and because of the unknown probability distribution of the source $\lambda$. 
+The variable $\Lambda$ is \emph{hidden} from the experimentalists. The model is \emph{local} because, once $\lambda$ is fixed, Alice's response involves only $x$ and Bob's only $y$, and the joint response is their product.
 \end{remark}
 
 \begin{remark}{}{rem: the generality of LHV models}
-It is unbelievable that there could be a system which is governed by a joint probability distribution that \emph{doesn't} come from a local hidden-variable model. Indeed, these are extremely general because they effectively already come into place when we implement two extremely natural assumptions. In fact, we will now show that any data which comes from a LHV model must be non-contextual and, in particular, must satisfy the CHSH Inequality. In fact, one can, then, violate this inequality and that has been done in experiments; one can routinely produce data-sets that give a bound of 2.7 and so, one must be ready to give up either Free Will or Locality. This should be understood as a completely negative result which tells us how not to think about nature and there is rather widespread disagreement about how we \emph{should} think about nature. This is where we enter the realm of natural philosophy.
+We have not required $\lambda$ to determine which bulb lights up. Even with $\lambda$ and her lever position fixed, Alice may obtain a random answer. How can such a model possibly give us a distribution on \emph{lists} of answers?
 \end{remark}
 
-Let us make good on the promise of \Cref{rem: the generality of LHV models}.
-
-\begin{theorem}{Fine's Theorem, \cite{FinesTheorem}}{thm:fines_theorem}
-In the set-up of \Cref{nota: notation that gives general non contextuality}, TFAE:
+\begin{theorem}[before title={\hypersetup{citecolor=.}}]{Fine's theorem, \cite[Propositions~(1) and~(3)]{FinesTheorem}}{thm:fines_theorem}
+Let $X,Y,A,B\in\FinSet$ be non-empty and let $p\in\Corr(A,B,X,Y)$. TFAE.
 \begin{enumerate}
-    \item There is a joint probability distribution which comes from a LHV model.
-    \item The experiment is non-contextual.
+    \item $p$ admits an LHV model in the sense of \Cref{def: local hidden variable models}.
+    \item $p$ is non-contextual for the contexts $C_{xy}$ of \Cref{nota: finite bipartite correlations}. Equivalently, there is a $q\in\Delta(A^X\times B^Y)$ such that
+    \[\forall(x,y)\in X\times Y\colon\qquad (A_x,B_y)_\star q=p_{xy},\]
+    where $A_x(f,g)=f(x)$ and $B_y(f,g)=g(y)$ for $(f,g)\in A^X\times B^Y$.
 \end{enumerate}
 \end{theorem}
 
-We will prove a part of this in just a moment. This is not the same as the result in the cited paper but it is the essential content of the theorem of that paper (which actually proves an equivalence of $5$ statements).
+Fine treats the case of two binary measurements in each laboratory. For the general statement in terms of measurement covers, see \cite[Theorem~8.1]{AbramskyBrandenburger2011}. We give the proof for arbitrary finite input and output sets in the bipartite case.
 
 \begin{proof}[Proof of \Cref{thm:fines_theorem}]
-We make precise the meaning of non-contextuality in this statement: the four potential outcomes $A_1,A_2,B_1,B_2$ admit a single joint law whose $(A_x,B_y)$-marginal is the observed conditional distribution $p(a,b\mid x,y)$ for every $x,y\in\{1,2\}$. We first suppose that the behaviour has a local hidden-variable representation. For fixed $\lambda$, define a probability measure on $\{\pm1\}^4$ by
-\[
-q_\lambda(a_1,a_2,b_1,b_2)
-\defeq p_A(a_1\mid1,\lambda)p_A(a_2\mid2,\lambda)
-          p_B(b_1\mid1,\lambda)p_B(b_2\mid2,\lambda).
-\]
-Each factor is a probability distribution, so $q_\lambda$ is normalized and non-negative. Averaging over $\lambda$ gives a joint distribution $q=\int q_\lambda\,d\mu(\lambda)$. If we sum over the outcomes other than $a_x,b_y$, the corresponding factors sum to $1$ and hence
-\[
-\sum_{a_{3-x},b_{3-y}}q(a_1,a_2,b_1,b_2)
-=\int p_A(a_x\mid x,\lambda)p_B(b_y\mid y,\lambda)\,d\mu(\lambda)
-=p(a_x,b_y\mid x,y).
-\]
-Thus the observed distributions are marginals of one law. This construction is sometimes called a deterministic refinement: the hidden variable can be enlarged to the complete tuple $(a_1,a_2,b_1,b_2)$, after which the response functions merely read off its coordinates.
+Let us first assume (1). Fix $\lambda$. Use the response distributions to draw one answer to each of Alice's possible questions and one to each of Bob's, independently given $\lambda$. More precisely, we put
+\[q_\lambda(f,g)\defeq\prod_{x\in X}p_A(f(x)\mid x,\lambda)
+                   \prod_{y\in Y}p_B(g(y)\mid y,\lambda),
+\qquad q\defeq\sum_{\lambda\in L}\mu(\lambda)q_\lambda.\]
+Each $q_\lambda$ is a product of probability distributions. To obtain its $(x,y)$-marginal, we sum out all entries of the lists except $f(x)$ and $g(y)$. Each of the discarded factors sums to $1$. Thus,
+\[\sum_{\substack{(f,g)\in A^X\times B^Y\\ f(x)=a,\ g(y)=b}}q(f,g)
+=\sum_{\lambda\in L}\mu(\lambda)p_A(a\mid x,\lambda)p_B(b\mid y,\lambda)
+=p(a,b\mid x,y).\]
+The independence used to construct $q_\lambda$ is a choice we made in the proof. We have made no experimental assertion about the joint outcome of Alice's alternative measurements.
 
-Conversely, suppose such a joint law $q$ exists. Take $\Lambda=\{\pm1\}^4$, assign $\mu(a_1,a_2,b_1,b_2)=q(a_1,a_2,b_1,b_2)$, and set
-\[
-p_A(a\mid x,\lambda)=\mathbf 1_{\{a=a_x\}},\qquad
-p_B(b\mid y,\lambda)=\mathbf 1_{\{b=b_y\}}.
-\]
-Their local product, averaged against $\mu$, is precisely the $(A_x,B_y)$-marginal of $q$. This is the required LHV model. The argument works for arbitrary finite sets of settings and outcomes; Fine's more specific contribution in the binary two-setting case also identifies the CHSH inequalities, together with the compatibility of the observed marginals, as an equivalent criterion for the existence of $q$.
+Conversely, suppose (2) holds. Let $L=A^X\times B^Y$ and $\mu=q$. The hidden variable is now the pair of lists $\lambda=(f,g)$. Alice reads off the entry $f(x)$ and Bob reads off $g(y)$. In other words, take
+\[p_A(\,\cdot\mid x,(f,g))=\delta_{f(x)},\qquad p_B(\,\cdot\mid y,(f,g))=\delta_{g(y)}.\]
+The sum in \Cref{def: local hidden variable models} is then precisely $q(\{A_x=a,B_y=b\})=p(a,b\mid x,y)$. In particular, $\abs{A}^{\abs{X}}\abs{B}^{\abs{Y}}$ hidden states suffice, irrespective of how much randomness the original devices used.
 \end{proof}
 
 \begin{remark}{}{rem: conditional normalization in the LHV formula}
-There is a minor distinction between the joint law $p(a,b,x,y)$ and the behaviour $p(a,b\mid x,y)$ in the preceding discussion. The factors $p(x)p(y)$ occur in the former when the settings are independent; they do not occur in the latter. Likewise, measurement independence is $p(\lambda\mid x,y)=p(\lambda)$. Whenever we use the LHV formula to discuss Bell inequalities, we use its conditional, normalized form $p(a,b\mid x,y)=\int p_A(a\mid x,\lambda)p_B(b\mid y,\lambda)\,d\mu(\lambda)$.
+In \Cref{te: quantum nonlocality} we should distinguish the law of $(\textbf{X},\textbf{Y},\textbf{A},\textbf{B})$ from a law of $(A_1,A_2,B_1,B_2)$. The first is a distribution on settings and observed outcomes. The second is a distribution on the $2^4=16$ possible lists of answers and its existence with the prescribed marginals is precisely (2) in \Cref{thm:fines_theorem}.
 \end{remark}
 
-This proof prompts some terminology.
+To bound a linear combination of probabilities for \emph{all} local models, it therefore suffices to consider the deterministic responses. Since there are only finitely many of them, we can even write down the best possible bound.
 
-\begin{terminology}{}{term: Bell inequalities}
-Contextuality inequalities that follow from an LHV model are called Bell inequalities.
+\begin{terminology}{Bell inequalities, \cite[Equation~(15) and Section~II.B.1]{BrunnerEtAlBell2014}}{term: Bell inequalities}
+Let $c\colon A\times B\times X\times Y\to\R$. We define the \emph{Bell functional} associated to $c$ and its \emph{local bound}, respectively, by
+\[\beta_c(p)\defeq\sum_{a,b,x,y}c(a,b,x,y)p(a,b\mid x,y),\qquad
+\beta_{\mathrm L}(c)\defeq\max_{(f,g)\in A^X\times B^Y}\sum_{x,y}c(f(x),g(y),x,y).\]
+We call $\beta_c(p)\leq\beta_{\mathrm L}(c)$ a \emph{Bell inequality}. By \Cref{thm:fines_theorem}, its left hand side for a local $p$ is an average of the quantities over which we take the maximum. A maximizing pair of lists attains the bound.
 \end{terminology}
 
-Now, here is our remark about this result.
-
 \begin{remark}{}{rem: CHSH is a Bell inequality}
-Since the CHSH Inequality holds whenever we have non-contextual binary random variables and since LHV models give rise to non-contextuality, it follows that the CHSH Inequality is a Bell inequality. In particular, it is possible to determine if a given joint probability distribution comes from a LHV model by looking for violations of Bell inequalities and, in particular, the CHSH Inequality. As we have mentioned in \Cref{rem: the generality of LHV models}, such violations can be observed in nature.
+For instance, take $c(a,b,x,y)=ab$ unless $(x,y)=(2,2)$, in which case take $c(a,b,2,2)=-ab$. Then $\beta_c(p)=S(p)$ and the calculation in \Cref{prop:CHSH_local_bound} gives $\beta_{\mathrm L}(c)=\beta_{\mathrm L}(-c)=2$. Thus, applying the two Bell inequalities associated to $c$ and $-c$ gives precisely $\abs{S(p)}\leq2$.
+
+Every local correlation also satisfies no-signalling. Indeed, summing over $b$ gives
+\[\sum_{b\in B}p(a,b\mid x,y)=\sum_{\lambda\in L}\mu(\lambda)p_A(a\mid x,\lambda),\]
+independently of $y$, and similarly for Bob. In the two-setting, two-outcome case, no-signalling together with \emph{all} the relabellings of the CHSH inequality is sufficient for locality \cite[Proposition~(2)]{FinesTheorem}.
 \end{remark}
 
-\subsubsection{The pentagram: a quantum realization}
+We still owe the reader the construction of the five windows in \Cref{rem: KCBS pentagram}.
 
-We now return to the experiment promised in \Cref{rem: KCBS pentagram}. The particularly simple geometric proof below is due to Vahideh Eshaghian \cite{EshaghianPentagramProof}, whose note is linked from the course page of \cite{GrossFoundationsQM2020}. We work in the real subspace $\R^3\subseteq\C^3$. Choose five unit vectors $v_1,\ldots,v_5$ at equal azimuthal intervals of $4\pi/5$ around a fixed axis, all at the same angle $\theta$ to that axis. Choose $\theta$ so that adjacent vectors in this cyclic order are orthogonal:
+\begin{te}{Klyachko's pentagram, \cite[Figure~1 and Equations~(7)--(8)]{KCBSPentagram}}{te: Klyachko pentagram}
+\phantomsection\label{proof: KCBS pentagram construction}Suppose that, each time we press a button, our source emits a spin-$1$ particle prepared in the same state $\psi$. We have five directions $v_1,\ldots,v_5$ at our disposal. The question corresponding to the $i$-th window is
+\begin{center}
+    \emph{Is the component of the spin in the direction $v_i$ zero?}
+\end{center}
+We record a $-1$ for \emph{yes} and a $+1$ for \emph{no}. We shall choose the directions so that $v_i\perp v_{i+1}$, where $v_6=v_1$. This will allow us to answer the $i$-th and $(i+1)$-st questions by performing \emph{one} measurement on the particle.
+
+How do we do this? In the vector representation of spin $1$, the projection corresponding to \emph{yes} is the orthogonal projection $P_i$ onto $\C v_i$ (see \Cref{rem: spin one pentagram}). Since $P_iP_{i+1}=0$, the three projections
+\[P_i,\qquad P_{i+1},\qquad R_i\defeq 1-P_i-P_{i+1}\]
+are mutually orthogonal and add up to $1$. So, we choose $\textbf{I}$ uniformly from $\{1,\ldots,5\}$ and, if $\textbf{I}=i$, perform the measurement given by these three projections. Exactly one of the three detectors clicks.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+    \colorlet{kcblue}{tcol_COR!90!black}
+    \colorlet{kctone}{tcol_MOT!93!black}
+    \colorlet{kcred}{tcol_THM!90!black}
+    \node[font=\small\bfseries] at (0,2.14) {View along $\psi$};
+    \draw[densely dashed,black!35] (0,0) circle (1.57);
+    \foreach \k in {1,...,5}{
+        \coordinate (v\k) at ({90-144*(\k-1)}:1.57);
+    }
+    \draw[kcblue,line width=.85pt] (v2)--(v3)--(v4)--(v5)--(v1);
+    \draw[kcred,line width=1.6pt] (v1)--(v2);
+    \foreach \k in {3,4,5}{
+        \node[circle,draw=kcblue,fill=white,inner sep=2pt,text=kcblue] at (v\k) {$v_{\k}$};
+    }
+    \foreach \k in {1,2}{
+        \node[circle,draw=kcred,fill=kcred!6,inner sep=2pt,text=kcred] at (v\k) {$v_{\k}$};
+    }
+    \fill[kcblue] (0,0) circle (1.3pt);
+    \draw[kcblue] (0,0) circle (3pt);
+    \node[text=kcred] at (0,-1.98) {Chosen edge $\{1,2\}$};
+    \draw[black!25] (2.38,-2.07)--(2.38,2.25);
+    \node[font=\small\bfseries] at (3.53,2.14) {Source};
+    \node[font=\small\bfseries] at (5.75,2.14) {Setting};
+    \node[font=\small\bfseries] at (8.02,2.14) {Click};
+    \node[font=\small\bfseries] at (9.94,2.14) {Record $(\textbf{U},\textbf{V})$};
+    \node[font=\small\bfseries] at (12.50,2.14) {Probability};
+    \node[draw=kcblue,thick,circle,fill=kcblue!5,minimum size=9mm] (source) at (3.53,0) {$\psi$};
+    \node[draw=kcred,rounded corners=2pt,thick,fill=kcred!5,minimum height=25mm,minimum width=14mm,text=kcred] (analyser) at (5.75,0) {$\textbf{I}=1$};
+    \draw[->,kcblue,thick] (source)--(analyser);
+    \foreach \h/\d/\u/\v in {1.19/P_1/-1/+1,0/P_2/+1/-1,-1.19/R_1/+1/+1}{
+        \node[draw=kctone,thick,fill=kctone!6,rounded corners=2pt,minimum width=10mm,minimum height=7mm] (port) at (8.02,\h) {$\d$};
+        \draw[->,thick,kctone] (6.45,{.63*\h})--(port.west);
+        \draw[->,black!60] (port.east)--(9.03,\h);
+        \node at (9.94,\h) {$(\u,\v)$};
+    }
+    \node at (12.50,1.19) {$1/\sqrt5$};
+    \node at (12.50,0) {$1/\sqrt5$};
+    \node at (12.50,-1.19) {$1-2/\sqrt5$};
+    \node[font=\small\itshape] at (8.02,-1.98) {One particle, one click, two answers.};
+\end{tikzpicture}
+\end{center}
+For instance, suppose that $\textbf{I}=1$ and the second detector clicks. We have answered \emph{no} to the first question and \emph{yes} to the second. We record $(\textbf{I},\textbf{U},\textbf{V})=(1,1,-1)$. Had we chosen $\textbf{I}=2$, the projection $P_2$ would have occurred as the \emph{first} detector. This is precisely the sense in which we are looking at the same window in two different contexts.
+\end{te}
+
+Where does the pentagram come from and how do we obtain the probabilities in the picture?
+
+\begin{remark}{The geometry of the pentagram}{rem: geometry of pentagram}
+We follow the geometric argument of Vahideh Eshaghian \cite{EshaghianPentagramProof}, available on the course page of \cite{GrossFoundationsQM2020}. Take $\psi=(0,0,1)$ and imagine five points equally spaced on a horizontal circle on the unit sphere in $\R^3\subseteq\C^3$. Looking down the vertical axis, join each point to the point obtained by \emph{skipping} the next one clockwise. Number the points in the order in which we trace out the star. Thus, consecutive indices refer to the ends of an edge of the star. The crossings do not represent any further measurements.
+
+We can still move the circle up or down. How high must we put it in order that the two vectors joining the origin to the ends of an edge be orthogonal? If $h$ is the height, the radius is $\sqrt{1-h^2}$. Hence, setting
+\[\varphi_i=\frac{\pi}{2}-(i-1)\frac{4\pi}{5},\qquad
+v_i=\left(\sqrt{1-h^2}\cos\varphi_i,\sqrt{1-h^2}\sin\varphi_i,h\right),\]
+the condition that consecutive directions be orthogonal amounts to the equation
+\[0=\langle v_i,v_{i+1}\rangle=(1-h^2)\cos(4\pi/5)+h^2.\]
+Solving for the square of the height and using $\cos(4\pi/5)=-(1+\sqrt5)/4$, we obtain
+\[h^2=\frac{-\cos(4\pi/5)}{1-\cos(4\pi/5)}=\frac{1}{\sqrt5}.\]
+In computing this height, we have already computed the probability of a click at $P_i$. Indeed,
+\[\langle\psi,P_i\psi\rangle=\abs{\langle\psi,v_i\rangle}^2=h^2=\frac1{\sqrt5}.\]
+The same calculation applies to $P_{i+1}$. The remaining probability, $1-2/\sqrt5$, belongs to $R_i$. There is no detector corresponding to $(-1,-1)$, since the two \emph{yes} projections have orthogonal ranges.
+\end{remark}
+
+\goodbreak
+\begin{samepage}
+Let us see the contradiction directly from the picture. Suppose that a common distribution $q$ allowed us to put a sign at each vertex before choosing an edge. Since $p_i(-1,-1)=0$, no assignment given positive probability by $q$ can have a $-1$ at both ends of an edge. How many $-1$'s can we put down? Each $-1$ must be followed by a $+1$ as we go around the star. Thus, we can put down at most two. Taking the expectation of the number of vertices carrying a $-1$ gives
 \[
-0=\langle v_i,v_{i+1}\rangle
-=\cos^2\theta+\sin^2\theta\cos(4\pi/5),
-\qquad
-\cos^2\theta=\frac{1}{\sqrt5}.
+  2\ \geq\ \sum_{s\in\{1,-1\}^5}q(s)\,\abs{\{i\mid s_i=-1\}}
+  =\sum_{i=1}^5\big(p_i(-1,1)+p_i(-1,-1)\big)=\frac5{\sqrt5}=\sqrt5,
 \]
-The second equality follows from $\cos(4\pi/5)=-(1+\sqrt5)/4$. Put $P_i=|v_i\rangle\langle v_i|$ and prepare the qutrit in the state $|\psi\rangle$ along the axis. Since $P_iP_{i+1}=0$, the two projections can be measured together, and their outcomes cannot both be $1$. On the other hand, symmetry gives
-\[
-\sum_{i=1}^5\langle\psi,P_i\psi\rangle
-=5\cos^2\theta=\sqrt5.
-\]
-To connect this calculation with Eshaghian's spin-one proof, realize the spin-one Hilbert space as $\C^3$ and write $S_v w=-i(v\times w)$ for a real unit vector $v$. The vector triple-product identity gives $S_v^2=1-P_v$, where $P_v=|v\rangle\langle v|$. Thus Eshaghian's binary measurement $A_i=2S_{v_i}^2-1$ is precisely $1-2P_i$. For neighbouring orthogonal directions, $P_iP_{i+1}=0$, and consequently
-\[
- A_iA_{i+1}=1-2P_i-2P_{i+1},\qquad
- \langle\psi,A_iA_{i+1}\psi\rangle=1-4\cos^2\theta.
-\]
-The five equalities add to $5-4\sqrt5$. This is the promised violation in the language of the spin measurements used in the handout; the projection argument below also displays the combinatorial reason for the classical bound.
-If the five observables had a single context-independent assignment $p_i\in\{0,1\}$, orthogonality would impose $p_ip_{i+1}=0$. An independent set of a five-cycle has at most two vertices, so $\sum_i p_i\leq2$, and the same bound holds after averaging. The quantum value $\sqrt5>2$ violates it. Equivalently, the $\{\pm1\}$-valued observables $S_i=1-2P_i$ satisfy $\sum_i\langle S_iS_{i+1}\rangle=5-4\sqrt5<-3$, whereas every joint assignment has $\sum_iS_iS_{i+1}\geq-3$. This also exhibits the stronger bound implicit in the parity argument above: the average of the five correlators is at least $-3/5$ under non-contextuality.
+which is absurd. Equivalently, the only way to see equal signs is for the third detector to click. Thus,
+\[\bP(\textbf{U}=\textbf{V})=1-\frac2{\sqrt5}<\frac15,\]
+in direct contradiction with the bound in the proof on Page \pageref{proof: some datasets are contextual}.
+\end{samepage}
 
-The pentagram uses compatible measurements of a single system. In Bell's experiment the same obstruction is distributed between two separated laboratories. We will need the precise quantum value of the latter obstruction.
+\begin{remark}{Why spin $1$?}{rem: spin one pentagram}
+For the reader familiar with the spin matrices, let us verify the assertion about $P_i$ in \Cref{te: Klyachko pentagram}. In the vector representation used in \cite[Equation~(7)]{KCBSPentagram}, the component of spin along a real unit vector $v$ acts on $\C^3$ by $S_v w=\mathrm{i}(v\times w)$, in units in which $\hbar=1$. Hence,
+\[S_v^2 w=-v\times(v\times w)=w-(v\cdot w)v=(1-P_v)w.\]
+The possible spin values are $-1,0,1$. Squaring identifies the two non-zero values, so $1-S_v^2=P_v$ is precisely the projection onto the zero-spin outcome along $v$. Our choice of signs amounts to measuring $2S_v^2-1=1-2P_v$. We have measured two commuting squares of spin components. The components themselves need not commute.
+\end{remark}
 
-\subsubsection{Impossible machines and parity proofs}
+We chose the state $\psi$ rather carefully. Can we obtain a contradiction for \emph{every} choice of the state?
 
-The phrase ``impossible machine'' has a concrete operational meaning in the lectures. A \emph{classical teleporter} first measures an unknown system, sends only the resulting classical record, and uses that record to prepare a new system which is operationally indistinguishable from the input. This is not the usual quantum teleportation protocol, since no entangled resource is allowed. A \emph{cloner} produces two systems whose joint measurement statistics agree with those of two copies of the input, while a \emph{joint-measurement machine} takes any two measurements and returns both outcomes in a single run, with the correct marginals.
+\begin{remark}{State-independent contextuality}{rem: peres mermin square}
+Consider the following version of the Peres--Mermin square, obtained by cyclically permuting the Pauli matrices in \cite[Equations~(5a)--(5c)]{CabelloStateIndependent2008},
+\[\begin{array}{ccc}
+\sigma_x\otimes1&1\otimes\sigma_x&\sigma_x\otimes\sigma_x\\
+1\otimes\sigma_y&\sigma_y\otimes1&\sigma_y\otimes\sigma_y\\
+\sigma_x\otimes\sigma_y&\sigma_y\otimes\sigma_x&\sigma_z\otimes\sigma_z.
+\end{array}\]
+Each row and each column is a context. The three observables commute within a context and their product is $1$ in every row and in the first two columns, and $-1$ in the last column. Any assignment given positive probability by a common law must satisfy all six product equations. Multiplying them counts each sign twice and gives $1=-1$. Since the operator identities hold in every state, we call this \emph{state-independent contextuality}.
+\end{remark}
 
-\begin{proposition}{Three Impossible Machines}{prop:three_impossible_machines}
-In any theory admitting contextual correlations, there can be no universal classical teleporter, no universal cloner and no universal joint-measurement machine. More precisely,
-\[
- \text{classical teleportation}\Longrightarrow\text{cloning}
- \Longrightarrow\text{joint measurement}
- \Longrightarrow\text{non-contextuality}.
-\]
-\end{proposition}
-\begin{proof}
-Suppose first that a classical teleporter exists. Its measurement stage produces a classical record $c$. Classical information may be copied, so we may feed the same record into two identical preparation devices. The two output systems then reproduce the statistics of two copies of the input; hence the teleporter gives a cloner.
+For comparison, the Greenberger--Horne--Zeilinger argument \cite[Equation~(39)]{BrunnerEtAlBell2014} distributes the same parity obstruction across three laboratories. On $(|000\rangle+|111\rangle)/\sqrt2$, measuring $\sigma_x$ at all three sites gives product $+1$ with certainty. Measuring $\sigma_x$ at one site and $\sigma_y$ at the other two gives product $-1$, whichever site we choose. If $u_i,v_i$ were the respective predetermined answers for $\sigma_x,\sigma_y$ at site $i$, we could multiply the last three predictions. Each $v_i$ would then occur twice and we would get $u_1u_2u_3=-1$, whereas the first prediction gives $u_1u_2u_3=1$.
 
-Given a cloner and two measurements $M$ and $N$, clone the input, perform $M$ on the first output and $N$ on the second, and report the pair of outcomes. This constructs a joint-measurement machine. Finally, if every finite family of measurements can be performed jointly, its outcomes possess a single joint probability distribution. The outcome assigned to a measurement is then independent of which other compatible measurements are requested alongside it. Marginalizing this joint distribution produces every experimentally accessible context, which is precisely a non-contextual model. Thus a contextuality violation rules out the joint-measurement machine and, by contraposition, both machines preceding it in the chain.
-\end{proof}
+Let us return to \Cref{te: quantum nonlocality}. How large a violation of the CHSH inequality can Alice and Bob actually obtain with two quantum systems? We shall see that the answer already restricts Bob's choice of apparatus.
 
-This argument does not depend on the Hilbert-space formalism: contextuality itself obstructs a universal conversion of an unknown physical system into reproducible classical data. To see the elementary logical obstruction, imagine three binary questions $Q_1,Q_2,Q_3$ which may be asked in pairs and suppose every tested pair always returns opposite answers. Each pair has a perfectly sensible probability distribution, for example the uniform mixture of $(+1,-1)$ and $(-1,+1)$. Yet no assignment of signs to all three questions can make all three pairs opposite: multiplying the three required products gives $(-1)^3=-1$, whereas $(q_1q_2)(q_2q_3)(q_3q_1)=1$. Thus pairwise consistency and even consistent one-question marginals do not guarantee a global joint law. This abstract device need not be realizable by the particular sharp quantum measurements used in the pentagram; it serves to isolate the logical structure before we ask which violations nature actually permits.
+Let $H_A,H_B\in\Hilb$. Write $\widehat A_x,\widehat B_y$ for the operators representing the two binary measurements in the respective laboratories. For instance, effects $F_{1\mid x},F_{-1\mid x}$ with sum $1$ give the self-adjoint contraction $\widehat A_x=F_{1\mid x}-F_{-1\mid x}$. For a density operator $\rho$ on $H_A\otimes H_B$, the Born rule \cite[Equation~(12)]{BrunnerEtAlBell2014} gives $E_{xy}=\Tr\big(\rho(\widehat A_x\otimes\widehat B_y)\big)$. Substituting in the expression for $S(p)$ in \Cref{prop:CHSH_local_bound} gives $S(p)=\Tr(\rho\,\mathcal B_{\mathrm{CHSH}})$, where the \emph{CHSH operator} is given by
+\[\mathcal B_{\mathrm{CHSH}}\defeq
+\widehat A_1\otimes(\widehat B_1+\widehat B_2)+\widehat A_2\otimes(\widehat B_1-\widehat B_2).\]
 
-There is also a quantum construction where the contradiction does not require selecting a special initial state. Let $X,Y,Z$ denote the Pauli matrices. Arrange the following two-qubit observables in a square:
-\[
-\begin{array}{ccc}
-X\otimes1&1\otimes X&X\otimes X\\
-1\otimes Y&Y\otimes1&Y\otimes Y\\
-X\otimes Y&Y\otimes X&Z\otimes Z.
-\end{array}
-\]
-The three entries in each row or column commute. The product of the entries is $+1$ in each row and in each of the first two columns, but is $-1$ in the last column. A context-independent assignment of signs to the nine observables would have to satisfy all six product equations. Multiplying the equations counts every assigned sign twice and gives $+1$ on the left and $-1$ on the right. This is the Mermin square: its operator identities hold on every state, hence the phrase \emph{state-independent contextuality}. The same symbol appearing in two contexts is exactly where non-contextuality demands the same assigned value.
-
-For comparison, a GHZ argument distributes the parity contradiction across three separated laboratories. On $|\mathrm{GHZ}\rangle=(|000\rangle+|111\rangle)/\sqrt2$, the observable $X\otimes X\otimes X$ has value $+1$ with certainty, while $X\otimes Y\otimes Y$, $Y\otimes X\otimes Y$ and $Y\otimes Y\otimes X$ each have value $-1$ with certainty. Under local predetermined values $x_i,y_i\in\{\pm1\}$, multiplying the last three predictions gives $x_1x_2x_3=-1$, in direct conflict with the first prediction. Unlike the Mermin square, the three factors here refer to measurements at distinct sites; locality supplies the context independence across different choices at the other sites. Experimental imperfections turn the perfect equalities into statistical inequalities, which is why the CHSH formulation remains important.
-
-\subsubsection{Quantum violations and Tsirelson's bound}
-
-Let $A_1,A_2$ and $B_1,B_2$ be self-adjoint unitaries on Hilbert spaces $H_A$ and $H_B$, respectively. The CHSH operator is
-\[
-\mathcal B=A_1\otimes(B_1+B_2)+A_2\otimes(B_1-B_2).
-\]
-For any state $\rho$, the corresponding CHSH value is $\operatorname{Tr}(\rho\mathcal B)$; the inequality in \Cref{prop:CHSH_local_bound} restricts this value to $[-2,2]$ if the behaviour is local.
-
-\begin{theorem}{Tsirelson's CHSH Bound}{thm:tsirelson_bound_foundations}
-With the preceding notation, $\|\mathcal B\|\leq2\sqrt2$, and the bound is attained by a pair of qubits.
+\begin{theorem}[before title={\hypersetup{citecolor=.}}]{Tsirelson's CHSH bound, \cite[Section~II.C.1, after (31)]{BrunnerEtAlBell2014}}{thm:tsirelson_bound_foundations}
+For self-adjoint contractions $\widehat A_x\in\Bs(H_A)$ and $\widehat B_y\in\Bs(H_B)$ we have $\norm{\mathcal B_{\mathrm{CHSH}}}\leq2\sqrt2$. In particular, $\abs{S(p)}\leq2\sqrt2$ for every such correlation $p$, and equality is attained by two qubits.
 \end{theorem}
 \begin{proof}
-Expanding the square and using $A_i^2=B_j^2=1$ gives
-\[
-\mathcal B^2=4(1\otimes1)-[A_1,A_2]\otimes[B_1,B_2].
-\]
-Now $\|[A_1,A_2]\|\leq2$ and $\|[B_1,B_2]\|\leq2$. Since $\mathcal B$ is self-adjoint, $\|\mathcal B\|^2=\|\mathcal B^2\|\leq8$. For equality take $H_A=H_B=\C^2$, the Bell vector $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$, and Pauli observables $A_1=\sigma_z$, $A_2=\sigma_x$, $B_1=(\sigma_z+\sigma_x)/\sqrt2$, $B_2=(\sigma_z-\sigma_x)/\sqrt2$. Then $\langle\Phi^+,\mathcal B\Phi^+\rangle=2\sqrt2$.
+Let $\xi\in H_A\otimes H_B$ be a unit vector. Put $u_x=(\widehat A_x\otimes1)\xi$ and $v_y=(1\otimes\widehat B_y)\xi$. Each of these four vectors has norm at most $1$. By Cauchy--Schwarz and the parallelogram identity,
+\begin{align*}
+\abs{\langle\mathcal B_{\mathrm{CHSH}}\xi,\xi\rangle}
+&=\abs{\langle u_1,v_1+v_2\rangle+\langle u_2,v_1-v_2\rangle}\\
+&\leq\norm{v_1+v_2}+\norm{v_1-v_2}
+\leq 2\sqrt{\norm{v_1}^2+\norm{v_2}^2}\leq2\sqrt2.
+\end{align*}
+Since $\mathcal B_{\mathrm{CHSH}}$ is self-adjoint, this proves the estimate. For equality, take $H_A=H_B=\C^2$, $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ and
+\[\widehat A_1=\sigma_z,\qquad \widehat A_2=\sigma_x,\qquad
+\widehat B_1=\frac{\sigma_z+\sigma_x}{\sqrt2},\qquad
+\widehat B_2=\frac{\sigma_z-\sigma_x}{\sqrt2}.\]
+Indeed, both $\sigma_z\otimes\sigma_z$ and $\sigma_x\otimes\sigma_x$ fix $\Phi^+$, so that $\mathcal B_{\mathrm{CHSH}}\Phi^+=2\sqrt2\,\Phi^+$.
+\end{proof}
+\goodbreak
+\begin{samepage}
+
+For projective measurements the four operators square to $1$. Expanding the square, we see precisely where the noncommutativity of Alice's and Bob's respective pairs of measurements enters the calculation. Indeed,
+\[\mathcal B_{\mathrm{CHSH}}^2=4(1\otimes1)-[\widehat A_1,\widehat A_2]\otimes[\widehat B_1,\widehat B_2].\]
+Thus, if either pair commutes, the norm is $2$ and we recover the classical bound.
+
+Let us go back to Bob's laboratory in \Cref{te: quantum nonlocality}. Suppose that, after receiving his particle, Bob realizes that he would have liked to know the answer to \emph{both} his questions. Here are three things he might try.
+\begin{enumerate}
+    \item Record a classical description of the particle from which he can prepare another particle whenever he pleases.
+    \item Make two copies of the particle and use a different lever position on each copy.
+    \item Dispense with the copies altogether and devise a single apparatus with two displays, one for each lever position.
+\end{enumerate}
+\end{samepage}
+Why should any of these proposals be unreasonable? Following Werner \cite[Sections~3.1--3.3]{WernerInvitation2001}, let us specify what it means for each machine to work. It suffices to find a single finite list of tests on which a proposed universal machine fails.
+
+\begin{notation}{Preparations and measurements, \cite[Sections~6.1--6.2]{WernerInvitation2001}}{nota: finite machine tests}
+Let $\mathcal S,Y,B\in\FinSet$ be non-empty. For each measurement $y\in Y$ we have a stochastic map from the set of preparation labels to the set of outcomes, given by
+\[m_y\colon\mathcal S\rightsquigarrow B,\qquad m_y(b\mid s)\defeq p_s(b\mid y).\]
+Here $p_s(b\mid y)$ is the probability of $b$ when we perform $y$ on a system prepared according to $s$. Bob receives the specimen alone. A measurement $K\colon\mathcal S\rightsquigarrow Z$, $Z\in\FinSet$, must arise from one procedure independent of the label $s$. If two mixtures $\alpha,\beta\colon\{\ast\}\rightsquigarrow\mathcal S$ prepare the same state, then $K\circ\alpha=K\circ\beta$.
+\end{notation}
+
+Suppose Bob can only measure his particle today. What must he record to answer a question chosen tomorrow?
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Classical teleporter, \cite[Figure~3.1 and Equation~(6.3)]{WernerInvitation2001}}{def: classical teleporter}
+A \emph{classical teleporter} for $(m_y)_{y\in Y}$ consists of a measurement $T\colon\mathcal S\rightsquigarrow\mathcal D$, with $\mathcal D\in\FinSet$, and output preparations $(t_d)_{d\in\mathcal D}$. Writing $R_y\colon\mathcal D\rightsquigarrow B$ for the map $R_y(b\mid d)=p_{t_d}(b\mid y)$, we require
+\[\forall y\in Y\colon\qquad m_y=R_y\circ T,\qquad\text{i.e.}\qquad
+p_s(b\mid y)=\sum_{d\in\mathcal D}p_{t_d}(b\mid y)T(d\mid s).\]
+Only $d$ is transmitted. Both $T$ and the $t_d$ are fixed before $y$ is chosen and no entanglement is shared.
+\end{definition}
+
+Thus, all the $m_y$ factor through the same measurement. For effects $F_d$ of $T$ and density operators $\sigma_d$ prepared by $t_d$, the corresponding quantum channel is given by \cite[Equation~(1)]{HorodeckiShorRuskai2003}
+\[\rho\longmapsto\sum_{d\in\mathcal D}\Tr(\rho F_d)\sigma_d.\]
+If the tests distinguish states, this channel must fix the state of each of our input preparations.
+
+Bob could certainly copy the classical record. Would this give him two independent copies of his particle?
+
+\begin{definition}[breakable=false,before title={\hypersetup{citecolor=.}}]{Cloning and broadcasting, \cite[Sections~4--5, pp.~7 and~9]{BarnumBarrettLeiferWilce2006}}{def: finite cloning and broadcasting}
+Let $D$ be a device returning two systems of the same kind as its input. Performing $y_1$ on the first output and $y_2$ on the second gives a stochastic map $D_{y_1,y_2}\colon\mathcal S\rightsquigarrow B\times B$. Write $\pi_j\colon B\times B\to B$ for the $j$-th projection.
+\begin{enumerate}
+    \item $D$ is a \emph{broadcaster} for the preparations iff each output separately reproduces the input statistics, i.e.,
+    \[\forall(y_1,y_2)\in Y^2\colon\qquad
+    \pi_1\circ D_{y_1,y_2}=m_{y_1},\qquad \pi_2\circ D_{y_1,y_2}=m_{y_2}.\]
+    \item $D$ is a \emph{cloner} for the preparations iff the outputs have the statistics of independent copies, i.e.,
+    \[\forall s\in\mathcal S,\ (y_1,y_2)\in Y^2\colon\qquad
+    D_{y_1,y_2}(\,\cdot\mid s)=m_{y_1}(\,\cdot\mid s)\otimes m_{y_2}(\,\cdot\mid s),\]
+    where $(\alpha\otimes\beta)(b_1,b_2)=\alpha(b_1)\beta(b_2)$ denotes the product of two distributions on $B$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}{}{rem: cloning versus broadcasting}
+Toss a fair coin once and write down the answer twice. Each entry is a fair bit, but the probability of reading two heads is $1/2$. For two independent tosses it is $1/4$. Thus, even if neither output can be distinguished from the input by itself, the two outputs taken together may be distinguished from two independently prepared copies.
+
+For a quantum channel $D$ the full state conditions are $\Tr_1D(\rho)=\Tr_2D(\rho)=\rho$ and $D(\rho)=\rho\otimes\rho$, respectively \cite[pp.~2818--2819]{BarnumEtAlNoBroadcasting1996}. The first condition can be checked with tests distinguishing the marginal states. For the second, we need the product tests to distinguish the joint output states as well.
+\end{remark}
+
+Let us now dispense with the copies. All Bob wants is a single apparatus with two displays.
+
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Joint measurement, \cite[Section~3.1, Equation~(13)]{HeinosaariMiyaderaZiman2016}}{def: finite joint machine}
+A \emph{joint measurement} of $y_1,y_2\in Y$ is a measurement $G\colon\mathcal S\rightsquigarrow B\times B$ such that
+\[\pi_1\circ G=m_{y_1},\qquad \pi_2\circ G=m_{y_2}.\]
+A \emph{joint-measurement machine} is universal if it can implement such a measurement for every pair of settings.
+\end{definition}
+
+For instance, in \Cref{te: Klyachko pentagram}, the apparatus with three detectors does precisely this for two consecutive windows. Its fourth possible output $(-1,-1)$ has probability zero. If we knew $s$, we could always write down the product of the two distributions. We still have to exhibit a \emph{single measurement} on the specimen which works without knowing $s$.
+
+For quantum measurements with effects $F_{b\mid y_j}$, a joint measurement is given by positive operators $G_{b_1,b_2}$ with
+\[\sum_{b_2\in B}G_{b_1,b_2}=F_{b_1\mid y_1},\qquad
+  \sum_{b_1\in B}G_{b_1,b_2}=F_{b_2\mid y_2}.\]
+Summing once more gives $\sum_{b_1,b_2}G_{b_1,b_2}=1$. Taking expectations gives the identities in \Cref{def: finite joint machine}.
+
+Let us take this last machine to Bob's laboratory in \Cref{te: quantum nonlocality}. Alice chooses $x$ and obtains $a$. Bob, without knowing either of these, performs $G$ for his two settings $1,2$. Write
+\[r_x(a,b_1,b_2)\defeq\bP(\textbf{A}=a,\textbf{B}_1=b_1,\textbf{B}_2=b_2\mid\textbf{X}=x).\]
+Here $\textbf{B}_1$ and $\textbf{B}_2$ are the readings of two displays on the \emph{same} run. What if we ignore one of them?
+
+\begin{remark}{Joint measurements in a Bell experiment, \cite[Equations~(3.2)--(3.3)]{WernerInvitation2001}}{rem: machine on a bipartite input}
+Forgetting either of Bob's readings must recover the original joint experiment with Alice. In other words,
+\begin{equation}\label{eq: machine pair marginals}
+\sum_{b_2\in B} r_x(a,b_1,b_2)=p(a,b_1\mid x,1),\qquad
+\sum_{b_1\in B} r_x(a,b_1,b_2)=p(a,b_2\mid x,2).
+\end{equation}
+To see this, assume no-signalling and put $\alpha_x(a)=\sum_{b\in B}p(a,b\mid x,y)$, independently of $y$. For $\alpha_x(a)>0$, let $s_{x,a}$ be Bob's conditional preparation given that Alice chose $x$ and obtained $a$. By conditioning we have
+\[m_y(b\mid s_{x,a})=\frac{p(a,b\mid x,y)}{\alpha_x(a)},\qquad
+r_x(a,b_1,b_2)=\alpha_x(a)G(b_1,b_2\mid s_{x,a}).\]
+Apply \Cref{def: finite joint machine} to the finite list $\mathcal S=\{s_{x,a}\mid\alpha_x(a)>0\}$ to obtain \eqref{eq: machine pair marginals}. When $\alpha_x(a)=0$ both sides of \eqref{eq: machine pair marginals} vanish. We sort the data \emph{after} the experiment. No knowledge of $x$ or $a$ is made available to Bob.
+\end{remark}
+
+Now, suppose that Alice and Bob agree beforehand that Alice will put her lever in position $1$ to send one message and in position $2$ to send another. Could Bob learn anything at all about her choice just by looking at his apparatus?
+
+\begin{terminology}{Bell's telephone, \cite[Section~3.3]{WernerInvitation2001}}{term: Bell telephone}
+Let $X,Z\in\FinSet$ and fix Bob's apparatus. Denote by $k\colon X\rightsquigarrow Z$ the distribution of Bob's readout as a function of Alice's setting, with no other means of communication between them. We say that \emph{Bell's telephone} works iff $k$ is non-constant, i.e.,
+\[\exists x,x'\in X\colon\qquad k(\,\cdot\mid x)\neq k(\,\cdot\mid x').\]
+Here $Z=B^2$ and $k(b_1,b_2\mid x)=\sum_{a\in A} r_x(a,b_1,b_2)$. We use \emph{John Bell machine} as a synonym for Werner's telephone.
+\end{terminology}
+
+Either display taken by itself tells Bob nothing about $x$. Could he learn something by comparing them?
+
+\begin{proposition}[before title={\hypersetup{citecolor=.}}]{Three impossible machines, cf.~\cite[Sections~3.1--3.3]{WernerInvitation2001}}{prop:three_impossible_machines}
+Let $X=Y=\{1,2\}$, $A=B=\{1,-1\}$ and $p\in\Corr(A,B,X,Y)$ with $\abs{S(p)}>2$. Assume no-signalling for all local measurements. On the preparations $s_{x,a}$ of \Cref{rem: machine on a bipartite input}, Bob can have no classical teleporter, no cloner and no joint measurement of his two settings. In fact, even broadcasting these preparations is impossible.
+\end{proposition}
+\begin{proof}
+Suppose first that we have a classical teleporter. Copy the record $d$ and run the preparation procedure twice, independently given $d$. On measuring the two resulting systems we obtain a device $D$ with
+\[D_{y_1,y_2}(b_1,b_2\mid s)
+=\sum_{d\in\mathcal D}T(d\mid s)R_{y_1}(b_1\mid d)R_{y_2}(b_2\mid d).\]
+Summing over the other reading gives $\pi_j\circ D_{y_1,y_2}=R_{y_j}\circ T=m_{y_j}$ for $j=1,2$. Thus $D$ broadcasts the preparations. Both outputs use the same $d$, so we cannot infer independence.
+
+Every cloner also broadcasts, since the marginals of a product are its two factors. Given a broadcaster, simply put $G=D_{1,2}$. The two broadcasting identities are precisely the two identities in \Cref{def: finite joint machine}.
+
+We are left with the rather curious task of making a telephone out of $G$. Reversing both of Alice's signs if necessary, we may suppose that $S(p)>2$. Let Alice choose each position with probability $1/2$. Bob guesses $1$ if his two signs agree and $2$ if they disagree. Denote by $\bP_x$ and $\E_x$ the probability and expectation with respect to $r_x$. Since $\E_x(\textbf{A}\textbf{B}_j)=E_{xj}$ by \eqref{eq: machine pair marginals}, comparison of the two readings gives us the following estimates.
+\begin{align*}
+ E_{11}+E_{12}&=\E_1\big(\textbf{A}(\textbf{B}_1+\textbf{B}_2)\big)\leq 2\bP_1(\textbf{B}_1=\textbf{B}_2),\\
+ E_{21}-E_{22}&=\E_2\big(\textbf{A}(\textbf{B}_1-\textbf{B}_2)\big)\leq 2\bP_2(\textbf{B}_1\neq\textbf{B}_2).
+\end{align*}
+In the first line the product vanishes when the signs disagree and is at most $2$ otherwise. In the second line the roles are interchanged. Adding the inequalities, we recover the estimate of \cite[Equation~(3.4)]{WernerInvitation2001},
+\[\bP(\text{Bob guesses correctly})
+=\tfrac12\big(\bP_1(\textbf{B}_1=\textbf{B}_2)+\bP_2(\textbf{B}_1\neq\textbf{B}_2)\big)
+\geq\frac{S(p)}4>\frac12.\]
+Thus, for the two qubits in \Cref{thm:tsirelson_bound_foundations}, Bob would guess correctly with probability at least $1/\sqrt2$.
+
+But if the distribution of Bob's pair of signs were independent of $x$, the two probabilities in parentheses would add up to $1$. Thus, Bell's telephone works, contradicting no-signalling.
 \end{proof}
 
-This calculation already indicates why the operator viewpoint matters: the obstruction to the classical bound is the noncommutativity of the observables on each side. It will reappear when we regard the span of the measurement operators as an operator system.
+\begin{remark}{}{rem: four preparations for Bob}
+How many preparations did we use? In \Cref{thm:tsirelson_bound_foundations}, writing $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$, we have
+\[|\Phi^+\rangle
+=\frac{|00\rangle+|11\rangle}{\sqrt2}
+=\frac{|{+}{+}\rangle+|{-}{-}\rangle}{\sqrt2}.\]
+Thus, if Alice measures $\sigma_z$, Bob receives $|0\rangle$ or $|1\rangle$ with equal probabilities. If she measures $\sigma_x$, he receives $|+\rangle$ or $|-\rangle$ with equal probabilities. These are our four conditional preparations. If Alice keeps her answer to herself, the two ensembles give Bob exactly the same density operator. Indeed,
+\[\tfrac12\big(|0\rangle\langle0|+|1\rangle\langle1|\big)
+=\tfrac12 1_{\C^2}
+=\tfrac12\big(|+\rangle\langle+|+|-\rangle\langle-|\big).\]
+The proposed machine would therefore let Bob distinguish two ways of preparing exactly the same state.
+\end{remark}
 
-\subsubsection{What an experimental violation assumes}
+\begin{remark}{}{rem: joint machine and hidden states}
+Where is the hidden variable in this proof? If $G$ exists, no-signalling gives us $\mu(b_1,b_2)=\sum_{a\in A}r_x(a,b_1,b_2)$ independently of $x$. For $\lambda=(b_1,b_2)\in L\defeq\{\lambda\in B^2\mid\mu(\lambda)>0\}$, put
+\[p_A(a\mid x,\lambda)=\frac{r_x(a,b_1,b_2)}{\mu(\lambda)},\qquad
+p_B(\,\cdot\mid y,\lambda)=\delta_{b_y}.\]
+By \eqref{eq: machine pair marginals}, these two response maps reproduce the given correlation, since
+\[\sum_{\lambda\in L}\mu(\lambda)p_A(a\mid x,\lambda)p_B(b\mid y,\lambda)
+=\sum_{\substack{(b_1,b_2)\in L\\ b_y=b}}r_x(a,b_1,b_2)=p(a,b\mid x,y).\]
+Thus, Bob's pair of readings is itself a hidden variable. By \Cref{thm:fines_theorem} we recover the joint distribution required in the proof of \Cref{prop:CHSH_local_bound}. Notice that we needed both joint laws of $(\textbf{A},\textbf{B}_j)$.
+\end{remark}
 
-The Bell inequality constrains a distribution of trials rather than a handful of selected coincidences. Three issues are especially relevant. Measurement independence says that the settings are independent of the hidden state of the source. A locality test arranges the choices and detections so that the event on one wing cannot communicate its setting to the other within the experimental time window. Finally, if detection depends on the hidden variable and on the chosen settings, conditioning on a click can bias the sample and falsely raise the observed CHSH value. One may retain no-click as an outcome or justify a sufficiently efficient, appropriately analyzed detection protocol. These are assumptions about the construction and analysis of the data; the algebraic inequality itself remains exact.
+There is a practical point about the preceding argument. Which runs do we include when estimating $p(a,b\mid x,y)$? The proof assumes that we keep the outcomes of every trial with settings $(x,y)$. If a detector sometimes fails to click, discarding those trials can change the very probabilities to which we apply the inequality.
 
-For example, let a source secretly draw a target pair $(x_*,y_*)$ uniformly from $\{0,1\}^2$ and an independent uniform bit $r$. Alice's detector clicks only when $x=x_*$, and Bob's clicks only when $y=y_*$. On a double click they output $a=r$ and $b=r\oplus x_*y_*$. These are local response rules, and the source variable is independent of the subsequently chosen settings. But conditional on double clicks the data satisfy $a\oplus b=xy$ exactly, so the retained trials look like the PR box and give CHSH value $4$. Only one quarter of trials for each setting pair survive. The unconditioned experiment includes no-click outcomes and has no violation of the appropriate local inequalities. This is why fair sampling cannot simply be presumed from the selected coincidences.
+\begin{remark}{The detection loophole, \cite[Section~VII.B.1]{BrunnerEtAlBell2014}}{rem: detection loophole}
+For convenience, label the two settings by bits $x,y\in\{0,1\}$, with $0$ denoting the first position, and encode the outcome bits $a,b$ by the signs $(-1)^a,(-1)^b$. Let $\bot$ denote a failed detection. The source chooses $(x_*,y_*,r)$ uniformly in $\{0,1\}^3$, independently of the settings. Alice reports $r$ if $x=x_*$ and $\bot$ otherwise. Bob reports $r\oplus x_*y_*$ if $y=y_*$ and $\bot$ otherwise, where $\oplus$ denotes addition modulo $2$.
 
-The EPR criterion of reality asks whether a quantity predictable with certainty without disturbing a distant system must have a pre-existing value. Bell's argument turns such a proposed assignment into constraints on the observable probabilities. A failure of those constraints rules out the joint package of a setting-independent hidden state and local responses. It does not, by itself, select a unique interpretation of quantum mechanics. In the next subsection we set up the classical probabilistic language against which the quantum formalism can be compared.
+These are deterministic local responses with outcome sets $A=B=\{0,1,\bot\}$. For each pair of settings, both detectors click with probability $1/4$. If we keep only these runs, $a\oplus b=xy$ and each of the two allowed pairs has probability $1/2$. We recover the behaviour of \Cref{rem: CHSH and the monolith}, with CHSH value $4$. Indeed, among the retained trials the hidden settings $(x_*,y_*)$ now coincide with $(x,y)$ with probability $1$.
+\end{remark}
 
+Einstein, Podolsky and Rosen proposed that if we can predict a quantity with certainty without disturbing the system, this suffices to attribute physical reality to it \cite[p.~777]{EinsteinPodolskyRosen1935}. What is particularly useful about Bell's argument is that it gives us a test of the assumptions on the source and the two devices involving only the probabilities we can measure.
 
+\begin{remark}{}{rem: compatibility versus joint assignments}
+Let us return to \Cref{nota: finite probability theory}. If $f_i\colon\Omega\to O_i$ are functions on the same finite probability space $(\Omega,\mu)$, their joint distribution is simply $(f_1,\ldots,f_n)_\star\mu$. The difficulty in \Cref{def: contextuality} was to go in the opposite direction. We were given the distributions of certain subfamilies. Could we find one probability space and one function for each measurement which would give us all these distributions? In the pentagram and in the CHSH experiment, the very existence of these functions would imply an inequality violated by the observed distributions.
+\end{remark}
 
+There is an algebraic way to phrase this question which will be useful to us later. We recall the finite case of \cite[Sections~6.1--6.2]{WernerInvitation2001}. For $\Omega\in\FinSet$, a distribution $\mu\in\Delta(\Omega)$ determines the state
+\[\varphi_\mu\colon\ell^\infty(\Omega)\to\C,\qquad
+f\mapsto\sum_{\omega\in\Omega}\mu(\omega)f(\omega).\]
+An \emph{effect} is a function $0\leq e\leq1$. A measurement with outcome set $A\in\FinSet$ is a family $(e_a)_{a\in A}$ of effects with $\sum_a e_a=1$. Putting $K(a\mid\omega)=e_a(\omega)$ identifies such families with stochastic maps $K\colon\Omega\rightsquigarrow A$. In particular, the probability of observing $a$ in the state $\varphi_\mu$ is precisely $(K\circ\mu)(a)=\varphi_\mu(e_a)$.
 
+For $H\in\FinDimHilb$, replace $\ell^\infty(\Omega)$ by $\Bs(H)$ and $\varphi_\mu$ by $T\mapsto\Tr(\rho T)$ for a density operator $\rho$. An effect is again an element $0\leq E\leq1$, and a measurement $(E_a)_{a\in A}$ is again a family of effects with sum $1$. Such a family is called a \emph{positive operator-valued measure} (POVM). It is \emph{projective} if its effects are pairwise orthogonal projections \cite[Section~3.1]{HeinosaariMiyaderaZiman2016}.
 
-
+For two systems, a density operator $\rho$ on $H_A\otimes H_B$ and local POVMs $(M_a^x)_{a\in A}$ and $(N_b^y)_{b\in B}$ determine a correlation $p\in\Corr(A,B,X,Y)$. From the Born rule \cite[Equation~(12)]{BrunnerEtAlBell2014} we obtain
+\[p(a,b\mid x,y)=\Tr\big(\rho(M_a^x\otimes N_b^y)\big),\qquad
+\sum_{b\in B}p(a,b\mid x,y)=\Tr\big(\rho(M_a^x\otimes1)\big).\]
+The last expression is independent of $y$, and similarly on Bob's side. We can now ask whether every no-signalling correlation has such a realization. To see which features of the quantum formalism enter this question, we shall first give a common description of classical and quantum preparations and measurements.
 
 
 

@@ -3,6 +3,124 @@
 \begin{document}
 \subsection{Tensor Products, Partial Traces and Purification}\label{sec:composite_systems_and_entanglement_I}
 
+The point of departure in the lectures is operational. One is normally told that a state is a unit vector in a Hilbert space, and one is then immediately forced to add density operators when classical randomness enters the picture. This is backwards. A laboratory does not hand us a vector; it hands us a preparation device. Two such devices should describe the same state precisely when no measurement available to us can tell them apart. So, before writing down a single matrix, let us say what the word ``state'' is supposed to mean.
+
+\begin{definition}{}{def:operational_quantum_state}
+Let a collection of preparations and measurements be fixed.  Two preparation procedures $P$ and $Q$ are \emph{operationally equivalent} iff
+\[
+p(a\mid x,P)=p(a\mid x,Q)
+\]
+for every measurement choice $x$ and every outcome $a$.  An operational state is an equivalence class of preparation procedures under this relation.
+\end{definition}
+
+There are two things worth emphasizing here. First, the definition deliberately identifies the state with \emph{all} of its observable statistical consequences. Secondly, it immediately tells us that the state space must be convex. Indeed, we can toss an ordinary classical coin and use one preparation procedure or another according to its outcome. Whatever represents states in the Hilbert-space formalism must also represent this randomization. Thus density operators should emerge from the operational discussion; they should not be appended to it as an afterthought. We follow the development in Lectures 20--26 of \cite{GrossFoundationsQM2020}; the steering terminology is compared with \cite{UolaCostaNguyenGuhneSteering2020}.
+
+Suppose now that the system is finite-dimensional, with Hilbert space $H$.  If a unit vector $\psi\in H$ is prepared and a self-adjoint operator $a$ is measured, then the Born rule gives the expectation $\inp{\psi}{a\psi}$.  It is convenient to write this as
+\[
+\inp{\psi}{a\psi}=\Tr(a\psi\psi^*).
+\]
+If the laboratory prepares $\psi_i$ with classical probability $p_i$, linearity of expectation gives
+\[
+\sum_i p_i\inp{\psi_i}{a\psi_i}
+=\Tr\!\left(a\sum_i p_i\psi_i\psi_i^*\right).
+\]
+Thus a classical randomization of pure preparations is represented by the operator $\rho=\sum_i p_i\psi_i\psi_i^*$.
+
+At this point, there are two rather obvious questions. Is every operator obtained in this fashion positive with trace one? More importantly, does every positive operator with trace one arise from such a randomization? The next theorem says that these are exactly the right intrinsic conditions. This is useful because it removes the preparation procedure from the definition and replaces it with a condition that can be checked directly inside the matrix algebra.
+
+\begin{theorem}{Density-Operator Characterization}{thm:density_operator_characterization_steering}
+Let $H$ be finite-dimensional and let $\rho\in\Bs(H)$.  TFAE:
+\begin{enumerate}
+    \item there are unit vectors $\psi_1,\ldots,\psi_n\in H$ and a probability distribution $(p_i)_{i=1}^n$ such that
+    \[
+    \rho=\sum_{i=1}^n p_i\psi_i\psi_i^*;
+    \]
+    \item $\rho\geq0$ and $\Tr(\rho)=1$.
+\end{enumerate}
+The set of such operators is denoted by $\Ds(H)$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $\rho=\sum_i p_i\psi_i\psi_i^*$.  Each rank-one operator $\psi_i\psi_i^*$ is positive, so $\rho\geq0$, and
+\[
+\Tr(\rho)=\sum_i p_i\Tr(\psi_i\psi_i^*)
+=\sum_i p_i\norm{\psi_i}^2=1.
+\]
+Conversely, the spectral theorem gives an orthonormal family $(e_i)_i$ and eigenvalues $\lambda_i\geq0$ such that
+\[
+\rho=\sum_i\lambda_i e_ie_i^*.
+\]
+The trace condition says $\sum_i\lambda_i=1$, so this is an ensemble of the required form.
+\end{proof}
+
+So, the density operator is not merely a convenient device for averaging expectation values. It is the complete invariant of a finite-dimensional preparation procedure under operational equivalence. Notice also that the proof tells us something concrete: the spectral decomposition of $\rho$ is always one possible preparation of the state. It will soon become important that it is almost never the only one.
+
+We now attach names to the two geometrically different kinds of states. The terminology is motivated by convexity: a state which cannot be decomposed non-trivially as a classical mixture should count as genuinely pure, while a state which can be so decomposed should count as mixed.
+
+\begin{terminology}{}{term:pure_and_mixed_density_operators}
+A density operator is \emph{pure} iff it has rank one, and it is \emph{mixed} otherwise.  An expression
+\[
+\rho=\sum_i p_i\psi_i\psi_i^*
+\]
+is called an \emph{ensemble decomposition} of $\rho$.
+\end{terminology}
+
+Of course, the terminology above is only sensible if rank-one density operators really are the extreme points of the state space. This is the first place where the convex geometry from the preceding section pays for itself.
+
+\begin{proposition}{}{prop:quantum_states_convex_extreme_points}
+$\Ds(H)$ is a compact convex set whose extreme points are precisely the rank-one projections.
+\end{proposition}
+
+\begin{proof}
+Convexity follows because positivity and the trace-one condition are preserved by convex combinations; compactness follows from closedness and boundedness in finite dimension.  If $\rho$ has rank at least two, choose two positive eigenvalues $\lambda_1,\lambda_2$ and $0<\varepsilon<\min\{\lambda_1,\lambda_2\}$.  With respect to a spectral decomposition of $\rho$, define
+\[
+\rho_{\pm}=\rho\pm\varepsilon(e_1e_1^*-e_2e_2^*).
+\]
+Then $\rho_{\pm}\in\Ds(H)$, $\rho_+\neq\rho_-$ and $\rho=(\rho_++\rho_-)/2$, so $\rho$ is not extreme.
+
+Conversely, let $p=\psi\psi^*$ be rank one and suppose $p=t\rho+(1-t)\sigma$ with $0<t<1$ and $\rho,\sigma\in\Ds(H)$.  If $\eta\perp\psi$, then
+\[
+0=\inp{\eta}{p\eta}=t\inp{\eta}{\rho\eta}+(1-t)\inp{\eta}{\sigma\eta}.
+\]
+Both summands are non-negative, so $\rho^{1/2}\eta=\sigma^{1/2}\eta=0$.  Hence the ranges of $\rho$ and $\sigma$ lie in $\C\psi$.  Their trace-one normalization forces $\rho=\sigma=p$.
+\end{proof}
+
+This proposition justifies the words ``pure'' and ``mixed'' without referring to a preferred ensemble decomposition. Rank one is an intrinsic property of the density operator, whereas the particular list $(p_i,\psi_i)_i$ used to prepare it is not. That distinction is absolutely central to steering.
+
+The general state space $\Ds(H)$ is a rather abstract compact convex body. In the first non-trivial case, however, it has an extremely concrete picture. This example is worth treating in detail because the vectors which parameterize the state space will reappear when we discuss unsharp spin measurements.
+
+\begin{example}{The Bloch Ball}{exam:bloch_ball_state_space}
+For $H=\C^2$, every self-adjoint trace-one matrix has a unique expansion
+\[
+\rho=\frac12\bigl(1+r_x\sigma_x+r_y\sigma_y+r_z\sigma_z\bigr)
+=\frac12(1+r\cdot\sigma),
+\qquad r\in\R^3.
+\]
+Since $(r\cdot\sigma)^2=\norm{r}^2 1$, the eigenvalues of $\rho$ are $(1\pm\norm{r})/2$.  Consequently,
+\[
+\rho\in\Ds(\C^2)\quad\Longleftrightarrow\quad\norm{r}\leq1.
+\]
+The qubit state space is therefore the closed unit ball in $\R^3$; its pure states are the Bloch sphere $\norm{r}=1$, and its centre is the maximally mixed state $1/2$.
+\end{example}
+
+Thus the slogan that a qubit is a point in the Bloch ball is not merely a convenient visualization. Positivity is exactly the condition which cuts the ambient affine space down to the unit ball, and purity is exactly the condition of lying on its boundary. The centre represents complete ignorance in every spin direction.
+
+There is a tempting classical picture which we should now rule out. One might think that a mixed state is simply a probability distribution over a uniquely determined collection of pure states. This is what happens in a simplex, but the Bloch ball is not a simplex.
+
+\begin{remark}{}{rem:nonunique_quantum_ensembles}
+The same mixed state generally has many ensemble decompositions.  For example, if $\dim(H)=d$ and $(e_i)_{i=1}^d$ is any orthonormal basis, then
+\[
+\frac1d1_H=\frac1d\sum_{i=1}^d e_ie_i^*.
+\]
+Changing the basis changes the ensemble but not the density operator.  This is sharply different from a classical simplex, where every state has a unique decomposition into deterministic states.  Steering turns precisely this failure of uniqueness into a bipartite operational phenomenon.
+\end{remark}
+
+In particular, an ensemble is additional preparation data and not part of the density operator itself. This raises the question which drives the next several lectures: can one party in a composite system choose, at a distance, which ensemble decomposition of the other party's fixed density operator is realized?
+
+We now pass from one system to two. If Alice's and Bob's systems are described by $H_A$ and $H_B$, respectively, the composite system is described by $H_A\otimes H_B$. A vector of the form $\alpha\otimes\beta$ is a product vector; a vector which is not of this form is entangled. Local observables act as $a\otimes1$ and $1\otimes b$.
+
+Suppose that Bob has access only to his laboratory. He should not need to know the entire operator $\rho_{AB}$ in order to predict the expectation of $1\otimes b$. What he needs is a density operator on $H_B$ which reproduces precisely these local expectations. This requirement, rather than a memorized matrix formula, is the correct motivation for the partial trace.
+
 \begin{definition}{}{def:reduced_density_operators}
 Let $\rho_{AB}$ be a density operator on $H_A\otimes H_B$.  Its reduced density operators are
 \[
@@ -18,6 +136,8 @@ They are characterized by
 
 Thus reduction is restriction of a state to a local subalgebra.  The partial-trace formula is the matrix representative of this operator-algebraic statement.
 
+The reduced state tells us everything which can be learned locally, but it does not yet give us a usable normal form for a pure bipartite state. A generic vector in $H_A\otimes H_B$ is a frightening double sum. We would like to know whether local changes of basis can reduce it to something analogous to the diagonal form of a matrix. The singular-value decomposition says that they can.
+
 \begin{theorem}{Schmidt Decomposition}{thm:schmidt_decomposition_special_topics}
 For every vector $\psi\in H_A\otimes H_B$, there are orthonormal families $(e_i)_i\subseteq H_A$ and $(f_i)_i\subseteq H_B$ and numbers $s_i\geq0$ such that
 \[
@@ -25,6 +145,21 @@ For every vector $\psi\in H_A\otimes H_B$, there are orthonormal families $(e_i)
 \]
 The nonzero $s_i$ are uniquely determined.  If $\psi$ is a unit vector, then $\sum_i s_i^2=1$, and the reduced density operators have the same nonzero spectrum $(s_i^2)_i$.
 \end{theorem}
+
+\begin{proof}
+Choose orthonormal bases of $H_A$ and $H_B$ and write $\psi=\sum_{i,j}c_{ij}e_i\otimes f_j$.  Apply the singular-value decomposition to the coefficient matrix $C=(c_{ij})$: there are unitaries $U,V$ and a diagonal rectangular matrix $D$ with non-negative diagonal entries $s_i$ such that $C=UDV^*$.  Absorbing $U$ and the complex conjugate of $V$ into new orthonormal bases gives
+\[
+\psi=\sum_i s_i e_i'\otimes f_i'.
+\]
+The singular values are uniquely determined by $C$.  A direct partial-trace computation gives
+\[
+\rho_A=\sum_i s_i^2e_i'e_i'^*,\qquad
+\rho_B=\sum_i s_i^2f_i'f_i'^*,
+\]
+which proves the remaining statements.
+\end{proof}
+
+The Schmidt coefficients therefore measure exactly how far a pure bipartite state is from being a product. There is only one nonzero coefficient in the product case; several nonzero coefficients force both reduced states to be mixed even though the joint state is pure. Let us package the equivalent manifestations of this fact.
 
 \begin{corollary}{}{cor:pure_state_entanglement_criteria}
 For a unit vector $\psi\in H_A\otimes H_B$, the following are equivalent:
@@ -35,6 +170,8 @@ For a unit vector $\psi\in H_A\otimes H_B$, the following are equivalent:
     \item $\rho_B$ is pure.
 \end{enumerate}
 \end{corollary}
+
+We can now ask whether the preceding phenomenon can be reversed. Given a mixed state $\rho$ on a system, can it always be regarded as the local shadow of a pure state on a larger system? The answer is yes, and the construction is nearly forced by the spectral theorem: the eigenvalue index is copied into an auxiliary Hilbert space.
 
 \begin{theorem}{Purification}{thm:purification_special_topics}
 Every density operator $\rho$ on $H_A$ is the reduced density operator of a pure state on $H_A\otimes H_E$ for some ancillary space $H_E$.  Two minimal purifications are related by a unitary on the ancillary factor.
@@ -48,8 +185,12 @@ Choose a spectral decomposition $\rho=\sum_i\lambda_i |e_i\rangle\!\langle e_i|$
 satisfies $\operatorname{Tr}_E(|\Psi_\rho\rangle\!\langle\Psi_\rho|)=\rho$.
 \end{proof}
 
+The ancillary system is not unique, but a minimal choice has dimension $\rank(\rho)$, and all minimal choices differ only by a unitary acting on the ancilla. Thus purification replaces the non-unique preparation of a mixed state by a pure bipartite state which is unique up to precisely the degree of freedom inaccessible to the original system.
+
+Here is the operator-algebraic interpretation of what we have just done.
+
 \begin{remark}{}{rem:purification_as_GNS_for_matrices}
-Purification is a finite-dimensional shadow of the GNS construction: a positive functional becomes a vector functional in a larger representation.  The analogy becomes exact after identifying Hilbert--Schmidt operators with $H\otimes\overline{H}$.
+Purification is a finite-dimensional shadow of the GNS construction: a positive functional becomes a vector functional in a larger representation. The analogy becomes exact after identifying Hilbert--Schmidt operators with $H\otimes\overline{H}$. This is more than an analogy for us: purification is the mechanism which allows Alice's measurements to realize different ensemble decompositions of Bob's state, and the GNS point of view is the version which survives beyond matrix algebras.
 \end{remark}
 
 \end{document}

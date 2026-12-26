@@ -1,0 +1,32 @@
+% !TeX root = Bipartite-Models.tex
+% Compile in this directory. The subfiles class reads the preamble and commands
+% of the actual project, stopping at its \begin{document}.
+% Run lualatex Bipartite-Models, bibtex Bipartite-Models, then lualatex twice.
+% For the parent document, put the following line in its preamble
+%   \addbibresource{Bipartite-Hidden-Variables/generalbib.bib}
+% and, within a section, use
+%   \subfile{Bipartite-Hidden-Variables/Bipartite-Models}
+% or just \input{Bipartite-Hidden-Variables/Models.tex} to stop before EPR.
+\documentclass[../main.tex]{subfiles}
+\setlength{\headheight}{14pt}
+\fancyhead{}
+\fancyhead[LE]{\small\itshape Hidden Variables in Bipartite Quantum Experiments}
+\fancyhead[RO]{\small\itshape\nouppercase{\rightmark}}
+\hypersetup{pdftitle={Hidden Variables in Bipartite Quantum Experiments},
+            pdfsubject={Determinism, locality and non-contextuality}}
+\begin{document}
+\ifSubfilesClassLoaded{%
+    \raggedbottom
+    \section{Hidden Variables in Bipartite Quantum Experiments}\label{sec:hv-bipartite}
+    \thispagestyle{plain}
+}{}
+\input{Models.tex}
+\ifSubfilesClassLoaded{\clearpage}{}
+\input{EPR.tex}
+\ifSubfilesClassLoaded{%
+    \begingroup
+    \setlength{\bibitemsep}{2pt}
+    \printbibliography
+    \endgroup
+}{}
+\end{document}

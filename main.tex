@@ -2,6 +2,8 @@
 \documentclass[10pt, twoside]{article}
 \input{preamble.tex}
 
+\newcommand{\POVMAlg}[3]{#1^{#2,#3}_{\text{POVM}}}
+\newcommand{\PVMAlg}[3]{#1^{#2,#3}_{\text{PVM}}}
 
 \newcommand{\PreOrdVect}{\text{PreOrdVec}}
 \newcommand{\ArchOrdVect}{\prescript{}{\text{arch}}{\text{OrdVec}}}
@@ -20,11 +22,15 @@
 
 \DeclareMathOperator{\CP}{\text{CP}}
 \DeclareMathOperator{\LCP}{\text{cp}}
+\DeclareMathOperator{\QuMod}{\text{QuMod}}
+\DeclareMathOperator{\FinDimQuMod}{\prescript{\text{f.d}}{}{\text{QuMod}}}
+\DeclareMathOperator{\ProjQuMod}{\prescript{\text{proj}}{}{\text{QuMod}}}
+\DeclareMathOperator{\Corr}{Corr}
 
 \begin{document}
 
-\title{\huge\sffamily\bfseries Self-Testing \& Noncommutative Convexity\\ 
-\large A Viewpoint Through Quantum Foundations}
+\title{\huge\sffamily\bfseries Operator-Algebraic Self-Testing\\ 
+\large A Viewpoint Through Quantum Foundations \& Information}
 \author{\large\sffamily Quantum Mathematics Group}
 \date{\sffamily \today}
 
@@ -108,7 +114,7 @@ $\UBanAlg$ is the subcategory of $\BanAlg$ consisting of unital Banach algebras 
 \vspace{1pt}
 
 \begin{filingbox}[blue!5!black]{\large Categorical Notation}{}
-If $\Cs$ is a category and $x$ is an object in $\Cs$, then we denote that by writing $x \in \Cs$.\\If $\Cs$ is a category, then $\Morphisms(\Cs)$ refers to the set\footnote{This will make sense through the notion of a Grothendieck universe, as discussed in \Cref{sec: a word about foundations}.} of all morphisms of $\Cs$.\\ 
+If $\Cs$ is a category and $x$ is an object in $\Cs$, then we denote that by writing $x \in \Cs$.\\If $\Cs$ is a category, then $\Morphisms(\Cs)$ refers to the set\footnote{Here and throughout, size questions may be handled by fixing a Grothendieck universe.} of all morphisms of $\Cs$.\\ 
 If $\Cs$ is a category and $x,y \in \Cs$, then $\Mor{\Cs}{x}{y}$ is the set of all morphisms from $x$ to $y$.\\ 
 If $\Cs$ is a category and $x \in \Cs$, then $\Aut(x)$ is the set of all isomorphisms with (co)domain $x$.\\ 
 If $\Cs$ is a pointed category, then the zero object will typically be denoted by $0$ unless otherwise stated.
@@ -131,11 +137,6 @@ These are supposed to encode claims whose proofs we do want to include but doing
 
     \subfile{Main/Contextuality and Nonlocality/Contextuality_and_Nonlocality_II}
 
-% Generalized Probabilistic Theories
-
-    \subfile{Main/Generalized Probabilistic Theories/Introduction}
-
-
 % The Formalism of Quantum Theory
 
     \subfile{Main/The Formalism of Quantum Theory/Introduction}
@@ -143,6 +144,39 @@ These are supposed to encode claims whose proofs we do want to include but doing
     \subfile{Main/The Formalism of Quantum Theory/The_Formalism_of_Quantum_Theory_I}
 
     \subfile{Main/The Formalism of Quantum Theory/The_Formalism_of_Quantum_Theory_II}
+    
+% Composite Systems and Entanglement
+
+    \subfile{Main/Composite Systems and Entanglement/Introduction}
+
+    \subfile{Main/Composite Systems and Entanglement/Composite_Systems_and_Entanglement_I}
+
+    \subfile{Main/Composite Systems and Entanglement/Composite_Systems_and_Entanglement_II}
+
+% Quantum Measurements, Compatibility and Contextuality
+
+    \subfile{Main/Quantum Measurements Compatibility and Contextuality/Introduction}
+
+    \subfile{Main/Quantum Measurements Compatibility and Contextuality/Quantum_Measurements_Compatibility_and_Contextuality_I}
+
+    \subfile{Main/Quantum Measurements Compatibility and Contextuality/Quantum_Measurements_Compatibility_and_Contextuality_III}
+
+% Quantum Channels, Dilations and Decoherence
+
+    \subfile{Main/Quantum Channels Dilations and Decoherence/Introduction}
+
+    \subfile{Main/Quantum Channels Dilations and Decoherence/Quantum_Channels_Dilations_and_Decoherence_I}
+
+    \subfile{Main/Quantum Channels Dilations and Decoherence/Quantum_Channels_Dilations_and_Decoherence_II}
+
+
+% A First Definition of Self-Testing
+
+    \subfile{Main/A First Def of Self Testing/Introduction}
+
+    \subfile{Main/A First Def of Self Testing/A_First_Def_of_Self_Testing_I}
+
+    \subfile{Main/A First Def of Self Testing/A_First_Def_of_Self_Testing_II}
 
 % Matrix Ordered Spaces 
 
@@ -178,7 +212,7 @@ These are supposed to encode claims whose proofs we do want to include but doing
 \newpage 
 \ifPrintSolutionsAtEnd
     \CallToPrintSolutionstrue
-    \section{Solutions}
+    \section{Solutions}\label{sec: miscellaneous proofs}
     \printsolutions
 \fi
 
