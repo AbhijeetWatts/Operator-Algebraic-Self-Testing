@@ -4,179 +4,264 @@
 \begin{document}
 \subsection{Abstract Operator Spaces \& Matrix Norms}\label{sec:the_category_of_operator_spaces_I}
 
-Before we begin with the definition of an abstract operator space, it is useful for us to introduce some terminology. 
+In \Cref{def: abstract unital operator systems} we began with a cone at each matrix level and then imposed compatibility conditions. Let us do the same thing here, replacing each of the cones by a norm.
 
 \begin{terminology}{}{term: amplified operator structure}
-A pair:
-\[(X,(\norm{\cdot}_n: \Mat{n}{n}{X} \to \R)_{n \in \N}),\] 
-consisting of:
-\begin{enumerate}
-    \item $X \in \Vect{\C}$ and;
-    \item a sequence $(\norm{\cdot}_n)_{n \in \N}$ of norms on matrix amplifications;
-\end{enumerate}
-is called an amplified operator structure\footnote{We will sometimes omit explicit mention of the norms and labeling of them unless it leads to confusion. In other words, as usual, we will often confuse the amplified operator structure with its underlying vector space}. 
+Let $X\in\Vect{\C}$ and, for each $n\in\N$, let $\norm{\cdot}_n$ be a norm on $M_n(X)$. We will call the pair
+\[(X,(\norm{\cdot}_n)_{n\in\N})\]
+an \emph{amplified operator structure}.\footnote{This is simply a piece of terminology for use in this lecture. We will usually suppress the sequence of norms when there is no scope for confusion.} For the moment, we have imposed no compatibility conditions whatsoever on these norms.
 \end{terminology}
 
-
-As you might imagine, there are many examples of amplified operator structures and we will give them later, once we've developed some of the theory. An explicitly important role, however, is played by the morphisms. In the next piece of terminology, we introduce the morphisms that will be of concern to us. As you can imagine, there are many choices.
+What should a morphism between two such objects be? In \Cref{def: matrix ordered star vector spaces and their morphisms}, we required that each of the matrix amplifications of a morphism be positive. We now have norms at our disposal and so, even if we agree to test a map at every matrix level, we have several choices \cite[Paragraph~1.2.3, p.~7]{BlecherFields2016}.
 
 \begin{terminology}{}{term: choices of morphisms for operator spaces}
-Let $X,Y$ be amplified operator structures and let $f \in \Mor{\Vect{\C}}{X}{Y}$.
+Let $X,Y$ be amplified operator structures and let $u\in\Mor{\Vect{\C}}{X}{Y}$.
 \begin{enumerate}
-    \item $u$ is completely isometric (CI) iff each $\Mat{n}{n}{u}$ is isometric.  
-    \item $u$ is completely contractive (CC) iff each $\Mat{n}{n}{u}$ is contractive. 
-    \item $u$ is completely quotient (CQ) iff each $\Mat{n}{n}{u}$ is a coisometry/quotient. 
-\end{enumerate} 
-Finally, $u$ is completely bounded iff its CB-norm:
-\[\CBnorm{u} \defeq \sup_{n \in \N}\{\norm{\Mat{n}{n}{u}(x)}_n|\forall x \in \Mat{n}{n}{X}: \norm{x}_n \leq 1\},\]
-is finite\footnote{If $u$ is a completely bounded linear bijection which admits a completely bounded inverse, then we refer to it as a complete isomorphism. In that case, we say that $X$ and $Y$ are completely isomorphic.}.
+    \item $u$ is a \emph{complete isometry} (CI) iff each $u^{(n)}$ is an isometry.
+    \item $u$ is \emph{completely contractive} (CC) iff each $u^{(n)}$ is contractive.
+    \item $u$ is a \emph{complete quotient map} (CQ) iff each $u^{(n)}$ is surjective and
+    \[\forall y\in M_n(Y)\colon\quad \norm{y}_n=\inf\{\norm{x}_n\mid x\in M_n(X),\ u^{(n)}(x)=y\}.\]
+\end{enumerate}
+Finally, $u$ is \emph{completely bounded} (CB) iff the following supremum, called its CB-norm, is finite.
+\[\CBnorm{u}\defeq\sup_{n\in\N}\norm{u^{(n)}}
+=\sup\{\norm{u^{(n)}(x)}_n\mid n\in\N,\ x\in M_n(X),\ \norm{x}_n\leq 1\}.\]
+A linear bijection which is completely bounded in both directions is a \emph{complete isomorphism}. In this case we say that $X$ and $Y$ are completely isomorphic.
 \end{terminology}
 
-So, this is a lot of terminology but this principle of defining properties of certain linear maps via matrix amplifications is not new to you; you've already seen it in [REF] and you've even seen that it is very fruitful. This is some indication that this philosophy might yield results. Even before we define abstract operator spaces, we have an example.
+Let us try to understand the point of requiring a \emph{single} bound for all the amplifications. Can we get away with checking contractivity just at the first level? In a situation which we have encountered quite frequently the answer is yes \cite[Proposition~1.2.6, p.~9]{BlecherFields2016}.
 
 \begin{example}{}{exam: every Cstar algebra admits an amplified operator structure}
-Let $A \in \CstarAlg$. Then, for each $n \in \N$, we see that:
-\[\Mat{n}{n}{A},\] 
-is a $\dual{C}$-algebra, with a norm that it inherits from $\Mat{n}{n}{\Bs(H)}$ when there is a faithful $\star$-representation $\pi: A \to \Bs(H)$ for some $H \in \Hilb$. So, every $\dual{C}$-algebra has an amplified operator structure. In fact, $\star$-homomorphisms have a very interesting structure in this regard. 
+Let $A\in\CstarAlg$. A faithful $\star$-representation of $A$ on $H\in\Hilb$ gives us faithful $\star$-representations of $M_n(A)$ on $H^n$ for all $n\in\N$. By uniqueness of the $\dual{C}$-norm on $M_n(A)$, the resulting amplified operator structure is independent of our choice of representation.
 \begin{claim}
-Let $A,B \in \CstarAlg$ and let $\pi \in \Mor{\BanAlg}{A}{B}$. TFAE:
-\begin{enumerate}
-    \item $\pi$ is a $\star$-homomorphism.
-    \item $\pi$ is contractive. 
-\end{enumerate}
-\end{claim}
-$(1) \implies (2)$ was proved in [REF], so we will focus on $(2) \implies (1)$. Let us split this into two cases:
-\begin{enumerate}
-    \item Let us assume that $A,B$ are unital and $\pi$ is unital. The key is to prove that $\pi$ is positive on the positive elements; if we can prove this, we're done\footnote{Why? Explain it!}. To test positivity, we can certainly use states, so let $a \in A^+$, let $\phi \in \States(B)$ and consider the composition $\phi \circ \pi$. Now, we use the fact that states are characterized as bounded linear functionals whose norms are equal to their value on the identity to conclude that $\phi \circ \pi$ is a state on $A$. So, we see that $(\phi \circ \pi)(a) \geq 0$, which implies that $\pi(a) \geq 0$.  
-
-    \item In the general case, we may pass to the unitizations of $A$ and $B$. In that case, $\pi$ can be extended to these unitizations and it becomes a unital, contractive algebra homomorphism. This implies that it is a $\star$-homomorphism. 
-\end{enumerate}
-This proves the claim. 
-
-\noindent\rule{8cm}{0.4pt}
-
-This leads us to the following exercise.
-\begin{exercise}\label{ex: continuous algebra homs between Cstar algebras are star homs iff they are CC}Let $A,B \in \CstarAlg$ and let $\pi \in \Mor{\BanAlg}{A}{B}$. TFAE:
+Let $A,B\in\CstarAlg$ and let $\pi\in\Mor{\BanAlg}{A}{B}$. TFAE.
 \begin{enumerate}
     \item $\pi$ is a $\star$-homomorphism.
     \item $\pi$ is contractive.
-    \item $\pi$ is completely contractive. 
 \end{enumerate}
-This is proved on Page \pageref{sol: continuous algebra homs between Cstar algebras are star homs iff they are CC}.
+\end{claim}
+For $(1)\implies(2)$, apply spectral inclusion to the unital extension of $\pi$ to the forced unitizations. Since $\dual{a}a$ and its image are positive, we obtain
+\[\norm{\pi(a)}^2=\norm{\pi(\dual{a}a)}\leq\norm{\dual{a}a}=\norm{a}^2.\]
+For $(2)\implies(1)$, let us split the argument into two cases.
+\begin{enumerate}
+    \item Suppose that $A,B$ and $\pi$ are unital, with $B\neq 0$. Let $\phi\in\States(B)$. Then $\phi\circ\pi$ takes the value $1$ at the identity and has norm at most $1$, so it is a state on $A$. Since states detect positivity, $\pi$ is positive. Each self-adjoint element is a difference of two positive elements, so $\pi$ preserves self-adjointness. Applying this to the real and imaginary parts of $a$ gives $\pi(\dual{a})=\dual{\pi(a)}$.
+
+    \item In the general case, represent $B$ faithfully on $H$ and choose a positive contractive approximate identity $(e_i)_i$ for $A$. Passing to a subnet, we may assume that $\pi(e_i)$ converges in the weak operator topology to a contraction $p$, by compactness of the closed unit ball in this topology. For each $a\in A$ we have
+    \[p\pi(a)=\pi(a)=\pi(a)p,\]
+    since $e_i a\to a$ and $ae_i\to a$. Taking $a=e_j$ and then letting $j$ tend along the subnet gives $p^2=p$. A contractive idempotent on a Hilbert space is an orthogonal projection. Indeed, $\norm{\xi}\leq\norm{\xi+t\eta}$ for $\xi\in pH$, $\eta\in\ker p$ and every $t\in\C$, whence $\xi\perp\eta$.
+
+    If $p=0$, then $\pi=0$. Otherwise, consider the unital extension to the forced unitization $A^\sim$ with values in $p\Bs(H)p$, given by $a+\lambda 1\mapsto\pi(a)+\lambda p$. Why is it contractive? Simply observe that
+    \[\norm{\pi(a)+\lambda p}\leq\liminf_i\norm{\pi(ae_i+\lambda e_i)}
+    \leq\norm{a+\lambda 1},\]
+    by weak operator lower semicontinuity of the norm. We are now in the first case and may restrict back to $A$.
+\end{enumerate}
+
+\noindent\rule{8cm}{0.4pt}
+
+Where did we use multiplicativity in the converse? It was used in obtaining the identities $p\pi(a)=\pi(a)=\pi(a)p$ and in passing to the corner. What does the claim tell us when we apply it to the homomorphisms $\pi^{(n)}$?
+\begin{exercise}\label{ex: continuous algebra homs between Cstar algebras are star homs iff they are CC}Let $A,B \in \CstarAlg$ and let $\pi \in \Mor{\BanAlg}{A}{B}$. TFAE.
+\begin{enumerate}
+    \item $\pi$ is a $\star$-homomorphism.
+    \item $\pi$ is contractive.
+    \item $\pi$ is completely contractive.
+\end{enumerate}
+The proof is on Page~\pageref{sol: continuous algebra homs between Cstar algebras are star homs iff they are CC}.
 \end{exercise}
 \begin{solution}\label{sol: continuous algebra homs between Cstar algebras are star homs iff they are CC}
-$(1) \iff (2)$ holds by the preceding claim. Clearly, $(3) \implies (2)$, so we have to prove $(2) \implies (3)$. But we note that if $(2)$ holds, then $\pi$ is a $\star$-homomorphism so its matrix amplifications are also $\star$-homomorphisms. Hence, they are contractive and we are done. 
+By the claim in \Cref{exam: every Cstar algebra admits an amplified operator structure}, $(1)$ and $(2)$ are equivalent. If $(1)$ holds, then each $\pi^{(n)}\colon M_n(A)\to M_n(B)$ is a $\star$-homomorphism, by the formulas for matrix multiplication and the involution. Applying the same claim to $M_n(A)$ and $M_n(B)$ proves $(3)$. Taking $n=1$ in $(3)$ gives $(2)$.
 \end{solution}
-These facts do get utilized sometimes and we won't always reference this example when we use them.
+We will often use the complete contractivity of $\star$-homomorphisms without explicit mention.
 \end{example}
 
-Here's a simple exercise.
+What happens if we give up multiplicativity? Recall \Cref{prop:partial_transpose_not_positive}. Partial transposition took the projection onto the Bell vector to half the flip. Let us run that computation \emph{backwards} and see what it tells us about norms. To obtain a single example at all matrix levels we shall put the finite matrix algebras in the successive corners of the compact operators.
 
-\begin{exercise}\label{ex: different notions of morphism for abstract operator spaces}In the situation of \Cref{term: choices of morphisms for operator spaces}, prove that the given selection of morphisms preserve the respective properties under composition and satisfy the triangle inequality.
+\begin{example}{}{exam: transpose on the compact operators}
+Let $H=\ell^2(\N)$ and let $\tau$ be transposition on the compact operators on $H$, with respect to the standard orthonormal basis $(e_i)_i$. If $J$ denotes coordinatewise conjugation, then $\tau(T)=J\dual{T}J$, so $\tau$ is a linear isometry. Write $E_{ij}e_k=\delta_{jk}e_i$ and consider
+\[x=(E_{ji})_{i,j=1}^n,\qquad \tau^{(n)}(x)=(E_{ij})_{i,j=1}^n.\]
+Identify the first $n$ basis vectors of $H$ with the usual basis of $\C^n$. On the corresponding copy of $\C^n\otimes\C^n$ we have
+\[x(e_i\otimes e_j)=e_j\otimes e_i,\qquad
+  \tau^{(n)}(x)(e_i\otimes e_j)=\delta_{ij}\Omega_n,\qquad
+  \Omega_n=\sum_{k=1}^n e_k\otimes e_k.\]
+Both operators vanish on its orthogonal complement. Thus $x$ restricts to the flip and $\tau^{(n)}(x)$ restricts to $\xi\mapsto\inp{\xi}{\Omega_n}\Omega_n$. In the notation of \Cref{const: unit vectors form density operators}, the latter is $n P_{\Omega_n/\sqrt n}$. Consequently
+\[\norm{x}_n=1,\qquad \norm{\tau^{(n)}(x)}_n=n,\qquad \CBnorm{\tau}=\infty.\]
+The transpose is therefore an isometry at the first level for which no uniform bound exists \cite[Paragraph~1.2.9, p.~13]{BlecherFields2016}.
+\end{example}
+
+Each of these choices of morphisms will give us a category. We leave the verification, including the point about quotient norms, to the following exercise.
+
+\begin{exercise}\label{ex: different notions of morphism for abstract operator spaces}
+In the situation of \Cref{term: choices of morphisms for operator spaces}, prove that each class of maps is closed under composition. Prove also that the completely bounded maps from $X$ to $Y$ form a normed vector space under the CB-norm, and that $\CBnorm{vu}\leq\CBnorm{v}\CBnorm{u}$ whenever the composition makes sense. The proof is on Page~\pageref{sol: different notions of morphism for abstract operator spaces}.
 \end{exercise}
-\begin{solution}\label{sol: different notions of morphism for abstract operator spaces}With the exception of the case for completely bounded maps, this is clear. So, let's deal with that case very quickly. 
+\begin{solution}\label{sol: different notions of morphism for abstract operator spaces}
+Let $u\colon X\to Y$ and $v\colon Y\to Z$. Since $(vu)^{(n)}=v^{(n)}u^{(n)}$, the assertions for complete isometries and complete contractions follow at once. If $u,v$ are complete quotient maps, then each $v^{(n)}u^{(n)}$ is surjective and, for $z\in M_n(Z)$,
+\[\inf_{v^{(n)}u^{(n)}(x)=z}\norm{x}_n
+=\inf_{v^{(n)}(y)=z}\ \inf_{u^{(n)}(x)=y}\norm{x}_n
+=\inf_{v^{(n)}(y)=z}\norm{y}_n=\norm{z}_n.\]
+For completely bounded maps we have $\norm{v^{(n)}u^{(n)}}\leq\CBnorm{v}\CBnorm{u}$ for all $n$. Taking the supremum gives the desired inequality. For $u,w\colon X\to Y$ completely bounded, $(u+w)^{(n)}=u^{(n)}+w^{(n)}$ similarly gives $\CBnorm{u+w}\leq\CBnorm{u}+\CBnorm{w}$. Homogeneity holds at each level and $\norm{u^{(1)}}\leq\CBnorm{u}$ gives definiteness. Finally, compositions of complete isomorphisms have completely bounded inverses by the same composition estimate applied in reverse order.
 \end{solution}
 
-Now, we come to the standard definition of an operator space.
-
-\begin{definition}{}{def: abstract operator space}
-An abstract operator space is an amplified operator structure $X$ such that there exists a linear complete isometry:
-\[u: X \to \Bs(K,H),\]  
-with $K,H \in \Hilb$. The sequence of norms\footnote{We refer to the norms themselves as ``matrix norms''.} above form the operator space structure on\footnote{If $X$ is a normed space, we require that $\norm{\cdot}_1 = \norm{\cdot}_X$.} $X$. 
+\begin{definition}[breakable=false,before title={\hypersetup{citecolor=.}}]{\cite[Paragraph~1.2.4, pp.~7--8]{BlecherFields2016}}{def: abstract operator space}
+An \emph{abstract operator space} is an amplified operator structure $X$ for which there exists a linear complete isometry
+\[u\colon X\to\Bs(K,H)\]
+with $K,H\in\Hilb$. The sequence of norms on the $M_n(X)$ is called an operator space structure on $X$. If $X$ is already a normed space, we require that $\norm{\cdot}_1=\norm{\cdot}_X$.
 \end{definition}
 
-Let's get something out of the way immediately.
+Does allowing the two Hilbert spaces to be different give us any more examples?
 
 \begin{proposition}{}{prop: simplification of the definition of an operator space}
-Let $X$ be an amplified operator structure. TFAE:
+Let $X$ be an amplified operator structure. TFAE.
 \begin{enumerate}
-    \item $X$ is an abstract operator space. 
-    \item There exists a $H \in \Hilb$ a linear complete isometry $u: X \to \Bs(H)$. 
+    \item $X$ is an abstract operator space.
+    \item There exist $H\in\Hilb$ and a linear complete isometry $u\colon X\to\Bs(H)$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-$(2) \implies (1)$ is clear, so we need to deal with $(1) \implies (2)$. So, let $u: X \to \Bs(K,H)$ be a linear complete isometry with $K,H \in \Hilb$. Then, we can simply canonically include $\Bs(K,H)$ in $\Bs(K \oplus H)$ and this inclusion is a linear complete isometry. Composing $u$ with this inclusion produces the required linear complete isometry. 
+$(2)\implies(1)$ is clear. For $(1)\implies(2)$, compose a linear complete isometry $u\colon X\to\Bs(K,H)$ with the map
+\[\iota:\Bs(K,H)\to\Bs(K\oplus H)\ ,\ T\mapsto\mat{0,0}{T,0}.\]
+Indeed, upon identifying $(K\oplus H)^n$ with $K^n\oplus H^n$, we have $\iota^{(n)}(x)(\xi,\eta)=(0,x\xi)$. Hence $\norm{\iota^{(n)}(x)}=\norm{x}$ at every matrix level.
 \end{proof}
 
-We have a remark about this proposition. 
-
 \begin{remark}{}{rem: simplification of the definition of an operator space}
-The result above provides an important simplification in the definition of an abstract operator space. This also makes it clear how one can generalize this to $\dual{C}$-algebras if the need arises.
+Equivalently, we could have required a linear complete isometry into a $\dual{C}$-algebra. Indeed, we can always compose such a map with a faithful $\star$-representation, by \Cref{exam: every Cstar algebra admits an amplified operator structure}.
 \end{remark}
 
-Due to the fact that different morphisms between operator spaces exist, we actually have multiple interesting categories of operator spaces. However, it is arguably the case that completely bounded linear maps will play the most significant role in the theory. So, we introduce notation for this category.
+Which of our choices of morphisms should we use? Since we would like to be able to add morphisms and multiply them by arbitrary complex scalars, we will work with completely bounded maps.
 
 \begin{notation}{}{nota: category of operator spaces with completely bounded maps}
-We denote by:
-\[\OpSpace,\]
-the category with objects being abstract operator spaces and morphisms being completely bounded linear maps.
+We denote by $\OpSpace$ the category of abstract operator spaces with completely bounded linear maps as morphisms.
 \end{notation}
 
-Now, one example that we can give comes from the theory of Banach spaces.
+Let us see how the category of complex Banach spaces fits into this picture. Which matrix norms should we put on a Banach space if we want to retain \emph{all} its morphisms?
 
-\begin{example}{}{exam: complex Banach spaces embed into operator spaces}
-Let $V \in \BanSpace{\C}$. Then, we consider the canonical map:
-\[J_V: V \to \bidual{V}.\]
-We note that 
+\begin{construction}{The minimal operator space structure}{exam: complex Banach spaces embed into operator spaces}
+Let $V\in\BanSpace{\C}$ and consider the canonical map $J_V\colon V\to\bidual{V}$. Restrict each $J_V(v)$ to the closed unit ball $K$ of $\dual{V}$, equipped with the weak $\star$-topology. By Banach--Alaoglu and Hahn--Banach we obtain a linear isometry
+\[j_V:V\to\Cs(K)\ ,\ v\mapsto\widehat v\ ,\ \widehat v(f)\defeq f(v).\]
+Now apply the diagonal representation from \Cref{ex: all unital function systems are unital operator systems} to $\Cs(K)$. Restricting this representation to the image of $j_V$, we obtain the following matrix norms, called the \emph{minimal operator space structure} on $V$ \cite[Theorem~14.1, pp.~187--188]{Paulsen2003}.
+\[\norm{(v_{ij})}_{M_n(\operatorname{MIN}(V))}
+=\sup_{f\in K}\norm{(f(v_{ij}))}_{M_n}.\]
+Indeed, the corresponding operator on $\ell^2(K)^n$ is the direct sum, over $f\in K$, of the scalar matrices $(f(v_{ij}))$. We write $\operatorname{MIN}(V)$ for $V$ endowed with these norms.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+If $X\in\OpSpace$ and $u\colon X\to V$ is bounded and linear, then $u\colon X\to\operatorname{MIN}(V)$ is completely bounded and $\CBnorm{u}=\norm{u}$.
+\end{claim}
+Represent $X$ inside $\Bs(H)$ as in \Cref{prop: simplification of the definition of an operator space}. For $x=(x_{ij})\in M_n(X)$, $f\in K$ and unit vectors $\xi,\eta\in\C^n$, we have
+\[\abs{\inp{(f(u(x_{ij})))\xi}{\eta}}
+=\abs{f\left(u\left(\sum_{i,j}\overline{\eta_i}x_{ij}\xi_j\right)\right)}
+\leq\norm{u}\norm{x}_n.\]
+Indeed, the sum inside $u$ is $(\dual{\eta}\otimes1_H)x(\xi\otimes1_H)$, where we regard $\xi,\eta$ as column matrices. Taking suprema proves one inequality. The other already holds at the first matrix level.
+
+\noindent\rule{8cm}{0.4pt}
+
+Taking $X=\operatorname{MIN}(W)$ for $W\in\BanSpace{\C}$, we see that the assignments $V\mapsto\operatorname{MIN}(V)$ and $u\mapsto u$ give a fully faithful functor $\operatorname{MIN}\colon\BanSpace{\C}\to\OpSpace$. Taking $X$ to be $V$ with \emph{any} operator space structure and $u=\Id_V$ explains the word \emph{minimal}. Indeed, each of the norms on $M_n(\operatorname{MIN}(V))$ is bounded above by the corresponding matrix norm on $M_n(X)$ \cite[Paragraph~1.2.20, pp.~19--20]{BlecherFields2016}.
+\end{construction}
+
+\begin{remark}{}{rem: cp and cb norms agree for systems}
+Do we have another class of maps for which we already know the CB-norm? Suppose $S,T\in\UniOpSys$. Choose concrete realizations and give their underlying vector spaces the induced matrix norms. By \Cref{cor: order determines matrix norms} the choice is immaterial and, for any cp map $\phi\colon S\to T$, we have
+\[\CBnorm{\phi}=\norm{\phi(1_S)}=\norm{\phi}.\]
+In particular, forgetting the order and the unit gives a functor $\UniOpSys\to\OpSpace$. Even for $S=T=\C$ this functor is not full. Multiplication by $-1$ is completely isometric and fails to preserve the unit or the positive cone.
+\end{remark}
+
+Let us return to \Cref{rem:future_cb_map_topics}. There we were interested in distinguishing two channels. Why should the CB-norm have anything to do with this question when the norm we use on density operators is the trace norm?
+
+\begin{example}{The diamond norm}{exam: diamond and CB norms}
+Let $\Delta=\Phi-\Psi$ for two channels $\Bs(H)\to\Bs(K)$, with $H,K$ finite-dimensional. Write $\norm{x}_{\Tr}=\Tr|x|$. Following \cite[Definition~3.43 and Theorem~3.46, pp.~170 and~173]{WatrousTQI2018}, we put
+\[\norm{\Delta}_\diamond=\sup_{n\in\N}\ \sup_{\norm{x}_{\Tr}\leq1}
+ \norm{\Delta^{(n)}(x)}_{\Tr},\qquad x\in M_n(\Bs(H)).\]
+Here we are allowing an arbitrary finite auxiliary system. The cited theorem shows that the same value is attained with $n=\dim H$.
+
+\begin{claim}
+We have $\norm{\Delta}_\diamond=\CBnorm{\Delta^\dagger}$.
+\end{claim}
+Recall that $\norm{z}_{\Tr}=\sup_{\norm{b}\leq1}|\Tr(zb)|$. Indeed, writing $z=u|z|$ and diagonalizing $|z|$ gives the upper bound, and taking $b=\dual{u}$ gives equality. Conversely, the supremum of $|\Tr(xa)|$ over $\norm{x}_{\Tr}\leq1$ is $\norm{a}$, as one sees by taking a rank-one operator between a pair of singular vectors for the largest singular value. Hence, by \Cref{term: two pictures of a channel}, at each level $n$ we obtain
+\[\sup_{\norm{x}_{\Tr}\leq1}\norm{\Delta^{(n)}(x)}_{\Tr}
+=\sup_{\substack{\norm{x}_{\Tr}\leq1\\ \norm{b}\leq1}}
+ \left|\Tr\big(x(\Delta^\dagger)^{(n)}(b)\big)\right|
+=\norm{(\Delta^\dagger)^{(n)}}.\]
+Taking suprema proves the claim. Thus passing to the Heisenberg picture also explains why we amplified the norms. The matrix index records the auxiliary system which we kept while the device acted on $H$.
 \end{example}
 
-We do want to give many examples and constructions. To do this, we need to discuss the main theorem that will be proved in this lecture, in the next subsection. For that, we will actually need a construction.
+We now want to give a criterion which allows us to construct operator spaces without first exhibiting a Hilbert space. Let us see what restrictions a concrete realization imposes on the matrix norms.
 
-\begin{construction}{}{const: concrete operator space}
-Let $H,K \in \Hilb$ and let $X \subseteq \Bs(H,K)$ be a subspace. In this case, the inclusion map is completely isometric. Moreover, we know that the algebraic isomorphisms:
-\[\forall m,n \in \N: \Mat{n}{n}{\Mat{m}{m}{X}} \simeq \Mat{m}{m}{\Mat{n}{n}{X}} \simeq \Mat{mn}{mn}{X},\] 
-are isometric and, by iteration of matrix amplifications, completely isometric. So, if $X$ is an abstract operator space in\footnote{That is, the matrix norms on $X$ are inherited from amplifications of $\Bs(H,K)$.} $\Bs(H,K)$, then we may conclude that $\Mat{n}{n}{X}$ is an abstract operator space in\footnote{To some extent, such arguments should be familiar to you from your previous exploration of complete positivity.} $\Mat{n}{n}{\Bs(H,K)} \simeq \Bs(H^{(n)},K^{(n)})$. This leads us to two exercises which will assist us in giving a concrete realization of abstract operator spaces.
+\begin{construction}[breakable=false]{}{const: concrete operator space}
+Let $H,K\in\Hilb$ and let $X\subseteq\Bs(H,K)$ be a subspace. For each $n\in\N$, equip $M_n(X)$ with the norm induced by its inclusion in $\Bs(H^n,K^n)$. We refer to $X$ with these matrix norms as a \emph{concrete operator space}. In particular, we may apply the same construction to $M_n(X)\subseteq\Bs(H^n,K^n)$.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The canonical identifications
+\[M_m(M_n(X))\simeq M_{mn}(X)\simeq M_n(M_m(X))\]
+are linear complete isometries.
+\end{claim}
+The first identification amounts to replacing the pair of indices $(i,j)$ by the single index $(i-1)n+j$ in both the domain and the codomain. To pass to the other ordering, permute these coordinates by $(i,j)\mapsto(j,i)$. Both changes are implemented by unitaries, so the operator norms are unchanged. At the $k$-th matrix level we simply perform the same changes in each of the $k$ summands, proving the claim.
+\end{construction}
+
+Here are two exercises which isolate the properties of the matrix norms that we will need \cite[Paragraph~1.2.8, pp.~10--13]{BlecherFields2016}. We allow rectangular scalar matrices in the first one so that we can pass from one matrix level to another.
+
 \begin{exercise}\label{ex: Ruan Axiom I}
-If $X$ is an abstract operator space in $\Bs(H,K)$, then:
-\[\forall \alpha,\beta \in \Mat{n}{n}{\C}: \forall x \in \Mat{n}{n}{X}: \norm{\alpha x \beta}_n \leq \norm{\alpha} \cdot \norm{x}_n \cdot \norm{\beta},\] 
-where the left and right actions of $\Mat{n}{n}{\C}$ on $\Mat{n}{n}{X}$ are defined in the obvious way.
+Let $X\subseteq\Bs(H,K)$ be a concrete operator space. For $x\in M_m(X)$, $\alpha\in\Mat{n}{m}{\C}$ and $\beta\in\Mat{m}{n}{\C}$, prove that
+\[\norm{\alpha x\beta}_n\leq\norm{\alpha}\norm{x}_m\norm{\beta}.\]
+The proof is on Page~\pageref{sol: Ruan Axiom I}.
 \end{exercise}
 \begin{solution}\label{sol: Ruan Axiom I}
-
+The operator on $H^n$ with values in $K^n$ corresponding to $\alpha x\beta$ is the composite
+\[H^n\xrightarrow{\beta\otimes1_H}H^m\xrightarrow{x}K^m\xrightarrow{\alpha\otimes1_K}K^n.\]
+The first and last arrows have norms at most $\norm{\beta}$ and $\norm{\alpha}$, respectively, as is seen by taking an orthonormal basis in each Hilbert space and acting on the scalar coordinates separately. Submultiplicativity of the operator norm now gives the required inequality.
 \end{solution}
 
 \begin{exercise}\label{ex: Ruan Axiom II}
-If $X$ is an abstract operator space in $\Bs(H,K)$, then:
-\[\forall x \in \Mat{m}{m}{X}: \forall y \in \Mat{n}{n}{X}: \norm{\mat{x,0}{0,y}}_{m+n} = \max\{\norm{x}_m,\norm{y}_n\},\] 
-with $m,n \in \N$.  
+Let $X\subseteq\Bs(H,K)$ be a concrete operator space. For $x\in M_m(X)$ and $y\in M_n(X)$, prove that
+\[\norm{x\oplus y}_{m+n}=\norm{\mat{x,0}{0,y}}_{m+n}=\max\{\norm{x}_m,\norm{y}_n\}.\]
+The proof is on Page~\pageref{sol: Ruan Axiom II}.
 \end{exercise}
 \begin{solution}\label{sol: Ruan Axiom II}
-
+Put $r=\max\{\norm{x}_m,\norm{y}_n\}$. For $(\xi,\eta)\in H^m\oplus H^n$, we have
+\[\norm{(x\oplus y)(\xi,\eta)}^2=\norm{x\xi}^2+\norm{y\eta}^2
+\leq r^2(\norm{\xi}^2+\norm{\eta}^2).\]
+Restricting to vectors of the form $(\xi,0)$ and $(0,\eta)$ gives the two reverse inequalities.
 \end{solution}
-These are good exercises to do, because these properties are abstract enough that they can be phrased in any abstract operator space. Indeed, this will be a springboard into our major theorem. We will refer to an operator space which arises directly as a subspace of $\Bs(H,K)$ as a \emph{concrete operator space}.
-\end{construction}
 
-Now, our main theorem actually has the same flavor as the GNS Theorem from the basic theory of $\dual{C}$-algebras. 
+Both conditions make sense for an arbitrary amplified operator structure. Does anything else have to be imposed? In \Cref{def: abstract unital operator systems}, the requirement that $e_n$ be Archimedean gave us a genuine extra condition at each level. Here the following two requirements, usually called \emph{Ruan's axioms}, suffice \cite[Theorem~2.2(1), p.~248]{EffrosRuan1988Matricially}, \cite[Theorem~13.4, pp.~181--184]{Paulsen2003}.
 
-\begin{theorem}{Ruan's Representation Theorem}{thm: Ruans Theorem}Let $X \in \Vect{\C}$ and let $(\norm{\cdot}_n: \Mat{n}{n}{X} \to \R)_{n \in \N}$ be a sequence of norms. TFAE:
+\begin{theorem}{Ruan's Representation Theorem}{thm: Ruans Theorem}
+Let $X\in\Vect{\C}$ and let $(\norm{\cdot}_n)_{n\in\N}$ be a sequence of norms on the $M_n(X)$. TFAE.
 \begin{enumerate}
-    \item $X$ is linearly completely isometrically isomorphic to a subspace of $\Bs(H)$ for some $H \in \Hilb$. 
-    \item $X$ satisfies the conditions of \Cref{ex: Ruan Axiom I} and \Cref{ex: Ruan Axiom II}. 
+    \item There exist $H\in\Hilb$ and a linear complete isometry $u\colon X\to\Bs(H)$.
+    \item For all $m,n\in\N$, $x\in M_m(X)$, $y\in M_n(X)$, $\alpha\in\Mat{n}{m}{\C}$ and $\beta\in\Mat{m}{n}{\C}$, TFSH.
+    \begin{enumerate}
+        \item $\norm{\alpha x\beta}_n\leq\norm{\alpha}\norm{x}_m\norm{\beta}$.
+        \item $\norm{x\oplus y}_{m+n}=\max\{\norm{x}_m,\norm{y}_n\}$.
+    \end{enumerate}
 \end{enumerate}
 \end{theorem}
 
-This will be proved on Page \pageref{proof: Ruans Theorem}. We have a further remark.
+This will be proved on Page~\pageref{proof: Ruans Theorem}. We have a further remark.
 
 \begin{remark}{}{rem: proof of Ruans Theorem}
-The proof of this theorem has been described to me as a `` wacky GNS construction'' and this is an apt description. We will see the power of the proof in the next subsection because it will illustrate many basic principles that we will repeatedly use. One should really keep the philosophy in mind that we are expanding our way into ``noncommutative functional analysis'' and the way we've set things up above should promote that perspective. 
+The proof of this theorem has been described to me as a ``wacky GNS construction'' and this is an apt description. Recall the difficulty we encountered in \Cref{sec:matrix-ordered-spaces}. We could no longer multiply two elements of an operator system. In the present situation, we cannot even take the adjoint of a vector in $X$. In the GNS construction, one starts with a state and obtains a Hilbert space by factoring out the null space of a sesquilinear form. We'll see why, in our situation, two states arise quite naturally and why the Hilbert spaces we get can even be taken to be finite-dimensional when we are trying to recover the norm of a single matrix.
 \end{remark}
 
-Of course, the easiest interpretation of the usefulness of \Cref{thm: Ruans Theorem} boils down to how we can construct examples of operator spaces. So, we'll spend the next few pages on various constructions. Actually, we will see that these constructions subsume many examples and that this theory is rather general. The first example we want to discuss is the so-called canonical operator space structure on a $\dual{C}$-algebra. 
+Before we give the proof, let us see how to use the theorem. The first two examples hardly require it. It is the third example for which the characterization saves us a fair amount of work.
 
 \begin{example}{}{exam: every Cstar algebra is an operator space}
-Let $A \in \CstarAlg$ be equipped with its amplified operator structure as discussed in \Cref{exam: every Cstar algebra admits an amplified operator structure}. This structure also gives it its operator space structure; we will refer to this as the canonical operator space structure. 
+Let $A\in\CstarAlg$. The amplified operator structure of \Cref{exam: every Cstar algebra admits an amplified operator structure} makes any faithful $\star$-representation of $A$ a complete isometry. We call this the \emph{canonical operator space structure} on $A$.
 \end{example}
 
-So, the theory of $\dual{C}$-algebras is encapsulated in the theory of operator spaces, in a sense. Now, just combining this one example with the constructions we discuss, we will be able to construct many interesting examples. 
-
 \begin{construction}{}{const: subspaces of operator spaces are operator spaces}
-Let $X \in \OpSpace$ and let $Y \subseteq X$ be a subspace. Then, $Y$ inherits the amplified operator structure from $X$ through the inclusion $\iota: Y \to X$, which is a linear complete isometry. We define:
-\[\forall n \in \N: p_n \defeq \norm{\cdot}_n \circ \Mat{n}{n}{\iota},\] 
-where $\norm{\cdot}_n$ is the norm on $X$. This defines an amplified operator structure on $Y$. Since this amplified operator structure on $X$ turns it into an abstract operator space, we see that the induced structure on $Y$ turns it into an operator space\footnote{In particular, operator systems in unital $\dual{C}$-algebras are automatically operator spaces.}.
+Let $X\in\OpSpace$ and let $\iota\colon Y\hookrightarrow X$ be the inclusion of a subspace. For each $n\in\N$, equip $M_n(Y)$ with the norm $p_n\defeq\norm{\cdot}_n\circ\iota^{(n)}$.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+These norms make $Y$ an operator space and $\iota$ a complete isometry. If $Z\in\OpSpace$ and $u\colon Z\to Y$ is linear, then $u$ is CB iff $\iota u$ is CB, in which case $\CBnorm{u}=\CBnorm{\iota u}$.
+\end{claim}
+Indeed, compose $\iota$ with a linear complete isometry from $X$ into $\Bs(H)$. The composite is a complete isometry by the very definition of $p_n$. The second assertion follows by taking suprema in $p_n(u^{(n)}(z))=\norm{(\iota u)^{(n)}(z)}_n$. In particular, every concrete operator system inherits an operator space structure from its ambient $\dual{C}$-algebra.
 \end{construction}
 
-\begin{construction}{}{const: quotient operator spaces}
-Let $X \in \OpSpace$ and let $Y$ be a closed subspace of $X$ with its induced abstract operator space structure. Then, $X/Y \in \Vect{\C}$ exists and we have an exact sequence:
+In \Cref{def: complete order quotient} we asked how close to a positive matrix we could make a lift. Here we ask how small we can make its norm. Both questions concern all matrix levels. For the following construction see \cite[Exercise~13.3, p.~185]{Paulsen2003} and \cite[Paragraphs~1.2.15--1.2.16, pp.~16--17]{BlecherFields2016}.
+
+\begin{construction}{Quotients of operator spaces}{const: quotient operator spaces}
+Let $X \in \OpSpace$ and let $Y$ be a closed subspace of $X$ with its induced abstract operator space structure. We have the following exact sequence in $\Vect{\C}$.
 \[\begin{tikzcd}[ampersand replacement=\&]
 	0 \&\& Y \&\& X \&\& {X/Y} \&\& 0
 	\arrow[from=1-1, to=1-3]
@@ -184,7 +269,7 @@ Let $X \in \OpSpace$ and let $Y$ be a closed subspace of $X$ with its induced ab
 	\arrow["\pi", from=1-5, to=1-7]
 	\arrow[from=1-7, to=1-9]
 \end{tikzcd}\]
-Since $\Mat{n}{n}{-}$ is an exact functor on $\Vect{\C}$ for each $n \in \N$, we obtain an exact sequence:
+Since $\Mat{n}{n}{-}$ is an exact functor on $\Vect{\C}$ for each $n \in \N$, we also have the following exact sequence.
 \[\begin{tikzcd}[ampersand replacement=\&]
 	0 \&\& {\Mat{n}{n}{Y}} \&\& {\Mat{n}{n}{X}} \&\& {\Mat{n}{n}{X/Y}} \&\& 0
 	\arrow[from=1-1, to=1-3]
@@ -192,9 +277,41 @@ Since $\Mat{n}{n}{-}$ is an exact functor on $\Vect{\C}$ for each $n \in \N$, we
 	\arrow["{\Mat{n}{n}{\pi}}", from=1-5, to=1-7]
 	\arrow[from=1-7, to=1-9]
 \end{tikzcd}\]
-So, we have an algebraic identification:
-\[\Mat{n}{n}{X}/\Mat{n}{n}{Y} \simeq \Mat{n}{n}{X/Y},\] 
-and this automatically induces an amplified operator structure on $\Mat{n}{n}{X/Y}$, because we may simply view $\Mat{n}{n}{Y}$ as a closed subspace of $\Mat{n}{n}{X}$ so this induces a norm on the quotient. Applying Ruan's Representation Theorem to this amplified operator structure gives us that it must turn $X/Y$ into an abstract operator space\footnote{There is a little bit of work that needs to be done to verify that this works. The key point is that the classical infimum semi-norm used to define norms on quotients satisfies the required properties.}.
+This gives us an algebraic identification $M_n(X/Y)\simeq M_n(X)/M_n(Y)$. We use it to define
+\[p_n(z)\defeq\inf\{\norm{x}_n\mid x\in M_n(X),\ \pi^{(n)}(x)=z\}.\]
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+For every $n\in\N$, $M_n(Y)$ is closed in $M_n(X)$. In particular, $p_n$ is a norm.
+\end{claim}
+If $x=(x_{ij})\in M_n(X)$, compressing to a single entry gives $\norm{x_{ij}}_1\leq\norm{x}_n$. Hence $M_n(Y)$ is closed, being the intersection of the inverse images of $Y$ under the coordinate maps. Thus $p_n$ is precisely the usual quotient norm.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The norms $p_n$ make $X/Y$ an operator space and $\pi$ a complete quotient map.
+\end{claim}
+We will verify Ruan's axioms separately.
+\begin{enumerate}
+    \item Let $z\in M_m(X/Y)$ and let $\alpha,\beta$ be as in \Cref{ex: Ruan Axiom I}. If $\pi^{(m)}(x)=z$, then $\pi^{(n)}(\alpha x\beta)=\alpha z\beta$, whence
+    \[p_n(\alpha z\beta)\leq\norm{\alpha x\beta}_n\leq\norm{\alpha}\norm{x}_m\norm{\beta}.\]
+    Taking the infimum over all such $x$ proves the first inequality we need.
+    \item Let $w\in M_n(X/Y)$ and fix $\epsilon>0$. Choose lifts $x,y$ of $z,w$ with $\norm{x}_m<p_m(z)+\epsilon$ and $\norm{y}_n<p_n(w)+\epsilon$. Since $x\oplus y$ lifts $z\oplus w$, we have
+    \[p_{m+n}(z\oplus w)\leq\norm{x\oplus y}_{m+n}
+    \leq\max\{p_m(z),p_n(w)\}+\epsilon.\]
+    Let $\epsilon$ tend to zero. For the reverse inequality, compress $z\oplus w$ to either diagonal block using the first part. This last step is important, since an arbitrary lift of $z\oplus w$ need not be block diagonal.
+\end{enumerate}
+Now apply \Cref{thm: Ruans Theorem}. That $\pi$ is a complete quotient map follows directly from the formula for $p_n$.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+If $Z\in\OpSpace$ and $u\in\Mor{\OpSpace}{X}{Z}$ vanishes on $Y$, there exists a unique $\widetilde u\in\Mor{\OpSpace}{X/Y}{Z}$ such that $\widetilde u\pi=u$. Moreover, $\CBnorm{\widetilde u}=\CBnorm{u}$.
+\end{claim}
+The underlying linear map is forced upon us, since $\widetilde u(x+Y)=u(x)$. For each lift $x$ of $z\in M_n(X/Y)$ we have
+\[\norm{(\widetilde u)^{(n)}(z)}_n=\norm{u^{(n)}(x)}_n\leq\CBnorm{u}\norm{x}_n.\]
+Taking the infimum gives $\CBnorm{\widetilde u}\leq\CBnorm{u}$. The reverse inequality follows from $u=\widetilde u\pi$ and the complete contractivity of $\pi$. Thus $\pi$ is a cokernel of $\iota$ in $\OpSpace$.
 \end{construction}
 
 \end{document}

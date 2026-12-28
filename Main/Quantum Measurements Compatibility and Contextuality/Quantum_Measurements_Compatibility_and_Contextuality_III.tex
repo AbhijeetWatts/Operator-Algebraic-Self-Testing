@@ -1,159 +1,141 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 \newpage
 \subsection{Joint Measurability and Unsharp Spin Observables}\label{sec:quantum_measurements_compatibility_and_contextuality_III}
 
-The Robertson uncertainty relation is a statement about preparations: no state can make the outcome distributions of two noncommuting observables simultaneously too narrow. It does not, by itself, say that the observables cannot be measured by one device. Nor does it say that measuring the first must disturb the second. These are three different assertions, although elementary discussions routinely slide from one to another as if the uncertainty relation had proved all three.
+Suppose Bob is asked to measure in one of the two bases Alice used in the steering experiment. Could he perform a single measurement, record the result and wait for Alice to tell him which of the two answers she wants? In \Cref{def: contextuality} we asked for a joint distribution for a given preparation. The apparatus in \Cref{def: finite joint machine} has to work for \emph{every} preparation.
 
-Let us spell out the distinction. Preparation uncertainty asks about the two distributions obtained from two different ensembles of runs prepared in the same state. Joint measurability asks for one device with two outputs whose marginals reproduce those distributions. Measurement disturbance asks whether one measurement can be performed first while leaving the statistics of a subsequent measurement unchanged. A sequential implementation would give a joint measurement, but a variance inequality is not a proof that either implementation is impossible. The point of Lectures 37--40 of \cite{GrossFoundationsQM2020} is to formulate the second question directly.
-
-Suppose a single device reports a pair $(x,y)$.  If forgetting $y$ reproduces the statistics of $E=(E_x)_x$ and forgetting $x$ reproduces those of $F=(F_y)_y$, then the joint effects must have $E$ and $F$ as their marginals.  This gives the following intrinsic definition.
+\smallskip
+Recall also \Cref{def: expectation and variance of a quantum random variable}. Given two quantum random variables $h,k$, the numbers $\variance{\rho}{h}$ and $\variance{\rho}{k}$ can be determined by measuring $h$ on one ensemble and $k$ on another prepared in the same state. In particular, we can test \Cref{prop: uncertainty of two bounded observables} without ever having obtained both answers on a single run. Could small variances guarantee the existence of a joint apparatus? One can even have a common eigenvector of two noncommuting operators, for instance $0\oplus\sigma_x$ and $0\oplus\sigma_z$ on $\C\oplus\C^2$. Both variances vanish in the vector state given by $(1,0,0)$. An apparatus which always returns $(0,0)$ reproduces both distributions for this preparation. Would the same apparatus do so for a vector in the second summand?
 
 \begin{definition}{}{def:joint_measurability}
-POVMs $(E^a_x)_{x\in X_a}$ indexed by $a\in A$ are \emph{jointly measurable}, or \emph{compatible}, if there is a POVM $(G_\lambda)_{\lambda\in\prod_aX_a}$ such that
-\[
-E^a_x=\sum_{\lambda:\lambda_a=x}G_\lambda
-\]
-for every $a$ and $x$.  The $E^a$ are then marginals of the \emph{parent POVM} $G$.
+For each $x\in X$ let $A_x\in\FinSet$ be non-empty and $M^x=(M_a^x)_{a\in A_x}$ a POVM on $H$. Put $\Omega_X=\prod_{x\in X}A_x$. We say that the $M^x$ are \emph{jointly measurable}, or \emph{compatible}, iff there is a POVM $(G_s)_{s\in\Omega_X}$ on $H$ such that
+\[\forall x\in X,\ a\in A_x\colon\qquad
+ M_a^x=\sum_{s\in\Omega_X\,:\,s(x)=a}G_s.\]
+We call $G$ a \emph{parent POVM} of the given family. Compare \cite[arXiv v1, Section~3.1, pp.~13--14, (13)--(15)]{HeinosaariMiyaderaZiman2016}.
 \end{definition}
 
-This definition is state-independent. Indeed, equality of the marginal probabilities for every density operator is equivalent to equality of the corresponding effects. It also makes clear why the uncertainty relation is not a compatibility criterion: a joint probability distribution with broad marginals is perfectly possible. The obstruction is whether that distribution can be produced by one POVM for every input state. Notice also that any sequential measurement with the correct two marginals would supply such a parent POVM, so incompatibility rules out that kind of non-disturbing sequential implementation as a special case.
+Indeed, equality of the corresponding probabilities for all preparations implies these operator identities by testing on the projections $P_\xi$. Allowing Bob to randomize his report would make no difference. If $M_a^x=\sum_\lambda q(a\mid x,\lambda)F_\lambda$ for a single finite POVM $F$, then the calculation in \Cref{rem: deterministic steering responses} gives a parent by replacing $\tau_\lambda$ there with $F_\lambda$.
 
-For two binary measurements, the definition appears to ask us to find four positive operators $G_{00},G_{01},G_{10},G_{11}$. The normalization and marginal equations determine three of them once one corner is chosen. It is therefore useful to reduce the entire compatibility problem to the existence of a single effect.
+Let us answer the question about dilation with which we began this lecture. We can always dilate each $M^x$ separately by \Cref{thm:naimark_dilation_special_topics}. What would it mean to have a single sharp experiment on the larger space?
+
+For a pair of measurements the following argument is given in \cite[arXiv v1, Section~3.2, pp.~16--17, (24) and the ensuing discussion]{HeinosaariMiyaderaZiman2016}. The same construction works for any finite family.
+
+\begin{proposition}{A Common Dilation}{prop: simultaneous commuting dilation of compatible POVMs}
+The $M^x$ are compatible iff there are an isometry $V\colon H\to K$ and PVMs $(P^x_a)_{a\in A_x}$ on $K$ such that all the projections commute with one another and $M_a^x=\dual{V}P_a^xV$ for every $x,a$.
+\end{proposition}
+\begin{proof}
+Dilate a parent $G$ to a PVM $(Q_s)_{s\in\Omega_X}$ by \Cref{thm:naimark_dilation_special_topics}. For each $x$, grouping the mutually orthogonal $Q_s$ according to the value of $s(x)$ gives a PVM. All the resulting projections commute and their compressions have the desired marginals.
+
+\smallskip
+Conversely, put $Q_s=\prod_{x\in X}P^x_{s(x)}$. The factors commute, so $Q_s$ is a projection. Distinct assignments disagree at some $x$, whence their projections are orthogonal. Summing over every coordinate except $x$ replaces each of the other factors by the identity, giving $\sum_{s(x)=a}Q_s=P_a^x$. Thus $G_s=\dual{V}Q_sV$ defines a parent POVM.
+\end{proof}
+
+The qualification about commutation is essential. We saw in \Cref{def: contextuality} that it matters which marginals of a joint distribution we require. The following example explains the analogous issue for POVMs.
+
+\begin{remark}{}{rem: parent measurement and empirical model}
+Let $(X,\Ms,(A_x)_{x\in X})$ be a measurement scenario as in \Cref{term: measurement scenario}. If each context is measured by retaining the corresponding coordinates of the \emph{same} $G$, then for every $\rho\in\Ds(H)$ the empirical model is non-contextual. Indeed, take $q(s)=\Tr(\rho G_s)$. The distribution in the context $C$ is precisely $\Delta(\pi^X_C)(q)$.
+
+\smallskip
+Is agreement on the individual measurements sufficient here? Consider the triangle of \Cref{exam: triangle cover}. For each of three measurements take both effects to be $\tfrac12 1_H$. These have a common parent, for instance $G_s=\tfrac18 1_H$ on the eight assignments. In each \emph{pair} of settings, however, choose the two effects for disagreeing answers to be $\tfrac12 1_H$ each and the other two to be zero. These pair measurements have the prescribed single marginals, so their probabilities agree on overlaps. In the notation of the proof on Page~\pageref{proof: some datasets are contextual}, we would have $r_1=r_2=r_3=0$, whereas each assignment has at least one pair of equal neighbours. Thus these pair distributions have no common extension. We must specify which joint measurements were actually performed. In \Cref{prop: extension of context POVMs} we will give a single criterion which takes all these joint measurements into account.
+\end{remark}
+
+There is a case in which the individual measurements determine the parent uniquely. This will answer our question about Bob's two bases. See \cite[arXiv v2, Appendix, Proposition~8, p.~16, (17)]{HeinosaariReitznerStano2008}.
+
+\begin{proposition}{Compatibility with a Sharp Measurement}{prop:sharp_compatibility_is_commutativity}
+Let $(P_i)_i$ be a PVM and $(M_j)_j$ a POVM on $H$. They are compatible iff $P_i M_j=M_jP_i$ for all $i,j$. In this case the unique parent on the product of the outcome sets is given by $G_{ij}=P_i M_j$.
+\end{proposition}
+\begin{proof}
+For any parent we have $0\leq G_{ij}\leq P_i$. Hence $G_{ij}^{1/2}$ vanishes on $\ker P_i$, so $G_{ij}=P_iG_{ij}=G_{ij}P_i$. Using orthogonality we obtain
+\[P_iM_j=\sum_kP_iG_{kj}=G_{ij}=\sum_kG_{kj}P_i=M_jP_i.\]
+Conversely, if the operators commute, the products $P_i M_j=P_iM_jP_i$ are positive. Summing over either index gives the required marginals.
+\end{proof}
+
+In \Cref{exam:sharp_context_born_rule} we assumed that the projections in a context commute. We now see that we had no choice if the measurements in that context were to admit a parent. Indeed, taking any two marginals of the parent gives a joint measurement of that pair. Conversely, the products in that example give a parent for the entire context as soon as the projections commute pairwise.
+
+\smallskip
+Since $P_{e_0}$ and $P_{e_+}$ do not commute, Bob cannot recover the two sharp measurements from a single record. But what if we allow him to make occasional errors? We first isolate a useful calculation for two possible answers, which we label $+$ and $-$. Compare \cite[arXiv v1, Section~2, p.~2, (1)--(2)]{HeinosaariKiukasReitzner2014}.
 
 \begin{proposition}{}{prop:two_binary_effects_compatibility}
-Two binary POVMs $(E,1-E)$ and $(F,1-F)$ are jointly measurable if and only if there exists an effect $G$ satisfying
-\[
-0\leq G\leq E,\qquad G\leq F,\qquad E+F-1\leq G.
-\]
+Two binary POVMs $(E,1_H-E)$ and $(F,1_H-F)$ are compatible iff there is an effect $G$ satisfying
+\[G\leq E,\qquad G\leq F,\qquad E+F-1_H\leq G.\]
 \end{proposition}
-
 \begin{proof}
-If $(G_{ij})_{i,j\in\{0,1\}}$ is a joint POVM, take $G=G_{11}$.  Conversely, define
-\[
-G_{11}=G,\quad G_{10}=E-G,\quad G_{01}=F-G,\quad G_{00}=1-E-F+G.
-\]
-The stated inequalities are exactly the positivity conditions for these four effects, and the four effects have the required marginals.
+Set $G=G_{++}$. The marginal equations leave us no choice for the other three operators. The four entries, with the first answer indexing the rows, must form the array
+\[\begin{pmatrix}G&E-G\\ F-G&1_H-E-F+G\end{pmatrix}.\]
+The four entries are positive precisely under the stated conditions. Conversely, summing along rows and columns shows that these entries then form a parent POVM.
 \end{proof}
 
-This reformulation will do all of the work in Busch's theorem. Geometrically, it asks whether the four operator intervals appearing in the proof have a common point. In a qubit, positivity can be written as an ordinary Euclidean norm inequality, and the abstract matrix-order problem becomes a problem about intersecting balls.
-
-Before allowing unsharp measurements, let us see what this definition says for the measurements encountered in elementary quantum mechanics. Sharp measurements are rigid: once one marginal consists of projections, every piece of a parent POVM is trapped inside the corresponding projection. Compatibility then forces commutativity.
-
-\begin{proposition}{Compatibility of Sharp Measurements}{prop:sharp_compatibility_is_commutativity}
-Let $P=(P_i)_i$ be a PVM and let $E=(E_j)_j$ be a POVM.  Then $P$ and $E$ are jointly measurable if and only if
-\[
-[P_i,E_j]=0
-\]
-for every $i,j$.
-\end{proposition}
-
-\begin{proof}
-Suppose $(G_{ij})_{i,j}$ is a parent POVM.  Since
-\[
-0\leq G_{ij}\leq\sum_kG_{ik}=P_i,
-\]
-we have $G_{ij}=P_iG_{ij}P_i$.  Indeed, the inequality $G_{ij}\leq P_i$ implies that $G_{ij}$ vanishes on $\ker(P_i)$, and positivity then eliminates the off-diagonal corners.  Consequently,
-\[
-P_iE_j=P_i\sum_kG_{kj}=G_{ij}=\sum_kG_{kj}P_i=E_jP_i.
-\]
-
-Conversely, if every $P_i$ commutes with every $E_j$, put $G_{ij}=P_iE_j$.  These operators are positive, their sum is the identity, and their two marginals are $P_i$ and $E_j$.
-\end{proof}
-
-So, for sharp observables, the slogan ``compatible means commuting'' is correct. The proof also shows why the slogan fails for general POVMs: an effect does not cut the Hilbert space into orthogonal summands in the way a projection does, and there is room for the four pieces of a parent measurement to overlap.
-
-Thus position and momentum fail to be jointly measurable for a reason which is logically distinct from preparation uncertainty: their spectral measures do not commute.  General POVMs are less rigid.  By deliberately accepting noise in each marginal, one may acquire simultaneous information about noncommuting spin components.
-
-For $a\in\R^3$ with $\norm{a}\leq1$, consider the binary qubit POVM
-\[
-E^a_\pm=\frac12(1\pm a\cdot\sigma).
-\]
-The parameter $a$ has an immediate operational meaning. Its direction is the spin direction being probed, while its length records how much information the device retains. This motivates the following terminology.
+In \Cref{exam:unitary_and_depolarizing_channels} we introduced noise by replacing the input with the maximally mixed state with probability $1-\eta$. What does Bob see if he now measures spin along a unit vector $u\in\R^3$? The two spectral projections are $\tfrac12(I_2\pm u\cdot\sigma)$, each of trace one. Thus the probabilities in the noisy experiment are
+\[\eta\Tr\left(\rho\,\tfrac12(I_2\pm u\cdot\sigma)\right)+\frac{1-\eta}{2}
+ =\Tr\left(\rho\,\tfrac12(I_2\pm\eta u\cdot\sigma)\right).\]
+Equivalently, we could have left the preparation alone and replaced the answer of the sharp device by the toss of a fair coin with probability $1-\eta$.
 
 \begin{terminology}{}{term:sharp_unsharp_qubit_measurements}
-For the POVM $E^a$ above:
-\begin{enumerate}
-    \item if $\norm{a}=1$, then $E^a$ is the \emph{sharp} spin measurement in the direction $a$;
-    \item if $a=0$, then $E^a_+=E^a_-=1/2$ and the measurement is \emph{trivial};
-    \item if $0<\norm{a}<1$, then $E^a$ is an \emph{unsharp} spin measurement.
-\end{enumerate}
+For $v\in\R^3$ with $\norm{v}\leq1$, put $E^v_\pm\defeq\tfrac12(I_2\pm v\cdot\sigma)$. We call $E^v$ a \emph{sharp} spin measurement if $\norm{v}=1$, an \emph{unsharp} spin measurement if $0<\norm{v}<1$ and the \emph{trivial} measurement if $v=0$.
 \end{terminology}
 
-Ordinarily there would be no reason to replace a sharp spin measurement by a noisier version of itself. The point is that two sharp measurements in different directions are incompatible, whereas two sufficiently unsharp versions may coexist as the marginals of one apparatus. We therefore want an exact boundary between ``too informative to coexist'' and ``noisy enough to coexist''. Busch's theorem gives this boundary \cite{BuschUnsharpReality1986}.
+We can now ask exactly how much noise is needed. In the notation of \Cref{exam:bloch_ball_state_space}, the eigenvalues of $\tfrac12(tI_2+v\cdot\sigma)$ are $(t\pm\norm{v})/2$. Thus each positivity condition in \Cref{prop:two_binary_effects_compatibility} will give us an inequality in $\R^3$. The resulting criterion is due to Busch \cite[Section~IV.C, Theorem~4.5, p.~2259]{BuschUnsharpReality1986}. See also \cite[arXiv v3, Section~IV.C, p.~24, (82)]{UolaCostaNguyenGuhneSteering2020}.
 
 \begin{theorem}{Busch's Qubit Compatibility Criterion}{thm:busch_qubit_compatibility}
-Let $a,b\in\R^3$ satisfy $\norm{a},\norm{b}\leq1$.  The binary POVMs $E^a$ and $E^b$ are jointly measurable if and only if
-\[
-\norm{a+b}+\norm{a-b}\leq2.
-\]
+Let $v,w\in\R^3$ with $\norm{v},\norm{w}\leq1$. The POVMs $E^v$ and $E^w$ are compatible iff
+\[\norm{v+w}+\norm{v-w}\leq2.\]
 \end{theorem}
-
-The condition is pleasantly geometric: it involves only the lengths of the two diagonals of the parallelogram generated by $a$ and $b$. Let us prove it from the one-effect criterion. The proof is worth expanding because it is a model example of translating matrix positivity into Euclidean geometry.
-
 \begin{proof}
-By \Cref{prop:two_binary_effects_compatibility}, compatibility is equivalent to the existence of an effect $G$ such that
-\[
-0\leq G\leq E^a_+,\qquad G\leq E^b_+,\qquad E^a_++E^b_+-1\leq G.
-\]
-Every self-adjoint $2\times2$ matrix has a unique Bloch representation, so write
-\[
-G=\frac12(\gamma 1+g\cdot\sigma)
-\]
-with $\gamma\in\R$ and $g\in\R^3$.  A matrix $(t1+v\cdot\sigma)/2$ is positive precisely when $\norm{v}\leq t$.  Applying this observation to $G$, $E^a_+-G$, $E^b_+-G$, and $1-E^a_+-E^b_++G$ gives the four inequalities
+Write the effect associated to the answer $(+,+)$ as $G=\tfrac12(\gamma I_2+g\cdot\sigma)$, where $\gamma\in\R$ and $g\in\R^3$. By \Cref{prop:two_binary_effects_compatibility} we have to solve the four inequalities
 \begin{align*}
-\norm{g}&\leq\gamma,
-&\norm{a-g}&\leq1-\gamma,\\
-\norm{b-g}&\leq1-\gamma,
-&\norm{a+b-g}&\leq\gamma.
+\norm{g}&\leq\gamma, &\norm{v-g}&\leq1-\gamma,\\
+\norm{v+w-g}&\leq\gamma, &\norm{w-g}&\leq1-\gamma.
 \end{align*}
+Suppose for the moment that we have chosen $\gamma$. Can we eliminate the unknown vector $g$?
 
-Suppose first that a joint measurement exists.  The triangle inequality gives
-\[
-\norm{a+b}\leq\norm{g}+\norm{a+b-g}\leq2\gamma
-\]
-and
-\[
-\norm{a-b}\leq\norm{a-g}+\norm{b-g}\leq2(1-\gamma).
-\]
-Adding these estimates yields the required inequality.
+\begin{claim}
+There exists a solution $g$ iff $\norm{v+w}\leq2\gamma$ and $\norm{v-w}\leq2(1-\gamma)$.
+\end{claim}
+Apply the triangle inequality to the first column and then to the second. This gives precisely the two necessary inequalities. Why should they suffice? The segments joining $0$ to $v+w$ and $v$ to $w$ have the same midpoint. Put $g=(v+w)/2$. Then the two distances in the first column are both $\norm{v+w}/2$ and those in the second column are both $\norm{v-w}/2$. Consequently this one choice of $g$ works simultaneously in both columns.
 
-Conversely, suppose that $\norm{a+b}+\norm{a-b}\leq2$.  Then the interval
-\[
-\left[\frac{\norm{a+b}}2,\,1-\frac{\norm{a-b}}2\right]
-\]
-is nonempty.  Choose $\gamma$ in this interval and put $g=(a+b)/2$.  We then have
-\[
-\norm{g}=\norm{a+b-g}=\frac{\norm{a+b}}2\leq\gamma
-\]
-and
-\[
-\norm{a-g}=\norm{b-g}=\frac{\norm{a-b}}2\leq1-\gamma.
-\]
-Thus all four positivity inequalities hold, so the resulting $G$ completes to a parent POVM by \Cref{prop:two_binary_effects_compatibility}.
+\noindent\rule{8cm}{0.4pt}
+
+It remains to choose
+\[\frac{\norm{v+w}}2\leq\gamma\leq1-\frac{\norm{v-w}}2,\]
+and this interval is non-empty iff $\norm{v+w}+\norm{v-w}\leq2$. The array in the proof of \Cref{prop:two_binary_effects_compatibility} now gives the desired parent.
 \end{proof}
-
-Let us pause to interpret the construction in the converse direction. The choice $g=(a+b)/2$ is the midpoint between the two Bloch vectors, while $\gamma$ chooses a radius large enough to reach both $0$ and $a+b$ but small enough that the complementary radius $1-\gamma$ reaches both $a$ and $b$. Busch's inequality is exactly the condition that these requirements do not conflict.
-
-The most familiar case is that of two perpendicular spin directions blurred by the same amount. The general criterion then collapses to a single numerical threshold.
 
 \begin{corollary}{}{cor:orthogonal_unsharp_qubit_compatibility}
-Let $u,v\in\R^3$ be orthogonal unit vectors and let $0\leq\eta\leq1$.  The noisy spin observables
-\[
-E^{\eta u}_\pm=\frac12(1\pm\eta u\cdot\sigma),
-\qquad
-E^{\eta v}_\pm=\frac12(1\pm\eta v\cdot\sigma)
-\]
-are jointly measurable if and only if $\eta\leq1/\sqrt2$.
+Let $u,v\in\R^3$ be orthogonal unit vectors and let $0\leq\eta\leq1$. Then $E^{\eta u}$ and $E^{\eta v}$ are compatible iff $\eta\leq1/\sqrt2$.
 \end{corollary}
-
 \begin{proof}
-Orthogonality gives $\norm{\eta u+\eta v}=\norm{\eta u-\eta v}=\eta\sqrt2$.  Apply \Cref{thm:busch_qubit_compatibility}.
+We have $\norm{\eta u+\eta v}=\norm{\eta u-\eta v}=\sqrt2\,\eta$. The result follows from \Cref{thm:busch_qubit_compatibility}. In fact, for $a,b\in\{-1,1\}$ the effects
+\[G_{ab}=\tfrac14\big(I_2+\eta(au+bv)\cdot\sigma\big)\]
+are positive for precisely this range of $\eta$, and summing over either sign gives the required marginal.
 \end{proof}
 
-Thus the familiar factor $1/\sqrt2$ is not an uncertainty bound on a preparation. It is the exact noise level at which one parent POVM can begin to carry both orthogonal spin marginals. Above this value the measurements remain individually valid, but they cannot be jointly implemented.
+For instance, in the directions corresponding to $\sigma_x$ and $\sigma_z$, the two noisy measurements fail to commute for every $\eta>0$. Nevertheless, for $0<\eta\leq1/\sqrt2$ we have just written down a joint measurement. This is where the assumption of sharpness entered \Cref{prop:sharp_compatibility_is_commutativity}.
 
-There is a useful conceptual lesson here.  Compatibility is not the absence of uncertainty; it is the existence of a positive element at a suitable matrix-order intersection.  This is why the subject passes naturally from measurement theory to operator systems.  It also explains its relation to steering: incompatibility of a family of POVMs can be converted, using an entangled state, into an assemblage which has no local-hidden-state model.  We will return to that bridge once the matrix ordering has been developed systematically.
+To finish the lecture, let us take this noisy apparatus to Alice's laboratory in \Cref{prop:bell_pair_is_steerable}. Does the same value of $\eta$ also tell us when Bob can explain his conditional states by a local hidden state model? The point of the following result is that we have already done the only matrix calculation we need. See \cite[arXiv v3, Section~IV.B, p.~23, (76)--(79)]{UolaCostaNguyenGuhneSteering2020}.
+
+\begin{proposition}{Compatibility and Steering}{prop: compatibility versus steering with a purification}
+Let $H_A$ be finite-dimensional and let $M^x=(M^x_a)_{a\in A}$ be POVMs on $H_A$, for $x\in X$. Fix a finite-dimensional $H_B$ and a unit vector $u\in H_A\otimes H_B$ with $\Tr_B(P_u)$ invertible. TFAE.
+\begin{enumerate}
+    \item The $M^x$ are compatible.
+    \item For every finite-dimensional $K$ and every state on $H_A\otimes K$, the assemblage obtained by applying these measurements on Alice's side is unsteerable.
+    \item The assemblage obtained from $P_u$ is unsteerable.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose that $G$ is a parent. For $\rho\in\Ds(H_A\otimes K)$ put
+\[T_s=\Tr_A((G_s\otimes1_K)\rho),\qquad s\in A^X.\]
+These operators are positive by \Cref{prop:no_signalling_conditional_states}. Summing over $s$ with $s(x)=a$ gives $\sigma_{a\mid x}$. Thus \Cref{rem: deterministic steering responses} gives $(1)\Rightarrow(2)$, and $(2)\Rightarrow(3)$ is immediate.
+
+\smallskip
+Conversely, let $T_s$ be such a deterministic decomposition for $P_u$. Then $\sum_sT_s=\Tr_A(P_u)$. Since $\Tr_B(P_u)$ is invertible, the Schmidt vectors on Alice's side span $H_A$. Thus $u$ is a minimal purification of Bob's state. By \Cref{thm:HJW_ensemble_classification}, a POVM $(G_s)_s$ on $H_A$ realizes the decomposition $(T_s)_s$. For fixed $x$, the marginal $(\sum_{s(x)=a}G_s)_a$ and $M^x$ realize the same decomposition $(\sigma_{a\mid x})_a$. Uniqueness in that theorem gives equality of the two POVMs. Thus $G$ is a parent, proving $(3)\Rightarrow(1)$.
+\end{proof}
+
+For $u=\Phi^+$ the reduction is $\tfrac12 I_2$, so \Cref{cor:orthogonal_unsharp_qubit_compatibility} answers our question. The two noisy spin measurements produce a steerable assemblage precisely for $\eta>1/\sqrt2$.
+
+\smallskip
+We have now accounted for the probabilities of Alice's answers and even for the state Bob assigns to \emph{his} system after learning one of them. What if Alice measures \emph{her own} system a second time? To compute the joint probabilities of these successive answers we still need to specify what the first apparatus returns to Alice. This is the question of \Cref{rem:effects_not_instruments} to which we turn next.
 
 \end{document}

@@ -7,26 +7,34 @@
 \section{The Category of Operator Spaces}\label{sec:the_category_of_operator_spaces}
 
 \begin{motivation}{\large Summary}{}
-In this lecture, we will cover the following topics:
+In this lecture, we will discuss the following topics.
 \begin{enumerate}
-    \item 
-    \item 
+    \item The matrix norms on a subspace of a $\dual{C}$-algebra, the various choices of morphisms between such spaces and the construction of subspaces and quotients in $\OpSpace$.
+    \item Ruan's characterization of the sequences of norms which arise in this manner. In the course of the proof, we will see how to recover each of the norms using completely contractive maps into matrix algebras.
 \end{enumerate}
-This lecture was written by Abhijeet Vats.
+This lecture was written by Abhijeet Vats. Our principal references are \cite[Paragraphs~1.2.1--1.2.20, pp.~6--20]{BlecherFields2016} and \cite[Chapters~13--14, pp.~175--205]{Paulsen2003}. The characterization is due to Ruan \cite{Ruan1988Subspaces}. For the statement see also \cite[Theorem~2.2(1), p.~248]{EffrosRuan1988Matricially}.
 \end{motivation}
 
-
-Here are the (less common) notational conventions we'll follow for this lecture.
+We will use the following conventions in this lecture.
 
 \begin{filingbox}[NavyBlue]{Conventions}
+We write $M_n(X)$ for $\Mat{n}{n}{X}$, $M_n$ for $M_n(\C)$ and $u^{(n)}$ for $\Mat{n}{n}{u}$. In particular, $u^{(n)}$ applies $u$ to each entry of a matrix. We equip $\Mat{m}{n}{\C}$ with its operator norm as a space of maps from $\C^n$ to $\C^m$.
 
+\smallskip
+For $H,K\in\Hilb$, we identify $\Mat{m}{n}{\Bs(H,K)}$ with $\Bs(H^n,K^m)$ by matrix multiplication. Inner products are linear in the first variable. A subspace need not be closed unless we say so explicitly.
 \end{filingbox}
-\newpage
 
+\newpage
 Let's start with some motivation.
 
 \begin{motiv}
+Consider the one-dimensional subspace $X=\C E_{12}$ of $M_2$. There are no non-zero positive elements in $X$ and even the adjoint of $E_{12}$ lies outside $X$. Have we retained any information about the fact that the elements of $X$ were operators?
 
+\smallskip
+We know the norm of $zE_{12}$, of course. However, we can also put $n^2$ such operators into a matrix and calculate its norm. Indeed, on grouping the first coordinates together and then the second ones, we obtain
+\[(z_{ij}E_{12})=\mat{0,Z}{0,0}\quad\text{on }\C^n\oplus\C^n,\qquad
+ \norm{(z_{ij}E_{12})}=\norm{Z},\quad Z=(z_{ij})\in M_n.\]
+Thus our inclusion of $X$ in $M_2$ has supplied us with a norm on $M_n(X)$ for \emph{each} $n$. Let us first give a name to this collection of data.
 \end{motiv}
 
 \end{document}

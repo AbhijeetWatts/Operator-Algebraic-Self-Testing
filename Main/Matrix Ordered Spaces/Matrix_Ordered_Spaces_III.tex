@@ -7,8 +7,229 @@
 \subsection{Appendix: Injectivity and Finite-Dimensional Duality}
 \label{subsec:matrix-ordered-spaces-appendix}
 
-% Collect material that is useful for reference but not needed for the main
-% logical development: injective operator systems, completely positive
-% projections, and the operator-system structure on finite-dimensional duals.
+Recall the extension problem in \Cref{rem: recovering the observed subsystem}. Given an inclusion $S\subseteq T$ of unital operator systems with the same order-unit and the induced matrix ordering, we proved that the restriction map $\States(T)\to\States(S)$ is surjective. Which step of that argument breaks down if we replace $\C$ by $M_n$?
+
+\smallskip
+We could certainly try to extend each of the $n^2$ entries of a matrix state. But even the off-diagonal entries of a matrix state need not be positive functionals. What we \emph{can} do, by \Cref{lem: cp maps and positive functionals}, is to extend a \emph{single} positive functional on $M_n(S)$. Before doing so, let us name the property of the codomain which we are trying to establish.
+
+\begin{definition}{}{def: injective operator system}
+A unital operator system $R$ is \emph{injective} iff for every unital complete order embedding $\iota\colon S\to T$ the map
+\[\iota^\star:\Mor{\UniOpSys}{T}{R}\to\Mor{\UniOpSys}{S}{R}\ ,\ \Phi\mapsto\Phi\circ\iota\]
+is surjective.
+\end{definition}
+
+We are specifying the class of embeddings with respect to which we ask for extensions. By identifying $S$ with $\iota(S)$, we can always work with an inclusion of the kind above. Arveson's extension theorem is stated for a closed subspace of a unital algebra in \cite[Theorem~1.2.3, pp.~149--152]{Arveson1969}. The argument below also applies when our operator systems are incomplete. We give the proof in two steps, following \cite[Theorem~7.5, pp.~86--87]{Paulsen2003}.
+
+\begin{theorem}{Arveson's Extension Theorem}{thm: Arveson extension}
+Let $S\subseteq T$ be as above and let $H\in\Hilb$ be non-zero. Every $\phi\in\CP(S,\Bs(H))$ extends to a $\Phi\in\CP(T,\Bs(H))$. In particular, $\Bs(H)$ is an injective unital operator system.
+\end{theorem}
+\begin{proof}
+We will first answer our question about matrix states. Notice that we should allow the map being extended to take an arbitrary positive value at the order-unit.
+
+\begin{claim}
+The assertion holds if $H=\C^n$ for some $n\in\N$.
+\end{claim}
+The functional $f_\phi$ on $M_n(S)$ is positive by \Cref{lem: cp maps and positive functionals}. Now, $\selfadjointpart{M_n(S)}$ contains the order unit of $M_n(T)$, so each self-adjoint element of $M_n(T)$ is dominated by an element of this subspace. Apply \Cref{thm: Hahn Banach Theorem for Positive linear Functionals} to the restriction of $f_\phi$ to this real subspace and complexify the resulting extension. This gives a positive functional $F$ on $M_n(T)$. The same lemma gives us a cp map $\Phi\colon T\to M_n$ and, for $x\in S$,
+\[\Phi(x)_{ij}=F(E_{ij}\otimes x)=f_\phi(E_{ij}\otimes x)=\phi(x)_{ij}.\]
+In particular, the extension has exactly the same value as $\phi$ at the common unit.
+
+\noindent\rule{8cm}{0.4pt}
+
+Now suppose that $H$ is infinite-dimensional. For each non-zero finite-dimensional subspace $L\subseteq H$, let $J_L:L\to H$ be the inclusion and put $P_L=J_L\dual{J_L}$. Consider the compression
+\[\phi_L:S\to\Bs(L)\ ,\ x\mapsto\dual{J_L}\phi(x)J_L.\]
+This map is cp since at level $k$ we are simply compressing by $I_k\otimes J_L$. An orthonormal basis of $L$ puts us in the situation of the claim. Choose a cp extension $\Psi_L:T\to\Bs(L)$ of $\phi_L$ and put
+\[\Phi_L:T\to\Bs(H)\ ,\ y\mapsto J_L\Psi_L(y)\dual{J_L}.\]
+These maps are cp and $\Phi_L(x)=P_L\phi(x)P_L$ for $x\in S$. The choices of $\Psi_L$ for different $L$ need not agree. How do we obtain a single extension from them?
+
+\begin{claim}
+There is a subnet of $(\Phi_L)_L$, directed by inclusion of subspaces, which converges pointwise in the weak operator topology.
+\end{claim}
+By \Cref{cor: order determines matrix norms}, for all $y\in T$ we have
+\[\norm{\Phi_L(y)}\leq\norm{y}\norm{\Phi_L(1_T)}
+=\norm{y}\norm{P_L\phi(1_S)P_L}\leq\norm{y}\norm{\phi(1_S)}.\]
+For each $y$ the closed ball of this radius is weak operator compact. Indeed, closed balls in $\Bs(H)$ are ultraweakly compact by Banach--Alaoglu, and the weak operator topology is coarser. The net takes values in the product of these compact balls over $y\in T$. Apply Tychonoff's theorem.
+
+\noindent\rule{8cm}{0.4pt}
+
+Let $\Phi$ be the resulting pointwise limit. It is linear, since matrix coefficients separate operators. Given $Y=[y_{ij}]\in M_k(T)^+$ and $\xi_1,\ldots,\xi_k\in H$, we have along this subnet
+\[\sum_{i,j=1}^k\inp{\Phi(y_{ij})\xi_j}{\xi_i}
+ =\lim_L\sum_{i,j=1}^k\inp{\Phi_L(y_{ij})\xi_j}{\xi_i}\geq0.\]
+Thus $\Phi$ is cp. If $x\in S$ and $\xi,\eta\in H$, then as soon as $L$ contains both vectors we have $\inp{\Phi_L(x)\xi}{\eta}=\inp{\phi(x)\xi}{\eta}$. Consequently $\Phi|_S=\phi$. In particular, if $\phi$ was unital so is $\Phi$.
+\end{proof}
+
+\begin{remark}{}{rem: extending a matrix state to a compression}
+We can now compare this theorem with \Cref{thm:stinespring_dilation_of_cp_maps}. Let $S\subseteq A$ be a unital operator subsystem of a unital $\dual{C}$-algebra and let $\phi\colon S\to\Bs(H)$ be ucp. First extend $\phi$ to a ucp map on $A$ and then dilate that extension. We obtain a unital representation $\pi\colon A\to\Bs(K)$ and an isometry $J\colon H\to K$ with
+\[\forall s\in S\colon\qquad \phi(s)=\dual{J}\pi(s)J.\]
+In particular, every matrix state is a compression of a representation. The extension step matters here, since we had no multiplication on $S$ with which to carry out the Stinespring construction.
+\end{remark}
+
+We can now answer the question following \Cref{prop: noncontextuality is positivity on the observed functions}. The point is that we can require one measurement to work for \emph{every} preparation.
+
+\begin{proposition}{}{prop: extension of context POVMs}
+In \Cref{const: observed functions on assignments}, suppose that for each $C\in\Ms$ we are given a POVM $(M^C_t)_{t\in\Omega_C}$ on $H$. Suppose also that the marginal POVMs of any two contexts on their intersection coincide. There is a unique linear map $\phi\colon V\to\Bs(H)$ satisfying
+\[\phi(j_C(f))=\sum_{t\in\Omega_C}f(t)M^C_t.\]
+Moreover, TFAE.
+\begin{enumerate}
+    \item There exists a POVM $(G_s)_{s\in\Omega}$ on $H$ such that $M^C_t=\sum_{s|_C=t}G_s$ for every $C,t$.
+    \item The map $\phi$ is completely positive for the matrix order inherited from $\Cs(\Omega)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The basis argument in \Cref{const: observed functions on assignments} applies without any change. Indeed, the value assigned to a product of basis functions depends only on the marginal POVM on the coordinates where its factors differ from $1$. Normalization gives $\phi(1)=1_H$.
+
+\smallskip
+Suppose (1) holds. By \Cref{exam: POVMs as ucp morphisms} the map $f\mapsto\sum_s f(s)G_s$ is ucp on $\Cs(\Omega)$. On $j_C(f)$ we can group the summands according to $s|_C$ and obtain precisely the prescribed formula for $\phi$. Conversely, if (2) holds, \Cref{thm: Arveson extension} gives a ucp extension $\Phi\colon\Cs(\Omega)\to\Bs(H)$. Put $G_s=\Phi(1_{\{s\}})$. These operators are positive, sum to $1_H$ and satisfy
+\[\sum_{s|_C=t}G_s=\Phi(j_C(1_{\{t\}}))=M^C_t.\]
+This is the desired parent measurement.
+\end{proof}
+
+For $H=\C$ this is our earlier result, since a positive functional is cp. For the triangle in \Cref{rem: parent measurement and empirical model}, compatibility of the three individual measurements gave us no such extension for the \emph{specified pairs}. It is the map on the span of the context algebras that we have to test.
+
+\smallskip
+Let us see what this tells us about general injective systems. Having represented $R$ inside $\Bs(H)$, what happens if the map we wish to extend is simply $\Id_R$?
+
+\begin{proposition}{}{prop: injective operator systems and projections}
+Let $R\subseteq\Bs(H)$ be a unital operator system. TFAE.
+\begin{enumerate}
+    \item $R$ is injective.
+    \item There is a cp map $P\colon\Bs(H)\to\Bs(H)$ with $P^2=P$ and $P(\Bs(H))=R$.
+    \item Every cp map $S\to R$ extends to a cp map $T\to R$ whenever $S\subseteq T$ is a unital inclusion of operator systems with the induced matrix ordering.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+As in \cite[Proposition~15.1, pp.~207--208]{Paulsen2003}, extend $\Id_R$ along the inclusion $R\subseteq\Bs(H)$ to obtain $(1)\Rightarrow(2)$. Suppose now that we are given such a $P$ and a cp map $\phi\colon S\to R$ as in $(3)$. Writing $j\colon R\to\Bs(H)$ for the inclusion, use \Cref{thm: Arveson extension} to extend $j\circ\phi$ to a cp map $\Psi\colon T\to\Bs(H)$. Then $P\circ\Psi$ takes values in $R$ and agrees with $\phi$ on $S$, since $P$ fixes its range pointwise. This proves $(2)\Rightarrow(3)$. Finally, $(3)\Rightarrow(1)$ since an extension necessarily preserves the value at the unit.
+\end{proof}
+
+Notice that $P$ in $(2)$ is automatically unital, since $1_H\in R$ and $P$ fixes its range. Moreover, $R=\ker(\Id_{\Bs(H)}-P)$ is norm closed by \Cref{cor: order determines matrix norms}. In particular, an incomplete operator system cannot be injective.
+
+\smallskip
+We can now return to the very first operation that we discarded. Can we multiply two elements of an injective operator system? Their product in $\Bs(H)$ may lie outside the space. We do, however, have a distinguished way of sending it back to the space once we have chosen $P$.
+
+\begin{construction}{The Choi--Effros Product}{const: Choi Effros product}
+Let $P\colon\Bs(H)\to\Bs(H)$ be a ucp projection and put $R\defeq P(\Bs(H))$. For $a,b\in R$ put
+\[a\circ b\defeq P(ab).\]
+We keep the vector space structure, involution, norm and identity of $R$. Let us verify that this produces a unital $\dual{C}$-algebra with the original matrix ordering \cite[Theorem~3.1]{choi-effros-injectivity-1977}. We use the argument of \cite[Theorem~15.2, pp.~208--209]{Paulsen2003}.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+For $a\in R$ and $x\in\Bs(H)$, we have $P(ax)=P(aP(x))$ and $P(xa)=P(P(x)a)$.
+\end{claim}
+The difficulty is that $P$ need not be multiplicative. To measure the failure of multiplicativity, write $P(z)=\dual{J}\pi(z)J$ as in \Cref{thm:stinespring_dilation_of_cp_maps} and put $D_z=(1-J\dual{J})\pi(z)J$. Then
+\[\dual{D_y}D_z=P(\dual{y} z)-P(\dual{y})P(z).\]
+The following positive matrix is just $[\dual{D_{y_i}}D_{y_j}]_{i,j=1}^2$ for $y_1=\dual{a}$ and $y_2=x$.
+\[\begin{pmatrix}
+P(a\dual{a})-a\dual{a} & P(ax)-aP(x)\\
+P(\dual{x}\dual{a})-P(\dual{x})\dual{a} & P(\dual{x} x)-P(\dual{x})P(x)
+\end{pmatrix}\geq0.\]
+Now apply $P^{(2)}$. The upper left corner becomes $P^2(a\dual{a})-P(a\dual{a})=0$. A positive block matrix with a zero diagonal corner has zero off-diagonal entries. Indeed, the positive square root vanishes on the corresponding summand. Thus $P(P(ax)-aP(x))=0$, proving the first identity. Taking adjoints and replacing $a,x$ by their adjoints gives the second.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The product $\circ$ makes $R$ a unital $\dual{C}$-algebra, and the identity on $R$ is a unital complete order isomorphism between its two operator system structures.
+\end{claim}
+Indeed, for $a,b,c\in R$ the first claim gives
+\[(a\circ b)\circ c=P(P(ab)c)=P(abc)=P(aP(bc))=a\circ(b\circ c).\]
+The unit and involution are compatible with this product since $P$ fixes $R$ and preserves adjoints. Also, $P$ is contractive, so $\norm{a\circ b}\leq\norm{a}\norm{b}$. The Schwarz inequality for $P$, obtained by taking $y=z=a$ in the formula for $\dual{D_y}D_z$, gives $\dual{a} a\leq P(\dual{a} a)$. Hence
+\[\norm{a}^2=\norm{\dual{a} a}\leq\norm{P(\dual{a} a)}=\norm{\dual{a}\circ a}\leq\norm{a}^2.\]
+Since $R$ is closed, this proves the $\dual{C}$-algebra assertion.
+
+\smallskip
+Finally, the same proof applied to $P^{(n)}$ gives precisely the matrix product over $(R,\circ)$, since the $(i,j)$-th entry of $P^{(n)}(AB)$ is $\sum_k a_{ik}\circ b_{kj}$. Thus, by uniqueness of the $\dual{C}$-norm, the matrix norms coincide. The positive cones coincide as well, since a self-adjoint operator $X$ is positive iff $\norm{X-rI}\leq r$ for some $r\geq0$. This criterion uses only the norm, involution and unit at the given matrix level.
+\end{construction}
+
+Here is a small example in which one can actually see the difference between the two multiplications.
+
+\begin{example}{}{exam: a range which is not an algebra}
+Consider the map
+\[P:M_3\to M_3\ ,\ [x_{ij}]\mapsto\operatorname{diag}\left(x_{11},x_{22},\frac{x_{11}+x_{22}}2\right).\]
+Each diagonal entry defines a state on $M_3$, so their direct sum $P$ is ucp. Its value only depends on the first two diagonal entries, which it leaves unchanged. Thus $P^2=P$. The matrix $a=\operatorname{diag}(1,-1,0)$ belongs to the range, whereas $a^2=\operatorname{diag}(1,1,0)$ does not. In the algebra of \Cref{const: Choi Effros product}, we have $a\circ a=I_3$.
+\end{example}
+
+We have used positive functionals on $M_n(V)$ to extend cp maps. Let us now read \Cref{lem: cp maps and positive functionals} in the opposite direction. A linear map $V\to M_n$ is simply an $n\times n$ matrix of linear functionals. Thus, the cp maps amongst them tell us which matrices of functionals we ought to call positive.
+
+\smallskip
+In \Cref{thm:density_operator_characterization_steering} we identified positive normalized functionals on full matrix algebras with density operators. We will now work with a finite-dimensional operator system $V$ which may be a proper subspace of a matrix algebra, or may have been given to us abstractly. In particular, we would like a description of positivity on the dual which makes no reference to an ambient trace.
+
+\begin{construction}{The Dual Matrix Ordering}{const: dual matrix ordering}
+For $V\in\UniOpSys$ finite-dimensional, put $V^d\defeq\Mor{\Vect{\C}}{V}{\C}$ and $\dual{f}(x)\defeq\overline{f(\dual{x})}$. For each $n\in\N$, identify a matrix $F=[f_{ij}]\in M_n(V^d)$ with the map
+\[\phi_F:V\to M_n\ ,\ x\mapsto [f_{ij}(x)].\]
+We declare $F\in M_n(V^d)^+$ iff $\phi_F$ is cp.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+These cones define a matrix ordering on $V^d$. If $\alpha\colon V\to W$ is cp between finite-dimensional systems, then so is the dual map
+\[\alpha^d:W^d\to V^d\ ,\ f\mapsto f\circ\alpha.\]
+\end{claim}
+The cone of cp maps is closed under addition and multiplication by non-negative scalars. Each such map preserves adjoints, so its matrix of functionals is self-adjoint. If $\phi_F$ and $-\phi_F$ are cp, they vanish on $V^+$, which spans $V$ over $\C$ by the order-unit property. Thus $F=0$. Finally, $\dual{A} F A$ corresponds to $x\mapsto\dual{A}\phi_F(x)A$, and $(\alpha^d)^{(n)}(G)$ corresponds to $\phi_G\circ\alpha$. These maps are cp whenever $F$ and $G$ are positive.
+\end{construction}
+
+Which element of $V^d$ should play the role of the order-unit? Evaluation at $e$ will be useful to us, but it is a functional on $V^d$ and hence belongs to $V^{dd}$. To choose an element of $V^d$ itself, let us first see what happens in the familiar case.
+
+\begin{example}{}{exam: faithful state on matrices}
+For $V=M_k$ the normalized trace $\omega(x)=\Tr(x)/k$ dominates every state up to a scalar. Indeed, writing $f(x)=\Tr(\rho x)$ with $\rho\in\Ds(\C^k)$, we have $\rho\leq I_k$ and hence
+\[\forall x\in M_k^+\colon\qquad f(x)=\Tr(x^{1/2}\rho x^{1/2})\leq\Tr(x)=k\omega(x).\]
+Could we have used a vector state instead? For $k>1$ a vector state vanishes at some rank-one projection. No positive multiple of it can dominate $\omega$ at that projection.
+\end{example}
+
+\begin{terminology}{}{term: faithfulness on an operator system}
+A state $\omega$ on a unital operator system $V$ is called \emph{faithful} iff $\omega(x)>0$ for every non-zero $x\in V^+$.
+\end{terminology}
+
+In fact, if a state is to be an order-unit on the dual, it must be faithful. If $\omega(x)=0$ for some non-zero $x\in V^+$, then \Cref{prop: states detect the order} gives a state $f$ with $f(x)>0$ and the preceding obstruction applies. In finite dimensions this is all we have to check, even though we want order-units at \emph{every} matrix level. See \cite[Corollary~4.5]{choi-effros-injectivity-1977} and, for both the choice of order-unit and the bidual identification, \cite[Theorems~1.2 and~1.3, pp.~102--103]{Kavruk2014Nuclearity}.
+
+\begin{proposition}{}{prop: dual operator system}
+Let $(V,e)\in\UniOpSys$ be finite-dimensional. Then faithful states on $V$ exist. For every such state $\omega$, the pair $(V^d,\omega)$ is a unital operator system. Evaluation at $e$ is a faithful state $\widehat e$ on this system, and
+\[J:(V,e)\to(V^{dd},\widehat e)\ ,\ x\mapsto J(x)\ ,\ J(x)(f)\defeq f(x),\]
+is a unital complete order isomorphism.
+\end{proposition}
+\begin{proof}
+First consider the compact set $\{x\in V^+\mid\norm{x}=1\}$. Each of its points has strictly positive value under some state, by \Cref{prop: states detect the order}. The open sets where these states are strictly positive admit a finite subcover. Averaging the corresponding finitely many states gives us a faithful state.
+
+\begin{claim}
+For each $n\in\N$, the matrix $\omega_n=\operatorname{diag}(\omega,\ldots,\omega)$ is an Archimedean order unit of $M_n(V^d)$.
+\end{claim}
+By \Cref{lem: cp maps and positive functionals}, the cone at this level corresponds to the positive functionals on $M_n(V)$. In this correspondence $\omega_n$ is sent to the functional
+\[g([x_{ij}])=\sum_{i=1}^n\omega(x_{ii}).\]
+If $X=[x_{ij}]\geq0$ and $g(X)=0$, then all the $x_{ii}$ vanish by faithfulness. Why does this imply $X=0$? Realize $V$ in $\Bs(H)$ and let $J_i\colon H\to H^n$ be the inclusion of the $i$-th summand. Then
+\[0=x_{ii}=\dual{J_i}XJ_i=\dual{(X^{1/2}J_i)}(X^{1/2}J_i).\]
+Thus $X^{1/2}$ vanishes on every summand of $H^n$. Consequently $g$ has a strictly positive minimum on the compact set of positive elements of norm one in $M_n(V)$.
+
+\smallskip
+Given a self-adjoint $F\in M_n(V^d)$, the corresponding functional $h=f_{\phi_F}$ is real-valued on self-adjoint matrices. Divide the maximum of $\abs{h}$ on this compact set by the minimum of $g$ to obtain $r\geq0$ with $-rg\leq h\leq rg$. This gives $-r\omega_n\leq F\leq r\omega_n$. Moreover, if $h+\epsilon g$ is positive for all $\epsilon>0$, then $h$ is positive by pointwise passage to the limit. This proves the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+If $f\geq0$ and $f(e)=0$, the order-unit bounds force $f$ to vanish on $\selfadjointpart{V}$, hence on $V$. Since $\omega(e)=1$, this proves that $\widehat e$ is a faithful state. Thus, the claim also applies to $(V^d,\omega)$.
+
+\begin{claim}
+For $X=[x_{ij}]\in M_n(V)$, we have $J^{(n)}(X)\geq0$ iff $X\geq0$.
+\end{claim}
+By definition, $J^{(n)}(X)\geq0$ iff the map $f\mapsto[f(x_{ij})]$ from $V^d$ to $M_n$ is cp. Applying its $k$-th amplification to $F=[f_{pq}]\in M_k(V^d)^+$ gives the matrix
+\[\big[[f_{pq}(x_{ij})]_{i,j=1}^n\big]_{p,q=1}^k.\]
+Interchanging the two tensor factors by a unitary gives exactly $\phi_F^{(n)}(X)$. If $X$ is positive, this is positive for every $k$ and $F$. Conversely, among these tests are all matrix states of size $n$, so \Cref{prop: matrix states detect positivity} gives the result.
+
+\noindent\rule{8cm}{0.4pt}
+
+Since $V$ is finite-dimensional, evaluation is a linear isomorphism onto $V^{dd}$. Its value at $e$ is $\widehat e$ by construction, which completes the proof.
+\end{proof}
+
+What happens to the choice of a faithful state when we dualize a morphism of unital operator systems?
+
+\begin{remark}[breakable=false]{}{rem: duality and the chosen state}
+Let $\alpha\colon V\to W$ be ucp between finite-dimensional systems with faithful states $\omega_V,\omega_W$. Then $\alpha^d$ is unital iff $\omega_W\circ\alpha=\omega_V$. On the other hand, it always preserves the evaluation states, since
+\[\forall f\in W^d\colon\qquad
+ \widehat{1_V}(\alpha^d(f))=f(\alpha(1_V))=f(1_W)=\widehat{1_W}(f).\]
+Thus on the category of triples $(V,e,\omega_V)$ with state-preserving ucp maps, the assignment $(V,e,\omega_V)\mapsto(V^d,\omega_V,\widehat e)$ is a contravariant equivalence. Indeed, the evaluation isomorphism of \Cref{prop: dual operator system} preserves the chosen states because $J_V(x)(\omega_V)=\omega_V(x)$, and is natural because $\alpha^{dd}(J_V(x))(f)=f(\alpha(x))$.
+\end{remark}
+
+Let us illustrate the qualification about the units. Give $M_2$ the normalized trace $\tau=\Tr/2$ and $\C$ its unique state. Consider
+\[\alpha:M_2\longrightarrow\C\ ,\ a\longmapsto\inp{ae_0}{e_0}.\]
+This map is ucp. Identifying $\C^d$ with $\C$, we have $\alpha^d(1)=\alpha$. But $\alpha(P_{e_1})=0$, whereas $\tau(P_{e_1})=\tfrac12$. Thus $\alpha^d$ fails to preserve the unit. Could we repair this by choosing a different faithful state on $M_2$? The same projection rules out every such choice.
+
+\smallskip
+Suppose now that Alice and Bob share a preparation. We do have a distinguished state on Bob's system $T$, namely its marginal. When we describe the joint preparation by a map from Alice's observables to $T^d$, where does this marginal occur?
 
 \end{document}

@@ -1,25 +1,36 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
+
 \newpage
 \section{Composite Systems and Entanglement}\label{sec:composite_systems_and_entanglement}
 \markboth{\MakeUppercase{\thesection\quad Entanglement}}{}
 
 \begin{motivation}{\large Summary}{}
-Quantum theory departs most sharply from classical probability when systems are composed.  Tensor products create pure states whose local restrictions are mixed, and this phenomenon drives entanglement, steering and nonlocality.  Since tensor products of $\dual{C}$-algebras were developed in NCG I, we can separate the genuinely quantum statements from the tensor-product technology supporting them.  We begin with the operational and convex-geometric meaning of a density operator, pass to tensor products, partial traces and purification, and then explain how the non-uniqueness of ensemble decompositions becomes quantum steering.  The lecture narrative comes from Lectures 20--26 of \cite{GrossFoundationsQM2020}; the detailed finite-dimensional model follows \cite[Secs.~8--9]{HarrisPandeyEntanglement2016}.
+In this lecture, we will discuss the following questions.
+\begin{enumerate}
+    \item Given a state of a composite system, which states do we assign to its constituents? Can we recover the former from the latter?
+    \item How do we decide whether Alice and Bob could have prepared their state using only shared classical randomness?
+    \item Which preparations of Bob's system can Alice realize by measuring her own system?
+\end{enumerate}
+We follow \cite[Week~7, recordings~2--7]{GrossFoundationsQM2020} and \cite[Sections~3.3--3.5, 8--8.1 and~9.1, pp.~8--17, 60--66 and~72--73]{HarrisPandeyEntanglement2016}. For the last question we will also make use of \cite[pp.~14--18]{HughstonJozsaWootters1993} and \cite[arXiv v3, Sections~I.B--C and~II.B, pp.~3--4 and~9]{UolaCostaNguyenGuhneSteering2020}.
 \end{motivation}
 
+We will use the following conventions in this lecture.
+
 \begin{filingbox}[NavyBlue]{Conventions}
-For finite-dimensional systems $A$ and $B$, the composite Hilbert space is $H_A\otimes H_B$ and the observable algebra is $\Bs(H_A)\otimes\Bs(H_B)$.  Partial traces are denoted by $\operatorname{Tr}_A$ and $\operatorname{Tr}_B$.  A product state is separable, while a convex combination of product states is a separable mixed state.
+In this lecture $H,H_A,H_B\in\Hilb$ are non-zero and finite-dimensional. We denote the identity operator on $H$ by $1_H$. Our inner products are linear in the first variable. As in \Cref{const: unit vectors form density operators}, we write $P_\xi$ for the projection given by $P_\xi\eta=\inp{\eta}{\xi}\xi$ when $\norm{\xi}=1$.
 \end{filingbox}
 
-\newpage 
-
-Let's start with some motivation.  Bell nonlocality is formulated entirely in terms of classical input-output data: one asks whether the observed probabilities admit a local hidden-variable explanation.  Entanglement theory takes the opposite point of view and assumes the quantum formalism on both sides from the outset.  Steering lies between these extremes.  Alice's laboratory is described only through a classical choice and a classical outcome, while Bob's laboratory is described by conditional quantum states.  In the memorable phrase used in the lecture, steering is therefore ``half classical and half quantum.''
-
-This intermediate position is exactly why steering belongs here.  It forces us to understand what a mixed state means, why its pure-state decomposition is non-unique, and how conditional states of a composite system are formed.  At the same time, it leads directly toward quantum information theory: assemblages are convex objects, measurements are ucp maps out of commutative algebras, and local-hidden-state models become factorization problems for positive data.
+\newpage
+Let's start with some motivation.
 
 \begin{motiv}
-How can Alice's choice of measurement alter the ensemble by which Bob describes his system without altering Bob's unconditional reduced state and hence without permitting signalling?
+Recall the four preparations in \Cref{rem: four preparations for Bob}. Suppose that Bob's entire record consists of the results of measurements of $\sigma_z$. Would he be justified in identifying the preparations $P_{e_+}$ and $P_{e_-}$? He obtains either sign with probability $\tfrac12$ in both cases. If we now allow him to measure $\sigma_x$, one preparation gives him the answer $+1$ with certainty and the other gives him $-1$ with certainty.
+
+\smallskip
+Thus, before we can say whether two preparations are distinguishable, we ought to specify which measurements Bob is allowed to make.
 \end{motiv}
+
 \end{document}

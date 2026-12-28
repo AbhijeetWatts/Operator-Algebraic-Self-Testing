@@ -8,37 +8,29 @@
 
 \begin{motivation}{\large Summary}{mot: matrix ordered spaces}
 \label{mot: matrix ordered spaces}
-In this lecture, we will cover the following topics:
+In this lecture, we will discuss the following questions.
 \begin{enumerate}
-    \item The basic structure of matrix ordered $\star$-vector spaces and the
-    completely positive maps between them.
-    \item The Choi--Effros representation theorem, which realizes every
-    abstract operator system as a concrete operator system.
+    \item Which of the properties of the positive cone of a $\dual{C}$-algebra make sense on a vector space on which we have no multiplication?
+    \item How do we recognize the unital self-adjoint subspaces of $\Bs(H)$ amongst such spaces? How much of one of these subspaces can we recover from its states?
+    \item Which completely positive maps can we extend from such a subspace to the whole algebra? What does this have to do with duality?
 \end{enumerate}
-The principal source is Choi and Effros,
-\emph{Injectivity and Operator Spaces}(\cite{choi-effros-injectivity-1977}), though we do make use of other books which discuss operator systems. In \Cref{subsec:matrix-ordered-spaces-I}, we include a brief introduction to (pre)-ordered vector spaces based partly on \cite{jameson1970ordered}. 
+Our principal reference is Choi and Effros, \emph{Injectivity and Operator Spaces} \cite[Theorems~3.1 and~4.4 and Corollary~4.5]{choi-effros-injectivity-1977}. For the proofs we will use \cite[Theorems~13.1 and~15.2, pp.~177--180 and~208--209]{Paulsen2003}. In \Cref{subsec:matrix-ordered-spaces-I} we will also make use of \cite[Chapter~0, Section~0.2, pp.~viii--xv]{jameson1970ordered} and \cite[arXiv v4, Section~2, pp.~4--15]{PaulsenTomforde2009} for the elementary theory of ordered vector spaces.
 \end{motivation}
 
-Here are the less common notational conventions used in this lecture.
+We will use the following conventions in this lecture.
 
 \begin{filingbox}[NavyBlue]{Conventions}
-If $V$ is a complex $\star$-vector space, then $M_n(V)$ denotes the
-$\star$-vector space of $n$-by-$n$ matrices over $V$.  The symbols
-$\mathcal S$ and $\mathcal T$ are reserved for operator systems, and all
-unital completely positive maps are complex linear.
+We write $M_n(V)$ for $\Mat{n}{n}{V}$, $M_n$ for $M_n(\C)$ and $f^{(n)}$ for the map obtained by applying $f$ entry-wise. We write $I_n$ for the identity matrix in $M_n$ and $e_n$ for the diagonal matrix with $e$ on the diagonal. All the operator systems in this lecture are unital. We do not assume that they are norm closed.
 \end{filingbox}
 
 \newpage
-
 Let's start with some motivation.
 
 \begin{motiv}
-Self-testing statements are ultimately phrased in terms of positive elements,
-states, and completely positive maps at every matrix level.  Matrix ordered
-spaces isolate precisely this structure.  The abstract theory is useful only
-if its objects can be represented concretely inside operator algebras; the
-Choi--Effros theorem provides that bridge and is therefore the endpoint of
-this lecture.
+Let us return to the space $\Vs$ of \Cref{rem:the_space_observed_in_self_testing}. We could calculate the expectation of a sum of two observables in $\Vs$ by adding their expectations. We could not, in general, do the same thing with their product. How, then, are we supposed to say that one of these observables is larger than the other?
+
+\smallskip
+In the algebra $\Us$ the assertion $a\leq b$ simply means that $b-a$ is positive. To make this assertion for $a,b\in\selfadjointpart{\Vs}$ we need only remember which elements of this real vector space are positive. Which properties of this set should we retain?
 \end{motiv}
 
 \end{document}

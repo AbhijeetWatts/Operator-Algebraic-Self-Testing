@@ -8,34 +8,33 @@
 \label{sec:tensor-products-of-operator-systems}
 
 \begin{motivation}{\large Summary}{}
-In this lecture, we will cover the following topics:
+In this lecture, we will discuss the following questions.
 \begin{enumerate}
-    \item The minimal, maximal, commuting, and injective tensor-product
-    structures on operator systems.
-    \item Nuclearity and the comparison problems that distinguish these
-    tensor products.
+    \item Given two operator systems $S$ and $T$, how should we order the matrices over their algebraic tensor product?
+    \item Which of these choices describes the experiment we performed in \Cref{subsec:a_first_def_of_self_testing_II}? What changes if we only require that Alice's operators commute with Bob's?
+    \item Does it make a difference if we enlarge one of the two operator systems before taking the tensor product?
 \end{enumerate}
 The principal source is Kavruk, Paulsen, Todorov, and Tomforde,
-\emph{Tensor Products of Operator Systems} (\cite{kavruk-paulsen-todorov-tomforde-2011}). The contents of this lecture were given by Hridoyananda Saikia (\Cref{subsec:tensor_products_of_operator_systems_I}) and Lucas Hall (\Cref{subsec:tensor_products_of_operator_systems_II}). 
+\emph{Tensor Products of Operator Systems} \cite[Sections~3--7, pp.~273--298]{kavruk-paulsen-todorov-tomforde-2011}. The contents of this lecture were given by Hridoyananda Saikia (\Cref{subsec:tensor_products_of_operator_systems_I}) and Lucas Hall (\Cref{subsec:tensor_products_of_operator_systems_II}).
 \end{motivation}
 
-Here are the less common notational conventions used in this lecture.
+We will use the following conventions in this lecture.
 
 \begin{filingbox}[NavyBlue]{Conventions}
-If $S$ and $T$ are operator systems, then we denote the algebraic tensor product of their underlying vector spaces by $\tensor{\C}{S}{T}$.
+We write $\tensor{\C}{S}{T}$ for the algebraic tensor product and $\tensor{\tau}{S}{T}$ for the same vector space equipped with a specified matrix order. We do not take a completion unless we explicitly say so. We use $M_n=M_n(\C)$, $I_n=1_{M_n}$ and $f^{(n)}=M_n(f)$ as in \Cref{sec:matrix-ordered-spaces}.
 \end{filingbox}
 
 \newpage
-
 Let's start with some motivation.
 
 \begin{motiv}
-Different physical and operator-algebraic models impose different positivity
-conditions on the same algebraic tensor product.  Operator-system tensor
-products make those choices explicit.  Their comparison maps and equality
-problems are especially important in self-testing, where one must distinguish
-tensor-product strategies from commuting-operator strategies without losing
-the matrix-order structure seen by correlations.
+Suppose that I tell you which effects $M_a^x$ and $N_b^y$ Alice and Bob used in \Cref{def: POVM quantum model} and give you their table of probabilities. How much of the state have I specified? Put
+\[S=\Span\{M_a^x\mid a\in A,\ x\in X\},\qquad
+ T=\Span\{N_b^y\mid b\in B,\ y\in Y\}.\]
+If the table comes from a preparation, the prescription $f(M_a^x\otimes N_b^y)=p(a,b\mid x,y)$ determines $f$ on the entire algebraic tensor product of $S$ and $T$.
+
+\smallskip
+Conversely, suppose only that these numbers respect the linear relations among the indicated tensors. We obtain a unital linear functional. Before we can ask whether it is a state we have to answer a more elementary question. Which elements of this tensor product are positive?
 \end{motiv}
 
 \end{document}

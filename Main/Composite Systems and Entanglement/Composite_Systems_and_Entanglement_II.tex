@@ -1,176 +1,163 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 
+\newpage
 \subsection{Separable States, Entanglement Witnesses and Steering}\label{sec:composite_systems_and_entanglement_II}
 
-We know what it means for a \emph{vector} to be a product vector, but mixed states force us to be slightly more careful. Suppose a source tosses an ordinary classical coin, chooses a product state according to the outcome, and then forgets which outcome occurred. Such a source has created classical correlation between Alice and Bob, but it has not created entanglement. Thus it would be much too restrictive to call only the literal products $\rho_A\otimes\rho_B$ unentangled. We must also include their classical mixtures.
+In \Cref{rem: two kinds of local data} we considered two states with the same reductions. To prepare the second, Alice and Bob need only toss a common coin and each prepare $e_0$ on heads and $e_1$ on tails. Could some more ingenious use of a common coin have given them the first state as well?
 
 \begin{definition}{}{def:separable_density_operator}
-A density operator $\rho_{AB}$ is separable if it admits a decomposition
-\[
-\rho_{AB}=\sum_{k=1}^n p_k\rho_k^A\otimes\rho_k^B,
-\qquad p_k\geq0,\quad\sum_kp_k=1.
-\]
-Otherwise it is entangled.  Equivalently, the separable states form the closed convex hull of the product states.
+A state $\rho_{AB}\in\Ds(H_A\otimes H_B)$ is \emph{separable} iff there exist $\Lambda\in\FinSet$, $p\in\Delta(\Lambda)$ and states $\rho_\lambda^A\in\Ds(H_A)$, $\rho_\lambda^B\in\Ds(H_B)$ such that
+\[\rho_{AB}=\sum_{\lambda\in\Lambda}p(\lambda)\rho_\lambda^A\otimes\rho_\lambda^B.\]
+Otherwise we call $\rho_{AB}$ \emph{entangled}.
 \end{definition}
 
-This is the right definition for an operational reason: local preparation devices coordinated by shared classical randomness produce exactly the separable states. The definition is nevertheless difficult to use. It asks for the existence of an unspecified convex decomposition, and a density operator does not arrive with such a decomposition attached. We therefore want criteria which can detect that a state lies outside the separable set.
+This is precisely \Cref{def:gpt_separable_entangled} for the quantum systems of \Cref{exam:gpt_quantum_system_overview}. If $\rho_{AB}=P_u$ is pure, extremality forces every product state occurring with positive weight to equal $P_u$. Both factors must then have rank one, by multiplicativity of rank. Thus the two uses of the word entangled agree by \Cref{cor:pure_state_entanglement_criteria}. In particular, no such coin produces $P_{\Phi^+}$.
 
-The first criterion is geometric rather than computational. Since the separable states form a compact convex set, every entangled state can be placed strictly on the other side of a hyperplane. The operator representing that hyperplane is called an entanglement witness.
+\smallskip
+For a mixed state, failure to find a decomposition need hardly mean that none exists. Can we certify this failure by measuring a single quantum random variable? The following argument is the finite-dimensional separation argument of \cite[arXiv v2, Lemma~1, pp.~4--5]{Horodecki1996PPT}.
 
-\begin{theorem}{Entanglement-Witness Separation}{thm:entanglement_witness_separation}
-A state $\rho_{AB}$ is entangled if and only if there exists a self-adjoint operator $W$ such that
-\[
-\operatorname{Tr}(W\sigma)\geq0
-\]
-for every separable state $\sigma$, while $\operatorname{Tr}(W\rho_{AB})<0$.
+\begin{theorem}{Entanglement Witnesses}{thm:entanglement_witness_separation}
+A state $\rho_{AB}$ is entangled iff there exists $W\in\selfadjointpart{\Bs(H_A\otimes H_B)}$ with
+\[\Tr(W\rho_{AB})<0,\qquad \Tr(W\sigma)\geq0\quad\text{for every separable }\sigma.\]
+We call such a $W$ an \emph{entanglement witness} for $\rho_{AB}$.
 \end{theorem}
-
-\begin{proof}[Idea]
-The separable states form a compact convex subset of the finite-dimensional affine space of density operators.  Apply strict hyperplane separation to a point outside this set and represent the separating functional with the Hilbert--Schmidt pairing.
-\end{proof}
-
-The theorem tells us that every entangled state is detectable by some observable, but it does not tell us how to find the observable efficiently. In that sense, it is an existence theorem and not yet a laboratory recipe. A very useful necessary test comes from applying a map which is positive on each local factor but fails to be completely positive on entangled inputs.
-
-\begin{proposition}{The Partial-Transpose Test}{prop:PPT_test}
-If $\rho_{AB}$ is separable, then its partial transpose
-\[
-\rho_{AB}^{\Gamma_B}\defeq(\Id\otimes\transpose{\cdot})(\rho_{AB})
-\]
-is positive.  In dimensions $2\otimes2$ and $2\otimes3$, this condition is also sufficient for separability.
-\end{proposition}
-
-Here is the point of the test. If $\rho_{AB}=\sum_kp_k\rho_k^A\otimes\rho_k^B$ is separable, then
-\[
-\rho_{AB}^{\Gamma_B}=\sum_kp_k\rho_k^A\otimes(\rho_k^B)^{\mathsf T}\geq0
-\]
-because transposition preserves positivity on a single matrix algebra. Entanglement is exactly what permits partial transposition to reveal a negative direction. The low-dimensional sufficiency statement is exceptional; in larger dimensions, positive partial transpose is not the same thing as separability.
-
-We now turn to the central phenomenon of this section. Let $\rho_{AB}$ be a bipartite state. If Alice ignores her system, then Bob is described by $\rho_B=\Tr_A(\rho_{AB})$. If Alice instead measures and announces an outcome, then Bob has more information and should update his state. We need to record two pieces of data: the probability that Alice saw the outcome and the normalized state Bob assigns after learning it. It is remarkably convenient to package both pieces into one positive operator by declining to normalize immediately.
-
-\begin{definition}{}{def:normalized_and_unnormalized_conditional_states}
-Let $(E_{a\mid x})_a$ be Alice's measurement with setting $x$.  Bob's \emph{unnormalized conditional state} is
-\[
-\sigma_{a\mid x}
-\defeq\Tr_A\bigl((E_{a\mid x}\otimes1)\rho_{AB}\bigr).
-\]
-Its trace is the probability of Alice's outcome,
-\[
-p(a\mid x)=\Tr(\sigma_{a\mid x}),
-\]
-and, when this number is nonzero, Bob's normalized conditional state is
-\[
-\rho_{B\mid a,x}=\frac{\sigma_{a\mid x}}{p(a\mid x)}.
-\]
-\end{definition}
-
-The adjective ``unnormalized'' is doing useful work here. The direction of $\sigma_{a\mid x}$ in the positive cone records the posterior state, while its trace records the probability of the classical event. In particular, a family $(\sigma_{a\mid x})_a$ contains strictly more information than the corresponding family of normalized states alone.
-
-There is an immediate consistency condition which must be checked. If Alice does not tell Bob which outcome occurred, then her choice of measurement cannot change Bob's state; otherwise the formalism would permit instantaneous signalling. This is exactly what the normalization of a POVM guarantees.
-
-\begin{proposition}{No-Signalling for Conditional States}{prop:no_signalling_conditional_states}
-For every measurement choice $x$,
-\[
-\sum_a\sigma_{a\mid x}=\rho_B.
-\]
-In particular, Bob's unconditional state is independent of Alice's choice.
-\end{proposition}
-
 \begin{proof}
-Using $\sum_aE_{a\mid x}=1_A$ and linearity of the partial trace,
-\[
-\sum_a\sigma_{a\mid x}
-=\Tr_A\!\left(\left(\sum_aE_{a\mid x}\otimes1\right)\rho_{AB}\right)
-=\Tr_A(\rho_{AB})=\rho_B.
-\]
+The inequalities preclude separability. Conversely, let $K$ be the set of separable states. Product states form a compact set by \Cref{prop:quantum_states_convex_extreme_points} and continuity of the tensor product. If $d=\dim(H_A\otimes H_B)$, its convex hull $K$ is compact too. Indeed, by Carath\'eodory's theorem in the real affine hyperplane of trace-one self-adjoint matrices, at most $d^2$ product states suffice. Hence $K$ is the continuous image of the product of a compact simplex and $d^2$ copies of the set of product states.
+
+\smallskip
+If $\rho_{AB}\notin K$, strict separation and the real trace pairing give a self-adjoint $h$ and $c\in\R$ such that $\Tr(h\rho_{AB})<c\leq\Tr(h\sigma)$ for every $\sigma\in K$. Since all our states have trace one, $W=h-c1_{H_A\otimes H_B}$ has both required properties.
 \end{proof}
 
-We have already seen this distinction in \Cref{rem: four preparations for Bob}. Put $e_\pm=(e_0\pm e_1)/\sqrt2$. For the Bell vector $\Phi^+=(e_0\otimes e_0+e_1\otimes e_1)/\sqrt2$, Alice's choice of $\sigma_z$ or $\sigma_x$ gives Bob one of the two decompositions
-\[
-  \tfrac12 e_0e_0^*+\tfrac12 e_1e_1^*
-  =\tfrac12 1_2
-  =\tfrac12 e_+e_+^*+\tfrac12 e_-e_-^*.
-\]
-Only when Alice tells Bob which outcome she obtained can he condition on the corresponding term. Without this information he sees the same density operator $\rho_B=1_2/2$ for either choice of measurement.
+We already have a way of producing some of these witnesses. Recall the calculation with the flip in \Cref{prop:partial_transpose_not_positive}. What would that calculation have given us had we started with a separable state?
 
-Now, one should not call every such dependence ``steering'' without first ruling out a classical explanation. Imagine that the source chooses a classical label $\lambda$, places a fixed state in Bob's laboratory, and merely gives Alice correlated classical information. Alice's announcement could then change Bob's knowledge without her measurement having any genuinely quantum influence on the ensemble. The next definition isolates exactly this possibility.
-
-\begin{definition}{}{def:steering_assemblage}
-Let $\rho_{AB}$ be bipartite and let $(E_{a\mid x})_a$ be Alice's POVM for setting $x$.  Bob's subnormalized conditional states
-\[
-\sigma_{a\mid x}\defeq\operatorname{Tr}_A\bigl((E_{a\mid x}\otimes1)\rho_{AB}\bigr)
-\]
-form an assemblage.  It is unsteerable if there are positive operators $(\tau_\lambda)_\lambda$ and conditional probabilities $p(a\mid x,\lambda)$ such that
-\[
-\sigma_{a\mid x}=\sum_\lambda p(a\mid x,\lambda)\tau_\lambda.
-\]
-\end{definition}
-
-The terminology ``local hidden state'' is important. In such a model, the source first chooses $\lambda$ and installs the fixed quantum state $\tau_\lambda/\Tr(\tau_\lambda)$ on Bob's side. Alice's choice and outcome merely reveal classical information about $\lambda$. Thus the dependence of Bob's conditional state on Alice's data is epistemic in exactly the same way as learning the value of one of two perfectly correlated classical coins. A steerable assemblage rules out this explanation. This is why steering is aptly described as ``half classical and half quantum'': Alice's side is treated as an input-output black box, while Bob's side is trusted to carry genuine quantum states.
-
-Let us return to the Bell-pair example and verify that the two decompositions above cannot be explained by one pre-existing collection of hidden states. The proof uses the extremality of pure states, which is exactly why we developed the convex geometry first.
-
-\begin{proposition}{Steering by a Bell Pair}{prop:bell_pair_is_steerable}
-The four conditional states obtained from $\Phi^+$ by Alice's $\sigma_z$ and $\sigma_x$ measurements do not admit a local hidden state model.
+\begin{proposition}{The Partial Transpose Test}{prop:PPT_test}
+Fix an orthonormal basis of $H_B$ and denote transposition in this basis by $\transpose{\cdot}$. If $\rho_{AB}$ is separable, its partial transpose is positive, i.e.,
+\[\rho_{AB}^{\Gamma_B}\defeq(\Id\otimes\transpose{\cdot})(\rho_{AB})\geq0.\]
 \end{proposition}
-
 \begin{proof}
-Suppose that an LHS model existed.  Condition on the $+1$ outcome of the $\sigma_z$ measurement.  The corresponding normalized conditional state is the pure state $e_0e_0^*$.  Since pure states are extreme in $\Ds(\C^2)$, every hidden state which contributes with nonzero weight to this outcome must equal $e_0e_0^*$.  The $-1$ outcome similarly forces every contributing hidden state to equal $e_1e_1^*$.  Since these two outcomes exhaust Alice's $\sigma_z$ measurement, every hidden state occurring in the model is proportional to one of these two projections.
-
-Apply the same reasoning to Alice's $\sigma_x$ measurement.  It forces every hidden state to be proportional to either $e_+e_+^*$ or $e_-e_-^*$.  No nonzero positive operator is proportional to a projection from both pairs.  This contradicts the requirement that the hidden states are fixed before Alice chooses $x$.
+Apply the partial transpose to the decomposition in \Cref{def:separable_density_operator}. Each term $\rho_\lambda^A\otimes\transpose{(\rho_\lambda^B)}$ is positive, since transposition on a single matrix algebra is positive.
 \end{proof}
 
-So the contradiction does not arise merely because Bob sees two different ensembles. It arises because the four pure conditional states force mutually incompatible answers to the question ``which states were already present before Alice chose her measurement?'' This is the simplest genuinely steerable assemblage.
-
-The Bell pair realizes two particular decompositions of the maximally mixed state. It is natural to ask how accidental this is. Given an arbitrary density operator $\rho_B$, a purification $\Psi$, and an arbitrary pure-state ensemble decomposition of $\rho_B$, can Alice realize that decomposition by measuring the purifying system? The following theorem says that she can. In other words, the non-uniqueness of ensembles and the possibility of remote preparation are two sides of the same statement.
-
-\begin{theorem}{Hughston--Jozsa--Wootters}{thm:HJW_ensemble_classification}
-Let $\rho_B\in\Ds(H_B)$ and let $\Psi\in H_A\otimes H_B$ be a purification whose Schmidt rank equals $\rank(\rho_B)$.  For every finite ensemble decomposition
-\[
-\rho_B=\sum_{a=1}^n p_a\psi_a\psi_a^*,
-\]
-there is a POVM $(E_a)_{a=1}^n$ on $H_A$ such that
-\[
-\Tr_A\bigl((E_a\otimes1)\Psi\Psi^*\bigr)=p_a\psi_a\psi_a^*
-\]
-for every $a$.  Conversely, every POVM on the purifying system produces an ensemble decomposition of $\rho_B$ in this way.
-\end{theorem}
-
-\begin{proof}
-Write a minimal Schmidt decomposition
-\[
-\Psi=\sum_{j=1}^r\sqrt{\lambda_j}\,e_j\otimes f_j,
-\qquad
-\rho_B=\sum_{j=1}^r\lambda_j f_jf_j^*,
-\]
-where each $\lambda_j>0$.  Put $v_a=\sqrt{p_a}\psi_a$ and write $v_a=\sum_j c_{aj}f_j$.  The identity $\sum_av_av_a^*=\rho_B$ says
-\[
-\sum_a\frac{\overline{c_{aj}}c_{ak}}{\sqrt{\lambda_j\lambda_k}}=\delta_{jk}.
-\]
-Define $u_a=\sum_j\overline{c_{aj}}\lambda_j^{-1/2}e_j$.  The displayed relation gives $\sum_au_au_a^*=1_{\Span\{e_j\}}$.  Let $Q$ be the projection onto the orthogonal complement of this span, and replace, say, $u_1u_1^*$ by $u_1u_1^*+Q$.  Together with $E_a=u_au_a^*$ for $a>1$, these effects form a POVM on $H_A$.  Since $(Q\otimes1)\Psi=0$, this extension does not alter any of the conditional states.  Direct substitution yields
-\[
-(u_a^*\otimes1)\Psi=\sum_jc_{aj}f_j=v_a,
-\]
-and hence the required unnormalized conditional state $v_av_a^*=p_a\psi_a\psi_a^*$.
-
-The converse is precisely \Cref{prop:no_signalling_conditional_states}: summing the conditional states produced by a POVM returns $\rho_B$.
-\end{proof}
-
-This is the finite-dimensional form of \cite{HughstonJozsaWootters1993}.  It tells us that steering is not an isolated qubit trick: every ensemble decomposition of a reduced state can be remotely realized from a suitable purification.  Determining whether an arbitrary finite assemblage admits an LHS model is a convex feasibility problem; for fixed finite measurements it can be formulated as a semidefinite program, as discussed in \cite{UolaCostaNguyenGuhneSteering2020}.
-
-We record the conceptual content separately, since it is easy for the matrix calculation in the proof to obscure the point.
-
-\begin{remark}{}{rem:steering_and_nonunique_ensembles}
-Purification allows Alice to realize different ensemble decompositions of the same reduced state on Bob's side.  Steering packages this nonuniqueness into an experimentally testable family of conditional states.  It lies strictly between entanglement and Bell nonlocality in the usual hierarchy of bipartite quantum correlations.
+\begin{remark}{}{rem: partial transpose witness}
+If $\inp{\rho_{AB}^{\Gamma_B}v}{v}<0$ for a unit vector $v$, take $W=P_v^{\Gamma_B}$. Indeed, $\Tr(W\sigma)=\Tr(P_v\sigma^{\Gamma_B})$ by checking on elementary tensors. This gives the two inequalities in \Cref{thm:entanglement_witness_separation}. In particular, for the Bell vector we may take $v$ to be the singlet of \Cref{prop:partial_transpose_not_positive}, since transposing either factor gives half the flip. The converse to the partial transpose test holds in dimensions $2\otimes2$ and $2\otimes3$ by \cite[arXiv v2, Theorem~3, p.~8]{Horodecki1996PPT}. We do not use this deeper result in what follows.
 \end{remark}
 
-This also tells us why steering is the correct transition toward quantum information theory. We have classical inputs and outputs on one side, operator-valued data on the other, and a positivity-constrained factorization problem separating classical from genuinely quantum explanations.
+Let us now return to Bob's two lists. Until this point he has used his entire list to determine $\rho_B$. How should he describe the sublist on which Alice chose $x$ and obtained $a$?
 
-The entire discussion has so far used the spatial tensor product of finite-dimensional matrix algebras. Once one moves to infinite-dimensional systems, the choice of tensor-product model becomes part of the problem rather than invisible background. This motivates the following question, which we postpone until the relevant operator-algebraic machinery is available.
+\smallskip
+Take $X,A\in\FinSet$ non-empty. For each $x\in X$, let Alice's measurement be given by positive operators $(M_a^x)_{a\in A}$ summing to $1_{H_A}$, as in \Cref{exam:gpt_quantum_system_overview}. Such a family is called a POVM. We will justify this description in \Cref{sec:quantum_measurements_compatibility_and_contextuality_I}. If Bob tests an effect $F$, the joint probability of Alice's answer and Bob's affirmative answer is
+\[\Tr\big(\rho_{AB}(M_a^x\otimes F)\big)
+ =\Tr\big(\Tr_A((M_a^x\otimes1_{H_B})\rho_{AB})F\big).\]
+This follows from cyclicity of the trace and \Cref{const: partial trace from restriction}. The operator we are about to define represents precisely this probability as a function of $F$.
+
+\begin{definition}{}{def:normalized_and_unnormalized_conditional_states}
+The \emph{unnormalized conditional state} on Bob's system associated to $(a,x)$ is
+\[\sigma_{a\mid x}\defeq\Tr_A((M_a^x\otimes1_{H_B})\rho_{AB}).\]
+If $p(a\mid x)\defeq\Tr(\sigma_{a\mid x})>0$, we call $\rho_{B\mid a,x}\defeq\sigma_{a\mid x}/p(a\mid x)$ the \emph{conditional state} on Bob's system.
+\end{definition}
+
+Why is $\sigma_{a\mid x}$ even positive? We have taken the partial trace of a product of positive operators which need not commute.
+
+\begin{proposition}{No-Signalling for Conditional States}{prop:no_signalling_conditional_states}
+For every $x\in X$, the operators $\sigma_{a\mid x}$ are positive, their traces are the probabilities of Alice's answers and $\sum_{a\in A}\sigma_{a\mid x}=\rho_B$.
+\end{proposition}
+\begin{proof}
+Put $D=(M_a^x)^{1/2}\otimes1_{H_B}$. Since $D$ commutes with $1_{H_A}\otimes F$, the preceding calculation gives $\Tr(\sigma_{a\mid x}F)=\Tr(D\rho_{AB}D(1_{H_A}\otimes F))$ for every $F$. Hence $\sigma_{a\mid x}=\Tr_A(D\rho_{AB}D)\geq0$. Taking $F=1_{H_B}$ gives Alice's probability. Finally,
+\[\sum_{a\in A}\sigma_{a\mid x}=\Tr_A\left(\left(\sum_{a\in A}M_a^x\otimes1_{H_B}\right)\rho_{AB}\right)=\Tr_A(\rho_{AB})=\rho_B.\]
+\end{proof}
+
+Thus a zero-probability answer contributes the zero operator and requires no choice of conditional state. On every non-empty sublist the classical division by $p(a\mid x)$ gives exactly Bob's Born probabilities for $\rho_{B\mid a,x}$.
+
+Consider again the vector $\Phi^+$ of \Cref{rem: two kinds of local data}. Write $e_\pm=(e_0\pm e_1)/\sqrt2$. Expanding $\Phi^+$ in the two bases as in \Cref{rem: four preparations for Bob} gives
+\[\begin{array}{c|cc}
+ & a=+1 & a=-1\\ \hline
+ \sigma_z & \tfrac12P_{e_0} & \tfrac12P_{e_1}\\
+ \sigma_x & \tfrac12P_{e_+} & \tfrac12P_{e_-}
+\end{array}\]
+for Bob's unnormalized conditional states. Each row sums to $\tfrac12 I_2$. Could the source have decided in advance which state to send Bob, leaving Alice only to communicate some information about its decision?
+
+\begin{definition}{}{def:steering_assemblage}
+An \emph{assemblage} on $H_B$ is a family $(\sigma_{a\mid x})_{a\in A,x\in X}$ of positive operators with $\sum_a\sigma_{a\mid x}=\rho_B$ for some $\rho_B\in\Ds(H_B)$ independent of $x$. It admits a \emph{local hidden state model}, or is \emph{unsteerable}, iff there exist $\Lambda\in\FinSet$, positive operators $\tau_\lambda\in\Bs(H_B)$ and distributions $q(\cdot\mid x,\lambda)\in\Delta(A)$ such that
+\[\forall (a,x)\in A\times X\colon\qquad
+ \sigma_{a\mid x}=\sum_{\lambda\in\Lambda}q(a\mid x,\lambda)\tau_\lambda.\]
+Otherwise the assemblage is called \emph{steerable}. We use the terminology of \cite[arXiv v3, Sections~I.B--C, pp.~3--4, (2), (5)--(7), and Section~II.B, p.~9]{UolaCostaNguyenGuhneSteering2020}.
+\end{definition}
+
+Indeed, summing over $a$ gives $\sum_\lambda\tau_\lambda=\rho_B$. So the source can choose $\lambda$ with probability $\Tr(\tau_\lambda)$ and send Bob $\tau_\lambda/\Tr(\tau_\lambda)$, omitting the zero terms. Alice answers according to $q(\cdot\mid x,\lambda)$. In particular, the states sent to Bob are fixed independently of $x$.
+
+\begin{remark}{}{rem: deterministic steering responses}
+As in \Cref{thm:fines_theorem}, we may take the responses to be deterministic. Put $\Omega=A^X$ and
+\[T_s=\sum_{\lambda\in\Lambda}\left(\prod_{x\in X}q(s(x)\mid x,\lambda)\right)\tau_\lambda
+ \qquad(s\in\Omega).\]
+Summing over $s$ with $s(x)=a$ leaves exactly $\sigma_{a\mid x}$, since all the other probability distributions sum to one. Conversely, given positive $T_s$ with these marginals, take $\lambda=s$ and let Alice report $s(x)$. Thus the existence of a model amounts to solving finitely many linear equations for positive matrices. This is the semidefinite feasibility problem in \cite[arXiv v3, Section~II.B.1, p.~9, (23)--(25)]{UolaCostaNguyenGuhneSteering2020}.
+\end{remark}
+
+\begin{proposition}{Steering by a Bell Pair}{prop:bell_pair_is_steerable}
+The assemblage obtained by measuring $\sigma_z$ and $\sigma_x$ on Alice's half of $\Phi^+$ is steerable.
+\end{proposition}
+\begin{proof}
+Suppose that the $T_s$ in \Cref{rem: deterministic steering responses} exist. Each non-zero $T_s$ contributes to one entry of each row of the table. After normalization, each such entry is pure. By \Cref{prop:quantum_states_convex_extreme_points}, $T_s/\Tr(T_s)$ must therefore be the projection specified by that entry. But no line in the first basis occurs in the second. Thus all $T_s$ vanish, contradicting $\sum_sT_s=\tfrac12 I_2$.
+\end{proof}
+
+At this point, we have seen two decompositions of one density operator obtained by measuring the same purification. How much of this argument depended on Bob's density operator being a scalar matrix? For pure-state ensembles see \cite[pp.~14--18]{HughstonJozsaWootters1993}. We use the formulation with possibly mixed conditional states in \cite[Exercise~2.2, p.~120, (2.307)--(2.308), and the notes on p.~123]{WatrousTQI2018}. We will also need the uniqueness assertion below.
+
+\begin{theorem}{Hughston--Jozsa--Wootters}{thm:HJW_ensemble_classification}
+Fix a purification $u\in H_A\otimes H_B$ of $\rho_B$. For a family $(\sigma_a)_{a\in A}$ in $\Bs(H_B)$, TFAE.
+\begin{enumerate}
+    \item Each $\sigma_a$ is positive and $\sum_a\sigma_a=\rho_B$.
+    \item There is a POVM $(M_a)_{a\in A}$ on $H_A$ such that $\Tr_A((M_a\otimes1_{H_B})P_u)=\sigma_a$ for every $a$.
+\end{enumerate}
+For a minimal purification the POVM is unique.
+\end{theorem}
+\begin{proof}
+The implication $(2)\Rightarrow(1)$ is \Cref{prop:no_signalling_conditional_states}. For the converse, take a Schmidt decomposition
+\[u=\sum_{i=1}^r\sqrt{\lambda_i}\,\xi_i\otimes\eta_i,\qquad
+ D=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_r}),\]
+with all $\lambda_i>0$. Put $K=\Span\{\xi_1,\ldots,\xi_r\}$ and $L=\Span\{\eta_1,\ldots,\eta_r\}$. We use the indicated bases to identify operators on $K$ and $L$ with matrices in $M_r$.
+
+\begin{claim}
+If $m$ is the compression of $M\in\Bs(H_A)$ to $K$, then $\Tr_A((M\otimes1_{H_B})P_u)$ vanishes on $L^\perp$ and has matrix $D \transpose{m}D$ on $L$.
+\end{claim}
+Indeed, the $(i,j)$-term of $P_u$ is $\sqrt{\lambda_i\lambda_j}E_{ij}\otimes F_{ij}$ for the matrix units associated to the two bases. The coefficient of $F_{ij}$ after taking the partial trace is $\sqrt{\lambda_i\lambda_j}\Tr(ME_{ij})=\sqrt{\lambda_i\lambda_j}\,m_{ji}$.
+
+\noindent\rule{8cm}{0.4pt}
+
+So far we have computed the conditional states from the effects. Can we reverse this calculation even when $\rho_B$ is singular?
+
+\begin{claim}
+The family $(\sigma_a)_a$ determines a unique POVM on $K$ giving these conditional states.
+\end{claim}
+Let $\eta\in\ker(\rho_B)$. Then $0\leq\norm{\sigma_a^{1/2}\eta}^2\leq\inp{\rho_B\eta}{\eta}=0$. Thus $\sigma_a$ vanishes on $L^\perp$ and is determined by its compression to $L$. Since each $\lambda_i$ is strictly positive, the preceding claim forces us to put
+\[m_a=\transpose{\left(D^{-1}(\sigma_a|_L)D^{-1}\right)}.\]
+These matrices are positive since transposition preserves positivity. Moreover,
+\[\sum_a m_a=\transpose{\left(D^{-1}(\rho_B|_L)D^{-1}\right)}
+ =\transpose{\left(D^{-1}D^2D^{-1}\right)}=I_r.\]
+The first claim now gives precisely the prescribed conditional states.
+
+\noindent\rule{8cm}{0.4pt}
+
+On $K^\perp$ choose any POVM, for instance the one which always reports a fixed $a_0\in A$, and take the direct sums. The claim shows that this works. If the purification is minimal then $K=H_A$ and there was no choice to make.
+\end{proof}
+
+\begin{remark}{}{rem:steering_and_nonunique_ensembles}
+For a pure-state ensemble take $\sigma_a=p(a)P_{\eta_a}$. The theorem also applies to each row of an arbitrary assemblage using one fixed purification of their common sum. Thus every such assemblage has a quantum realization. Why does this not contradict our example with four preparations? In applying the theorem to each row we were free to choose a different POVM on Alice's system. In a hidden-state model we have to use the \emph{same} list of states on Bob's side, independently of the row Alice chooses.
+
+\smallskip
+A separable state always gives a local hidden state model. In \Cref{def:separable_density_operator} take $\tau_\lambda=p(\lambda)\rho_\lambda^B$ and $q(a\mid x,\lambda)=\Tr(\rho_\lambda^A M_a^x)$. Conversely, if an assemblage has such a model, then testing Bob's system with any POVMs $(N_b^y)_b$ gives
+\[p(a,b\mid x,y)=\Tr(\sigma_{a\mid x}N_b^y)
+ =\sum_\lambda q(a\mid x,\lambda)\Tr(\tau_\lambda N_b^y).\]
+Normalizing the non-zero $\tau_\lambda$ gives precisely the local model of \Cref{def: local hidden variable models}. This proves the two implications from Bell nonlocality to steering and from steering to entanglement. For their strictness see \cite[arXiv v3, Section~III.A, pp.~14--15]{UolaCostaNguyenGuhneSteering2020}.
+\end{remark}
+
+We have used the matrix algebra of the composite system throughout. It is worth recording a question which this finite-dimensional calculation leaves us little opportunity to appreciate.
 
 \begin{Question}{}{que:entanglement_and_tensor_norms}
-How do separability, steering and nonlocal correlations depend on the choice of $\dual{C}$-tensor product in infinite-dimensional systems?  This question leads directly to the distinction between tensor-product and commuting-operator correlation models.
+Given two unital $\dual{C}$-algebras, which joint states, and hence which conditional states and correlations, do we obtain if we allow commuting representations on a common Hilbert space? Which of these states are continuous for the minimal tensor norm?
 \end{Question}
+
+We will give the answer in \Cref{ans: joint states on two algebras}, once we have constructed the two tensor products. For now, there is a more immediate issue. We have solved for Alice's effects by inverting a matrix. How is she supposed to perform the resulting measurement?
 
 \end{document}

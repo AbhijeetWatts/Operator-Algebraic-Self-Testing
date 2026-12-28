@@ -8,13 +8,7 @@ As we have mentioned briefly in the preface of these notes, it is not the case t
 The probabilities observed in different measurement contexts can agree on every overlap without being the marginals of any probability distribution on assignments of one value to each physical quantity.
 \end{claim}
 
-This may seem like an innocent claim but it has rather profound consequences on the way that we think about the sciences. For instance, suppose that we can measure a quantity $A$ along with $B$ and we can also measure $A$ along with $C$. What could be more natural than to assume that, had we chosen to measure $C$ instead of $B$ on a given run of the experiment, we would have obtained the very same value for $A$? It is precisely this assumption that we wish to investigate. We will illustrate the proof of the claim above with a thought experiment. Before we proceed, we are obliged to make the following two remarks for the mathematically sophisticated reader.
-
-\begin{remark}{}{rem: a bit of imprecision whenever we talk about physics}
-Let us distinguish two questions right at the outset. Can we assign a value to each quantity on a given run of the experiment? Of course, we can write down any list of values we please. The question is whether we can choose \emph{one probability distribution} on such lists which accounts for the results of every experiment we can perform.
-\end{remark}
-
-Let us see what this question amounts to in the following thought experiment.
+This may seem like an innocent claim but it has rather profound consequences on the way that we think about the sciences. For instance, suppose that we can measure a quantity $A$ along with $B$ and we can also measure $A$ along with $C$. What could be more natural than to assume that, had we chosen to measure $C$ instead of $B$ on a given run of the experiment, we would have obtained the very same value for $A$? It is precisely this assumption that we wish to investigate. We will illustrate the proof of the claim above with a thought experiment. 
 
 \begin{te}{}{te: the monolith}
 In the near future, a mission to the moon uncovers a perfect monolith. The existence of this monolith challenges our understanding of the universe and as scientists, it is our job to investigate it. On the back of the monolith, you discover $N$ windows arranged on the vertices of a regular $N$-gon (we assume that $N \geq 3$ and that $N$ is odd). Once every 10 seconds, a faint light appears in all of the given windows. You find that you can only examine the windows through a pair of night-vision goggles, and you make the following observations.
@@ -37,7 +31,7 @@ In the setup of \Cref{te: the monolith}, we let $\bP$ for the law of $(\textbf{I
 For instance, to estimate $p_i(1,-1)$, we restrict ourselves to the runs on which we observed the $i$-th and $(i+1)$-st windows. What proportion of \emph{these} runs gave us $(1,-1)$? If we had counted the same occurrences amongst \emph{all} the runs, we would have been estimating $\bP(\textbf{I}=i,\textbf{U}=1,\textbf{V}=-1)=p_i(1,-1)/N$.
 \end{notation}
 
-Now, the $i$-th window can be observed in two ways. It is the second window of the pair $(i-1,i)$ and the first window of the pair $(i,i+1)$. Suppose, for instance, that each of the two pairs of opposite signs in (3) occurs with probability $\frac{1}{2}$. We then see a $+1$ on the $i$-th window with probability $1/2$ in either case. Does it follow that the sign on this window was fixed independently of which neighbour we chose to observe along with it? We will encounter precisely the same question in Bell's experiment. To formulate it without any reference to windows, we need some notation for the operation of forgetting part of an experimental record. We will need terminology, notation and an example which is inspired by \cite[Section~2.3]{AbramskyBrandenburger2011}.
+Now, the $i$-th window can be observed in two ways. It is the second window of the pair $(i-1,i)$ and the first window of the pair $(i,i+1)$. Suppose, for instance, that each of the two pairs of opposite signs in (3) occurs with probability $\frac{1}{2}$. We then see a $+1$ on the $i$-th window with probability $1/2$ in either case. Does it follow that the sign on this window was fixed independently of which neighbour we chose to observe along with it? We will encounter precisely the same question in Bell's experiment. To formulate it without any reference to windows, we need some notation for the operation of forgetting part of an experimental record. We will require some preparation which is inspired by \cite[Section~2.3]{AbramskyBrandenburger2011}.
 
 \begin{terminology}{}{term: probability distribution}
 Let $X\in\FinSet$. A probability distribution on $X$ is a map $p:X\to\R$ such that:
@@ -59,8 +53,8 @@ as follows:
     \item If $X,Y\in\FinSet$ and $f\in\Mor{\FinSet}{X}{Y}$, then we may define a morphism:
     \[\Delta(f):\Delta(X)\to\Delta(Y) \ ,\ p\mapsto \Delta(f)(p),\]
     where $\Delta(f)(p)$ is defined as follows:
-    \[\Delta(f)(p):Y\to\R \ ,\ y\mapsto \sum_{x\in \preim{f}{\{y\}}}p(x).\]
-    This is known as the pushforward of $f$.
+    \[\Delta(f)(p):Y\to\R \ ,\ y\mapsto \Delta(f)(p)(y) \defeq \sum_{x\in \preim{f}{\{y\}}}p(x).\]
+    We call $\Delta(f)(p)$ the pushforward of $p$ along $f$ and also denote it by $f_\star p$.
 \end{itemize}
 This map of categories is a functor; it is known as the distribution functor.
 \end{example}
@@ -73,10 +67,14 @@ as the probability of $D$. Now if $f:X\to\R$, then we define:
 as the expectation of $f$ with respect to $p$.
 \end{notation}
 
-To see what fails in the thought experiment on the monolith (\Cref{te: the monolith}), we need to define contextuality formally. Our basic exposition of finite probability theory above will be a helpful step in this direction. But beyond that, we need a characterization of measurements and a finer understanding of what they actually are mathematically. One point that we wish to emphasize is that it may not be possible to perform all measurements in an experiment together. Indeed, this is already visible in our thought experiment, where we are limited to simply recording the results of two windows as opposed to all three at the same time. At a later point, we will be discussing a physical experiment, where the agents are spatially separated and the measurements which each performs are localized to their own site. But even in that situation, the individual agents will have measurements at the different parts which can be performed jointly. Eventually, we will need to allow for more complex situations, but this is a good starting point for us to introduce the notion of measurement cover, which formalizes the idea that only certain measurements can be performed jointly.
+To see what fails in the thought experiment on the monolith (\Cref{te: the monolith}), we need to define contextuality formally. Our basic exposition of finite probability theory above will be a helpful step in this direction. But beyond that, we need a characterization of measurements and a finer understanding of what they actually are mathematically. One point that we wish to emphasize is that it may not be possible to perform all measurements in an experiment together. Indeed, this is already visible in our thought experiment, where we are limited to simply recording the results of two windows as opposed to all three at the same time. At a later point, we will be discussing a physical experiment, where the agents are spatially separated and the measurements which each performs are localized to their own site. 
+
+\ 
+
+But even in that situation, the individual agents will have measurements at the different parts which can be performed jointly. Eventually, we will need to allow for more complex situations, but this is a good starting point for us to introduce the notion of measurement cover, which formalizes the idea that only certain measurements can be performed jointly. The next piece of terminology follows what has been written in \cite[Section~2.4, p.8]{AbramskyBrandenburger2011}.
 
 \begin{terminology}{}{term: measurement cover}
-Let $X$ be a set. A measurement cover $\Ms$ on $X$ is a family of subsets of $X$ such that:
+Let $X$ be a set and let $\Ms$ be a  Following , we call a family $\Ms$ of subsets of $X$ a \emph{measurement cover} on $X$ iff the following two conditions are satisfied.
 \begin{itemize}
     \item $\bigcup\Ms=X$.
     \item $\Ms$ is an anti-chain, i.e. $C,C'\in\Ms$ and $C\subseteq C'$ implies $C=C'$.
@@ -86,10 +84,11 @@ An element of $\Ms$ is called a measurement context.
 
 Here is a remark about this piece of terminology.
 \begin{remark}{}{rem: measurement cover}
-The set $X$ should be thought of as the set of measurements. In that case, the whole set $X$ is just the entire context of a given experiment. The anti-chain condition has been introduced so that we may focus on the maximally compatible sets of measurements.
+The set $X$ consists of all the measurements at our disposal. Can we perform all of them together? In \Cref{te: the monolith}, for instance, we can examine any one of the $N$ windows, but we can only examine two consecutive windows at a time. It suffices to specify the maximal sets of measurements which we can perform jointly, since we can always ignore some of the outcomes. This accounts for the anti-chain condition in \Cref{term: measurement cover}.
 \end{remark}
 
-Here are some notable examples of measurement covers \cite[Sections~2.4, 2.6, 6, and 7]{AbramskyBrandenburger2011}:
+Here are some notable examples of measurement covers. These are found in \cite[Sections~2.4, 2.6, 6, and 7]{AbramskyBrandenburger2011} and at the moment, we are limited to just listing them because discussing them at length requires actual context. We will, however, try to provide some intuition for the type of physical situation they are trying to model.
+
 \begin{example}{}{exam: Bell-type covers}
 For a finite nonempty index set $I$ and pairwise disjoint finite nonempty sets $(X_i)_{i\in I}$, take $X=\bigcup_{i\in I}X_i$ and $\mathcal M=\{\{x_i:i\in I\}:x_i\in X_i\}$. This will model Bell-type covers.
 \end{example}
@@ -109,41 +108,83 @@ For a finite graph $G$, take $X=V(G)$ and let $\mathcal M$ be the set of maximal
 Let $X$ be the 18 vectors of the Kochen--Specker construction, and let $\mathcal M$ be its nine orthogonal 4-element subsets. Each vector lies in exactly two members of $\mathcal M$. This is the cover for the 18-vector Kochen--Specker proof \cite{CabelloEstebaranzGarciaAlcaine1996}.
 \end{example}
 
-Let us now define contextuality formally. This definition was inspired by the discussion in \cite[Sections~2.4--2.5 and~3]{AbramskyBrandenburger2011}, though we do not believe that its exact formulation is in any text.
+We can go one step further and define a measurement scenario. This is basically given by \cite[Definition~2.1, p.~240]{KarvonenEmpiricalModels2019}.
+
+\begin{terminology}{}{term: measurement scenario}
+A measurement scenario is a triple:
+\[(M,\Ms,(O_m)_{m \in M}),\]
+such that:
+\begin{enumerate}
+    \item $M \in \FinSet$ is the (non-empty) set (of measurements).
+    \item $\Ms$ is a measurement cover on $M$.
+    \item $O_m \in \FinSet$ is the (non-empty) set of outcomes of $m \in M$.
+\end{enumerate}
+For $V \subseteq U \subseteq M$, we define:
+\begin{align*}
+\Omega_U &\defeq \prod_{m \in U} O_m,\\ 
+\pi^U_V: \Omega_U \to \Omega_V \ , \ a \mapsto \pi^U_V(a) &\defeq a|_U.
+\end{align*}
+We refer to $\Omega_U$ as the outcome space over $U$ and $\pi^U_V$ as the outcome restriction morphism.
+\end{terminology}
+
+So, when we have a measurement scenario, then an actual experiment on this measurement scenario should give us a family of probability distributions indexed by the measurement contexts. Of course, we need to account for the overlaps in the measurement contexts and once this is done, we obtain an actual mathematical model for what happens statistically in an experiment. The next bit of terminology is essentially given in \cite[Definition~2.6, p.~242]{KarvonenEmpiricalModels2019}. 
+
+\begin{terminology}{}{term: empirical model}
+Let $(M,\Ms,(O_m)_{m \in M})$ be a measurement scenario. An empirical model\footnote{Of course, we take one with respect to the measurement scenario.} is a family:
+\[(p_C)_{C \in \Ms},\]
+with $p_C \in \Delta(\Omega_C)$ for each $C \in \Ms$, such that:
+\[\forall C,D \in \Ms: \Delta\left(\pi^C_{C \cap D}\right)(p_C) = \Delta\left(\pi^D_{C \cap D}\right)(p_D).\]
+This is known as agreement on overlaps.
+\end{terminology}
+
+The agreement on overlaps condition is quite reasonable and introduces a level of internal consistency to the experiment; there's no reason why we should expect there to be problems on the overlaps. However, a better physical reason for imposing this condition will be provided in \Cref{rem: physical reason for the overlap condition}. With this preparation, contextuality is rather easy to define. 
 
 \begin{definition}{}{def: contextuality}
-Let $M\in\FinSet$ and let $(O_m)_{m\in M}$ be a family of finite non-empty sets. We introduce the following terminology:
-\begin{itemize}
-    \item The elements of $M$ are called measurements.
-    \item For each $m\in M$, $O_m$ is the set of outcomes of the measurement $m$.
-\end{itemize}
-A context is a pair $(C,p_C)$ consisting of the following data:
-\begin{itemize}
-    \item $C\subseteq M$
-    \item $p_C$ is a probability distribution on $C$
-\end{itemize}
-It is the set of outcomes of the measurement $m\in M$. A \emph{context} is a set of measurements which we can perform jointly. Fix a cover $\mathcal C$ of $M$ by contexts. For $D\subseteq C\subseteq M$, write
-\[\Omega_C\defeq\prod_{m\in C}O_m,\qquad
-\pi^C_D\colon\Omega_C\to\Omega_D,\quad s\mapsto s|_D.\]
-For a fixed preparation, let $p_C\in\Delta(\Omega_C)$ denote the distribution observed in context $C$. We say that $(p_C)_{C\in\mathcal C}$ is \emph{non-contextual} iff the $p_C$ are the marginals of a single $q\in\Delta(\Omega_M)$, i.e.,
-\[\forall C\in\mathcal C\colon\qquad (\pi^M_C)_\star q=p_C,\qquad\text{i.e.}\qquad
-p_C(t)=\sum_{\substack{s\in\Omega_M\\ s|_C=t}}q(s)\quad(t\in\Omega_C).\]
-A family which agrees on overlaps but admits no such $q$ is called \emph{contextual}.
+Let $(M,\Ms,(O_m)_{m \in M})$ be a measurement scenario and let $(p_C)_{C \in \Ms}$ be an empirical model for the given measurement scenario. The empirical model is non-contextual iff there exists a probability distribution $q \in \Delta(\Omega_M)$ such that:
+\[\forall C \in \Ms: p_C = \Delta\left(\pi^M_C\right)(q).\]
+The empirical model is contextual iff it is not non-contextual.
 \end{definition}
 
-Why insist on \emph{one and the same} $q$? Suppose that $m\in C\cap D$. In each list $s\in\Omega_M$ there is just one entry $s_m$, whether we read it in $s|_C$ or in $s|_D$. The list may change from run to run, but its law must be independent of our choice of context. In particular, restricting first to $C$ or to $D$ and then to $F=C\cap D$ gives
-\[(\pi^C_F)_\star p_C=(\pi^M_F)_\star q=(\pi^D_F)_\star p_D.\]
-Equality of the two outer terms for all $C,D\in\mathcal C$ is called \emph{agreement on overlaps}. We shall see that this necessary condition is insufficient. In the formulation of \cite[Sections~2.4--2.5]{AbramskyBrandenburger2011} one takes maximal contexts and a common outcome set. We have allowed $O_m$ to depend on $m$ and included the possibility of recording smaller contexts as well.
+Here are two remarks which might be interesting for the reader.
 
-Here is a useful way of applying \Cref{def: contextuality}. For each $C\in\mathcal C$, let $f_C\colon\Omega_C\to\R$. If the family is non-contextual, then
+\begin{remark}{}{rem: sheaf theoretic approach to contextuality and locality}
+The categorically-minded reader will immediately see that these basic definitions smell very strongly of some sheaf theory. Indeed, the paper which introduces these ideas, [REF], discusses contextuality and locality from the viewpoint of sheaf-theoretic methods. There are also strong indications in [REF] that contextuality and locality can be ``measured'' by cohomology. Now, these ideas are not actually found in the operator-algebraic approach to quantum foundations, so it will be an interesting problem for us to reconcile both approaches later in the text. The primary problem, really, is to come up with a reasonable notion of ``noncommutative sheaf''.
+\end{remark}
+
+\begin{remark}{}{rem: physical reason for the overlap condition}
+Let $(M,\Ms,(O_m)_{m \in M})$ be a measurement scenario and let $(p_C)_{C \in \Ms}$ be an empirical model for the given measurement scenario. Suppose that $C,D\in\Ms$ and that we are interested only in the outcomes of the measurements in $U\subseteq C\cap D$. Should we perform the measurements in $C$ or those in $D$? We have a computation:
+\begin{align*}
+\Delta\left(\pi^C_U\right)(p_C) &= \Delta\left(\pi^{C \cap D}_U \circ \pi^{C}_{C \cap D}\right)(p_C)\\ 
+                                &= \Delta\left(\pi^{C \cap D}_U\right)\left(\Delta\left(\pi^{C}_{C \cap D}\right)(p_C)\right)\\ 
+                                &= \Delta\left(\pi^{C \cap D}_U\right)\left(\Delta\left(\pi^D_{C \cap D}\right)(p_D)\right)\\ 
+                                &= \Delta\left(\pi^{C \cap D}_U \circ \pi^D_{C \cap D}\right)(p_D)\\ 
+                                &= \Delta\left(\pi^D_U\right)(p_D).
+\end{align*}
+
+Thus, either choice gives us the same distribution on $\Omega_U$. This is why we may equivalently specify a compatible family of distributions on \emph{all} jointly measurable subsets of $M$, as in \cite[Section~II, Definitions~1--3 and~5]{AbramskyEtAlComonadic2019}.
+\end{remark}
+
+\Cref{rem: sheaf theoretic approach to contextuality and locality} forces us to state the following question explicitly.
+
+\begin{Question}{}{que: is there a reasonable notion of noncommutative sheaf}
+Is there a reasonable notion of ``noncommutative sheaf''?
+\end{Question}
+
+\smallskip
+Why insist on \emph{one and the same} $q$? We can certainly write down a list $s\in\Omega_M$ even if we cannot perform all the measurements in $M$ together. In this list there is just one entry $s_m$ for each measurement $m$, irrespective of the context in which we perform it. The list may change from run to run, but its law must be independent of our choice of context. By \Cref{exam: distribution functor}, the probability of observing $t\in\Omega_C$ must then be
+\[p_C(t)=\sum_{\substack{s\in\Omega_M\\s|_C=t}}q(s).\]
+Any family obtained in this way agrees on overlaps, since both marginals on $C\cap D$ are equal to $(\pi^M_{C\cap D})_\star q$. The question raised by the monolith is whether the converse holds.
+
+\smallskip
+Here is a useful way of applying \Cref{def: contextuality}. Suppose that $p$ is non-contextual and let $q$ be as in the definition. For each $C\in\Ms$, choose a function $f_C\colon\Omega_C\to\R$. We then have
 \begin{equation}\label{eq: averaging over a common assignment}
-\sum_{C \in \mathcal C} \E_{p_C}(f_C)
-=\sum_{C \in \mathcal C}\sum_{s \in \Omega_M} f_C(s|_C)q(s)
-=\sum_{s \in \Omega_M} q(s)\left(\sum_{C \in \mathcal C} f_C(s|_C)\right).
+\sum_{C \in \Ms} \E_{p_C}(f_C)
+=\sum_{C \in \Ms}\sum_{s \in \Omega_M} f_C(s|_C)q(s)
+=\sum_{s \in \Omega_M} q(s)\left(\sum_{C \in \Ms} f_C(s|_C)\right).
 \end{equation}
 The first equality follows by grouping the assignments $s$ according to their restriction to $C$. The second is simply an interchange of two finite sums. Thus, any bound we can prove for the sum in parentheses, for \emph{each individual assignment}, gives us a bound on a sum of expectations which we can determine experimentally. We will use this observation twice.
 
-In \Cref{te: the monolith}, $M=\{1,\ldots,N\}$, $O_i=\{1,-1\}$ and $C_i=\{i,i+1\}$, with indices taken cyclically. Reading the entries in the order $i,i+1$, even when $i=N$, we may identify $p_{C_i}$ with $p_i$.
+In \Cref{te: the monolith}, $M=\{1,\ldots,N\}$, $O_i=\{1,-1\}$ and $\Ms=\{C_1,\ldots,C_N\}$, where $C_i=\{i,i+1\}$ with indices taken cyclically. Reading the entries in the order $i,i+1$, even when $i=N$, we may identify $p_{C_i}$ with $p_i$.
 
 \begin{remark}{}{rem: the idea of proof in physics}
 Of course, what we mean by ``proof of claims'' in physics is something different from what we mean in mathematics. We will assume non-contextuality and derive an inequality involving only the probabilities $p_i(a,b)$. We can then ask whether the probabilities obtained in an experiment satisfy this inequality.
@@ -222,7 +263,7 @@ The particular case of the square gives us the following inequality of Clauser, 
 Let $X=Y=\{1,2\}$, $A=B=\{1,-1\}$ and $p\in\Corr(A,B,X,Y)$. For $(x,y)\in X\times Y$, put
 \[E_{xy}\defeq\sum_{(a,b)\in A\times B}ab\,p(a,b\mid x,y),\qquad
 S(p)\defeq E_{11}+E_{12}+E_{21}-E_{22}.\]
-If $(p_{xy})_{x,y}$ is non-contextual for the contexts $C_{xy}$, then $\abs{S(p)}\leq 2$.
+If $(p_{xy})_{x,y}$ is a non-contextual empirical model for the contexts $C_{xy}$, then $\abs{S(p)}\leq 2$.
 \end{proposition}
 
 Let us explain why we would be interested in performing these measurements in two distant laboratories.
@@ -352,7 +393,7 @@ We have not required $\lambda$ to determine which bulb lights up. Even with $\la
 Let $X,Y,A,B\in\FinSet$ be non-empty and let $p\in\Corr(A,B,X,Y)$. TFAE.
 \begin{enumerate}
     \item $p$ admits an LHV model in the sense of \Cref{def: local hidden variable models}.
-    \item $p$ is non-contextual for the contexts $C_{xy}$ of \Cref{nota: finite bipartite correlations}. Equivalently, there is a $q\in\Delta(A^X\times B^Y)$ such that
+    \item $(p_{xy})_{x,y}$ is a non-contextual empirical model for the contexts $C_{xy}$ of \Cref{nota: finite bipartite correlations}. Equivalently, there is a $q\in\Delta(A^X\times B^Y)$ such that
     \[\forall(x,y)\in X\times Y\colon\qquad (A_x,B_y)_\star q=p_{xy},\]
     where $A_x(f,g)=f(x)$ and $B_y(f,g)=g(y)$ for $(f,g)\in A^X\times B^Y$.
 \end{enumerate}

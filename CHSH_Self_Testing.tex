@@ -1,0 +1,535 @@
+% !TeX root = CHSH_Self_Testing.tex
+% From the project root: latexmk -pdf CHSH_Self_Testing.tex
+\documentclass[10pt,twoside]{article}
+\input{preamble.tex}
+\addbibresource{CHSH_Self_Testing.bib}
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
+% The following notation is taken from the wrapper main.tex.
+\newcommand{\POVMAlg}[3]{#1^{#2,#3}_{\text{POVM}}}
+\DeclareMathOperator{\QuMod}{\text{QuMod}}
+\DeclareMathOperator{\Corr}{Corr}
+\hypersetup{pdftitle={A First Example of Self-Testing (Maximal CHSH Violation)},
+  pdfsubject={Operator-Algebraic Self-Testing, preview after Definition 8.22}}
+% Preview only. The numbers below reproduce the labels of the preceding lectures
+% without depending on the main manuscript's auxiliary files at compilation.
+% Begin earlier labels
+\newlabel{te: quantum nonlocality}{{3.27}{11}{}{}{}}
+\newlabel{te: quantum nonlocality@cref}{{[te][27][3]3.27}{[1][11][]11}{}{}{}}
+\newlabel{thm:tsirelson_bound_foundations}{{3.44}{15}{}{}{}}
+\newlabel{thm:tsirelson_bound_foundations@cref}{{[theorem][44][3]3.44}{[1][15][]15}{}{}{}}
+\newlabel{rem:gpt_membership_optimization_rigidity}{{3.86}{27}{}{}{}}
+\newlabel{rem:gpt_membership_optimization_rigidity@cref}{{[remark][86][3]3.86}{[1][27][]27}{}{}{}}
+\newlabel{const: universal POVM and PVM algebras}{{8.21}{59}{}{}{}}
+\newlabel{const: universal POVM and PVM algebras@cref}{{[construction][21][8]8.21}{[1][59][]59}{}{}{}}
+\newlabel{def: abstract self test}{{8.22}{59}{}{}{}}
+\newlabel{def: abstract self test@cref}{{[definition][22][8]8.22}{[1][59][]59}{}{}{}}
+\newlabel{prop:CHSH_local_bound}{{3.25}{10}{}{}{}}
+\newlabel{prop:CHSH_local_bound@cref}{{[proposition][25][3]3.25}{[1][10][]10}{}{}{}}
+\newlabel{def: standard self testing}{{8.18}{58}{}{}{}}
+\newlabel{def: standard self testing@cref}{{[definition][18][8]8.18}{[1][58][]58}{}{}{}}
+\newlabel{thm:naimark_dilation_special_topics}{{6.5}{47}{}{}{}}
+\newlabel{thm:naimark_dilation_special_topics@cref}{{[theorem][5][6]6.5}{[1][47][]47}{}{}{}}
+\newlabel{def: local dilation of quantum models}{{8.16}{58}{}{}{}}
+\newlabel{def: local dilation of quantum models@cref}{{[definition][16][8]8.16}{[1][58][]58}{}{}{}}
+\newlabel{thm:schmidt_decomposition_special_topics}{{5.8}{40}{}{}{}}
+\newlabel{thm:schmidt_decomposition_special_topics@cref}{{[theorem][8][5]5.8}{[1][40][]40}{}{}{}}
+\newlabel{def:reduced_density_operators}{{5.7}{40}{}{}{}}
+\newlabel{def:reduced_density_operators@cref}{{[definition][7][5]5.7}{[1][40][]40}{}{}{}}
+\newlabel{term: special properties of quantum models}{{8.2}{57}{}{}{}}
+\newlabel{term: special properties of quantum models@cref}{{[terminology][2][8]8.2}{[1][57][]57}{}{}{}}
+\newlabel{thm:purification_special_topics}{{5.10}{41}{}{}{}}
+\newlabel{thm:purification_special_topics@cref}{{[theorem][10][5]5.10}{[1][41][]41}{}{}{}}
+\newlabel{que: what are the basic properties of categories of quantum models wrt a fixed correlation}{{8.12}{58}{}{}{}}
+\newlabel{que: what are the basic properties of categories of quantum models wrt a fixed correlation@cref}{{[Question][12][8]8.12}{[1][58][]58}{}{}{}}
+\newlabel{que: can we define local dilations of morphisms of quantum models}{{8.17}{58}{}{}{}}
+\newlabel{que: can we define local dilations of morphisms of quantum models@cref}{{[Question][17][8]8.17}{[1][58][]58}{}{}{}}
+\newlabel{rem: four preparations for Bob}{{3.53}{18}{}{}{}}
+\newlabel{rem: four preparations for Bob@cref}{{[remark][53][3]3.53}{[1][18][]18}{}{}{}}
+\newlabel{def:steering_assemblage}{{5.17}{42}{}{}{}}
+\newlabel{def:steering_assemblage@cref}{{[definition][17][5]5.17}{[1][42][]42}{}{}{}}
+\newlabel{prop:bell_pair_is_steerable}{{5.18}{43}{}{}{}}
+\newlabel{prop:bell_pair_is_steerable@cref}{{[proposition][18][5]5.18}{[1][43][]43}{}{}{}}
+\newlabel{rem:effects_not_instruments}{{6.2}{46}{}{}{}}
+\newlabel{rem:effects_not_instruments@cref}{{[remark][2][6]6.2}{[1][46][]46}{}{}{}}
+\newlabel{prop:sharp_compatibility_is_commutativity}{{6.11}{49}{}{}{}}
+\newlabel{prop:sharp_compatibility_is_commutativity@cref}{{[proposition][11][6]6.11}{[1][49][]49}{}{}{}}
+% End earlier labels
+\begin{document}
+\setlength{\parskip}{1.1ex plus .15ex minus .1ex}
+\raggedbottom
+\setcounter{section}{8}
+\setcounter{subsection}{1}
+\setcounter{equation}{2}
+\setcounter{tcb@cnt@definition}{22}
+\setcounter{page}{60}
+\sectionmark{A First Definition of Self-Testing}
+% Begin example text
+\subsection[Self-Testing via the CHSH Inequality]{A First Example of Self-Testing via the CHSH Inequality}\label{subsec:chsh_first_example}
+
+Let us go back to \Cref*{te: quantum nonlocality}. In proving \Cref*{thm:tsirelson_bound_foundations} we chose a preparation and two apparatuses for which $S(p)=2\sqrt2$. Let us now reverse the question. If Alice and Bob tell us only that $S(p)=2\sqrt2$, how much of their model can we recover? This is the rigidity question of \Cref*{rem:gpt_membership_optimization_rigidity}.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small,thick,
+ lab/.style={draw=NavyBlue!85!black,fill=NavyBlue!4,rounded corners=3pt,minimum width=3.9cm,minimum height=1.05cm,align=center},
+ info/.style={draw=TealBlue!80!black,fill=TealBlue!6,rounded corners=3pt,minimum height=.73cm,align=center}]
+ \node[lab] (a) at (-4.65,0) {\textbf{Alice}\\lever and two bulbs};
+ \node[lab] (b) at (4.65,0) {\textbf{Bob}\\lever and two bulbs};
+ \node[info,minimum width=2.25cm] (s) at (0,0) {\textbf{Source}};
+ \draw[->,TealBlue!80!black] (s) -- node[above,font=\footnotesize]{system $A$} (a);
+ \draw[->,TealBlue!80!black] (s) -- node[above,font=\footnotesize]{system $B$} (b);
+ \foreach \t/\x/\y in {a/x/a,b/y/b}{
+ \draw[<-,NavyBlue] (\t.north) -- ++(0,.54) node[above] {setting $\x\in\{1,2\}$};
+ \draw[->,NavyBlue] (\t.south) -- ++(0,-.54) node[below] {light $\y\in\{-1,1\}$};}
+ \node[font=\footnotesize,align=center] at (0,-1.08) {one possible record\\$(x,y,a,b)=(2,1,+1,+1)$};
+\end{tikzpicture}
+\end{center}
+
+We shall take $X=Y=\{1,2\}$ and $A=B=\{1,-1\}$ in $\FinSet$. In the notation of \Cref*{const: universal POVM and PVM algebras}, put
+\[
+ \As_A=\POVMAlg{\As}{X}{A},\qquad \As_B=\POVMAlg{\As}{Y}{B},\qquad
+ \Us=\mintensor{\As_A}{\As_B},\qquad
+ \Vs=\operatorname{span}\{e_a^x\otimes e_b^y:a\in A,\ b\in B,\ x\in X,\ y\in Y\}.
+\]
+In \Cref*{def: abstract self test} let us take the whole state space of $\Us$. Each $f\in\States(\Us)$ gives a correlation $p_f(a,b\mid x,y)=f(e_a^x\otimes e_b^y)$. Indeed, for fixed $x,y$ the joint effects are positive and sum to $1$. Recall from \Cref*{prop:CHSH_local_bound} that $S(p)=E_{11}+E_{12}+E_{21}-E_{22}$. We can now compare the data retained at each stage.
+\[
+\begin{tikzcd}[column sep=huge]
+ \QuMod\arrow[r,"{\Hs\mapsto f_{\Hs}}"]\arrow[rr,bend right=17,swap,"{\Hs\mapsto p_{\Hs}}"]&
+ \States(\Us)\arrow[r,"{f\mapsto p_f}"]&\Corr(A,B,X,Y)\arrow[r,"S"]&\R .
+\end{tikzcd}
+\]
+Here $p_{\Hs}=p_{f_{\Hs}}$. Since the joint effects span $\Vs$, $p_f=p_g$ iff $f|_{\Vs}=g|_{\Vs}$. Thus the fibre over a realizable $p$ consists of all the state extensions of the functional on $\Vs$ prescribed by the table.
+
+As in our proof of Tsirelson's bound, let us use the sign observables. In the universal algebra we have
+\[
+ A_x=(e_1^x-e_{-1}^x)\otimes1,\quad B_y=1\otimes(e_1^y-e_{-1}^y),\qquad
+ e_a^x\otimes e_b^y=\tfrac14(1+aA_x)(1+bB_y).
+\]
+\begin{example}{Two models for the same table}{exam:chsh_missing}
+We can read $f(A_1B_2)=E_{12}$ off the table. What about $f(A_1A_2)$? Alice cannot put her lever in both positions in a single run. For instance, take both local spaces to be $\C^2$ and prepare $e_+\otimes e_+$, where $e_+=(e_0+e_1)/\sqrt2$. Give Bob the observable $\sigma_z$ for both positions of his lever. Give Alice the pair $(\sigma_z,\sigma_z)$ in one experiment and $(\sigma_z,-\sigma_z)$ in the other. Each sign is fair and the preparation is a product. Thus all sixteen entries are $1/4$ in either experiment. On the other hand, the two states take the values $1$ and $-1$ on $A_1A_2$.
+\end{example}
+
+Let us now take the model $\Hs_\star$ of \Cref*{thm:tsirelson_bound_foundations}. Its preparation and observables are
+\[
+ \Phi^+=\tfrac1{\sqrt2}(e_0\otimes e_0+e_1\otimes e_1),\qquad
+ \widehat A_1=\sigma_z,\quad \widehat A_2=\sigma_x,\quad
+ \widehat B_1=\tfrac{\sigma_z+\sigma_x}{\sqrt2},\quad
+ \widehat B_2=\tfrac{\sigma_z-\sigma_x}{\sqrt2}.
+\]
+Take $\widetilde M_a^x=(1+a\widehat A_x)/2$ and $\widetilde N_b^y=(1+b\widehat B_y)/2$. Write $p_\star$ for the resulting correlation and $f_\star=f_{\Hs_\star}$. Since $f(A_xB_y)=E_{xy}(p_f)$, we can compute the score of every state by evaluating it at a single element of $\Vs$.
+\[
+ h=A_1(B_1+B_2)+A_2(B_1-B_2)\in\Vs,\qquad f(h)=S(p_f).
+\]
+\begin{theorem}{Maximal violation of the CHSH inequality}{thm:chsh_example}
+The correlation $p_\star$ is an abstract state self-test for $\States(\Us)$. More precisely,
+\[
+ \{f\in\States(\Us):f(h)=2\sqrt2\}=\{f\in\States(\Us):p_f=p_\star\}=\{f_\star\}.
+\]
+Furthermore, $p_\star$ is a self-test for $\QuMod$. Indeed, $\Hs_\star\leq\Hs$ for every $\Hs\in\QuMod_{p_\star}$.
+\end{theorem}
+
+How does this compare with our discussion of non-contextuality? A common probability distribution for all four answers would give a state on $\Us$ factoring through the following quotient.
+\[
+ \Us\twoheadrightarrow C(A^X\times B^Y),\qquad
+ e_a^x\otimes e_b^y\longmapsto
+ \big((\alpha,\beta)\mapsto \mathbf{1}_{\{\alpha(x)=a,\ \beta(y)=b\}}\big).
+\]
+Indeed, the tensor product of the two local coordinate maps is onto since its range contains the constants and separates the assignments. Every state on the function algebra is such a law. By \Cref*{prop:CHSH_local_bound}, $p_\star$ has no extension of this form. Through which quotient does its unique extension factor?
+
+We shall first determine this quotient and then deduce the local dilation required by \Cref*{def: standard self testing}. For uniqueness on the projective algebra see Frei \cite[Theorem~3.1]{FreiCHSH}. Our proof for POVMs uses the equality argument of \v{S}upi\'c and Bowles \cite[\S4]{SupicBowlesCHSH}. Compare also Paddock, Slofstra, Zhao and Zhou \cite[Example~7.7, arXiv v2]{PaddockEtAlSelfTesting}.
+
+\newpage
+\subsubsection*{What does equality in Tsirelson's bound tell us?}
+
+Let $f\in\States(\Us)$ with $f(h)=2\sqrt2$ and let $(H,\pi,\xi)$ be its GNS triple. At this stage we have no reason to assume that $f$ comes from a model in $\QuMod$. We have at our disposal the two representations $s\mapsto\pi(s\otimes1)$ and $t\mapsto\pi(1\otimes t)$ on the \emph{same} Hilbert space. Their ranges commute. For the moment we suppress $\pi$ when applying an element of $\Us$ to a vector.
+
+In proving \Cref*{thm:tsirelson_bound_foundations} we compared two vectors in $H\oplus H$, namely $(A_1\xi,A_2\xi)$ and $((B_1+B_2)\xi,(B_1-B_2)\xi)$. What did we lose in estimating their inner product? We shall compare the two vectors directly, after normalizing the change of coordinates in Bob's laboratory.
+\begin{equation}\label{eq:chsh_coordinates}
+ Z_A=A_1,\qquad X_A=A_2,\qquad
+ Z_B=\tfrac{B_1+B_2}{\sqrt2},\qquad X_B=\tfrac{B_1-B_2}{\sqrt2}.
+\end{equation}
+Thus $h=\sqrt2(Z_AZ_B+X_AX_B)$. This change of coordinates is orthogonal and is its own inverse. It preserves the sum of the squares, although $B_1$ and $B_2$ need not commute. In $\Hs_\star$ it gives the very same pair $\sigma_z,\sigma_x$ in each laboratory. To compare the pairs in an arbitrary representation, let us complete the two squares in $\Us$.
+\begin{equation}\label{eq:chsh_squares}
+ \sqrt2(2\sqrt2\,1-h)
+ =(Z_A-Z_B)^2+(X_A-X_B)^2+
+ \sum_{x=1}^2(1-A_x^2)+\sum_{y=1}^2(1-B_y^2).
+\end{equation}
+All six terms are positive. Indeed each $A_x,B_y$ is a self-adjoint contraction, since it is of the form $2E-1$ for an effect $E$. Since $1-(2E-1)^2=4(E-E^2)$, the last four terms record the failure of the individual measurements to be projective. We have in particular recovered the upper bound $h\leq 2\sqrt2\,1$ in the universal algebra.
+
+\begin{remark}{Why keep the POVMs?}{rem:chsh_compression}
+Could we simply have applied \Cref*{thm:naimark_dilation_special_topics} and used the calculation for projective measurements in \cite[\S4.2, eq.~(30)]{SupicBowlesCHSH}? If $E=V^\star P V$ with $P$ a projection and $V$ an isometry, then
+\[
+ V^\star P^2V-E^2=V^\star P(1-VV^\star)PV.
+\]
+Compressing $\diag(1,0)$ to the line spanned by $(1,1)$ gives $E=1/2$ and the difference is $1/4$. A dilation can therefore preserve the probabilities while changing the very products on which we want to determine $f$.
+\end{remark}
+
+As $f(h)=2\sqrt2$, the six positive terms have zero expectation separately. A positive operator $D$ of zero expectation kills $\xi$, since $\inp{D\xi}{\xi}=\norm{D^{1/2}\xi}^2$. Applying this observation to each term in \eqref{eq:chsh_squares} gives us
+\begin{equation}\label{eq:chsh_match}
+ Z_A\xi=Z_B\xi,\qquad X_A\xi=X_B\xi,\qquad A_x^2\xi=B_y^2\xi=\xi.
+\end{equation}
+We would like to use these equations as relations in a $\dual{C}$-algebra. There is an immediate difficulty. The set $\{d\in\Us:\pi(d)\xi=0\}$ is a left ideal. In order to form a quotient algebra we need a two-sided ideal. Which of the operators that annihilate $\xi$ belong to the kernel of the GNS representation?
+
+\begin{lemma}{Cyclicity for each of the two laboratories}{lem:chsh_cyclic}
+Put $\Ms_j=C^\star(1,Z_j,X_j)\subseteq\Bs(H)$ for $j=A,B$. Then $\xi$ is cyclic and separating for each $\Ms_j$.
+\end{lemma}
+\begin{proof}
+Let $L=\overline{\Ms_B\xi}$. For $T\in\Ms_B$ we have
+\[
+ Z_AT\xi=TZ_A\xi=TZ_B\xi\in L,\qquad X_AT\xi=TX_A\xi=TX_B\xi\in L.
+\]
+Thus $L$ is invariant under $\Ms_A$ as well as $\Ms_B$. These algebras together generate $\pi(\Us)$, so joint cyclicity gives $L=H$. Now if $R\in\Ms_A$ and $R\xi=0$, then $RT\xi=TR\xi=0$ for all $T\in\Ms_B$. Thus $R$ vanishes on a dense subspace, proving separation for $\Ms_A$. Interchanging the two laboratories finishes the proof.
+\end{proof}
+
+\begin{corollary}{The relations in the GNS representation}{cor:chsh_relations}
+The four measurements are projective on $H$. Moreover for $j=A,B$ we have $Z_j^2=X_j^2=1$ and $Z_jX_j=-X_jZ_j$.
+\end{corollary}
+\begin{proof}
+The operators $1-A_x^2$ and $1-B_y^2$ each belong to one of the two local algebras. By \eqref{eq:chsh_match} and separation, $A_x^2=B_y^2=1$ on $H$. Moreover $Z_B^2\xi=Z_BZ_A\xi=Z_A^2\xi=\xi$ and similarly for $X_B$. By separation for $\Ms_B$, $Z_B^2=X_B^2=1$. Finally, writing $\{R,T\}=RT+TR$, we have
+\[
+ \{Z_B,X_B\}=B_1^2-B_2^2=0,\qquad
+ \{Z_A,X_A\}\xi=(X_BZ_B+Z_BX_B)\xi=0 .
+\]
+Indeed $Z_AX_A\xi=Z_AX_B\xi=X_BZ_B\xi$ and similarly for $X_AZ_A\xi$. Separation for $\Ms_A$ finishes the proof.
+\end{proof}
+
+Notice how essential it was to apply separation to one laboratory at a time. The two equations matching Alice's operators with Bob's are still equations on the preparation. For instance, $(Z_A-Z_B)\xi=0$, whereas
+\[
+ (Z_A-Z_B)X_A\xi=(Z_AX_A-X_AZ_A)\xi=2Z_AX_A\xi
+\]
+has norm $2$. Imposing $Z_A=Z_B$ as a relation in the algebra would therefore destroy the representation.
+\newpage
+\subsubsection*{Which quotient do we obtain?}
+
+A self-adjoint unitary is called a \emph{symmetry}. By \Cref{cor:chsh_relations}, we have two anticommuting symmetries in each laboratory. We already know one example of such a pair, namely $\sigma_z,\sigma_x$. Why does this particular example suffice?
+
+\begin{construction}{Two anticommuting symmetries}{const:chsh_clifford}
+Write $M_n=M_n(\C)$. For each $D\in\UCstarAlg$ evaluation on the two Pauli matrices gives a bijection
+\[
+ \Mor{\UCstarAlg}{M_2}{D}\ \longrightarrow\
+ \{(Z,X')\in D^2: Z,X'\text{ are symmetries and }ZX'=-X'Z\}.
+\]
+Indeed, $1,\sigma_z,\sigma_x,\sigma_z\sigma_x$ form a basis of $M_2$. The two square relations and anticommutation determine the multiplication table and the adjoints of the four basis elements. Hence sending $\sigma_z,\sigma_x$ to the given pair defines a unique unital $\star$-homomorphism. The bijection is natural in $D$, since a morphism out of $D$ acts on the two entries separately.
+\end{construction}
+
+Apply \Cref*{const: universal POVM and PVM algebras} to $\Hs_\star$. We obtain $q_A\colon\As_A\to M_2$ and $q_B\colon\As_B\to M_2$ taking the universal effects to $\widetilde M_a^x$ and $\widetilde N_b^y$. Both are onto since the two Pauli matrices belong to each range. Put $q=\mintensor{q_A}{q_B}$.
+
+\begin{proposition}{The quotient common to all the maximizing states}{prop:chsh_quotient}
+The GNS representation of each $f$ with $f(h)=2\sqrt2$ factors uniquely through $q$.
+\end{proposition}
+\begin{proof}
+By \Cref{const:chsh_clifford} we have morphisms $\rho_j\colon M_2\to\Bs(H)$ sending $\sigma_z,\sigma_x$ to $Z_j,X_j$, respectively. Their images commute. Hence $\rho(S\otimes T)=\rho_A(S)\rho_B(T)$ gives a unital $\star$-homomorphism on the algebraic tensor product, which is already complete. We have
+\[
+\begin{tikzcd}[row sep=large,column sep=huge]
+ \Us \arrow[r,two heads,"q"] \arrow[dr,swap,"\pi"] &
+ M_2\otimes M_2 \arrow[d,dashed,"\exists!\,\rho"]\\
+ & \Bs(H)
+\end{tikzcd}
+\qquad
+\begin{aligned}
+ \rho q(A_x)&=\rho_A(\widehat A_x)=\pi(A_x),\\
+ \rho q(B_y)&=\rho_B(\widehat B_y)=\pi(B_y).
+\end{aligned}
+\]
+The four generators suffice to prove commutativity of the diagram. Uniqueness follows from surjectivity of $q$.
+\end{proof}
+
+\textbf{What is the state on the quotient?}
+The quotient still has many states. To distinguish one of them let us go back to \eqref{eq:chsh_match}. The generators on the two sides agree on $\xi$. What happens to a product of generators? We have, for instance,
+\[
+ \rho_A(\sigma_z\sigma_x)\xi=Z_AX_A\xi=Z_AX_B\xi=X_BZ_A\xi=X_BZ_B\xi=\rho_B(\sigma_x\sigma_z)\xi .
+\]
+We have reversed the order of the two factors. Both Pauli matrices are symmetric. Hence \eqref{eq:chsh_match} and the computation above verify the following identity on a basis of $M_2$.
+\begin{equation}\label{eq:chsh_transpose}
+ \rho_A(S)\xi=\rho_B(\transpose{S})\xi\qquad(S\in M_2).
+\end{equation}
+In other words, we are using the isomorphism $M_2\to\Opp{M_2}$ given by transposition in the basis $e_0,e_1$. Recall that in the opposite algebra we multiply in the reverse order.
+
+Put $\tau(S)=\inp{\rho_A(S)\xi}{\xi}$. Using \eqref{eq:chsh_transpose} first for $S^\star$ and then for $S$ we see that
+\[
+ \tau(ST)=\inp{\rho_A(T)\xi}{\rho_B((\transpose{S})^\star)\xi}
+ =\inp{\rho_A(T)\rho_B(\transpose{S})\xi}{\xi}=\tau(TS).
+\]
+Hence $\tau=\Tr/2$. Indeed, for the matrix units $E_{ij}$ with $i\ne j$ we have $\tau(E_{ij})=\tau(E_{ij}E_{ii})=0$ and $\tau(E_{ii})=\tau(E_{ij}E_{ji})=\tau(E_{jj})$. Moving Bob's operator to Alice's side by \eqref{eq:chsh_transpose} now gives, for $s\in\As_A$ and $t\in\As_B$,
+\begin{equation}\label{eq:chsh_unique}
+ f(s\otimes t)=\tfrac12\Tr\big(q_A(s)\transpose{q_B(t)}\big)
+ =\inp{(q_A(s)\otimes q_B(t))\Phi^+}{\Phi^+}=f_\star(s\otimes t).
+\end{equation}
+For the second equality expand both sides to obtain $\tfrac12\sum_{i,j=0}^1q_A(s)_{ij}q_B(t)_{ij}$. Thus $f=f_\star$ by density. Conversely $f_\star(h)=2\sqrt2$, and $p_f=p_\star$ implies $f(h)=2\sqrt2$. This proves the abstract assertion of \Cref{thm:chsh_example}.
+
+In particular the question of \Cref{exam:chsh_missing} has a definite answer for $p_\star$. We have $f_\star(A_1A_2)=0$ and even $f_\star(A_1A_2B_1B_2)=-1$, since $\widehat B_1\widehat B_2=-\sigma_z\sigma_x$. Neither product is an outcome of a single run.
+
+\begin{remark}{The GNS picture}{rem:chsh_standard}
+Give $M_2$ the inner product $\inp{S}{T}=\tau(T^\star S)$ and denote the resulting Hilbert space by $L^2(M_2,\tau)$. Then
+\[
+ L^2(M_2,\tau)\longrightarrow H,\qquad S\longmapsto\rho_A(S)\xi
+\]
+is isometric by the definition of $\tau$, and onto by \Cref{lem:chsh_cyclic}. Alice acts by left multiplication. By \eqref{eq:chsh_transpose}, Bob's operator $\rho_B(T)$ acts by $S\mapsto S\transpose{T}$. In these coordinates the preparation is $1_{M_2}$. The map $S\mapsto(S\otimes1)\Phi^+$ is a unitary onto $\C^2\otimes\C^2$ by \eqref{eq:chsh_unique} and equality of dimensions. It sends $1_{M_2}$ to the Bell vector.
+\end{remark}
+
+The same proof works on $\maxtensor{\As_A}{\As_B}$, the universal algebra for pairs of commuting representations. Its unique maximizing state is the pullback of $f_\star$ along the canonical quotient onto $\Us$. Both states are pure, since each term in a proper convex decomposition would have to attain the same bound.
+
+\newpage
+\subsubsection*{How do we pass from one representation to two local representations?}
+
+Let $\Hs=(H_A,H_B,(M_a^x),(N_b^y),u)\in\QuMod_{p_\star}$. We have proved $f_{\Hs}=f_\star$. Since $q(\Us)\Phi^+=\C^4$, uniqueness in the GNS theorem gives us a unitary from the cyclic subspace generated by $u$ onto $\C^2\otimes\C^2$. How do we obtain the two local isometries required by \Cref*{def: local dilation of quantum models}?
+
+To see the difficulty, adjoin a second Bell pair to $\Hs_\star$ and let every measurement act as the identity on the additional systems. The cyclic subspace still has dimension four. On the other hand, each of the two reduced density operators is now $1_4/4$. We therefore need a tensor product of dimension sixteen to write down the preparation in its two laboratories. What exactly accounts for this difference?
+
+\begin{definition}{The local supports of a preparation}{def:chsh_supports}
+Let $\ell_k$ denote the functional $w\mapsto\inp{w}{k}$. For a unit vector $u\in H_A\otimes H_B$ put
+\[
+ L_A=\overline{\operatorname{span}}\{(1\otimes\ell_k)u:k\in H_B\},\qquad
+ L_B=\overline{\operatorname{span}}\{(\ell_l\otimes1)u:l\in H_A\}.
+\]
+We call $L_A,L_B$ the \emph{local supports} of $u$. The model is \emph{supported} if $L_A=H_A$ and $L_B=H_B$.
+\end{definition}
+
+For example, $1\otimes\ell_k$ takes $l\otimes w$ to $\inp{w}{k}l$. This \emph{slice map} is bounded since it is the adjoint of $l\mapsto l\otimes k$. We claim that $L_A,L_B$ are the smallest closed subspaces with $u\in L_A\otimes L_B$.
+
+Indeed, if $l\perp L_A$, then $\inp{u}{l\otimes k}=0$ for all $k$. Hence $u\in L_A\otimes H_B$ and similarly $u\in H_A\otimes L_B$. Multiplying the two commuting orthogonal projections gives $u\in L_A\otimes L_B$. Conversely, if $u\in S_A\otimes S_B$ for closed subspaces $S_j\subseteq H_j$, taking slices gives $L_j\subseteq S_j$. This proves the asserted minimality.
+
+In finite dimensions \Cref*{thm:schmidt_decomposition_special_topics} identifies $L_A,L_B$ with the spans of the Schmidt vectors with non-zero coefficients. Equivalently, these are the ranges of the reduced density operators of \Cref*{def:reduced_density_operators}. Thus in this case being supported is precisely having full rank in the sense of \Cref*{term: special properties of quantum models}.
+
+\begin{lemma}{Recovering the two quotient representations}{lem:chsh_local}
+Write $\phi_A,\phi_B$ for the two representations associated to $\Hs$ in \Cref*{const: universal POVM and PVM algebras}. For $j=A,B$ the subspace $L_j$ reduces $\phi_j$ and there is a unique unital representation $\lambda_j\colon M_2\to\Bs(L_j)$ making the diagram commute.
+\[
+\begin{tikzcd}[row sep=large,column sep=huge]
+ \As_j\arrow[r,two heads,"q_j"]\arrow[dr,swap,"{\phi_j(-)|_{L_j}}"] &
+ M_2\arrow[d,dashed,"\lambda_j"]\\
+ &\Bs(L_j)
+\end{tikzcd}
+\]
+\end{lemma}
+\begin{proof}
+The point of having proved abstract self-testing is that we may test $f_{\Hs}=f_\star$ on $d^\star d$ for \emph{every} $d\in\Us$. Taking $d=s\otimes1-1\otimes t$, where $s\in\As_A$ and $t\in\As_B$, gives
+\begin{align*}
+ \norm{(\phi_A(s)\otimes1)u-(1\otimes\phi_B(t))u}^2
+ &= f_\star(d^\star d)\\
+ &=\norm{(q_A(s)\otimes1)\Phi^+-(1\otimes q_B(t))\Phi^+}^2.
+\end{align*}
+Now $(S\otimes1)\Phi^+=(1\otimes\transpose{S})\Phi^+$ by expansion. Given $s$, choose any $t$ with $q_B(t)=\transpose{q_A(s)}$. Such a $t$ exists since $q_B$ is onto. The right hand side vanishes. Thus we can transfer the action of any $s$ across $u$. For each $k\in H_B$ we obtain
+\[
+ \phi_A(s)(1\otimes\ell_k)u=(1\otimes\ell_k)(1\otimes\phi_B(t))u=(1\otimes\ell_{\phi_B(t)^\star k})u\in L_A .
+\]
+Thus $L_A$ is invariant under $\phi_A(\As_A)$. Since this algebra is self-adjoint, $L_A^\perp$ is invariant as well. Equivalently, the orthogonal projection onto $L_A$ commutes with the whole image of $\phi_A$.
+
+What happens if $s\in\ker q_A$? We may then take $t=0$. Consequently $\phi_A(s)$ kills $L_A$ and the restriction factors through $q_A$. Surjectivity gives uniqueness. Interchanging the two laboratories proves the assertion for $L_B$.
+\end{proof}
+
+We chose a preimage $t$ separately for each $s$. The two local factorizations follow directly from equality of the states, without having to split the unitary supplied by the GNS theorem into local maps.
+
+\begin{remark}{What if the source prepares a mixed state?}{rem:chsh_purification}
+Suppose the source prepares a density operator $D$ on $H_A\otimes H_B$. As in \Cref*{thm:purification_special_topics}, write $u=\sum_n\sqrt{d_n}\,u_n\otimes e_n$ for a purification in $H_A\otimes H_B\otimes H_P$, using the positive eigenvalues $d_n$ of $D$, corresponding orthonormal eigenvectors $u_n$ and an orthonormal family $(e_n)$ in $H_P$. The sum converges since $\sum_n d_n=1$, and $\inp{(T\otimes1)u}{u}=\Tr(DT)$.
+
+The same argument applies to this vector. To form $L_A$ take slices against $H_B\otimes H_P$, and to form $L_B$ take slices against $H_A\otimes H_P$. The operators transferred in the proof act as the identity on $H_P$. Thus we still obtain one representation on each of $L_A,L_B$ without giving either party access to the purifying system.
+\end{remark}
+\newpage
+\subsubsection*{Where is the local dilation?}
+
+We now have a representation of $M_2$ in each laboratory. How do we recover a copy of $\C^2$ from each representation? We shall do this once, keeping track of what happens to the intertwiners.
+
+\begin{construction}{The multiplicity space of a representation}{const:chsh_equivalence}
+Let $\UnistarRep{M_2}$ be the category of unital $\star$-representations of $M_2$ and bounded intertwiners. Consider the following two functors, where the matrix units are given by $E_{rs}e_t=\delta_{st}e_r$ for $r,s,t\in\{0,1\}$.
+\[
+\begin{tikzcd}[column sep=huge]
+ \Hilb\arrow[r,shift left=1ex,"F"] & \UnistarRep{M_2}\arrow[l,shift left=1ex,"G"]
+\end{tikzcd}
+\qquad F(K)=(\C^2\otimes K,S\mapsto S\otimes1_K),\qquad
+ G(L,\lambda)=\lambda(E_{00})L.
+\]
+On morphisms $F$ acts by $T\mapsto1\otimes T$ and $G$ restricts an intertwiner to the indicated subspaces. We call $G(L,\lambda)$ the \emph{multiplicity space} of $\lambda$. We claim that $F$ and $G$ give an equivalence of categories.
+\end{construction}
+
+Indeed, $k\mapsto e_0\otimes k$ gives a natural unitary $K\to GF(K)$. In the other direction put $K=G(L,\lambda)$. How do we identify $L$ with $\C^2\otimes K$? The two diagonal matrix units split $L$ into two orthogonal summands and $\lambda(E_{01})$ identifies the second summand with the first. Thus we obtain
+\begin{equation}\label{eq:chsh_multiplicity}
+ W_\lambda\colon L\longrightarrow\C^2\otimes K,\qquad
+ w\longmapsto\sum_{r=0}^1 e_r\otimes\lambda(E_{0r})w,\qquad
+ W_\lambda^\star(e_s\otimes k)=\lambda(E_{s0})k .
+\end{equation}
+The two composites are identities by $E_{0r}E_{s0}=\delta_{rs}E_{00}$ and $\sum_rE_{r0}E_{0r}=1$. Moreover $W_\lambda\lambda(E_{rs})w=e_r\otimes\lambda(E_{0s})w=(E_{rs}\otimes1)W_\lambda w$. For an intertwiner $T\colon(L,\lambda)\to(L',\lambda')$ put $K'=G(L',\lambda')$. Moving $T$ past the matrix units gives the left square below. For the right square put $K_j^0=G(L_j,\lambda_j)$ and $W_j=W_{\lambda_j}$, using \Cref{lem:chsh_local}.
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ L\arrow[r,"W_\lambda"]\arrow[d,swap,"T"] &\C^2\otimes K\arrow[d,"1\otimes G(T)"]\\
+ L'\arrow[r,swap,"W_{\lambda'}"]&\C^2\otimes K'
+\end{tikzcd}
+\hspace{1.6cm}
+\begin{tikzcd}[column sep=huge,row sep=large]
+ L_A\arrow[r,"W_A"]\arrow[d,swap,"{M_a^x|_{L_A}}"]&\C^2\otimes K_A^0\arrow[d,"{\widetilde M_a^x\otimes1}"]\\
+ L_A\arrow[r,swap,"W_A"]&\C^2\otimes K_A^0
+\end{tikzcd}
+\]
+The left square exhibits $W$ as a natural unitary isomorphism from the identity to $FG$. The right square uses $M_a^x|_{L_A}=\lambda_A(\widetilde M_a^x)$. We obtain the corresponding square for Bob by applying the same construction to $\lambda_B$.
+
+This recovers both families of effects on the supports. What do these same unitaries do to the preparation?
+
+\begin{proposition}{The local dilation}{prop:chsh_dilation}
+After the canonical permutation of the middle factors there is a unit vector $v\in K_A^0\otimes K_B^0$ such that
+\[
+ (W_A\otimes W_B)u=\Phi^+\otimes v .
+\]
+The two unitaries on the supports extend to isometries which exhibit $\Hs_\star$ as a local dilation of $\Hs$.
+\end{proposition}
+\begin{proof}
+Put $w=(W_A\otimes W_B)u$, with the two copies of $\C^2$ first. The intertwining identities and $f_{\Hs}=f_\star$ give
+\[
+ \inp{(q(d)\otimes1)w}{w}=f_{\Hs}(d)=\inp{q(d)\Phi^+}{\Phi^+}\qquad(d\in\Us).
+\]
+As $q$ is onto, take $q(d)=P$, the orthogonal projection onto $\C\Phi^+$. It follows that $\norm{(P\otimes1)w}=1$, whence $w\in\C\Phi^+\otimes K_A^0\otimes K_B^0$. This proves the first assertion.
+
+For $j=A,B$ take $K_j=K_j^0\oplus L_j^\perp$ and put $I_j(l+r)=W_j l+e_0\otimes r$ for $l\in L_j$, $r\in L_j^\perp$. The orthogonality of the summands makes $I_j\colon H_j\to\C^2\otimes K_j$ an isometry. Both $K_j$ are finite-dimensional if $\Hs$ is finite-dimensional. Since the supports reduce the measurements, we obtain for every $a,b,x,y$
+\begin{equation}\label{eq:chsh_dilation}
+ (I_A\otimes I_B)(M_a^x\otimes N_b^y)u
+ =\big((\widetilde M_a^x\otimes\widetilde N_b^y)\Phi^+\big)\otimes v .
+\end{equation}
+The same $v$ works in all sixteen equations. This is precisely $\Hs_\star\leq\Hs$, completing the proof of \Cref{thm:chsh_example}.
+\end{proof}
+
+\begin{example}{Why do we restrict to the supports?}{exam:chsh_extra}
+Adjoin a line to Alice's space in $\Hs_\star$ and put both effects equal to $1/2$ there. Leave the preparation unchanged. All probabilities stay the same. An isometry intertwining the enlarged effect with a projection on the whole space would carry a unit vector on that line to an eigenvector with eigenvalue $1/2$. This is impossible, yet the local dilation exists because \eqref{eq:chsh_dilation} only tests the action on the preparation.
+\end{example}
+\textbf{Where is the swap isometry of the review?}
+For each $j$ put $P_\pm^j=(1\pm\lambda_j(\sigma_z))/2$. Since $E_{01}=\sigma_xE_{11}$, \eqref{eq:chsh_multiplicity} gives
+\[
+ W_j w=e_0\otimes P_+^j w+e_1\otimes\lambda_j(\sigma_x)P_-^j w .
+\]
+This is the local map in \cite[Figure~4 and eq.~(36)]{SupicBowlesCHSH} on the support. To match the review's concluding statement exchange the laboratories and relabel $1,2$ as $0,1$. Summing \eqref{eq:chsh_dilation} over $b$ at $x=1$ recovers their equation (39). Subtracting the two equations for $a=1,-1$ gives their equation (38) for $\sigma_z$.
+
+\newpage
+\subsubsection*{What does the self-test say about the category of models?}
+
+Let us return to \Cref*{que: what are the basic properties of categories of quantum models wrt a fixed correlation}. Put $\Cs=\QuMod_{p_\star}$ and let $J\colon\Ds\hookrightarrow\Cs$ be the full inclusion of supported models. By \Cref{lem:chsh_local} we can restrict $\Hs$ to its supports. Denote this model by $R\Hs$. Since both subspaces reduce the effects, the inclusions and the orthogonal projections are morphisms of models.
+\[
+ JR\Hs\xrightarrow{\ i_{\Hs}\ }\Hs\xrightarrow{\ r_{\Hs}\ }JR\Hs,\qquad
+ r_{\Hs}i_{\Hs}=1_{JR\Hs},\qquad r_{\Hs}=i_{\Hs}^\star .
+\]
+Thus $JR\Hs$ is a retract of $\Hs$. What happens to the morphisms when we discard the unused parts of the two laboratories?
+
+\begin{lemma}{Taking adjoints of morphisms}{lem:chsh_adjoint}
+If $\psi=(\psi_A,\psi_B)\colon\Hs\to\Hs'$ in $\QuMod$, then $\psi^\star=(\psi_A^\star,\psi_B^\star)$ is a morphism $\Hs'\to\Hs$. Moreover $f_{\Hs}=f_{\Hs'}$.
+\end{lemma}
+\begin{proof}
+Taking adjoints reverses the intertwining identities since the effects are self-adjoint. Put $T=\psi_A\otimes\psi_B$. Since $Tu=u'$ and $T$ is contractive, $\inp{(1-T^\star T)u}{u}=0$. Hence $T^\star u'=u$. Furthermore $T$ intertwines the representations $\pi_{\Hs}=\mintensor{\phi_A}{\phi_B}$ and $\pi_{\Hs'}$ on generators, hence on $\Us$. Thus $f_{\Hs'}(s)=\inp{T\pi_{\Hs}(s)u}{Tu}=f_{\Hs}(s)$ for every $s\in\Us$.
+\end{proof}
+
+In particular, the first arrow in our opening diagram really is a functor if we regard the state space as a discrete category. The contravariant involution $\psi\mapsto\psi^\star$ fixes each object and is called a \emph{dagger} on $\QuMod$.
+
+\begin{proposition}{Restriction to the supports}{prop:chsh_retract}
+Restriction gives a functor $R\colon\Cs\to\Ds$ with $R\dashv J\dashv R$. Every morphism in $\Ds$ is a pair of unitaries.
+\end{proposition}
+\begin{proof}
+Let $\psi\colon\Hs\to\Hs'$ in $\Cs$. In the notation of \Cref{lem:chsh_adjoint} we have
+\[
+ 0\leq(1-\psi_A^\star\psi_A)\otimes1\leq1-T^\star T.
+\]
+Hence $((1-\psi_A^\star\psi_A)\otimes1)u=0$. Slicing gives $\psi_A^\star\psi_A l=l$ for $l\in L_A$. Similarly $\psi_B$ is isometric on $L_B$. The images $\psi_j L_j$ are therefore closed. Their tensor product contains $u'$, so minimality gives $L'_j\subseteq\psi_j L_j$. Apply the same argument to $\psi^\star$ to get $L_j\subseteq\psi_j^\star L'_j$ and $\psi_j\psi_j^\star|_{L'_j}=1$. Hence $\psi_j L_j=L'_j$.
+
+We may now restrict the two components of $\psi$ to obtain $R\psi$. Restriction preserves identities and composition. We have $\psi i_{\Hs}=i_{\Hs'}J(R\psi)$, and taking adjoints of this identity for $\psi^\star$ gives $r_{\Hs'}\psi=J(R\psi)r_{\Hs}$. Thus both maps are natural. For $\Ks\in\Ds$ we obtain natural bijections
+\[
+ \begin{aligned}
+ \Mor{\Ds}{R\Hs}{\Ks}&\ \cong\ \Mor{\Cs}{\Hs}{J\Ks},
+ & g&\longmapsto(Jg)r_{\Hs},\\
+ \Mor{\Ds}{\Ks}{R\Hs}&\ \cong\ \Mor{\Cs}{J\Ks}{\Hs},
+ & g&\longmapsto i_{\Hs}(Jg).
+ \end{aligned}
+\]
+The inverse in each case is restriction. Indeed $RJ=1_{\Ds}$, and naturality of $r$ and $i$ gives $\psi=J(R\psi)r_{\Hs}$ for every $\psi\colon\Hs\to J\Ks$ and $\psi=i_{\Hs}J(R\psi)$ for every $\psi\colon J\Ks\to\Hs$. This proves both adjunctions.
+\end{proof}
+
+\textbf{Which groupoid do we obtain?}
+In $\Ds$ each morphism has its adjoint as inverse. Thus $\Ds$ is a groupoid, i.e. a category in which every morphism is invertible. Let $\Es$ be the groupoid whose objects are triples $(K_A,K_B,v)$ with $v\in K_A\otimes K_B$ a unit vector of full local support. An arrow is a pair of unitaries $U_j\colon K_j\to K'_j$ carrying $v$ to $v'$ under $U_A\otimes U_B$. Adjoining such auxiliary preparations to $\Hs_\star$ gives an equivalence of categories.
+\[
+ \Es\longrightarrow\Ds,\qquad
+ (K_A,K_B,v)\longmapsto
+ \big(\C^2\otimes K_A,\C^2\otimes K_B,
+ (\widetilde M_a^x\otimes1),(\widetilde N_b^y\otimes1),\Phi^+\otimes v\big).
+\]
+Indeed the local supports of $\Phi^+\otimes v$ are the tensor products of $\C^2$ with the respective supports of $v$, as one sees by taking slices. Essential surjectivity now follows from \Cref{prop:chsh_dilation}. The reference effects generate $M_2$ on each side. Hence by full faithfulness of $F$ in \Cref{const:chsh_equivalence}, every intertwiner between two such models has components $1\otimes U_j$ for unique $U_j$. These are unitary, and the preparation equation is precisely $(U_A\otimes U_B)v=v'$. Hence $(U_A,U_B)\mapsto(1\otimes U_A,1\otimes U_B)$ gives the required bijection on each hom-set.
+
+In particular $\Hs_\star$ admits the automorphisms $(z1,\overline z1)$ for $\abs{z}=1$. Thus $\Hs_\star$ is least for the local dilation preorder, although it cannot be initial in $\Cs$, since an initial object has only one endomorphism.
+
+\textbf{Can we choose the local dilations compatibly with morphisms?}
+In the direction of \Cref*{que: can we define local dilations of morphisms of quantum models}, take $\psi\colon\Hs\to\Hs'$ in $\Cs$. Since $q_j$ is onto, $(R\psi)_j$ intertwines $\lambda_j,\lambda'_j$. Put $U_j=G((R\psi)_j)$. Naturality of $W$ gives $(U_A\otimes U_B)v=v'$. Also $\psi_j^\star L'_j=L_j$, so $\psi_j L_j^\perp\subseteq (L'_j)^\perp$. Thus the choices in \Cref{prop:chsh_dilation} give
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ H_j\arrow[r,"I_j"]\arrow[d,swap,"\psi_j"]&
+ \C^2\otimes K_j\arrow[d,"{1\otimes K_j(\psi)}"]\\
+ H'_j\arrow[r,swap,"I'_j"]&\C^2\otimes K'_j
+\end{tikzcd}
+\qquad
+ K_j(\psi)=U_j\oplus\psi_j|_{L_j^\perp}\colon K_j\to K'_j .
+\]
+Indeed, the square on the support is the naturality square of $W$. On the orthogonal complement both paths take $r$ to $e_0\otimes\psi_j r$. The assignment respects composition and identities on the two summands separately.
+\newpage
+\subsubsection*{What can Alice and Bob conclude?}
+
+Let us redraw \Cref*{te: quantum nonlocality} in the coordinates of \Cref{prop:chsh_dilation}. The upper row shows the two qubits on which the effects act. Both rows together describe the original source on the local supports.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,font=\small,
+ sys/.style={draw=NavyBlue!80!black,fill=NavyBlue!4,rounded corners=2pt,minimum width=3.6cm,minimum height=.74cm},
+ aux/.style={draw=TealBlue!85!black,fill=TealBlue!5,rounded corners=2pt,minimum width=3.6cm,minimum height=.74cm}]
+ \node[sys,minimum width=1.8cm] (phi) at (0,0) {$\Phi^+$};
+ \node[aux,minimum width=1.8cm] (v) at (0,-1.06) {$v$};
+ \node[sys] (a) at (-4.5,0) {Alice measures $\widetilde M^x$};
+ \node[sys] (b) at (4.5,0) {Bob measures $\widetilde N^y$};
+ \node[aux] (ka) at (-4.5,-1.06) {identity on $K_A^0$};
+ \node[aux] (kb) at (4.5,-1.06) {identity on $K_B^0$};
+ \draw[->,NavyBlue] (phi) -- node[above]{$\C^2$} (a);
+ \draw[->,NavyBlue] (phi) -- node[above]{$\C^2$} (b);
+ \draw[->,TealBlue!80!black] (v) -- (ka);
+ \draw[->,TealBlue!80!black] (v) -- (kb);
+ \draw[->,NavyBlue] (a.west) -- ++(-.72,0) node[left] {$a$};
+ \draw[->,NavyBlue] (b.east) -- ++(.72,0) node[right] {$b$};
+\end{tikzpicture}
+\end{center}
+
+The vector $v$ may itself be entangled. However, its contribution to every probability is the factor $\inp{v}{v}=1$. Thus we have recovered a Bell pair, even though we cannot tell how many other pairs the source might be distributing. In the case of \Cref{rem:chsh_purification}, the same rank-one projection argument gives $(I_A\otimes I_B\otimes1_{H_P})u=\Phi^+\otimes v$ with $v\in K_A\otimes K_B\otimes H_P$.
+
+\textbf{Which lights come on?}
+By \eqref{eq:chsh_unique}, $f_\star(A_x)=f_\star(B_y)=0$ since the four matrices are traceless. Moreover $\Tr(\sigma_z\sigma_x)=0$ and $\Tr(\sigma_z^2)=\Tr(\sigma_x^2)=2$. Expanding the joint effects gives
+\[
+ \big(f_\star(A_xB_y)\big)_{x,y}=
+ \frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ p_\star(a,b\mid x,y)=\frac14\left(1+\frac{ab(-1)^{(x-1)(y-1)}}{\sqrt2}\right).
+\]
+Let us take the record in the first diagram. How frequently should it occur? The distinction between the correlation and the law of the experimental record gives us
+\[
+ \bP\big((\textbf{X},\textbf{Y},\textbf{A},\textbf{B})=(2,1,+1,+1)\big)
+ =\bP(\textbf{X}=2,\textbf{Y}=1)\,\frac{1+1/\sqrt2}{4}.
+\]
+The conditional probability is fixed by the score. The choice of the distribution of settings is still ours.
+
+\textbf{Which of Bob's preparations have we recovered?}
+Recall \Cref*{rem: four preparations for Bob}. Alice could supply Bob with two different decompositions of $1_2/2$. At the time we had specified the source and both apparatuses. We can now ask which part of this calculation is forced by the value of the CHSH score.
+
+Write $\rho_v$ for the reduced density operator of the auxiliary vector on Bob's side, tracing out $H_P$ as well if present. By \Cref*{def:steering_assemblage}, Bob's subnormalized conditional state in the coordinates of the diagram is
+\[
+ \sigma_{a\mid x}
+ =\Tr_{\C^2_A}\!\left((\widetilde M_a^x\otimes1)\Phi^+(\Phi^+)^\star\right)\otimes\rho_v
+ =\tfrac12(\widetilde M_a^x)^{\mathrm t}\otimes\rho_v .
+\]
+Indeed, expanding the Bell projection gives $\tfrac12\sum_{r,s}E_{rs}\otimes E_{rs}$ and $\Tr(ME_{rs})=M_{sr}$. Each $\sigma_{a\mid x}$ has trace $1/2$. Upon hearing Alice's setting and result, Bob therefore assigns the following states to his qubit, with $e_\pm=(e_0\pm e_1)/\sqrt2$.
+\[
+\begin{array}{c|cc|c}
+ & a=+1 & a=-1 & \text{Alice keeps her answer to herself}\\ \hline
+ x=1 & e_0e_0^\star & e_1e_1^\star & 1_2/2\\
+ x=2 & e_+e_+^\star & e_-e_-^\star & 1_2/2
+\end{array}
+\]
+Thus we recover the steerable assemblage of \Cref*{prop:bell_pair_is_steerable} on Bob's qubit, with the same auxiliary state in all four cases. This conclusion concerns Bob's conditional preparations. As in \Cref*{rem:effects_not_instruments}, knowing the effects leaves open the question of what Alice's apparatus does to her particle after the light comes on.
+
+\textbf{Could Bob replace his lever by a joint measurement?}
+A parent POVM would compress to a parent POVM on $L_B$. But the two compressed measurements are projective, and $\widehat B_1\widehat B_2=-\widehat B_2\widehat B_1$ on the qubit. Their effects fail to commute, contradicting \Cref*{prop:sharp_compatibility_is_commutativity}. Thus Bob's two measurements are incompatible even on the original space.
+
+\textbf{What if we only have the counts?}
+Our hypothesis concerns the true score. If $f(h)=2\sqrt2-\varepsilon$, \eqref{eq:chsh_squares} gives, for instance, $\norm{(Z_A-Z_B)\xi}^2\leq\sqrt2\,\varepsilon$. Passing from finite counts to a bound on $\varepsilon$ requires a statistical model. Estimating the error in \eqref{eq:chsh_dilation} from such a bound is the further problem of robust self-testing.
+
+% End example text
+{\small\textit{Preparation.} This AI-assisted exposition used Martin Raum's MathInery research workflow \cite{raum-mathinery-2026}.}
+\begingroup
+\small
+\setlength{\bibitemsep}{1pt}
+\subsubsection*{References for this example}
+\printbibliography[heading=none]
+\endgroup
+\end{document}

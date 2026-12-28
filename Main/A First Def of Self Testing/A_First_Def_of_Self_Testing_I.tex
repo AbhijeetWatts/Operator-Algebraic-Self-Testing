@@ -6,22 +6,27 @@
 \subsection{The Category of Quantum Models}
 \label{subsec:a_first_def_of_self_testing_I}
 
-We will use the input and output sets of \Cref{nota: finite bipartite correlations} throughout this subsection. For the objects we follow \cite[Section~3, pp.~6--7, and Section~6]{PaddockEtAlSelfTesting}, allowing arbitrary Hilbert spaces. Our choice of intertwining morphisms is additional structure.\footnote{The page and definition numbers for \cite{PaddockEtAlSelfTesting} refer to the second arXiv version.}
+In \Cref{rem:gpt_membership_optimization_rigidity} we asked whether the probabilities could determine the model which gave rise to them. Even if we moved one of the apparatuses to a different laboratory and changed our choice of coordinates, we would hardly regard this as a new model. So, along with the data specifying a model, we will also specify the maps by means of which we intend to compare two such models.
+
+\smallskip
+For the objects we follow \cite[Section~3, pp.~6--7, and Section~6, p.~23]{PaddockEtAlSelfTesting}, allowing arbitrary Hilbert spaces. Our choice of intertwining morphisms is additional structure.\footnote{Throughout this lecture we use the pagination of arXiv:2301.11291v2 for Paddock et al.\ and arXiv:1904.10042v4 for the review by \v{S}upi\'c and Bowles.}
 
 \begin{definition}{POVM quantum models and intertwining morphisms}{def: POVM quantum model}
 Let $X,Y,A,B\in\FinSet$ be non-empty. A \emph{POVM quantum model} on $X,Y,A,B$ is a quintuple
 \[\Hs = (H_A, H_B, (M_a^x)_{(a,x) \in A \times X}, (N_b^y)_{(b,y) \in B \times Y},u),\]
 where $H_A,H_B\in\Hilb$ and $u\in\tensor{}{H_A}{H_B}$ is a unit vector. For each $x\in X$, $(M_a^x)_{a\in A}$ is a POVM on $H_A$ and, for each $y\in Y$, $(N_b^y)_{b\in B}$ is a POVM on $H_B$.
+
+\smallskip
 A morphism $\phi\colon\Hs\to\tilde{\Hs}$ consists of contractions $\phi_A\colon H_A\to\tilde H_A$ and $\phi_B\colon H_B\to\tilde H_B$ which preserve the preparation and intertwine the measurement operators in the following sense.
 \begin{align*}
-(\tensor{}{\phi_A}{\phi_B})(u) &= \tilde{u},\\ 
-\forall (a,x) \in A \times X: \phi_A M_a^x &= \tilde{M}_a^x \phi_A,\\ 
+(\tensor{}{\phi_A}{\phi_B})(u) &= \tilde{u},\\
+\forall (a,x) \in A \times X: \phi_A M_a^x &= \tilde{M}_a^x \phi_A,\\
 \forall (b,y) \in B \times Y: \phi_B N_b^y &= \tilde{N}_b^y \phi_B.
 \end{align*}
 We shall also refer to the pair $\phi=(\phi_A,\phi_B)$ as an \emph{intertwining morphism}.
 \end{definition}
 
-The first instinct is for us to form a category of quantum models. However, it will be useful for us to first introduce some terminology so we may introduce interesting subcategories of the aforementioned category. 
+For instance we may enlarge Alice's Hilbert space by a direct summand, extend her measurements by arbitrary POVMs on this summand and leave $u$ unchanged. The inclusion on Alice's side and the identity on Bob's side give a morphism. The orthogonal projection back onto the original summand gives us a morphism in the other direction. Let us see how much of this observation generalizes.
 
 \begin{terminology}{}{term: special properties of quantum models}
 Let $\Hs$ be a quantum model on $X,Y,A,B$. We recall the terminology of \cite[Section~3, p.~6]{PaddockEtAlSelfTesting}.
@@ -33,7 +38,7 @@ Let $\Hs$ be a quantum model on $X,Y,A,B$. We recall the terminology of \cite[Se
 A finite-dimensional $\Hs$ has \emph{full rank} iff the Schmidt rank of $u$ equals $\dim H_A=\dim H_B$.
 \end{terminology}
 
-Now, we can introduce our required categories; we will do this all at once in the following example.
+As in \Cref{prop:channel_composition_and_parallel_composition}, we ought to check that the maps we have chosen allow us to compose changes of description.
 
 \begin{example}{}{exam: categories of quantum models}
 For fixed $X,Y,A,B$, let $\QuMod$ denote the category of quantum models and intertwining morphisms. Indeed, the identity on $\Hs$ is $(1_{H_A},1_{H_B})$ and, given morphisms $\phi\colon\Hs\to\tilde{\Hs}$ and $\psi\colon\tilde{\Hs}\to\Hs'$, the pair
@@ -44,45 +49,69 @@ again satisfies the three identities in \Cref{def: POVM quantum model}. We write
 We can already ask a few questions about these categories, even before fixing a correlation.
 
 \begin{Question}{}{que: what are the basic properties of categories of quantum models}
-What are the basic properties of the categories in \Cref{exam: categories of quantum models}?
+What are the basic properties of the categories in \Cref{exam: categories of quantum models}? In particular, can we reverse every morphism as we did for the inclusion above?
 \end{Question}
 
+\begin{lemma}{Taking adjoints of morphisms}{lem:chsh_adjoint}
+If $\psi=(\psi_A,\psi_B)\colon\Hs\to\Hs'$ is a morphism in $\QuMod$, then $\psi^\star\defeq(\dual{\psi_A},\dual{\psi_B})$ is a morphism $\Hs'\to\Hs$.
+\end{lemma}
+\begin{proof}
+Taking adjoints reverses both intertwining identities since the effects are self-adjoint. It remains to check what happens to the preparation. Put $T=\psi_A\otimes\psi_B$. A contraction need not be an isometry, but $Tu=u'$ and both vectors have norm one. Consequently,
+\[\norm{(1-\dual{T} T)^{1/2}u}^2=1-\norm{Tu}^2=0,\]
+whence $\dual{T} u'=\dual{T} Tu=u$, which is exactly the remaining assertion.
+\end{proof}
+
+\begin{terminology}{}{term:dagger_quantum_models}
+The assignment $\psi\mapsto\psi^\star$ is a contravariant functor which fixes objects and squares to the identity, by the corresponding properties of adjoints of operators. Such a functor is called a \emph{dagger}. A dagger need not give an inverse, as we saw for the inclusion of a proper summand.
+\end{terminology}
+
 \begin{Question}{}{que: is it possible to define paths and homotopies in these categories}
-Is it possible to define a weaker notion of equivalence for the categories in \Cref{exam: categories of quantum models}?
+Can we compare objects of \Cref{exam: categories of quantum models} by an equivalence relation weaker than isomorphism? For instance, can we use paths of models or homotopies of morphisms?
 \end{Question}
 
 \begin{Question}{}{que: algebraic invariants of quantum models}
-Can we define a nice \& reasonable algebraic invariant of quantum models which plays well with a reasonable notion of homotopy (assuming it exists as a positive answer to \Cref{que: is it possible to define paths and homotopies in these categories})?
+Which algebraic invariants of a quantum model would survive such a comparison?
 \end{Question}
 
-Of course, we introduced these models in order to account for experimental data. Given a table of probabilities, which of the objects of $\QuMod$ could have produced it? Let us first recall how we described the data of a bipartite experiment.
+\begin{Answer}{}{ans: comparison by a zigzag}
+There is already one possible comparison. We can join two objects by a finite zigzag of morphisms. By \Cref{lem:chsh_adjoint} we can reverse all the arrows pointing the wrong way and compose. Thus this relation simply asks for a morphism between the two objects. In particular the enlargement by a proper summand in finite dimensions gives equivalent objects of different dimensions. In \Cref{const:state_of_model} we will obtain a state on a universal algebra which is unchanged along every such zigzag.
+\end{Answer}
+
+Before constructing this invariant, let us ask which part of it is available to the experimentalist.
 
 \begin{terminology}{Bipartite correlations, \cite[Section~3, p.~6]{PaddockEtAlSelfTesting}}{term: bipartite correlation functions}
-By \Cref{nota: finite bipartite correlations}, a \emph{bipartite correlation} or \emph{behaviour} on $X,Y,A,B$ is a stochastic map $p\colon X\times Y\rightsquigarrow A\times B$. Equivalently, it is a function
-\[A\times B\times X\times Y\longrightarrow[0,1],\qquad (a,b,x,y)\longmapsto p(a,b\mid x,y)\]
+In \Cref{nota: finite bipartite correlations} we described a \emph{bipartite correlation} or \emph{behaviour} by a stochastic map $X\times Y\rightsquigarrow A\times B$, i.e. a function
+\[p:X\times Y\to\Delta(A\times B)\ ,\ (x,y)\mapsto p_{xy}.\]
+Equivalently, we have a function
+\[p:A\times B\times X\times Y\to[0,1]\ ,\ (a,b,x,y)\mapsto p(a,b\mid x,y)\defeq p_{xy}(a,b)\]
 satisfying $\sum_{(a,b)\in A\times B}p(a,b\mid x,y)=1$ for every $(x,y)\in X\times Y$. Thus $\Corr(A,B,X,Y)=\operatorname{FinStoch}(X\times Y,A\times B)$, where we list the output sets $A,B$ before the input sets $X,Y$ in the notation for correlations.
 \end{terminology}
 
-The notation suggests conditional probabilities. To obtain the joint distribution of the experimental record, we must also specify how the inputs are chosen. The definition of a correlation itself does not require us to make this choice.
+Which probabilities do we actually estimate when we are given the records of \Cref{te: quantum nonlocality}? As in \Cref{nota: notation for the monolith thought experiment}, to estimate $p_{xy}(a,b)=p(a,b\mid x,y)$ we count amongst the runs in which the levers were in positions $x,y$. To obtain the law of the whole record we would also need the distribution of the settings.
 
 \begin{Question}{}{que: generalizing the definition of a bipartite correlation function}
 How can one generalize \Cref{term: bipartite correlation functions} to arbitrary measure spaces?
 \end{Question}
 
-
-\begin{remark}{}{rem: generalizing bipartite correlation functions is reasonable}
-This question is physically reasonable, because we are assuming that we are only working with finite inputs and finite outputs. On the other hand, this model would not account for a continuous in-flow of data; this is what we have from analog devices as opposed to digital ones.  
-\end{remark}
+\begin{Answer}{}{rem: generalizing bipartite correlation functions is reasonable}
+An apparatus with a continuously varying reading suggests replacing the stochastic map above by a probability kernel. For each pair of settings we would assign a probability measure to the outcome space, requiring the probability of each measurable event to depend measurably on the settings. In our finite situation we can recover such a measure by adding the probabilities of its individual outcomes. We shall stay in this finite setting throughout.
+\end{Answer}
 
 Now, the right category for us to work with is the category of quantum models for a given bipartite correlation function.
 
 \begin{definition}[before title={\hypersetup{citecolor=.}}]{Models for a correlation, cf.~\cite[Section~3, pp.~6--7]{PaddockEtAlSelfTesting}}{def: quantum models for a given bipartite correlation function}
 Let $p\in\Corr(A,B,X,Y)$. A quantum model $\Hs\in\QuMod$ is a \emph{model for $p$} iff
 \[\forall(a,b,x,y)\in A\times B\times X\times Y\colon\qquad p(a,b\mid x,y)=\inp{(\tensor{}{M^x_a}{N^y_b})(u)}{u}.\]
-We denote the set of these correlations by $C_q(A,B,X,Y)$. In \cite[Section~3, pp.~6--7]{PaddockEtAlSelfTesting} this set is denoted by $C_{qs}(X,Y,A,B)$ and $C_q(X,Y,A,B)$ is reserved for finite-dimensional models.
+We denote the set of correlations admitting such a model by $C_q(A,B,X,Y)$. In \cite[Section~3, pp.~6--7, and Section~6, p.~23]{PaddockEtAlSelfTesting} this set is denoted by $C_{qs}(X,Y,A,B)$ and $C_q(X,Y,A,B)$ is reserved for finite-dimensional models.
 \end{definition}
 
-We can now restrict attention to those models which give us the prescribed experimental data.
+\begin{remark}{}{rem:purification_quantum_model}
+In \Cref{def:gpt_three_correlation_sets} we allowed the source to prepare a density operator $\rho_{AB}$. Have we lost any correlations by asking for a unit vector? Take a purification as in \Cref{thm:purification_special_topics} and give the purifying system to Alice, replacing $M_a^x$ by $M_a^x\otimes1$ on her enlarged space. The defining property of the partial trace gives exactly the original probabilities. For an arbitrary density operator we can use the same construction with its countably many non-zero eigenvalues counted with multiplicity. Their sum is one, so the series defining the purifying vector converges in norm. Thus the set of tables is unchanged, although we have made a choice of laboratory in constructing the model.
+\end{remark}
+
+Does a morphism really preserve the data? Let $T=\psi_A\otimes\psi_B$ as in \Cref{lem:chsh_adjoint}. Write $R=M_a^x\otimes N_b^y$ and $R'$ for the corresponding effect in $\Hs'$. Since $TR=R'T$ we have
+\[\inp{R'u'}{u'}=\inp{TRu}{u'}=\inp{Ru}{\dual{T} u'}=\inp{Ru}{u}.\]
+Moreover the table obtained from any $\Hs$ is indeed a correlation. Each $R$ is positive and the sum over $a,b$ is the identity. Summing over $b$ alone gives $M_a^x\otimes1$, independently of $y$, and similarly on Bob's side. This recovers no-signalling directly.
 
 \begin{example}{}{exam: category of quantum models for a fixed bipartite correlation function}
 Let $p\in\Corr(A,B,X,Y)$. We denote by $\QuMod_p$ the full subcategory of $\QuMod$ consisting of models for $p$. The full subcategories of finite-dimensional and projective models for $p$ are, respectively,
@@ -90,85 +119,160 @@ Let $p\in\Corr(A,B,X,Y)$. We denote by $\QuMod_p$ the full subcategory of $\QuMo
 \ProjQuMod_p\defeq\ProjQuMod\cap\QuMod_p.\]
 \end{example}
 
-Now, in relation to this category, we may ask a number of natural questions akin to those asked previously.
+Let us regard $\Corr(A,B,X,Y)$ as a discrete category. Sending a model to its correlation and every morphism to the corresponding identity defines a functor. Thus $\QuMod_p$ is precisely its fibre over $p$. We can now sharpen our earlier questions.
 
 \begin{Question}{}{que: what are the basic properties of categories of quantum models wrt a fixed correlation}
-What are the basic properties of the categories in \Cref{exam: category of quantum models for a fixed bipartite correlation function}?
+For a given $p$, what are the basic properties of the categories in \Cref{exam: category of quantum models for a fixed bipartite correlation function}? Can one discard the parts of the Hilbert spaces on which the preparation has no support?
 \end{Question}
 
 \begin{Question}{}{que: is it possible to define paths and homotopies in these categories wrt a fixed correlation}
-Is it possible to define a weaker notion of equivalence for the categories in \Cref{exam: category of quantum models for a fixed bipartite correlation function}?
+Does deforming one model continuously into another within $\QuMod_p$ give a useful equivalence? Which changes to the apparatus would such a path describe?
 \end{Question}
 
 \begin{Question}{}{que: algebraic invariants of quantum models wrt a fixed correlation}
-Can we define a nice \& reasonable algebraic invariant of quantum models which plays well with a reasonable notion of homotopy (assuming it exists as a positive answer to \Cref{que: is it possible to define paths and homotopies in these categories wrt a fixed correlation})?
+Can we find algebraic invariants distinguishing models in the same fibre? How do they behave under the proposed equivalences?
 \end{Question}
 
-
 \begin{remark}{}{rem: reasons for believing that such ideas might have some merit}
-Of course, any such notion of homotopy should have some kind of physical meaning and it is genuinely not clear what this should entail in this case. On the other hand, there is a meta-reason for believing that such a definition should exist. Indeed, the meta-reason is that our examples of self-testing, to be discussed later, will be enormously affected by conextuality inequalities and questions from the foundations of quantum theory. As we have previously discussed, these notions CAN be understood in the language of sheaf theory and in particular, obstructions to the vanishing of cohomology can be used to characterize obstructions to contextuality. Since sheaf theory is homotopical, one might hope to already see that homotopy-theoretic behavior at this level.  
+The motivation for these questions comes partly from the sheaf-theoretic formulation of contextuality. In \Cref{thm:fines_theorem} we asked whether the data of several experiments could be obtained by restricting one classical distribution. We are now asking how many realizations of a \emph{fixed} table there are. A cohomological obstruction to the first problem does not by itself supply a notion of homotopy for the second.
+
+\smallskip
+There is a difficulty even with a very simple proposal for paths. Given two models of $p$, form the direct sum of the two local spaces on each side and use block diagonal POVMs. Place $u$ and $u'$ in the two matching summands. Then $u_t=\cos(t)u+\sin(t)u'$, for $0\leq t\leq\pi/2$, gives a path of preparations for the very same table. Indeed the mixed terms vanish and $\cos^2(t)+\sin^2(t)=1$. If we allow both the addition of unused summands and arbitrary paths of this kind, \emph{every} two models of $p$ become equivalent. We shall see in \Cref{exam:chsh_missing} that a zigzag of intertwiners can retain more information.
 \end{remark}
 
-We have to simply introduce one more general notion before we can introduce the standard definition of self-testing for quantum models. Actually, the definition we will give will be slightly more general.
+Let us return to our physical question. Suppose that we think we have identified a particular pair of particles in the source and would like to separate them from the remaining auxiliary systems. What should happen to the preparation when we make this separation? What should happen when we first apply one effect in each laboratory?
 
-\begin{definition}[before title={\hypersetup{citecolor=.}}]{Local dilation, cf.~\cite[Definition~3.1]{PaddockEtAlSelfTesting}}{def: local dilation of quantum models}
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Local dilation, cf.~\cite[Definition~3.1, p.~7]{PaddockEtAlSelfTesting}}{def: local dilation of quantum models}
 Let $\Hs,\tilde{\Hs}\in\QuMod$. We say that $\tilde{\Hs}$ is a \emph{local dilation} of $\Hs$ iff there exist $K_A,K_B\in\Hilb$, a unit vector $v\in\tensor{}{K_A}{K_B}$ and isometries $I_A\colon H_A\to\tensor{}{\tilde H_A}{K_A}$ and $I_B\colon H_B\to\tensor{}{\tilde H_B}{K_B}$ such that, under the canonical identification of $(\tilde H_A\otimes K_A)\otimes(\tilde H_B\otimes K_B)$ with $(\tilde H_A\otimes\tilde H_B)\otimes(K_A\otimes K_B)$, we have
 \[\forall (a,b,x,y) \in A \times B \times X \times Y: (\tensor{}{I_A}{I_B})(\tensor{}{M_a^x}{N_b^y})(u) = \tensor{}{(\tensor{}{\tilde{M}^x_a}{\tilde{N}^y_b})(\tilde{u})}{v}.\]
 We denote this by writing $\tilde{\Hs} \leq \Hs$. If $\Hs,\tilde{\Hs} \in \FinDimQuMod$, then we will require that $K_A,K_B$ are finite-dimensional.
 \end{definition}
 
-It is natural to ask how this relation interacts with the intertwining morphisms introduced above.
+The direction of the inequality is worth noting. The model on the left is the one we hope to extract. Summing the defining identities over $a,b$ yields
+\[(I_A\otimes I_B)u=\tilde u\otimes v.\]
+Taking the inner product of each original identity with this one shows that both models give the same correlation. In particular we use the \emph{same} auxiliary vector $v$ for the preparation and for every pair of effects.
 
 \begin{Question}{}{que: can we define local dilations of morphisms of quantum models}
 Can we define local dilations of morphisms of quantum models?
 \end{Question}
 
-In particular, we can compare quantum models by means of the following preorder.
+Before dealing with morphisms, let us check that we can perform two successive extractions.
 
-\begin{exercise}\label{ex: local dilation of quantum models is reflexive and transitive}In the set-up of \Cref{def: local dilation of quantum models}, the relation $\leq$ is reflexive and transitive\footnote{This is proved on Page \pageref{sol: local dilation of quantum models is reflexive and transitive}.}.
+\begin{exercise}\label{ex: local dilation of quantum models is reflexive and transitive}In the set-up of \Cref{def: local dilation of quantum models}, the relation $\leq$ is reflexive and transitive. The proof is on Page~\pageref{sol: local dilation of quantum models is reflexive and transitive}.
 \end{exercise}
 \begin{solution}\label{sol: local dilation of quantum models is reflexive and transitive}
+For reflexivity use the canonical maps $H_j\to H_j\otimes\C$, $\xi\mapsto\xi\otimes1$, for $j=A,B$. Suppose $\Hs''\leq\Hs'\leq\Hs$, and denote the witnesses for extracting $\Hs'$ from $\Hs$ by $(I_A,I_B,v)$ and those for extracting $\Hs''$ from $\Hs'$ by $(J_A,J_B,w)$. Write $K_j,L_j$ for the respective auxiliary spaces. Put
+\[D_j=(J_j\otimes1_{K_j})I_j\colon H_j\longrightarrow H_j''\otimes L_j\otimes K_j.\]
+These are isometries. Permuting factors to put the two laboratories first, we obtain
+\begin{align*}
+(D_A\otimes D_B)(M_a^x\otimes N_b^y)u
+ &=\big((J_A\otimes J_B)((M'_a)^x\otimes(N'_b)^y)u'\big)\otimes v\\
+ &=\big(((M''_a)^x\otimes(N''_b)^y)u''\big)\otimes w\otimes v .
+\end{align*}
+Regroup the auxiliary factors by laboratory. This gives one auxiliary vector independent of the settings and outcomes.
 
+\smallskip
+There is a minor point if only the first and last models are finite-dimensional. For each $j$, expand the images under $D_j$ of a basis of $H_j$ in a basis of $H_j''$. Their finitely many coefficients span a finite-dimensional subspace of $L_j\otimes K_j$. The preparation identity, obtained by summing over $a,b$, places the auxiliary vector in the tensor product of these two subspaces, as is seen by slicing against the unit vector $u''$. Thus the two smaller spaces suffice even in this case.
 \end{solution}
 
 We can now ask whether a correlation determines a model up to local dilation.
 
-\begin{definition}[before title={\hypersetup{citecolor=.}}]{Self-testing, cf.~\cite[Definition~3.2]{PaddockEtAlSelfTesting}}{def: standard self testing}
-Let $p\in\Corr(A,B,X,Y)$ and let $\Cs\subseteq\QuMod$ be a subcategory. We say that $p$ is a \emph{self-test} for $\Cs$ iff there exists $\Hs_p\in\QuMod_p$ such that $\Hs_p\leq\Hs$ for every $\Hs\in\QuMod_p\cap\Cs$. In \cite[Definition~3.2]{PaddockEtAlSelfTesting} one further requires $\Hs_p\in\Cs$. This distinction matters, for instance, if $\QuMod_p\cap\Cs$ is empty, in which case our comparison condition is vacuous.
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Self-testing, cf.~\cite[Definition~3.2, p.~7]{PaddockEtAlSelfTesting}}{def: standard self testing}
+Let $p\in\Corr(A,B,X,Y)$ and $\Cs\subseteq\QuMod$ be a subcategory. We say that $p$ is a \emph{self-test} for $\Cs$ iff there exists $\Hs_p\in\QuMod_p$ such that
+\[\forall\Hs\in\QuMod_p\cap\Cs\colon\qquad \Hs_p\leq\Hs.\]
+We call $\Hs_p$ an \emph{ideal model} for this self-test.
 \end{definition}
 
-In relation to \Cref{que: can we define local dilations of morphisms of quantum models}, we can ask the following question.
+\begin{remark}{}{rem:self_testing_target}
+We have allowed the ideal model to lie outside $\Cs$. In \cite[Definition~3.2, p.~7]{PaddockEtAlSelfTesting} one requires $\Hs_p\in\Cs$. With that requirement we are asking for a least element in the preorder on the objects of the fibre. Without it, if $\QuMod_p\cap\Cs$ is empty, any model of $p$ satisfies our comparison. In our example we will exhibit an ideal model in the class under consideration.
+\end{remark}
+
+Let us return to \Cref{que: can we define local dilations of morphisms of quantum models}. If a model is allowed to change, we might like to make compatible choices of the two extractions, one before and one after the change.
 
 \begin{Question}{}{que: can we define self testing for categories of morphisms of quantum models}
 Can we define self-testing for some category $\Cs \subseteq \arrowcat{\QuMod}$?
 \end{Question}
 
-
 \begin{remark}{}{rem: physical relevance of self testing of morphisms of quantum models}
-The idea I had in mind for the physical relevance of \Cref{que: can we define self testing for categories of morphisms of quantum models} is that we would like to use the given correlation function to remember how exactly Alice and Bob move from one quantum model to another one.
+The idea here is to ask how much of a change of apparatus Alice and Bob can recover from the experimental data. Suppose we are given $\psi\colon\Hs\to\Hs'$ and wish to extract $\theta\colon\Ks\to\Ks'$. One possible requirement is to choose local dilations $\Ks\leq\Hs$ and $\Ks'\leq\Hs'$ with isometries $I_j,I'_j$ and auxiliary vectors $v,v'$, together with contractions $D_j$ between the respective auxiliary spaces, such that
+\[(\theta_j\otimes D_j)I_j=I'_j\psi_j\quad(j=A,B),\qquad(D_A\otimes D_B)v=v'.\]
+For identity arrows these equations impose no extra restriction, since we can use the same witnesses twice. For general arrows we will see an instance of these commuting squares in \Cref{rem:chsh_natural_dilation}.
+
+\smallskip
+There is a limitation to any interpretation as tomography of the change itself. By \Cref{lem:chsh_adjoint} and the calculation following \Cref{def: quantum models for a given bipartite correlation function}, the two endpoint tables coincide. Even the arrows $(z1_{H_A},\overline z1_{H_B})$ for $\abs{z}=1$ all preserve the same preparation and effects. What additional experimental data would distinguish changes of apparatus remains a separate question.
 \end{remark}
 
 Our description of a model involves a choice of two Hilbert spaces and two families of POVMs. The data available to us consist entirely of the numbers $p(a,b\mid x,y)$. Can we ask what these numbers determine without first choosing a representation? This is precisely where the universal property of the following algebras comes into play.
 
 \begin{construction}{Universal measurement algebras, \cite[Section~3, pp.~7--8]{PaddockEtAlSelfTesting}}{const: universal POVM and PVM algebras}
-For non-empty $X,A\in\FinSet$, let $\POVMAlg{\As}{X}{A}$ be the universal unital $\dual{C}$-algebra generated by positive contractions $(e_a^x)_{(a,x)\in A\times X}$ subject to the relations $\sum_{a\in A}e_a^x=1$ for each $x\in X$. This is the \emph{universal POVM algebra}. The quotient of this algebra obtained by imposing the additional relations $(e_a^x)^2=e_a^x$ for all $(a,x)\in A\times X$ is the \emph{universal PVM algebra} $\PVMAlg{\As}{X}{A}$.
+Fix $X,A\in\FinSet$ non-empty. We want an algebra whose unital representations on $H$ amount precisely to the choice of one POVM on $H$ for each $x\in X$. Start with the unital $\star$-algebra of polynomials in self-adjoint noncommuting letters $e_a^x$. For a polynomial $P$ put
+\[\norm{P}_u\defeq\sup_M\norm{P((M_a^x)_{a,x})},\]
+where $M$ runs through all such families of POVMs. Divide out the null space and complete to obtain $\As_A\defeq\POVMAlg{\As}{X}{A}$. We continue to denote the images of the letters by $e_a^x$. Denote the quotient by the closed ideal generated by the elements $(e_a^x)^2-e_a^x$ by $\PVMAlg{\As}{X}{A}$.
 
 \noindent\rule{8cm}{0.4pt}
 
-Given $\Hs\in\QuMod$, the universal property gives us unital $\star$-representations $\phi_A$ and $\phi_B$ determined by $\phi_A(e_a^x)=M_a^x$ and $\phi_B(e_b^y)=N_b^y$, respectively. Taking their spatial tensor product gives the representation
-\[\mintensor{\phi_A}{\phi_B}: \mintensor{\POVMAlg{\As}{X}{A}}{\POVMAlg{\As}{Y}{B}} \to \Bs(\tensor{}{H_A}{H_B}).\]
-Taking the vector state associated to the preparation $u$ gives us the following functional.
-\[f_{\Hs}: \mintensor{\POVMAlg{\As}{X}{A}}{\POVMAlg{\As}{Y}{B}} \to \C \ , \ x \mapsto f_{\Hs}(x) \defeq \inp{(\mintensor{\phi_A}{\phi_B})(x)(u)}{u}.\]
-Since the representation is unital and $\norm{u}=1$, the functional $f_{\Hs}$ is a state.
-\end{construction} 
+\begin{claim}
+The first algebra has the desired universal property. The second has the analogous property for PVMs.
+\end{claim}
+Since every effect is a contraction, the sum of the absolute values of the coefficients of $P$ bounds the indicated supremum. We need only use separable Hilbert spaces. Indeed, the closed span of the words in the effects applied to a single unit vector is separable and reduces every effect. Taking the supremum over such vectors recovers the norm. We can thus use a set of evaluations and form their direct sum. Its image after taking the norm closure realizes the completion as a unital $\dual{C}$-algebra.
+
+\smallskip
+The generators are positive and $\sum_a e_a^x=1$ in this realization, since these assertions hold in every summand. Consequently every unital representation gives the required family. Conversely, evaluation at any such family extends by the very definition of the norm, and generators determine the extension uniquely. Factoring through the quotient means precisely that the effects are projections. Projections summing to the identity are pairwise orthogonal, as one sees by compressing the sum to the range of each projection.
+\end{construction}
+
+\begin{construction}{The state of a model}{const:state_of_model}
+Perform the same construction for Bob and put $\As_B\defeq\POVMAlg{\As}{Y}{B}$ and $\Us\defeq\mintensor{\As_A}{\As_B}$. For $\Hs\in\QuMod$, write $\phi_A,\phi_B$ for the representations determined by $\phi_A(e_a^x)=M_a^x$ and $\phi_B(e_b^y)=N_b^y$. We put
+\[\pi_{\Hs}:\Us\to\Bs(H_A\otimes H_B)\ ,\ s\otimes t\mapsto\phi_A(s)\otimes\phi_B(t).\]
+This is the spatial tensor product representation $\mintensor{\phi_A}{\phi_B}$. We can now use the preparation $u$ to define
+\[f_{\Hs}:\Us\to\C\ ,\ d\mapsto\inp{\pi_{\Hs}(d)u}{u}.\]
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+$f_{\Hs}$ is a state. If there is an intertwining morphism $\psi\colon\Hs\to\Hs'$, then $f_{\Hs}=f_{\Hs'}$ on the whole of $\Us$.
+\end{claim}
+The representation is unital and the vector $u$ has norm one, so the first assertion follows. As before set $T=\psi_A\otimes\psi_B$. The identity $T\pi_{\Hs}(d)=\pi_{\Hs'}(d)T$ holds on the self-adjoint generators, hence on polynomials and by continuity on $\Us$. Thus
+\[f_{\Hs'}(d)=\inp{T\pi_{\Hs}(d)u}{u'}=\inp{\pi_{\Hs}(d)u}{\dual{T} u'}=f_{\Hs}(d),\]
+by \Cref{lem:chsh_adjoint}. In particular the state is invariant under zigzags, answering one part of \Cref{que: algebraic invariants of quantum models wrt a fixed correlation}.
+\end{construction}
 
 Where does the correlation enter this construction? By \Cref{def: quantum models for a given bipartite correlation function}, $\Hs$ is a model for $p$ iff $f_{\Hs}(e_a^x\otimes e_b^y)=p(a,b\mid x,y)$ for all $a,b,x,y$. Do the values of the state on these elementary tensors determine its values on the whole algebra?
 
-\begin{definition}[before title={\hypersetup{citecolor=.}}]{Abstract state self-testing, \cite[Definition~3.3]{PaddockEtAlSelfTesting}}{def: abstract self test}
-Let $p\in\Corr(A,B,X,Y)$ and let $S\subseteq\States\left(\mintensor{\POVMAlg{\As}{X}{A}}{\POVMAlg{\As}{Y}{B}}\right)$. We say that $p$ is an \emph{abstract state self-test} for $S$ iff there exists a unique state $f\in S$ with the prescribed values on the elementary tensors, i.e.,
+\begin{definition}[before title={\hypersetup{citecolor=.}}]{Abstract state self-testing, \cite[Definition~3.3, p.~8]{PaddockEtAlSelfTesting}}{def: abstract self test}
+Let $p\in\Corr(A,B,X,Y)$ and fix a subset $S\subseteq\States(\Us)$, where, as in \Cref{const:state_of_model},
+\[\Us=\mintensor{\POVMAlg{\As}{X}{A}}{\POVMAlg{\As}{Y}{B}}.\]
+We say that $p$ is an \emph{abstract state self-test} for $S$ iff there exists a unique state $f\in S$ with the prescribed values on the elementary tensors, i.e.,
 \[\forall(a,b,x,y)\in A\times B\times X\times Y\colon\qquad f(e_a^x\otimes e_b^y)=p(a,b\mid x,y).\]
 \end{definition}
 
+Before going back to the CHSH inequality, let us see what the two definitions say in the simplest possible experiment.
 
+\begin{example}{An apparatus which always gives the same answer}{exam:deterministic-self-test}
+Fix $a_0\in A$ and $b_0\in B$. Suppose that whichever levers Alice and Bob move, their apparatuses always give the answers $a_0$ and $b_0$, respectively. Thus
+\[p(a,b\mid x,y)=\delta_{a,a_0}\delta_{b,b_0}.\]
+We have an obvious model $\tilde{\Hs}$ on $\C\otimes\C$ with $\tilde u=1\otimes1$ and effects $\tilde M_a^x=\delta_{a,a_0}$ and $\tilde N_b^y=\delta_{b,b_0}$.
+
+\begin{claim}
+The correlation $p$ is an abstract state self-test for $\States(\Us)$.
+\end{claim}
+Existence follows from $\tilde{\Hs}$. Let $f$ be any state giving this table and let $d$ be one of the generators $e_a^x\otimes1$ or $1\otimes e_b^y$. Summing over the other party's answers gives $f(d)\in\{0,1\}$. Since $0\leq d^2\leq d$, we obtain
+\[0\leq f\big((d-f(d)1)^2\big)\leq f(d)-f(d)^2=0.\]
+By Cauchy--Schwarz, $f(cd)=f(c)f(d)$ for every $c\in\Us$. Removing the last letter of a word in this way determines its expectation by induction. The linear span of these words is dense in $\Us$, which proves uniqueness.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The correlation $p$ is a self-test for $\QuMod$ with ideal model $\tilde{\Hs}$.
+\end{claim}
+Take any model $\Hs$ for $p$. The calculation above for $f_{\Hs}$ says precisely that
+\[\norm{(\pi_{\Hs}(d)-f_{\Hs}(d)1)u}^2=0.\]
+Applying this first to Bob's generator and then to Alice's gives
+\[(M_a^x\otimes N_b^y)u=\delta_{a,a_0}\delta_{b,b_0}u.\]
+Thus we may take $K_A=H_A$, $K_B=H_B$ and $v=u$ in \Cref{def: local dilation of quantum models}. The two isometries are the canonical identifications
+\[I_A:H_A\to\C\otimes H_A\ ,\ \xi\mapsto1\otimes\xi,\qquad
+ I_B:H_B\to\C\otimes H_B\ ,\ \eta\mapsto1\otimes\eta.\]
+\end{example}
+
+Observe what we have learnt about the original preparation in this example. It could have been \emph{any} unit vector, since all of it was absorbed into the auxiliary vector. Can a table of probabilities force a particular entangled preparation to occur in every model?
 
 \end{document}

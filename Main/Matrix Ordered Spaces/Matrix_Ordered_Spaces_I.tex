@@ -6,566 +6,695 @@
 \subsection{Basic Properties of Spaces and Morphisms}
 \label{subsec:matrix-ordered-spaces-I}
 
-% Develop ordered *-vector spaces, matrix cones, matrix order units, and the
-% Archimedean condition.  Then introduce positive, completely positive, and
-% unital completely positive maps, together with amplifications and complete
-% order embeddings.
+In \Cref{term: some physics terminology associated to QM} we called the self-adjoint operators on $H$ quantum random variables. These form a \emph{real} vector space. Moreover, if $a,b$ are positive and $s,t\geq0$, then $sa+tb$ is positive. We used precisely this fact when we added up the effects corresponding to several outcomes of a measurement.
 
-In light of the motivation given above, we begin with the definition of an ordered vector space. These are not the main objects of interest and they were not covered in the seminar. However, a short introduction to them will make certain key ideas apparent and we will be able to deal with the basic theory of operator systems more cleanly. 
+\smallskip
+In \Cref{prop:gpt_base_ordered_space} we used the same closure properties for the cone of unnormalized states. Here we will also want to order the space of observables. The brief discussion of ordered vector spaces which follows was not part of the seminar. We follow \cite[arXiv v4, Definition~2.1, p.~4]{PaulsenTomforde2009}, postponing for the moment one of the conditions on the cone.
 
 \begin{definition}{}{def: preordered vector space and morphisms}
-An preordered vector space is a pair:
-\[(V,V^+),\] 
-consisting of the following data:
-\begin{enumerate}
-    \item $V \in \Vect{\R}$,
-    \item $V^+ \subseteq V$,
-\end{enumerate}
-satisfying the following axioms:
-\begin{enumerate}
-    \item $V^+$ is non-empty\footnote{We will often omit mention of $V^+$ since it is implicitly covered by the notation used for the underlying vector space.}. 
-    \item $\forall x,y \in V^+: x+y \in V^+$.
-    \item $\forall \lambda \in [0,\infty): \forall x \in V^+: \lambda x \in V^+$. 
-\end{enumerate}
-If $V$ and $W$ are ordered vector spaces, a morphism $f: V \to W$ is a $\R$-linear map (for which we use the same notation) such that $f(V^+) \subseteq W^+$; we refer to these as monotone increasing maps.  
+A \emph{preordered vector space} is a pair $(V,V^+)$ where $V\in\Vect{\R}$ and $\varnothing\neq V^+\subseteq V$ satisfy
+\[\forall x,y\in V^+\ \forall s,t\in[0,\infty)\colon\qquad sx+ty\in V^+.\]
+We call $V^+$ the positive cone of $V$ and usually omit it from the notation. A morphism $f\colon V\to W$ of preordered vector spaces is an $\R$-linear map satisfying $f(V^+)\subseteq W^+$. We call such a map \emph{positive} or \emph{monotone increasing}.
 \end{definition}
 
-From this definition, we may immediately define a category. 
+In particular, we can work with the following category. We will see in a moment where the preorder enters the picture.
 
 \begin{example}{}{exam: category of preordered vector spaces}
-We define a structure\footnote{We use this word when we are trying to define a category but still need to check that what we have is a category.}:
-\[\PreOrdVect,\] 
-consisting of the following data:
-\begin{enumerate}
-    \item The objects are preordered vector spaces. 
-    \item The morphisms are monotone increasing maps, with composition defined as usual.
-\end{enumerate}
-This structure forms a category; it is the category of preordered vector spaces. 
+The category $\PreOrdVect$ has preordered vector spaces as objects and positive linear maps as morphisms. Indeed, for composable positive maps $f\colon V\to W$ and $g\colon W\to Z$, we have
+\[(g\circ f)(V^+)\subseteq g(W^+)\subseteq Z^+,\]
+and the identity of every vector space preserves any positive cone we might choose on it.
 \end{example}
 
-For the moment, we will mainly be interested in preordered vector spaces arising from $\dual{C}$-algebras. 
+For the moment, we will mainly be interested in preordered vector spaces arising from $\dual{C}$-algebras.
 
 \begin{example}{}{exam: preordered vector space arising from a Cstar algebra}
 Let $A \in \CstarAlg$ and let $S \subseteq A$ be a self-adjoint complex subspace. Then, we define:
 \begin{align*}
 \selfadjointpart{S} &\defeq S \cap \selfadjointpart{A},\\ 
 S^+ &\defeq S \cap A^+.
-\end{align*} 
-This leads us to the following claim. 
+\end{align*}
+This leads us to the following claim.
 \begin{claim}
-$(S,S^+)$ forms a preordered vector space. 
-\end{claim} 
-This follows from standard properties of positivity in a $\dual{C}$-algebra.  
+$(\selfadjointpart{S},S^+)$ forms a preordered vector space.
+\end{claim}
+Indeed, $\selfadjointpart{S}$ is a real vector space and every positive element of $A$ is self-adjoint. Since $A^+$ contains $0$ and is closed under addition and multiplication by non-negative scalars, the same is true of $S^+$.
 \end{example}
 
-In fact, any real vector space can be given the structure of a preordered vector space. 
+In fact, any real vector space can be given the structure of a preordered vector space.
 
-\begin{example}{}{exam: every vector space is a preordered vector space} 
-Let $V \in \Vect{\R}$ and we define:
-\[V^+ \defeq \{0\}.\] 
-This leads us to the following claim. 
+\begin{example}{}{exam: every vector space is a preordered vector space}
+Let $V\in\Vect{\R}$. The smallest choice we can make is to put $V^+\defeq\{0\}$.
 \begin{claim}
 $(V,V^+) \in \PreOrdVect$.
 \end{claim}
-This is clear from the list of axioms. 
+Indeed, the sum of two elements of $V^+$ and every scalar multiple of an element of $V^+$ are again $0$.
 \end{example}
 
-In general, subspaces are preordered, though quotients are a bit more tricky and are covered in the reference mentioned in \Cref{mot: matrix ordered spaces}. At the level of a preorder, nothing actually goes wrong but the trickiness arises when we consider ordered vector spaces. In that case, further conditions on the subspace need to be considered. 
-
-\begin{exercise}\label{ex: subspaces of preordered vector spaces are preordered}Let $V \in \PreOrdVect$ and let $W \subseteq V$ be a subspace. Define: 
-\[W^+ \defeq W \cap V^+.\]  
-Prove that $(W,W^+) \in \PreOrdVect$. After learning \Cref{term: ordered vector space}, return to this exercise and prove that this construction yields an ordered vector space when $V$ is also an ordered vector space. This is proved on Page \pageref{sol: subspaces and quotients of preordered vector spaces are preordered}.
-\end{exercise}
-\begin{solution}\label{sol: subspaces and quotients of preordered vector spaces are preordered}We will prove each statement one-by-one.
-\begin{enumerate}
-    \item Since $W$ contains $0$ and $V^+$ contains $0$, we see that $W^+$ is not empty. If $x,y \in W^+$, then $x+y \in W$ and $x+y \in V^+$ since $x$ and $y$ individually belong to $V^+$. Finally, let $\lambda \in [0,\infty)$ and let $x \in W^+$. Then, $\lambda x \in W$ certainly and $\lambda x \in V^+$ so we're done. 
-    \item Since $V^+$ contains $0$, we see that $(V/W)^+$ contains $0$ as well since $\pi$ is a linear map, so it is non-empty. Next, let $x+W,y+W \in (V/W)^+$. We can choose $x$ and $y$ so that $x,y \in V^+$ and this means that $x+y \in V^+$. So, it follows that $(x+y)+W = (x+W) + (y+W) \in (V/W)^+$. Finally, let $\lambda \in [0,\infty)$ and let $x+W \in (V/W)^+$. We can choose $x \in V^+$ so $\lambda x \in V^+$ and this means that $\lambda x+W \in (V/W)^+$ and we're done. 
-\end{enumerate}
-This completes the proof. In the case where $V$ is an ordered vector space, we proceed as follows:
-\begin{enumerate}
-    \item We need to show that:
-    \[W^+ \cap (-W^+) = \{0\}.\] 
-    Only the inclusion from the left to the right needs to be shown, so let $x \in W^+ \cap (-W^+)$. Then, we see that $x \in V^+$ and $x \in -V^+$ so $x = 0$ and we're done. 
-    \item Let $x+W \in (V/W)^+ \cap (-(V/W)^+)$. Then, we can choose $x$ so that it comes from $V^+$. and the above implies that $x \in V^+ \cap (-V^+)$.  
-\end{enumerate}
-This completes the whole proof. 
-\end{solution}
-
-As you may have guessed, there is a different description of preordered vector spaces which indicates how we can get the correct objects that will be used for our abstract modeling of operator systems later. To motivate this, let us introduce an innocent piece of notation. 
+So far, we have defined preordered vector spaces without ever mentioning a preorder. How do we recover it from $V^+$?
 
 \begin{notation}{}{nota: positive elements in a preordered vector space}
 Let $V \in \PreOrdVect$ and let $x,y \in V$. We define:
-\[x \leq y \defiff y-x \in V^+.\] 
-This defines a relation on $V$.
+\[x \leq y \defiff y-x \in V^+.\]
+In particular, $0\leq x$ iff $x\in V^+$. This is why we refer to the elements of $V^+$ as positive.
 \end{notation}
 
-In the next exercise, we will establish the properties of this order. 
+Let us verify that this relation really does give a preorder on the underlying set.
 
-\begin{exercise}\label{ex: properties of the order on a preordered vector space}Let $V \in \PreOrdVect$. Then, the relation $\leq$ is a preorder\footnote{Recall that this means it is reflexive and transitive.}.
+\begin{exercise}\label{ex: properties of the order on a preordered vector space}Let $V \in \PreOrdVect$. Then, the relation $\leq$ is a preorder, i.e. it is reflexive and transitive. The proof is on Page~\pageref{sol: properties of the order on a preordered vector space}.
 \end{exercise}
-\begin{solution}\label{sol: properties of the order on a preordered vector space}We will check each of the properties of a preorder one-by-one:
-\begin{enumerate}
-    \item Let $x,x \in V$. Then, we know that $0 \in V^+$ since $V^+$ is non-empty and scaling any element in it by $0$ produces $0$. So, we see that $x-x = 0 \in V^+$ and this implies that $x \leq x$. 
-    \item Let $x,y,z \in V$ with $x \leq y$ and $y \leq z$. Then, $y-x \in V^+$ and $z-y \in V^+$. This means that $(z-y) + (y-x) = z-x \in V^+$.  
-\end{enumerate}
-This proves the result. 
+\begin{solution}\label{sol: properties of the order on a preordered vector space}For each $x\in V$ we have $x-x=0\in V^+$, since the cone is non-empty and closed under multiplication by $0$. Thus $x\leq x$. If $x\leq y$ and $y\leq z$, then $z-x=(z-y)+(y-x)\in V^+$ by closure under addition. This proves transitivity.
 \end{solution}
 
-On the other hand, we can start with a real vector space equipped with a preorder satisfying neat compatibility properties with the internal structure of the vector space and this would produce a preordered vector space. 
+Conversely, suppose we start with a preorder which is compatible with the vector space operations.
 
-\begin{exercise}\label{ex: every vector space with a compatible preorder is a preordered vector space}Let $V \in \Vect{\R}$ equipped with a preorder $\leq$ satisfying the following conditions:
-\begin{enumerate}
-    \item $\forall x,y,z \in V: x \leq y \implies x+z \leq y+z$.
-    \item $\forall \lambda \in [0,\infty): \forall x,y \in V: x \leq y \implies \lambda x \leq \lambda y$. 
-\end{enumerate}
-We define:
-\[V^+ \defeq \{x \in V: 0 \leq x\}.\]  
-Then, $(V,V^+) \in \PreOrdVect$. 
+\begin{exercise}\label{ex: every vector space with a compatible preorder is a preordered vector space}Let $V\in\Vect{\R}$ be equipped with a preorder $\leq$. Suppose that for all $x,y,z\in V$ and all $\lambda\geq0$ we have
+\[x\leq y\quad\Longrightarrow\quad x+z\leq y+z\quad\text{and}\quad\lambda x\leq\lambda y.\]
+Put $V^+\defeq\{x\in V\mid0\leq x\}$. Show that $(V,V^+)\in\PreOrdVect$. The proof is on Page~\pageref{sol: every vector space with a compatible preorder is a preordered vector space}.
 \end{exercise}
-\begin{solution}\label{sol: every vector space with a compatible preorder is a preordered vector space}Since $0 \leq 0$ due to the reflexivity of $\leq$, we see that $0 \in V^+$ so it is non-empty. Next, let $x,y \in V^+$. Then, we see that:
-\[0 \leq y = 0+y \leq x+y,\], 
-which implies, by transitivity, that $x+y \in V^+$. Finally, let $\lambda \in [0,\infty)$ and let $x \in V^+$. Then, we see that:
-\[0 = \lambda \cdot 0 \leq \lambda \cdot x,\] 
-which proves the desired result. 
+\begin{solution}\label{sol: every vector space with a compatible preorder is a preordered vector space}Reflexivity gives $0\in V^+$. Given $x,y\in V^+$ and $s,t\geq0$, compatibility with scalar multiplication gives $0\leq sx$ and $0\leq ty$. By translation invariance $ty\leq sx+ty$, so transitivity gives $0\leq sx+ty$. This is precisely the condition in \Cref{def: preordered vector space and morphisms}.
 \end{solution}
 
-Of course, one can define another category with objects being real vector spaces with compatible preorders and morphisms being order-preserving maps; the results above will show that this category is isomorphic to $\PreOrdVect$, so we may simply pass from one description to another as is convenient for us. Now, we want to restrict to the category of ordered vector spaces (and actually, we will eventually restrict even further than that later) and to motivate the correct definition of such objects, we need the result of the following exercise. 
+The constructions are inverse, since $x\leq y$ iff $0\leq y-x$ by translation invariance. Moreover, a linear map preserves the preorder iff it preserves the cone. Thus, taking real vector spaces with compatible preorders and order-preserving \emph{linear} maps yields a category isomorphic to $\PreOrdVect$. What would antisymmetry amount to?
 
-\begin{exercise}\label{ex: if the underlying relation on a preordered vector space is a partial order then we get the cone condition}Let $V \in \PreOrdVect{\R}$ and let $\leq$ be a partial order. Prove that:
-\[V^+ \cap (-V^+) = \{0\},\] 
-where $-V^+$ is defined in the usual way. 
+\begin{exercise}\label{ex: if the underlying relation on a preordered vector space is a partial order then we get the cone condition}Let $V\in\PreOrdVect$ and suppose that the preorder of \Cref{nota: positive elements in a preordered vector space} is a partial order. Prove that
+\[V^+ \cap (-V^+) = \{0\},\]
+where $-V^+$ is defined in the usual way. The proof is on Page~\pageref{sol: if the underlying relation on a preordered vector space is a partial order then we get the cone condition}.
 \end{exercise}
-\begin{solution}\label{sol: if the underlying relation on a preordered vector space is a partial order then we get the cone condition}Clearly, the right-hand side belongs to the left-hand side so we must show the other inclusion. So, let $x \in V^+ \cap (-V^+)$. This means that $x \leq 0$ and $0 \leq x$ so the antisymmetry of the order implies that $x = 0$. 
+\begin{solution}\label{sol: if the underlying relation on a preordered vector space is a partial order then we get the cone condition}Since $0\in V^+$, we need only check that the intersection contains no other element. If $x\in V^+\cap(-V^+)$, then $0\leq x$ and $x\leq 0$. By antisymmetry, $x=0$.
 \end{solution}
 
-So, this motivates us to introduce the following terminology. 
+So, this motivates us to introduce the following terminology.
 
-\begin{terminology}{}{term: ordered vector space} 
+\begin{terminology}{}{term: ordered vector space}
 Let $V \in \PreOrdVect$. $V$ is an ordered vector space iff:
-\[V^+ \cap (-V^+) = \{0\}.\] 
-In this case, we refer to $V^+$ as the positive cone of $V$. 
+\[V^+ \cap (-V^+) = \{0\}.\]
+We also express this by saying that the positive cone of $V$ is \emph{proper}.
 \end{terminology}
 
-Of course, we can also define a category of ordered vector spaces. 
+Of course, we can also define a category of ordered vector spaces.
 
 \begin{example}{}{exam: category of ordered vector spaces}
 We denote by:
-\[\OrdVect,\] 
-the full subcategory of $\PreOrdVect$ consisting of ordered vector spaces. 
+\[\OrdVect,\]
+the full subcategory of $\PreOrdVect$ consisting of ordered vector spaces.
 \end{example}
 
-Morally, a converse of the result of \Cref{ex: if the underlying relation on a preordered vector space is a partial order then we get the cone condition} should hold. 
+Does the condition on the cone suffice to recover antisymmetry? Recall that the two inequalities $x\leq y$ and $y\leq x$ are statements about a \emph{single} vector, namely $y-x$.
 
-\begin{exercise}\label{ex: underlying preorder of an ordered vector space is a partial order}Let $V \in \OrdVect$. Prove that the underlying preorder $\leq$ is a partial order. 
+\begin{exercise}\label{ex: underlying preorder of an ordered vector space is a partial order}Let $V \in \OrdVect$. Prove that the underlying preorder $\leq$ is a partial order. The proof is on Page~\pageref{sol: underlying preorder of an ordered vector space is a partial order}.
 \end{exercise}
-\begin{solution}\label{sol: underlying preorder of an ordered vector space is a partial order}We need to just show that it is antisymmetric; let $x,y \in V$ with $x \leq y$ and $y \leq x$. Then, we see that $y-x \in V^+$ and $x-y = -(y-x) \in V^+$. So, $y-x \in V^+ \cap (-V^+)$. Since this intersection is trivial, we see that $y-x = 0$ so $x = y$. 
+\begin{solution}\label{sol: underlying preorder of an ordered vector space is a partial order}By \Cref{ex: properties of the order on a preordered vector space} we only have to prove antisymmetry. If $x\leq y$ and $y\leq x$, then $y-x\in V^+\cap(-V^+)=\{0\}$, whence $x=y$.
 \end{solution}
 
-Of course, it is useful for us to have a relationship between $\OrdVect$ and $\Vect{\R}$. 
+Let us see what happens to the cone when we pass to a subspace or a quotient. The example below explains why it was useful to allow preorders in the first place. For the terminology of order ideals, see \cite[arXiv v4, Definition~2.40, p.~15]{PaulsenTomforde2009}.
 
-\begin{exercise}\label{ex: forgetful functor from OrdVec to Vec has a left adjoint}The forgetful functor $U: \OrdVect \to \Vect{\R}$ has a fully faithful left-adjoint. 
+\begin{exercise}\label{ex: subspaces of preordered vector spaces are preordered}Let $V\in\PreOrdVect$, let $W\subseteq V$ be a subspace and let $\pi\colon V\to V/W$ be the quotient map. Put
+\[W^+\defeq W\cap V^+,\qquad (V/W)^+\defeq\pi(V^+).\]
+Prove that $W,V/W\in\PreOrdVect$. Suppose further that $V\in\OrdVect$ and prove that $W\in\OrdVect$, whereas $V/W\in\OrdVect$ iff $W$ is an \emph{order ideal}, i.e.,
+\[\forall x,y\in V\colon\qquad 0\leq x\leq y,\quad y\in W\quad\Longrightarrow\quad x\in W.\]
+Test this for the coordinatewise order on $\R^2$ and $W=\R(1,1)$. The proof is on Page~\pageref{sol: subspaces and quotients of preordered vector spaces are preordered}.
 \end{exercise}
-\begin{solution}\label{sol: forgetful functor from OrdVec to Vec has a left adjoint}We construct the left-adjoint using \Cref{exam: every vector space is a preordered vector space}; we let $F$ denote this to-be-constructed left-adjoint. This takes any real vector space and maps it to the pair of the vector space \& the trivial cone. In that case, every linear map ends up being monotone increasing map. This creates the required natural bijection between hom-sets, so we're done. 
+\begin{solution}\label{sol: subspaces and quotients of preordered vector spaces are preordered}Both cones contain $0$. Closure under addition and non-negative scalar multiplication follows for $W^+$ by taking intersections and for $(V/W)^+$ by the linearity of $\pi$.
+
+\smallskip
+Now let $V\in\OrdVect$. If $x,-x\in W^+$, then $x,-x\in V^+$, whence $x=0$. Why does the same argument fail for $V/W$? If $z,-z\in(V/W)^+$, we may choose $a,b\in V^+$ such that $\pi(a)=z$ and $\pi(b)=-z$. All we know about $a+b$ is that it belongs to $W$. If $W$ is an order ideal, then $0\leq a\leq a+b$ gives $a\in W$ and hence $z=0$.
+
+\smallskip
+Conversely, if the quotient cone is proper and $0\leq x\leq y$ with $y\in W$, then $0\leq\pi(x)\leq\pi(y)=0$, whence $x\in W$. In the example, $(1,0)$ lies between $0$ and $(1,1)$ but does not belong to $W$. Indeed, $\pi(1,0)$ and $\pi(0,1)$ are non-zero positive elements which are negatives of one another.
 \end{solution}
 
-As we mentioned above, our goal isn't to study ordered vector spaces but to use them as a tool for studying (unital) operator systems, which we introduce later. Nevertheless, let us note that these are interesting structures that have been extensively studied in the literature and have applications towards spectral theory, interpolation theory and Choquet theory over topological vector spaces. One of the main tools of the theory lies in the following major theorem, which we will not prove but state as a point of education for the reader.
+One of our examples has a universal property. If we wish to make every linear map \emph{out of} a given vector space positive, which cone should we give it?
+
+\begin{exercise}\label{ex: forgetful functor from OrdVec to Vec has a left adjoint}The forgetful functor $U: \OrdVect \to \Vect{\R}$ has a fully faithful left adjoint. The proof is on Page~\pageref{sol: forgetful functor from OrdVec to Vec has a left adjoint}.
+\end{exercise}
+\begin{solution}\label{sol: forgetful functor from OrdVec to Vec has a left adjoint}Put $F(X)=(X,\{0\})$ as in \Cref{exam: every vector space is a preordered vector space} and $F(f)=f$ on morphisms. The trivial cone is proper. For $X\in\Vect{\R}$ and $V\in\OrdVect$, every linear map $X\to U(V)$ sends $0$ to $0$, so we have a natural identification
+\[\Mor{\OrdVect}{F(X)}{V}=\Mor{\Vect{\R}}{X}{U(V)}.\]
+This gives the adjunction. Taking $V=F(Y)$ and observing that $UF(Y)=Y$ also proves full faithfulness.
+\end{solution}
+
+We can now put the first question of this lecture in slightly greater generality. Suppose $W\subseteq V$ is an ordered subspace and that we know the values of a positive linear functional on $W$. Can we extend it to $V$? If so, how much freedom do we have in choosing the value at a single $x\in V$?
+
+\smallskip
+Let us first ask about existence. To bound the value of an extension at $x$, we would like to compare $x$ with elements on which we already know the value of the functional. This explains the hypothesis in the following version of Hahn--Banach, cf.~\cite[Theorem~2.3.7, p.~64]{BuehlerSalamon2016Notes}.
 
 \begin{theorem}{The Hahn-Banach Theorem for Positive Linear Functionals}{thm: Hahn Banach Theorem for Positive linear Functionals}
 Let $V \in \OrdVect$ and let $W \subseteq V$ be a subspace such that:
 \[\forall x \in V: \exists y \in W: x \leq y.\]
-If $\phi \in \Mor{\OrdVect}{W}{\R}$, then there exists a $\Phi \in \Mor{\OrdVect}{V}{\R}$ such that $\Phi|_W = \phi$. 
+If $\phi \in \Mor{\OrdVect}{W}{\R}$, then there exists a $\Phi \in \Mor{\OrdVect}{V}{\R}$ such that $\Phi|_W = \phi$.
 \end{theorem}
 \begin{proof}
-See \cite[Theorem 2.3.7, p.68-69]{Salamon}. The proof is a reduction to the usual Hahn-Banach Theorem.
+How large can $\Phi(x)$ be? For each $y\in W$ with $x\leq y$, positivity forces $\Phi(x)\leq\phi(y)$. Consequently, we put
+\[p(x)\defeq\inf\{\phi(y)\mid y\in W,\ x\leq y\}.\]
+The set is non-empty by hypothesis. Applying the same hypothesis to $-x$, we obtain $z\in W$ with $-x\leq z$. Thus, $y+z\in W^+$ for every $y$ in the infimum and $\phi(y)\geq-\phi(z)$. In particular, $p$ is real-valued.
+
+\smallskip
+Adding two majorants gives a majorant of the sum, so taking infima gives $p(x+x')\leq p(x)+p(x')$. Scaling the majorants by $t>0$ gives $p(tx)=tp(x)$, and $p|_W=\phi$ by monotonicity. In particular, $p(0)=0$. By Hahn--Banach, $\phi$ admits a linear extension $\Phi$ dominated by $p$. If $x\in V^+$, we can use $0\in W$ as a majorant of $-x$, so $-\Phi(x)=\Phi(-x)\leq p(-x)\leq 0$.
 \end{proof}
 
-To leverage our work here for the study of (unital) operator systems, we will need to introduce the notion of a\footnote{Typically, I (as in, the author of this document) do not like using this word when referring to an identity element. In this case, this is not really an identity element in the conventional sense, so it sorta makes sense to use this bit of terminology.} ``unit''. To see why this is the case, we will introduce it at the level of ordered vector spaces. At the same time, we will introduce another property that will be leveraged quite often when we begin studying operator systems. 
+What vector could we include in $W$ to ensure the hypothesis of \Cref{thm: Hahn Banach Theorem for Positive linear Functionals}? For instance, in the self-adjoint part of a unital $\dual{C}$-algebra $A$, we have $a\leq\norm{a}1_A$ for every self-adjoint $a$. So it suffices that $1_A\in W$. Let us isolate this property of the identity and call such an element an order-unit\footnote{Typically, I (as in, the author of this document) do not like using this word when referring to an identity element. In this case, this is not really an identity element in the conventional sense, so it sorta makes sense to use this bit of terminology.}.
 
 \begin{definition}{}{def: order unit and archimedeanity}
-Let $V \in \OrdVect$. 
+Let $V \in \OrdVect$.
 \begin{enumerate}
-    \item An element $e \in V$ is called an order-unit iff:
+    \item An element $e\in V$ is called an order-unit iff
     \[\forall x \in V: \exists n \in \N: -ne \leq x \leq ne.\]
-    The last part is sometimes written as $x \in [-ne,ne]$, though we will not use this convention. 
-    \item The order on $V$ is Archimedean iff 
+    In particular, $e\in V^+$, as one sees by taking $x=0$. We sometimes write $x\in[-ne,ne]$ for these inequalities.
+    \item The order on $V$ is \emph{Archimedean} iff, for all $x,y\in V$,
+    \[\big(\forall n\in\N\colon nx\leq y\big)\quad\Longrightarrow\quad x\leq 0.\]
 \end{enumerate}
-In the case of statement $(2)$, we will also sometimes say that the positive cone on $V$ is Archimedean. 
+In the second case, we also say that $V^+$ is Archimedean. We denote by $\ArchOrdVect$ the full subcategory of $\OrdVect$ consisting of such spaces.
 \end{definition}
 
-We have a remark about this definition. 
+To see why we have introduced two conditions, let us consider a pair of elementary examples.
 
 \begin{remark}{}{rem: plan for the rest of the subsection}
-These two conditions are different from each other but they are related. Our next goal will be to relate them and this will constitute a rather brief discussion. Once this is done, we will be ready to start introducing the actual objects of interest. Again, there will only be one difficult theorem in this section \& the proof of it will be very similar to something you already know, so it is not that big of a deal. Right now, it is simply important for us to have a clean, conceptual way of thinking about these objects. 
+Give the space of finitely supported real sequences the coordinatewise order. This order is Archimedean, as one sees by considering each coordinate separately. However, given any candidate for an order-unit, we can pick a coordinate outside its support and take the sequence which is $1$ there and $0$ elsewhere.
+
+\smallskip
+Conversely, give $\R^2$ the lexicographic order, so that $(a,b)\geq 0$ iff $a>0$ or $a=0$ and $b\geq 0$. Then $(1,0)$ is an order-unit, since we can choose $n>|a|$ to bound $(a,b)$ on either side. But $n(0,1)\leq(1,0)$ for every $n\in\N$ even though $(0,1)>0$.
 \end{remark}
 
-With that said, let us start by trying to understand the condition of Archimedeanity. Intuitively, this should be viewed as a kind of ``closure condition''. Let us turn this intuition into an actual proposition by, first, introducing a set of constructions on a vector space that might be familiar from previous work with topological vector spaces. These are typically good constructions to have when trying to find nice subsets of topological vector spaces which facilitate arguments that a norm would normally easily allow. In this case, it turns out that they are useful also for dealing with order-theoretic arguments. 
+What went wrong in the second example? The points $(t,-1)$ belong to the positive cone for every $t>0$, but $(0,-1)$ does not. Can we make sense of this failure of closure without putting a topology on $V$? Following \cite[Chapter~0, Section~0.2, pp.~viii--xv, and Chapter~1, p.~1]{jameson1970ordered}, we will use the usual topology on each line separately.
 
 \begin{construction}{}{const: some constructions on a vector space}
-Let $V \in \Vect{\R}$. 
-\begin{enumerate}
-    \item 
-\end{enumerate}
-The main construction to focus on is the lineal closure. 
+Let $V\in\Vect{\R}$ and $A\subseteq V$. For $x,y\in V$, put
+\[L_A(x,y)\defeq\{t\in\R\mid x+ty\in A\}.\]
+We call $x$ an \emph{internal point} of $A$ if $0$ is an interior point of $L_A(x,y)$ for each $y\in V$. We define the \emph{lineal closure} of $A$ by
+\[A_c\defeq\{x\in V\mid 0\in\overline{L_A(x,y)}\text{ for some }y\in V\}.\]
+In other words, $A_c$ consists of the points which are not internal to $V\setminus A$. We say that $A$ is \emph{lineally closed} iff $A=A_c$.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+$A$ is lineally closed iff $L_A(x,y)$ is closed in $\R$ for all $x,y\in V$. If $A$ is convex, then
+\[x\in A_c\quad\Longleftrightarrow\quad
+\exists y\in V\ \exists\epsilon>0\ \forall t\in(0,\epsilon)\colon x+ty\in A.\]
+\end{claim}
+Indeed, $a\in\overline{L_A(x,y)}$ iff $0\in\overline{L_A(x+ay,y)}$. This proves the first assertion, since $A\subseteq A_c$. For the second, if $x\in A$ we can take $y=0$. Otherwise, $L_A(x,y)$ is an interval with $0$ in its closure. Replacing $y$ by $-y$ if necessary, we obtain the required interval $(0,\epsilon)$. The converse follows by letting $t$ tend to $0$ in $\R$.
+
+\noindent\rule{8cm}{0.4pt}
+
+For instance, if $A=V^+$ for some $V\in\OrdVect$, then its internal points are exactly the order-units. Indeed, $-ne\leq x\leq ne$ amounts to $e\pm x/n\in V^+$. By convexity, this gives the whole segment between the two endpoints. Conversely, if $e$ is internal, then we may take $1/n$ small enough that both endpoints belong to $V^+$.
 \end{construction}
 
-Now, we can state the main proposition which confirms the intuition that Archimedeanity is a closure property. 
+Now, we can state the main proposition which confirms the intuition that Archimedeanity is a closure property.
 
 \begin{proposition}{}{prop: characterizations of Archimedeanity}
-Let $V \in \OrdVect$. 
+Let $V\in\OrdVect$. TFAE.
 \begin{enumerate}
-    \item The ordering on $V$ is Archimedean. 
-    \item If $x,y \in V$ and $x \leq \lambda y$ for all $\lambda \in (0,\infty)$, then $x \leq 0$. 
-    \item  If $x,y \in V$ and $x \leq \lambda y$ for all $\lambda \in (0,\epsilon)$ for some $\epsilon > 0$, then $x \leq 0$. 
+    \item The ordering on $V$ is Archimedean.
+    \item If $x,y \in V$ and $x \leq \lambda y$ for all $\lambda \in (0,\infty)$, then $x \leq 0$.
+    \item  If $x,y \in V$ and $x \leq \lambda y$ for all $\lambda \in (0,\epsilon)$ for some $\epsilon > 0$, then $x \leq 0$.
     \item If $x,y \in V$ and $\alpha \in \R$ and we have that:
-    \[\exists \epsilon > 0: \forall \lambda \in (0,\epsilon): x \leq (\alpha+\lambda)y,\]     
-    then $x \leq \alpha y$.  
-    \item $V^+_c$ is lineally closed. 
+    \[\exists \epsilon > 0: \forall \lambda \in (0,\epsilon): x \leq (\alpha+\lambda)y,\]
+    then $x \leq \alpha y$.
+    \item $V^+$ is lineally closed, i.e. $(V^+)_c=V^+$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-The proof is very simple. 
-\begin{enumerate}
-    \item
-\end{enumerate}
+We will prove the implications $(1)\Rightarrow(3)\Rightarrow(4)\Rightarrow(5)\Rightarrow(2)\Rightarrow(1)$.
+\begin{description}
+    \item[$(1)\Rightarrow(3)$] Choose $k\in\N$ with $1/k<\epsilon$. Taking $\lambda=1/(kn)$ gives $nx\leq y/k$ for every $n\in\N$. Archimedeanity now gives $x\leq 0$.
+    \item[$(3)\Rightarrow(4)$] Subtract $\alpha y$ from both sides and apply $(3)$ to $x-\alpha y$ and $y$.
+    \item[$(4)\Rightarrow(5)$] Let $z\in(V^+)_c$. By \Cref{const: some constructions on a vector space}, there are $y\in V$ and $\epsilon>0$ such that $z+\lambda y\in V^+$ for $0<\lambda<\epsilon$. Apply $(4)$ with $x=-z$ and $\alpha=0$ to obtain $-z\leq 0$.
+    \item[$(5)\Rightarrow(2)$] If $\lambda y-x\in V^+$ for every $\lambda>0$, then $-x\in(V^+)_c=V^+$, as required.
+    \item[$(2)\Rightarrow(1)$] Suppose that $nx\leq y$ for all $n\in\N$. We have to be a little careful here, since $y$ need not be positive. Put $z=y-x\in V^+$. Then $(n+1)x\leq y$ gives $nx\leq z$ for every $n$. Given $\lambda>0$, choose $n$ with $1/n\leq\lambda$. Thus $x\leq z/n\leq\lambda z$, so $(2)$ gives $x\leq 0$.
+\end{description}
 \end{proof}
 
-Now, the relationship with order-units is very simple. 
+When an order-unit has been specified, there is only one direction in which we have to test for closure. This is the form in which we will use Archimedeanity at each matrix level \cite[arXiv v4, Definitions~2.4 and~2.7, p.~5]{PaulsenTomforde2009}.
 
 \begin{proposition}{}{prop: order units provide a nice and simple characterization of Archimedeanity}
-Let $V \in \OrdVect$ and let $e$ be an order-unit on $V$. TFAE: 
+Let $V \in \OrdVect$ and let $e$ be an order-unit on $V$. TFAE:
 \begin{enumerate}
-    \item $V$ is Archimedean. 
-    \item If $x \in V$ and $x \leq \lambda e$ for each $\lambda \in (0,\infty)$, then $x \leq 0$. 
+    \item $V$ is Archimedean.
+    \item If $x \in V$ and $x \leq \lambda e$ for each $\lambda \in (0,\infty)$, then $x \leq 0$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
+The forward implication is immediate from \Cref{prop: characterizations of Archimedeanity}. Conversely, suppose $x\leq\lambda y$ for every $\lambda>0$. Choose $n\in\N$ with $y\leq ne$. For each $r>0$ we have
+\[x\leq (r/n)y\leq re.\]
+By $(2)$ we obtain $x\leq 0$. Another application of \Cref{prop: characterizations of Archimedeanity} gives the result.
 \end{proof}
 
-Obviously, order-units are not unique and this is why they're not really analogous to identities on algebras. So, when we pick an order-unit, it is extra data and not part of the structure of an ordered vector space. This motivates the following two pieces of terminology. 
+The choice of an order-unit is extra data. For instance, if $e$ is an order-unit, then so is $2e$. This motivates the following terminology.
 
 \begin{terminology}{}{term: unital ordered vector space}
-A unital ordered vector space is a pair:
-\[(V,1_V),\]
-where $V \in \OrdVect$ and $1_V \in V$ is an order-unit\footnote{Due to our choice of notation, the order-unit can be suppressed whenever we talk about a unital ordered vector space.}.
+A unital ordered vector space is a pair $(V,1_V)$ where $V\in\OrdVect$ and $1_V$ is a specified order-unit of $V$.
 \end{terminology}
 
 \begin{terminology}{}{term: unital monotone map}
-Let $V,W$ be unital ordered vector spaces. A unital morphism $f: V \to W$ is simply a morphism of ordered vector spaces which preserves the respective order-units. 
+Let $V,W$ be unital ordered vector spaces. We call a positive linear map $f\colon V\to W$ \emph{unital} iff $f(1_V)=1_W$.
 \end{terminology}
 
-Of course, we may now introduce a category. 
+Of course, we may now introduce a category.
 
 \begin{example}{}{exam: category of unital ordered vector spaces}
-We define a structure: 
-\[\UniOrdVect,\]    
-consisting of the following data: 
+We define the category $\UniOrdVect$ of unital ordered vector spaces as follows.
 \begin{enumerate}
-    \item The objects are unital ordered vector spaces. 
-    \item The morphisms are unital monotone morphisms, with composition being defined as usual. 
+    \item The objects are unital ordered vector spaces.
+    \item The morphisms are unital monotone morphisms, with composition being defined as usual.
 \end{enumerate}
-This structure produces a category; it is the category of unital ordered vector spaces. 
+We denote by $\ArchUniOrdVect$ its full subcategory consisting of the Archimedean spaces.
 \end{example}
 
-It is natural, then, for one to pose the following question. 
+It is natural, then, for one to pose the following question.
 
 \begin{Question}{}{que: do unitizations exist for ordered vector spaces}
 Does the forgetful functor $U: \UniOrdVect \to \OrdVect$ admit a left adjoint\footnote{In other words, is there a unitization functor?}?
 \end{Question}
 \begin{Answer}{}{ans: do unitizations exist for ordered vector spaces}
-It seems that this isn't the case and it also seems to be a difficult problem from the viewpoint of modern research to construct something like a unitization functor. Even when equipped with extra topological structure and nice compatibilities, the problem seems to be very difficult. 
+No. In fact, what would the unit of such an adjunction do to the number $1$? If $F$ were a left adjoint with unit $\eta$, then there would be an $n\in\N$ such that
+\[\eta_{\R}(1)\leq n1_{F(\R)}.\]
+For every $t\geq 0$, the positive map $x\mapsto tx$ on $\R$ would factor through $\eta_{\R}$ by a unital positive map $g_t\colon F(\R)\to\R$. Applying $g_t$ to the inequality gives $t\leq n$. We obtain a contradiction by taking $t=n+1$.
 \end{Answer}
 
-We have a further remark about this question and its answer. 
+It is worth pointing out which aspect of our choice of morphisms led to this obstruction.
 
 \begin{remark}{}{rem: restriction to unital case is fundamental}
-This somehow makes it clear that the restriction to unital operator systems is fundamental; it is not formal and cannot be dealt away with simply by adjoining a order-unit. This is related to questions that will arise in our discussion of tensor products of operator systems, which only seem to have been handled in the unital case. 
+What caused the difficulty was that we allowed \emph{every} positive linear map out of $\R$, whereas a unital positive map carries the order interval $[-1_V,1_V]$ into $[-1_W,1_W]$. This observation will be worth keeping in mind when we discuss unitizations of operator systems.
 \end{remark}
 
-At this stage, we are finally ready to start discussing the actual contents of the seminar. Again, we emphasize that our prelude above was only meant to present the material we will now proceed towards in a clean and conceptual fashion. The starting point is the definition of a $\star$-vector space. Actually, we will present this as terminology simply to emphasize that it is not the main structure of interest. Interestingly, we will now turn our attention towards complex vector spaces. 
+Let us now return to the question of uniqueness. In order to keep track of the normalization, we will work with the following class of functionals.
 
-\begin{terminology}{}{term: star vector space and star linear maps}
-A $\star$-vector space is a pair: 
-\[(V,\star),\]    
-consisting of:
-\begin{enumerate}
-    \item $V \in \Vect{\C}$.
-    \item An antilinear map $\star: V \to V$ such that: 
-    \[\forall x \in V: \dual{(\dual{x})} = x.\]    
-    Over here, we have that $\dual{x} \defeq \star(x)$ for each $x \in V$. We refer to this as an involution\footnote{We will usually suppress this from the notation and simply reference the underlying vector space.}. 
-\end{enumerate}
-If $V$ and $W$ are $\star$-vector spaces, then a morphism $f: V \to W$ is a $\C$-linear map such that: 
-\[\forall x \in V: f(\dual{x}) = \dual{f(x)}.\]    
-We refer to this as a $\star$-linear map and say that $f$ preserves adjoints. 
+\begin{terminology}{}{term: real states on order unit spaces}
+Let $(V,e)\in\UniOrdVect$. A \emph{state} on $V$ is a positive linear functional $f\colon V\to\R$ satisfying $f(e)=1$. We denote the set of all such functionals by $\States(V)=\Mor{\UniOrdVect}{V}{\R}$, where $\R$ has its usual order and order-unit $1$.
 \end{terminology}
 
-Of course, any $\star$-algebra is going to be a $\star$-vector space but we also get many examples from function spaces that are not $\star$-algebras in a natural way (for instance, $L^p$-spaces). We will present more examples later. Now, we may form a category of $\star$-vector spaces. 
+How much does a state tell us about a vector which lies outside its domain? Combining \cite[arXiv v4, Lemma~2.13, p.~7]{PaulsenTomforde2009} with our version of Hahn--Banach gives a precise answer.
+
+\begin{proposition}{}{prop: interval of state extensions}
+Let $(V,e)\in\UniOrdVect$, let $W\subseteq V$ be a subspace containing $e$ with its induced order and let $f\in\States(W)$. For $x\in V$ put
+\[\alpha_f(x)\defeq\sup_{\substack{a\in W\\a\leq x}}f(a),\qquad
+\beta_f(x)\defeq\inf_{\substack{b\in W\\x\leq b}}f(b).\]
+Then the set of possible values of $g(x)$ as $g$ runs through the state extensions of $f$ to $V$ is precisely $[\alpha_f(x),\beta_f(x)]$.
+\end{proposition}
+\begin{proof}
+Both sets of bounds are non-empty, since $-ne\leq x\leq ne$ for some $n\in\N$. Also, $a\leq x\leq b$ gives $f(a)\leq f(b)$, so the two numbers are finite and $\alpha_f(x)\leq\beta_f(x)$. Every extension must clearly take its value in this interval.
+
+\smallskip
+Conversely, take $c$ in the interval. What could an extension with $g(x)=c$ possibly do on $W+\R x$? We are forced to put
+\[g_0(w+tx)\defeq f(w)+tc\qquad (w\in W,\ t\in\R).\]
+If $x\in W$, both endpoints equal $f(x)$. Otherwise the expression $w+tx$ is unique. Thus $g_0$ is well-defined and linear in either case.
+
+\begin{claim}
+$g_0$ is positive.
+\end{claim}
+Suppose $w+tx\geq0$. If $t>0$, then $-w/t\leq x$ and hence $-f(w)/t\leq\alpha_f(x)\leq c$. If $t<0$, then $x\leq-w/t$ and hence $c\leq\beta_f(x)\leq-f(w)/t$. Both inequalities give $f(w)+tc\geq0$. For $t=0$ the assertion follows from positivity of $f$.
+
+\noindent\rule{8cm}{0.4pt}
+
+Since $e\in W$, \Cref{thm: Hahn Banach Theorem for Positive linear Functionals} gives a positive extension $g$ of $g_0$ to $V$. It is unital since $g(e)=f(e)=1$.
+\end{proof}
+
+What if the only value we prescribe is the value at the order-unit? We obtain the following description of the order in terms of the state space, cf.~\cite[arXiv v4, Theorem~2.17 and Propositions~2.20 and~2.23, pp.~8--9]{PaulsenTomforde2009}.
+
+\begin{proposition}{}{prop: states detect the order}
+Let $(V,e)\in\ArchUniOrdVect$ with $V\neq 0$. For each $x\in V$, we have
+\[x\in V^+\quad\Longleftrightarrow\quad
+\forall f\in\States(V)\colon f(x)\geq 0.\]
+Moreover, the following formula defines a norm on $V$, called the \emph{order-unit norm}.
+\[\norm{x}_e\defeq\inf\{r>0\mid -re\leq x\leq re\}
+=\max_{f\in\States(V)}\abs{f(x)}.\]
+\end{proposition}
+\begin{proof}
+We have $e\neq0$ since $V\neq0$. Apply \Cref{prop: interval of state extensions} with $W=\R e$ and $f(te)=t$. For $x\in V$ the possible values of a state at $x$ fill the interval $[\alpha,\beta]$, where
+\[\alpha=\sup\{s\in\R\mid se\leq x\},\qquad
+\beta=\inf\{t\in\R\mid x\leq te\}.\]
+Here is where we use Archimedeanity. For each $\epsilon>0$ we have $(\alpha-\epsilon)e\leq x\leq(\beta+\epsilon)e$. Applying \Cref{prop: order units provide a nice and simple characterization of Archimedeanity} to $\alpha e-x$ and $x-\beta e$ gives $\alpha e\leq x\leq\beta e$.
+
+\smallskip
+Consequently, $x\geq0$ iff $\alpha\geq0$, and the least $r\geq0$ with $-re\leq x\leq re$ is $\max\{\abs{\alpha},\abs{\beta}\}$. This proves both formulae. The supremum of the absolute values of the states is a seminorm. If it vanishes at $x$, then $x$ and $-x$ are positive by the first formula, whence $x=0$.
+\end{proof}
+
+In passing from a $\dual{C}$-algebra to its self-adjoint part, we passed from a complex vector space to a real one. We now want to recover the complex vector space while retaining the order on its self-adjoint part. To do this, we first isolate the structure that allows us to speak of adjoints in the absence of a multiplication.
+
+\begin{terminology}{}{term: star vector space and star linear maps}
+A $\star$-vector space is a pair $(V,\star)$, where $V\in\Vect{\C}$ and $\star\colon V\to V$ is an antilinear map such that
+\[\forall x\in V\colon\qquad \dual{(\dual{x})}=x.\]
+Here, $\dual{x}\defeq\star(x)$. We refer to this map as an involution and usually suppress it from the notation.
+If $V$ and $W$ are $\star$-vector spaces, then a morphism $f: V \to W$ is a $\C$-linear map such that:
+\[\forall x \in V: f(\dual{x}) = \dual{f(x)}.\]
+We refer to this as a $\star$-linear map and say that $f$ preserves adjoints.
+\end{terminology}
+
+Any $\star$-algebra gives us such an example, but we also have function spaces such as $L^1([0,1])$, on which complex conjugation makes sense even though products of integrable functions need not be integrable.
 
 \begin{example}{}{exam: category of star vector spaces}
-We define a structure:
-\[\StarVect,\]    
-consisting of the following data: 
+The category $\StarVect$ of $\star$-vector spaces consists of the following data.
 \begin{enumerate}
-    \item The objects are $\star$-vector spaces. 
-    \item The morphisms are $\star$-linear maps, with composition being defined as usual. 
+    \item The objects are $\star$-vector spaces.
+    \item The morphisms are $\star$-linear maps, with composition being defined as usual.
 \end{enumerate}
-This produces a category; this is the category of $\star$-vector spaces. 
+Indeed, each identity preserves adjoints, and $(g\circ f)(\dual{x})=g(\dual{f(x)})=\dual{g(f(x))}$ for every pair of composable morphisms.
 \end{example}
 
-This example prompts a question. 
+This example prompts a question.
 
 \begin{Question}{}{que: does the forgetful functor from star vector spaces to vector spaces have a left adjoint}
 Does the forgetful functor $U: \StarVect \to \Vect{\C}$ have a left adjoint?
 \end{Question}
 \begin{Answer}{}{ans: does the forgetful functor from star vector spaces to vector spaces have a left adjoint}
-In the case of $\Alg_{\C}$, we know that this is not the case; one may find an example of a $\C$-algebra which cannot admit an (algebra) involution in \cite[Example 2.5, p.9]{Schmudgen}. However, the argument presented there does not seem to admit an immediate generalization.  
+Yes. We should allow ourselves to enlarge the vector space. In fact, let $\overline V$ be the conjugate vector space of $V\in\Vect{\C}$, so $\lambda\overline v=\overline{\overline\lambda v}$. Put
+\[F(V)\defeq V\oplus\overline V,\qquad
+\dual{(v,\overline w)}\defeq (w,\overline v),\qquad
+F(f)(v,\overline w)\defeq (f(v),\overline{f(w)}).\]
+The rule for scalar multiplication on $\overline V$ makes the displayed involution antilinear. Applying it twice gives the identity. The formula for $F(f)$ commutes with the involutions and respects identities and compositions.
+
+\smallskip
+Given $W\in\StarVect$ and a linear map $g\colon V\to U(W)$, the only possible $\star$-linear extension along $v\mapsto(v,0)$ is
+\[\widetilde g:F(V)\to W\ ,\ (v,\overline w)\mapsto g(v)+\dual{g(w)}.\]
+Indeed, $(0,\overline w)=\dual{(w,0)}$. The two conjugations in the second term ensure linearity in $\overline w$, and interchanging $v$ and $w$ takes the adjoint of the answer. Restriction and extension are inverse and natural in both variables. This proves $F\dashv U$.
 \end{Answer}
 
-With the involution, we may introduce some notation. 
+With the involution, we may introduce some notation.
 
 \begin{notation}{}{nota: self adjoint elements in a star vector space}
-Let $V \in \StarVect$ and let $x \in V$. We say that $x$ is self-adjoint or Hermitian iff: 
-\[x = \dual{x}.\]    
-The set of self-adjoint elements in $V$ is denoted by $\selfadjointpart{V}$ or $V_h$. 
+Let $V \in \StarVect$ and let $x \in V$. We say that $x$ is self-adjoint or Hermitian iff:
+\[x = \dual{x}.\]
+The set of self-adjoint elements in $V$ is denoted by $\selfadjointpart{V}$ or $V_h$.
 \end{notation}
 
-Of course, this is a functorial construction, as the next two exercises demonstrate. 
+Of course, this is a functorial construction, as the next two exercises demonstrate.
 
-\begin{exercise}\label{ex: self adjoint part of a star vector space is a real vector space}Let $V \in \StarVect$. Prove that $\selfadjointpart{V} \in \Vect{\R}$. 
+\begin{exercise}\label{ex: self adjoint part of a star vector space is a real vector space}Let $V \in \StarVect$. Prove that $\selfadjointpart{V} \in \Vect{\R}$. The proof is on Page~\pageref{sol: self adjoint part of a star vector space is a real vector space}.
 \end{exercise}
-\begin{solution}\label{sol: self adjoint part of a star vector space is a real vector space}This is clear, because the involution is an $\R$-linear map. Of course, $0$ is self-adjoint, which we now show quickly. Observe that:
-\[\forall x \in V: x+\dual{0} = \dual{(\dual{x}+0)} = \dual{(\dual{x})} = x.\]
-This implies that $\dual{0}$ is an identity for addition in $V$ and since identities are unique, we see that $0$ is self-adjoint.    
+\begin{solution}\label{sol: self adjoint part of a star vector space is a real vector space}Regard $V$ as a real vector space. The involution is then linear and $\selfadjointpart{V}$ is the kernel of the real linear map $x\mapsto x-\dual{x}$. In particular, if $x\neq0$ is self-adjoint, then $ix$ is not self-adjoint, which explains our choice of scalars.
 \end{solution}
 
-\begin{exercise}\label{ex: functor from a star vector space to selfadjoint elements}We define a map of categories: 
-\[F: \StarVect \to \Vect{\R},\]    
-as follows: 
-\begin{enumerate}
-    \item If $V \in \StarVect$, then $F(V) = \selfadjointpart{V}$. 
-    \item If $V,W \in \StarVect$ and $f \in \Mor{\StarVect}{V}{W}$, then we define $F(f) = f|_{\selfadjointpart{V}}$. 
-\end{enumerate}
-Prove that this is a well-defined functor. 
-\end{exercise}
-\begin{solution}\label{sol: functor from a star vector space to selfadjoint elements}Let us first show that this is well-defined. Indeed, we need to show that $F(f)$ is a well-defined $\R$-linear map. This is just a computation: 
-\begin{align*}
-\forall x \in \selfadjointpart{V}: \dual{f(x)} &= f(\dual{x})\\ 
-                                               &= f(x).
-\end{align*}
-So, $f$ maps into $\selfadjointpart{W}$. The fact that it is an $\R$-linear map follows from the fact that real numbers are fixed under complex conjugation.
-\end{solution}
-
-It might be reasonably clear now that when we eventually incorporate an order structure into a $\star$-vector space, it will appear at the level of its self-adjoint elements.  Now, an important general construction is the so-called matrix amplification. 
-
-\begin{construction}{}{const: matrix amplification of a star vector space}
-Let $m,n \in \N$ and let $V \in \StarVect$. We define a $\star$-vector space:
-\[\Mat{m}{n}{V},\]  
+\begin{exercise}\label{ex: functor from a star vector space to selfadjoint elements}We define a map of categories:
+\[F: \StarVect \to \Vect{\R},\]
 as follows:
 \begin{enumerate}
-    \item We equip this with its entry-wise addition and scalar multiplication so it becomes a $\C$-vector space.   
-    \item If $a = (a_{ij}) \in \Mat{m}{n}{V}$, then we define:   
-    \[(\dual{a})_{ij} \defeq (\dual{a}_{ji}).\]
-    A small computation\footnote{Do it!} reveals that this is an involution on $\Mat{m}{n}{V}$. 
+    \item If $V \in \StarVect$, then $F(V) = \selfadjointpart{V}$.
+    \item If $V,W \in \StarVect$ and $f \in \Mor{\StarVect}{V}{W}$, then we define $F(f) = f|_{\selfadjointpart{V}}$.
 \end{enumerate}
-This is the $\star$-vector space of $m \times n$ matrices over $V$. 
+Prove that $F$ is a well-defined functor. In fact, prove that $F$ is an equivalence of categories. The proof is on Page~\pageref{sol: functor from a star vector space to selfadjoint elements}.
+\end{exercise}
+\begin{solution}\label{sol: functor from a star vector space to selfadjoint elements}For $x\in\selfadjointpart{V}$ we have $\dual{f(x)}=f(\dual{x})=f(x)$. Thus restriction gives an $\R$-linear map into $\selfadjointpart{W}$. Restriction commutes with composition and sends the identity of $V$ to that of $\selfadjointpart{V}$.
+
+\smallskip
+Conversely, an $\R$-linear map $g\colon\selfadjointpart{V}\to\selfadjointpart{W}$ has precisely one complex linear extension. Indeed, write $x=a+ib$ using $a=(x+\dual{x})/2$ and $b=(x-\dual{x})/(2i)$. Then $\widetilde g(x)=g(a)+ig(b)$ is the required extension, since replacing $x$ by $ix$ replaces $(a,b)$ by $(-b,a)$, and replacing $x$ by $\dual{x}$ replaces $(a,b)$ by $(a,-b)$. The latter identity also shows that $\widetilde g$ preserves adjoints. This proves full faithfulness. Finally, every $E\in\Vect{\R}$ is the self-adjoint part of its complexification $E\oplus iE$ with involution $a+ib\mapsto a-ib$, which proves essential surjectivity.
+\end{solution}
+
+Every $x\in V$ has a unique decomposition $x=a+ib$ with $a,b\in\selfadjointpart{V}$. Indeed, adding and subtracting gives
+\[a=\frac{x+\dual{x}}{2},\qquad b=\frac{x-\dual{x}}{2i}.\]
+In particular, we can extend any real linear functional on $\selfadjointpart{V}$ uniquely to a $\star$-linear functional on $V$, by sending $a+ib$ to $f(a)+if(b)$. This is how we will apply our results about ordered \emph{real} vector spaces to spaces of operators. There is a second operation we need to understand. How does one take the adjoint of a matrix whose entries belong to $V$?
+
+\begin{construction}{}{const: matrix amplification of a star vector space}
+Let $m,n\in\N$ and $V\in\StarVect$. On the complex vector space $\Mat{m}{n}{V}$, with entrywise operations, we define the adjoint by
+\[\star:\Mat{m}{n}{V}\to\Mat{n}{m}{V}\ ,\ a=(a_{ij})\mapsto\dual{a}=(\dual{(a_{ji})})_{i,j}.\]
+For a $\star$-linear map $f\colon V\to W$, we put
+\[\Mat{m}{n}{f}:\Mat{m}{n}{V}\to\Mat{m}{n}{W}\ ,\ (a_{ij})\mapsto (f(a_{ij})).\]
+In the square case, we will also write $M_n(V)\defeq\Mat{n}{n}{V}$ and $f^{(n)}\defeq\Mat{n}{n}{f}$. The scalar identity matrix is denoted by $I_n$.
 
 \noindent\rule{8cm}{0.4pt}
 
-The next goal is to define a functor: 
-\[\Mat{m}{n}{-}: \StarVect \to \StarVect,\]    
-and to do this, we have to specify what happens at the level of the morphisms. So, let $V,W \in \StarVect$ and let $f \in \Mor{\StarVect}{V}{W}$. Then, we define a morphism: 
-\[\Mat{m}{n}{f}: \Mat{m}{n}{V} \to \Mat{m}{n}{W} \ , \ (a_{ij}) \mapsto \Mat{m}{n}{f}(a_{ij}) \defeq (f(a_{ij})),\]   
-In other words, we apply $f$ entry-wise. A simple calculation\footnote{Do it!} reveals that $\Mat{m}{n}{f}$ is a $\star$-linear map. So, this forms a map of categories\footnote{This is the terminology we use before we check that some data forms a functor.} and another calculation reveals that this is a functor. We refer to this as the matrix amplification functor.
+\begin{claim}
+For every $n\in\N$, the assignments $V\mapsto M_n(V)$ and $f\mapsto f^{(n)}$ define a functor $M_n\colon\StarVect\to\StarVect$, called the $n$-th matrix amplification functor.
+\end{claim}
+Taking adjoints is antilinear and interchanges the two sizes. Applying the operation twice returns every entry to its original position with its original value. Thus, for $m=n$ we have an involution on a single space. Moreover,
+\[\Mat{n}{m}{f}(\dual{a})
+=(f(\dual{(a_{ji})}))_{i,j}
+=(\dual{f(a_{ji})})_{i,j}
+=\dual{\big(\Mat{m}{n}{f}(a)\big)}.\]
+In particular, $f^{(n)}$ is $\star$-linear. Since we apply the maps entrywise, $(g\circ f)^{(n)}=g^{(n)}\circ f^{(n)}$ and $(\Id_V)^{(n)}=\Id_{M_n(V)}$.
 \end{construction}
 
-We have a remark about this construction. 
+For $m\neq n$ we have deliberately avoided calling $\Mat{m}{n}{V}$ a $\star$-vector space. The adjoint takes its values in a different space. Why did we bother to introduce the rectangular matrices?
 
 \begin{remark}{}{rem: purpose of matrix amplification construction}
-As you might have guessed, \Cref{const: matrix amplification of a star vector space} will be important because we will eventually use it to define a notion of \emph{complete positivity} in this setting. In other words, the structures of interest to us are precisely those for which this remains a robust notion. These are the so-called abstract unital operator systems and the main punchline result of the next subsection will be that these are just the concrete unital operatorsystems.
+We will use \Cref{const: matrix amplification of a star vector space} to define complete positivity. Even though we order only the square matrices, we will need rectangular scalar matrices to pass from one size to another. Observe that multiplication of a matrix over $V$ on either side by a scalar matrix uses only the vector space operations on $V$.
 \end{remark}
 
-So far, we have introduce (pre)-ordered vector spaces (along with further data and structures on them) and we have introduced $\star$-vector spaces. It is time for us to put them together, as we do in the following definition. 
+Let us now put the two structures together, as in \cite[arXiv v4, Definitions~3.1--3.3, p.~18]{PaulsenTomforde2009}. The order will be specified on the self-adjoint part, just as it was in \Cref{exam: preordered vector space arising from a Cstar algebra}.
 
 \begin{definition}{}{def: ordered star vector spaces and their morphisms}
-An ordered $\star$-vector space is a pair: 
-\[(V,V^+),\]    
-consisting of the following data: 
-\begin{enumerate}
-    \item $V \in \StarVect$,  
-    \item $(\selfadjointpart{V},V^+) \in \OrdVect$. In this case, we will let $\leq$ denote the underlying order\footnote{Again, we may suppress $V^+$ from the notation as it does not add any new information.}.  
-\end{enumerate}
-If $V$ and $W$ are ordered $\star$-vector spaces, then a morphism $f: V \to W$ is simply a morphism of the underlying $\star$-vector spaces which restricts to a morphism of the underlying ordered vector spaces. 
+An ordered $\star$-vector space is a pair $(V,V^+)$ with $V\in\StarVect$ and $(\selfadjointpart{V},V^+)\in\OrdVect$. We write $\leq$ for the resulting partial order on $\selfadjointpart{V}$.
+If $V$ and $W$ are ordered $\star$-vector spaces, then a morphism $f: V \to W$ is simply a morphism of the underlying $\star$-vector spaces which restricts to a morphism of the underlying ordered vector spaces.
 \end{definition}
 
-Of course, we may use this to define another category but before we do that, it is best if we incorporate our previous discussion of order-units and Archimideanity almost immediately into the picture. Once this is done, we can define several categories all at once, thus giving a cleaner view of structures that we will need later. 
+Before giving names to the various categories we have just encountered, we incorporate the order-unit and the Archimedean condition into this definition.
 
 \begin{terminology}{}{term: archmideanity and order units for ordered star vector spaces}
-Let $V$ be an ordered $\star$-vector space. 
+Let $V$ be an ordered $\star$-vector space.
 \begin{enumerate}
-    \item An element $e \in \selfadjointpart{V}$ is an order-unit iff $(\selfadjointpart{V},V^+,e) \in \UniOrdVect$.   
-    \item $V$ is unital iff $\selfadjointpart{V}$ has an order-unit. 
-    \item $V$ is Archimedean iff $(\selfadjointpart{V},V^+) \in \ArchOrdVect$.  
-    \item $V$ is an AOU\footnote{This stands for Archimedean order-unit.} iff it is Archimedean and has an order unit.  
+    \item An element $e \in \selfadjointpart{V}$ is an order-unit iff $(\selfadjointpart{V},V^+,e) \in \UniOrdVect$.
+    \item A unital ordered $\star$-vector space is an ordered $\star$-vector space equipped with a specified order-unit $1_V$.
+    \item $V$ is Archimedean iff $(\selfadjointpart{V},V^+)\in\ArchOrdVect$.
+    \item An AOU space\footnote{AOU stands for Archimedean order-unit.} is a unital ordered $\star$-vector space whose order is Archimedean.
 \end{enumerate}
-Let $V$ be unital. We define the set of states of $V$: 
-\[\States(V),\]
-to be the set of all $\star$-linear maps $f: V \to \C$ which preserve the cone of $\selfadjointpart{V}$ and preserve the order-unit. 
+Let $V$ be unital. We write $\States(V)$ for the set of \emph{states} on $V$, i.e. the positive $\star$-linear maps $f\colon V\to\C$ satisfying $f(1_V)=1$.
 \end{terminology}
 
-In the next example, we present various categories. 
+We can now specify the categories which will allow us to keep track of the order and the choice of order-unit.
 \begin{example}{}{exam: various categories of ordered star structures}
-In the following list, we will define several categories: 
 \begin{enumerate}
-    \item $\OrdStarVect$ denotes the category of ordered $\star$-vector spaces with $\star$-linear maps as morphisms. 
-    \item $\UniOrdStarVect$ denotes the category of unital ordered $\star$-vector spaces with morphisms being $\star$-linear maps which restrict to unital morphisms of the underlying ordered vector spaces. 
-    \item $\ArchOrdStarVect$ is the full subcategory of $\OrdStarVect$ consisting of Archimedean ordered $\star$-vector spaces. 
+    \item $\OrdStarVect$ denotes the category of ordered $\star$-vector spaces with positive $\star$-linear maps as morphisms.
+    \item $\UniOrdStarVect$ denotes the category of unital ordered $\star$-vector spaces with morphisms being $\star$-linear maps which restrict to unital morphisms of the underlying ordered vector spaces.
+    \item $\ArchOrdStarVect$ is the full subcategory of $\OrdStarVect$ consisting of Archimedean ordered $\star$-vector spaces.
     \item $\AOU$ is the full subcategory of $\UniOrdStarVect$ consisting of AOU ordered $\star$-vector spaces.
 \end{enumerate}
-The verification that these are, indeed, categories is a nice algebraic exercise and we leave it to the reader. 
+In each case, identities preserve the specified structure, and the composite of two structure-preserving maps again preserves it. For instance, if $f\colon V\to W$ and $g\colon W\to Z$ are unital and positive, then $g(f(1_V))=g(1_W)=1_Z$ and $g(f(V^+))\subseteq g(W^+)\subseteq Z^+$.
 \end{example}
 
-It is a good idea for us to orient ourselves with the following example. 
+Let us check that we have retained all the structure needed to discuss the restriction of a state to a family of observables.
 
 \begin{example}{}{exam: concrete unital operator systems are AOUs}
-Let $S \subseteq \Bs(H)$ be a concrete unital operator system\footnote{Recall that this is just a self-adjoint subspace of $\Bs(H)$ with $\Id_H \in S$.}. 
+Let $0\neq H\in\Hilb$ and let $S\subseteq\Bs(H)$ be a concrete unital operator system, i.e. a self-adjoint complex linear subspace containing $1_H$. We do not require $S$ to be norm-closed.
 \begin{claim}
 $S$ is an AOU.
 \end{claim}
+We take $S^+=S\cap\Bs(H)^+$ and $1_S=1_H$. The cone is proper since $\Bs(H)^+$ is proper. If $a\in\selfadjointpart{S}$, then
+\[-\norm{a}1_H\leq a\leq\norm{a}1_H,\]
+so $1_H$ is an order-unit. If $a+r1_H\in S^+$ for every $r>0$, the norm-closedness of $\Bs(H)^+$ gives $a\in\Bs(H)^+$. Since $a$ already belongs to $S$, we have $a\in S^+$. By \Cref{prop: order units provide a nice and simple characterization of Archimedeanity}, this proves the claim.
 
-\noindent\rule{8cm}{0.4pt}  
+\noindent\rule{8cm}{0.4pt}
 
-This will be our main example of interest and this verification will be explicitly important later. 
+Notice where we used closedness. The cone in the ambient algebra is closed, and this suffices even when $S$ itself is a proper dense subspace of its completion.
 \end{example}
 
-If we want to define a structure which supports ``complete positivity'' of morphisms, then we need to ensure that matrix amplifications also have some ordered structure. To that end, we finally introduce matrix ordered $\star$-vector spaces. 
+We can already say something about the question that we started with. Recall that every unital $\dual{C}$-algebra has a faithful unital representation, so the preceding example applies equally well to unital self-adjoint subspaces of such an algebra.
 
-\begin{definition}{}{def: matrix ordered star vector spaces and their morphisms}
-Let $V \in \StarVect$. A matrix ordering on $V$ is a sequence $\tau = \left(\Mat{n}{n}{V}^+\right)_{n \in \N}$ of sets such that\footnote{In the second condition, we note that the left and right actions of $\Mat{n}{n}{\C}$ on $\Mat{n}{n}{V}$ are defined in the obvious manner. Moreover, our notation is suggestive but if we have two matrix orderings on the same vector space, then we will use more general notation (for instance, letting $\Mat{n}{n}{V}^+$ be denoted by $C_n$). In all cases, there will be no ambiguity whatsoever.}: 
-\begin{enumerate}
-    \item For each $n \in \N$, we have that $(\Mat{n}{n}{V},\Mat{n}{n}{V}^+) \in \OrdStarVect$. 
-    \item $\forall n,m \in \N: \forall X \in \Mat{n}{m}{\C}: \dual{X}\Mat{n}{n}{V}^+ X \subseteq \Mat{m}{m}{V}^+$. 
-\end{enumerate}
-A matrix ordered ($\star$-vector) space is, then, a pair: 
-\[(V,(\Mat{n}{n}{V}^+)_{n \in \N}),\] 
-consisting of the following data\footnote{Due to our choice of notation, we may just suppress the matrix ordering.}: 
-\begin{enumerate}
-    \item $V \in \OrdStarVect$, 
-    \item a matrix ordering $\left(\Mat{n}{n}{V}^+\right)_{n \in \N}$ on $V$.
-\end{enumerate}  
-If $V$ and $W$ are matrix ordered spaces, then a morphism $f: V \to W$ is a $\star$-linear map between the underlying $\star$-vector spaces such that for each $n \in \N$, the map $\Mat{n}{n}{f}$ is a morphism of ordered $\star$-vector spaces\footnote{We refer to such morphisms as being completely positive (abbreviated as cp).}. 
-\end{definition}
+\begin{remark}{}{rem: recovering the observed subsystem}
+Take $\Vs\subseteq\Us$ as in \Cref{rem:the_space_observed_in_self_testing}. A table prescribes values on a spanning family of $\Vs$. We have to check that these values respect the linear relations and give a positive functional on the \emph{whole} of $\Vs^+=\Vs\cap\Us^+$. If so, normalization of the table gives a state $f$ on $\Vs$. By \Cref{prop: interval of state extensions} applied to $\selfadjointpart{\Vs}\subseteq\selfadjointpart{\Us}$, followed by complexification, $f$ admits a state extension to $\Us$. It is unique iff
+\[\forall h\in\selfadjointpart{\Us}\colon\qquad
+\sup_{\substack{a\in\selfadjointpart{\Vs}\\a\leq h}}f(a)
+=\inf_{\substack{b\in\selfadjointpart{\Vs}\\h\leq b}}f(b).\]
+Indeed, these two numbers are the smallest and largest values which an extension can take at $h$. Equality for all such $h$ suffices since the self-adjoint elements span $\Us$ over $\C$.
 
-We have a remark about this definition.  
-
-\begin{remark}{}{rem: condition two of the definition of a matrix ordering is natural}
-Condition $(2)$ of the definition of a matrix ordering is natural and basically allows us to reduce positivity questions for large matrices to smaller ones (where positivity can ostensibly be verified more easily). 
+\smallskip
+For instance, take the table of \Cref{exam:chsh_missing} and put $h=(A_1A_2+A_2A_1)/2$. Each $A_x$ is a self-adjoint contraction, so $-1\leq h\leq1$. The two models in that example attain the two bounds. Thus the possible values at $h$ fill the entire interval $[-1,1]$. By contrast, for the table in \Cref{thm:chsh_example} every one of these intervals is a singleton.
 \end{remark}
 
-Of course, the definition allows us to provide a new category. Given that matrix ordered spaces, in spite of the title of this esction, are not the main objects we wish to study, we won't even give this category a symbol of its own. Nevertheless, it is good to know that we already do have a category at this level. 
+Let us now go back considerably further. In \Cref{rem: sheaf theoretic approach to contextuality and locality} we asked how the description in terms of measurement contexts was related to the operator-algebraic one. In \Cref{rem:chsh_linear_coordinates} we found nine linearly independent functions on the sixteen possible assignments. Which functions would we have obtained had we started with an arbitrary measurement scenario?
 
-\begin{example}{}{exam: category of matrix ordered spaces}
-There is a category consisting of the following data: 
-\begin{enumerate}
-    \item The objects are matrix-ordered spaces. 
-    \item The morphisms are cp maps, with composition being defined as usual. 
-\end{enumerate}
-This forms the category of matrix ordered spaces\footnote{The verification that this is, indeed, a category follows from the fact that compositions of morphisms which are cp must be cp. For this, one relies on the functoriality of the matrix amplification but this has already been shown.}. 
-\end{example}
+\begin{construction}{The functions observed in a measurement scenario}{const: observed functions on assignments}
+Let $(M,\Ms,(O_m)_{m\in M})$ be as in \Cref{term: measurement scenario}. Put $\Omega=\Omega_M$. A function of the answers in $C$ gives us a function on $\Omega$ by ignoring the remaining coordinates. Write
+\[j_C:\Cs(\Omega_C)\to\Cs(\Omega)\ ,\ f\mapsto f\circ\pi^M_C,\]
+where $\pi^M_C(s)=s|_C$. The functions obtained in this manner and their linear combinations form the space
+\[V\defeq\sum_{C\in\Ms}j_C(\Cs(\Omega_C)).\]
+The space $V$ contains the constants and is closed under the involution. Given an empirical model $(p_C)_{C\in\Ms}$, we would like to put
+\[\lambda(j_C(f))=\sum_{t\in\Omega_C} f(t)p_C(t).\]
 
-The actual objects of interest are operator systems and we are finally able to introduce these abstractly. Before we do this, it is useful for us to touch base with an example. 
+\noindent\rule{8cm}{0.4pt}
 
-\begin{example}{}{exam: concrete unital operator systems are abstract unital operator systems}
-Let $H \in \Hilb$ and let $S \subseteq \Bs(H)$ be a concrete unital operator system.
 \begin{claim}
-$S$ is a matrix ordered space, where the matrix ordering is induced from the order on each\footnote{To be precise:
-\[\forall n \in \N: \Mat{n}{n}{S}^+ \defeq \Mat{n}{n}{S} \cap \Mat{n}{n}{\Bs(H)}^+.\]
-This forms our desired sequence of cones.} $\Mat{n}{n}{\Bs(H)}$. 
+The prescription determines a unique unital linear functional on $V$. It is positive on each $j_C(\Cs(\Omega_C))$.
 \end{claim}
-The only main difficulty is in verifying condition $(2)$ of the definition of a matrix ordering. 
+Why does agreement on overlaps suffice? After all, we might have a linear relation involving more than two contexts. For each $m$ choose a basis of $\Cs(O_m)$ containing the constant $1$. Taking products of these basis functions, one for each $m$, gives a basis of $\Cs(\Omega)$. The basis vectors in $j_C(\Cs(\Omega_C))$ are those for which the factors outside $C$ are $1$. Thus $V$ is spanned by a subset of a \emph{single} basis.
 
-\noindent\rule{8cm}{0.4pt}  
+\smallskip
+If a basis vector occurs for both $C$ and $D$, it depends only on the entries in $C\cap D$. Its two prescribed expectations agree by \Cref{term: empirical model}. The prescription is therefore well-defined on a basis of $V$. Linearity gives existence and uniqueness, and the remaining assertions follow by taking expectations in each context.
+\end{construction}
 
-For each $n \in \N$, we want to point out that the following $n \times n$ matrix: 
-\[\Id_{H^n} = \mat{\Id_H,0,\ldots,0}{0,\Id_H,\ldots,0}{\vdots,\vdots,\ddots,\vdots}{0,0,\ldots,\Id_H}.\] 
-plays a special role. The identification above makes sense because $\Mat{n}{n}{\Bs(H)}$ is isomorphic (in $\UCstarAlg$) to $\Bs(H^n)$. As a consequence, the matrix above corresponds to the identity element of $\Bs(H^n)$. As you already know, this gives us that $\Mat{n}{n}{S}$ is a concrete unital operatorsystem realized within $\Bs(H^n)$. Let's proceed towards the following claim. 
-\begin{claim}
-For each $n \in \N$, we have that $(\Mat{n}{n}{S},\Mat{n}{n}{S}^+)$ is an AOU.
-\end{claim}
-We rely on the observation made above alongside the verification in \Cref{exam: concrete unital operator systems are AOUs}. The point is that concrete unital operator systems are AOUs and since $\Mat{n}{n}{S}$ is a concrete unital operator system, it is an AOU. 
+\begin{proposition}{}{prop: noncontextuality is positivity on the observed functions}
+In the situation of \Cref{const: observed functions on assignments}, the empirical model is non-contextual iff $\lambda$ is positive on $V\cap\Cs(\Omega)^+$.
+\end{proposition}
+\begin{proof}
+If $q$ is a common distribution as in \Cref{def: contextuality}, then
+\[\widetilde\lambda:\Cs(\Omega)\to\C\ ,\ f\mapsto\sum_{s\in\Omega}q(s)f(s)\]
+is positive and agrees with $\lambda$ on every summand by \eqref{eq: averaging over a common assignment}. Hence $\lambda$ is positive.
 
+\smallskip
+Conversely, suppose $\lambda$ is positive. Where do we use the fact that the constant function $1$ is observable? Given a real-valued function $f$ on $\Omega$, we have $f\leq\norm{f}_\infty 1$. Thus $\selfadjointpart{V}$ majorizes the real-valued functions on $\Omega$. By \Cref{thm: Hahn Banach Theorem for Positive linear Functionals} the real restriction of $\lambda$ extends to a positive functional $\widetilde\lambda$ on this real vector space. Since $1\in V$, we still have $\widetilde\lambda(1)=1$.
 
-\noindent\rule{8cm}{0.4pt}  
+\smallskip
+Put $q(s)=\widetilde\lambda(1_{\{s\}})$. Positivity gives $q(s)\geq0$, and the point masses add up to $1$. To calculate the marginal at $t\in\Omega_C$, observe that the sum of the point masses over the fibre of $\pi^M_C$ at $t$ is $j_C(1_{\{t\}})$. Thus
+\[\sum_{s|_C=t}q(s)=\widetilde\lambda(j_C(1_{\{t\}}))=p_C(t).\]
+This is the required distribution on assignments.
+\end{proof}
 
-As we will see in the next subsection, and specifically with  \Cref{thm: the Choi Effros representation theorem}, these are ``all the unital operator systems there are'' in the world. Of course, this is predicated on the idea that we have a definition of an abstract unital operator system and that's something we will get to below.
-\end{example}
+\begin{remark}{}{rem: the positive function for the monolith}
+What was the positive function which we used in the proof on Page~\pageref{proof: some datasets are contextual}? For the monolith we have
+\[g(s)=\sum_{i=1}^N 1_{\{s_i=s_{i+1}\}}-1\geq0,\qquad
+ \lambda(g)=\sum_{i=1}^N r_i-1.\]
+Each summand can be evaluated in a single context. Positivity of their sum after subtracting the constant is a statement about \emph{one assignment to all the windows}. Thus the inequality with which we started the notes is exactly a test for positivity on $V$. In particular, if we always see opposite signs, $\lambda(g)=-1$ although $g\geq0$ on $\Omega$.
+\end{remark}
 
-With everything said and done, we are finally ready to define abstract unital operator systems. 
+\smallskip
+We can also settle the question in \Cref{rem:chsh_linear_coordinates}. Consider the map $\pi_{\mathrm{cl}}$ onto the functions on the sixteen assignments. The image of $\Vs$ is precisely $V$, since the joint effects map to the indicator functions of the outcomes in each context. On each assignment one of $B_1+B_2$ and $B_1-B_2$ vanishes and the other takes the value $\pm2$. Thus $2\,1-\pi_{\mathrm{cl}}(h)\geq0$. But
+\[f_\star(2\,1-h)=2-2\sqrt2<0.\]
+Consequently the inverse of $\pi_{\mathrm{cl}}|_{\Vs}$ fails to be positive. We can recover all nine coordinates from their images and still lose the order.
 
-\begin{definition}{}{def: abstract unital operator systems}
-Let $V$ be a matrix ordered space. 
+\smallskip
+In both arguments the data on each context were \emph{probabilities}. We could equally well begin with a POVM for each context, as in \Cref{rem: parent measurement and empirical model}. Instead of a linear functional on $V$ we would then obtain a map from $V$ into $\Bs(H)$. Which property of this map replaces positivity of the functional?
+
+\smallskip
+We have used only the order at the first level. Does a positive map between two such spaces remain positive in the presence of an auxiliary system? By \Cref{prop:partial_transpose_not_positive}, even $M_2\to M_2$ furnishes a counterexample. To make sense of this question in general, we need to order the spaces $M_n(V)$ simultaneously, as in \cite[arXiv v2, Definition~2.3, p.~4]{PaulsenTodorovTomforde2011}.
+
+\begin{definition}{}{def: matrix ordered star vector spaces and their morphisms}
+Let $V\in\StarVect$. A \emph{matrix ordering} on $V$ is a sequence $(C_n)_{n\in\N}$ satisfying the following conditions.
 \begin{enumerate}
-    \item An element $e \in \selfadjointpart{V}$ is a matrix order unit iff for each $n \in \N$, the following $n \times n$ matrix: 
-    \[e_n \defeq \mat{e,0,\ldots,0}{0,e,\ldots,0}{\vdots,\vdots,\ddots,\vdots}{0,0,\ldots,e}.\] 
-    is an order-unit for $\Mat{n}{n}{V}$. 
-
-    \item An element $e \in \selfadjointpart{V}$ is an Archimedean matrix order unit iff for each $n \in \N$, we have that:  
-    \[(\Mat{n}{n}{V},\Mat{n}{n}{V}^+,e_n),\] 
-    is an AOU. 
+    \item For each $n\in\N$, $(M_n(V),C_n)\in\OrdStarVect$.
+    \item For all $n,m\in\N$ and $X\in\Mat{n}{m}{\C}$, we have $\dual{X} C_n X\subseteq C_m$.
 \end{enumerate}
-Now, let $e \in \selfadjointpart{V}$. Then, the pair:
-\[(V,e),\]  
-is an abstract unital operator system iff $e$ is an Archimedean matrix order unit\footnote{We emphasize that this matrix order unit is addiitonal data and not just structure.}. 
+We call $(V,(C_n)_{n\in\N})$ a \emph{matrix ordered space} and write $M_n(V)^+\defeq C_n$. In particular, the underlying ordered $\star$-vector space has cone $V^+=C_1$.
+
+\smallskip
+A morphism of matrix ordered spaces $f\colon V\to W$ is a $\star$-linear map such that
+\[\forall n\in\N\colon\qquad f^{(n)}(M_n(V)^+)\subseteq M_n(W)^+.\]
+We call such maps \emph{completely positive}, abbreviated as cp. If the inclusion holds at a particular level $n$, we call $f$ \emph{$n$-positive}.
 \end{definition}
 
-Let us provide notation for the category of abstract unital operator systems. 
+Why impose $(2)$? In \Cref{rem:chsh_compression} we saw that in passing to a subspace we can lose information about products. Positivity, on the other hand, is preserved under compression. Here we are compressing in the \emph{auxiliary} variable.
 
-\begin{example}{}{exam: category of abstract unital operator systems}
-We define a structure:
-\[\UniOpSys,\]  
-consisting of the following data: 
+\begin{remark}{}{rem: condition two of the definition of a matrix ordering is natural}
+Taking $X$ to be a column vector gives
+\[a=[a_{ij}]\in M_n(V)^+\quad\Longrightarrow\quad
+\sum_{i,j=1}^n\overline{\xi_i}\xi_j a_{ij}\in V^+\qquad (\xi\in\C^n).\]
+Taking $X$ to be the inclusion of a coordinate subspace shows that every principal submatrix of $a$ is positive. There is also a useful way of going in the other direction. Given $a\in M_n(V)^+$ and $b\in M_m(V)^+$, let $P$ and $Q$ be the two coordinate projections from $\C^{n+m}$ onto $\C^n$ and $\C^m$, respectively. By $(2)$ and closure under addition,
+\[a\oplus b=\dual{P} aP+\dual{Q} bQ\in M_{n+m}(V)^+.\]
+In particular, the direct sum is positive iff both summands are positive.
+\end{remark}
+
+Before considering order-units, let us record the category that we have just obtained.
+
+\begin{example}{}{exam: category of matrix ordered spaces}
+There is a category consisting of the following data:
 \begin{enumerate}
-    \item The objects are abstract unital operator systems. 
-    \item The morphisms are unital cp (ucp) maps, with composition being defined as usual.
+    \item The objects are matrix-ordered spaces.
+    \item The morphisms are cp maps, with composition being defined as usual.
 \end{enumerate}
-This structure defines a category; it is the category of abstract unital operator systems. 
+Indeed, $(g\circ f)^{(n)}=g^{(n)}\circ f^{(n)}$ is positive whenever both factors are positive, and an identity is positive at every matrix level.
 \end{example}
 
-In the literature, there is a rather special bit of terminology used for isomorphisms in this category. 
+Let us return to our concrete example and see what becomes of the order-unit at the different matrix levels.
+
+\begin{example}{}{exam: concrete unital operator systems are abstract unital operator systems}
+Let $0\neq H\in\Hilb$ and let $S\subseteq\Bs(H)$ be a concrete unital operator system. Using the usual identification $M_n(\Bs(H))=\Bs(H^n)$, we put
+\[M_n(S)^+\defeq M_n(S)\cap\Bs(H^n)^+.\]
+\begin{claim}
+The sequence $(M_n(S)^+)_{n\in\N}$ is a matrix ordering on $S$.
+\end{claim}
+Each $M_n(S)$ is a self-adjoint subspace of $\Bs(H^n)$, so the induced cone is proper. To verify the second condition, take $a=(a_{ij})\in M_n(S)^+$ and $X=(x_{ij})\in\Mat{n}{m}{\C}$. The entries of $\dual{X} aX$ belong to $S$, being linear combinations of the $a_{ij}$. View $X$ as the operator $\widehat X=(x_{ij}1_H)_{i,j}\colon H^m\to H^n$. Then
+\[\dual{X} aX=\dual{\widehat X}a\widehat X\geq 0\qquad\text{in }\Bs(H^m),\]
+so $\dual{X} aX$ is positive in the cone we have specified on $M_m(S)$.
+
+\noindent\rule{8cm}{0.4pt}
+
+For each $n\in\N$, the diagonal matrix $\operatorname{diag}(1_H,\ldots,1_H)\in M_n(S)$ corresponds to $1_{H^n}$. This puts us in precisely the situation of \Cref{exam: concrete unital operator systems are AOUs}, with $H^n$ in place of $H$.
+\begin{claim}
+For each $n\in\N$, the triple $(M_n(S),M_n(S)^+,1_{H^n})$ is an AOU space.
+\end{claim}
+Indeed, $M_n(S)$ is a concrete unital operator system in $\Bs(H^n)$, so the preceding verification applies verbatim.
+
+\noindent\rule{8cm}{0.4pt}
+
+In \Cref{thm: the Choi Effros representation theorem} we will see that these two properties characterize the matrix ordered spaces arising from concrete unital operator systems.
+\end{example}
+
+Let us formulate the abstract definition, following \cite[arXiv v2, Definition~2.4, pp.~4--5]{PaulsenTodorovTomforde2011}. As in the concrete example, we will work with non-zero systems so that normalization of a state at the order-unit makes sense.
+
+\begin{definition}{}{def: abstract unital operator systems}
+Let $V$ be a matrix ordered space and let $e\in\selfadjointpart{V}$. For each $n\in\N$, put $e_n\defeq\operatorname{diag}(e,\ldots,e)\in M_n(V)$.
+\begin{enumerate}
+    \item We call $e$ a \emph{matrix order unit} iff $e_n$ is an order-unit for the self-adjoint part of $M_n(V)$ for every $n\in\N$.
+    \item We call $e$ an \emph{Archimedean matrix order unit} iff $(M_n(V),M_n(V)^+,e_n)\in\AOU$ for every $n\in\N$.
+\end{enumerate}
+An \emph{abstract unital operator system} is a non-zero matrix ordered space $V$ equipped with a specified Archimedean matrix order unit $e$, also denoted by $1_V$.
+\end{definition}
+
+Notice that this definition specializes to \Cref{def:positive_and_completely_positive_operations} as far as complete positivity is concerned. Indeed, for $V=M_d$ we have $M_n(V)=M_n\otimes M_d$, so $f^{(n)}=\Id_{M_n}\otimes f$. Interchanging the factors by the flip gives precisely the amplification used there.
+
+\smallskip
+We will use the convention of the Heisenberg picture for our choice of morphisms. Recall from \Cref{def:quantum_channel_finite_dimensional} that the adjoint of a trace-preserving completely positive map between matrix algebras is unital and completely positive.
+
+\begin{example}{}{exam: category of abstract unital operator systems}
+We define the category $\UniOpSys$ of abstract unital operator systems as follows.
+\begin{enumerate}
+    \item The objects are abstract unital operator systems.
+    \item The morphisms are unital cp (ucp) maps, with composition being defined as usual.
+\end{enumerate}
+This gives a category since identities and composites of unital maps again preserve the distinguished units.
+\end{example}
+
+We will need to recognize when one operator system occurs as a subsystem of another. Here it is important to check the inverse on the range, as in the discussion following \cite[arXiv v2, Definition~2.4, pp.~4--5]{PaulsenTodorovTomforde2011}.
 
 \begin{terminology}{}{term: complete order isomorphisms}
-The isomorphisms of $\UniOpSys$ are called unital complete order isomorphisms. 
+A linear bijection $f\colon V\to W$ between unital operator systems is a \emph{complete order isomorphism} iff $f$ and $f^{-1}$ are cp. Such a map is an isomorphism in $\UniOpSys$ iff it is also unital.
+
+\smallskip
+A ucp map $f\colon V\to W$ is a \emph{unital complete order embedding} iff it is a complete order isomorphism onto $f(V)$ with its induced matrix ordering. Equivalently,
+\[\forall n\in\N\ \forall a\in M_n(V)\colon\qquad
+a\in M_n(V)^+\quad\Longleftrightarrow\quad f^{(n)}(a)\in M_n(W)^+.\]
+Indeed, the reverse implication at level $1$ already forces injectivity, since $f(x)=0$ implies that both $x$ and $-x$ are positive. At every level the reverse implication then gives precisely the positivity of the corresponding amplification of $f^{-1}\colon f(V)\to V$.
 \end{terminology}
 
-Of course, there will also be occasions for us to work with cp maps between abstract unital operator systems (that is, not necessarily unital maps). In that case, it is useful for us to have special notation for the set of such maps. 
+We will also need to work with completely positive maps which need not preserve the order-units.
 
 \begin{notation}{}{nota: set of cp maps between abstract unital operator systems}
-Let $V,W \in \UniOpSys$. We define: 
-\[\CP(V,W),\]    
-to be the set of cp maps $f: V \to W$. 
+For $V,W\in\UniOpSys$, we denote the set of all cp maps $f\colon V\to W$ by $\CP(V,W)$.
 \end{notation}
 
-The definition raises the following question. 
+As a first check on our choice of morphisms, let us recover the measurements of \Cref{def:POVM_and_PVM_special_topics}.
+
+\begin{example}{}{exam: POVMs as ucp morphisms}
+Let $\varnothing\neq A\in\FinSet$ and let $V\in\UniOpSys$. Give $\C^A$ its usual matrix order, i.e. regard each function as a diagonal matrix. There is a bijection
+\[\Theta:\Mor{\UniOpSys}{\C^A}{V}\to
+ \left\{(v_a)_{a\in A}\in(V^+)^A\ \middle|\ \sum_{a\in A}v_a=1_V\right\}\ ,\ \phi\mapsto(\phi(\delta_a))_{a\in A}.\]
+Indeed, $\delta_a$ is the characteristic function of $\{a\}$. Since these functions form a basis and sum to $1$, the map is well-defined and injective. For the converse put $\phi(f)=\sum_a f(a)v_a$. We only have to check complete positivity.
+
+\begin{claim}
+For $P\in M_n^+$ and $v\in V^+$, the matrix $P\otimes v=[P_{ij}v]$ belongs to $M_n(V)^+$.
+\end{claim}
+By \Cref{rem: condition two of the definition of a matrix ordering is natural}, $I_n\otimes v$ is positive. Compress this matrix by $P^{1/2}$ to obtain the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+Now $[f_{ij}]\in M_n(\C^A)^+$ iff $[f_{ij}(a)]\in M_n^+$ for each $a\in A$. Consequently,
+\[\phi^{(n)}([f_{ij}])=\sum_{a\in A}[f_{ij}(a)]\otimes v_a\in M_n(V)^+.\]
+In particular, for $V=\Bs(H)$ the morphisms above are precisely the POVMs with outcome set $A$. Composing such a morphism with a state $\omega$ gives a state on $\C^A$, namely the distribution $a\mapsto\omega(v_a)$.
+\end{example}
+
+So far, we have retained the identity throughout. What happens if our subspace contains only some of the effects of a measurement?
 
 \begin{Question}{}{que: removing the reliance on the order unit}
 Can we remove the reliance of this theory on the order-unit?
 \end{Question}
 \begin{Answer}{}{ans: removing the reliance on the order unit}
-My initial guess was that it would be possible and one would simply need to replace the order unit by some kind of ``approximate order unit''; the analogy is that for $\dual{C}$-algebra, approximate identities are the correct replacement for identities. Upon further inspection of the literature, it does not seem to be the case that this is the approach used. Indeed, the first few sections of \cite{HumeniukKennedyManor} suggest that the way to go is to proceed through operator space theory. If my understanding is correct, then the order for developing the theory roughly follows the scheme below:
-\begin{enumerate}
-    \item Unital operator systems.
-    \item Operator spaces (both unital and non-unital).
-    \item Non-unital operator systems. 
-\end{enumerate}
-We have not yet introduced operator spaces and we will do this later. One of the goals is to provide a clean and conceptual treatment of the basics of these topics, some of which are only available in (well-written) papers. 
+Yes, but there is a difficulty which is worth pointing out. In \Cref{prop: states detect the order} we recovered a norm from the order and the order-unit. If we forget the unit, can we still recover this norm? Consider
+\[S=\left\{\begin{pmatrix}0&z\\ w&0\end{pmatrix}\ \middle|\ z,w\in\C\right\}\subseteq M_2(\C).\]
+Every self-adjoint element of $M_n(S)$ becomes a block matrix $\left(\begin{smallmatrix}0&A\\ \dual{A}&0\end{smallmatrix}\right)$ after permuting the coordinates. Conjugation by $\operatorname{diag}(I_n,-I_n)$ takes this matrix to its negative. Thus, $M_n(S)^+=\{0\}$ for every $n$, although $S$ carries perfectly good matrix norms. Even $x\mapsto 2x$ preserves and reflects all these cones.
+
+\smallskip
+One way of proceeding is to retain the matrix norms as part of the data. Concretely, we consider self-adjoint operator spaces in $\Bs(H)$ with their inherited matrix norms and cones, allowing the identity to be absent. In the category used for unitization, we require the maps to be completely contractive as well as completely positive \cite[arXiv:2312.04791v2, Definitions~2.1, 2.4 and~2.6, pp.~4--5]{HumeniukKennedyManor}. This explains the relevance of \Cref{sec:the_category_of_operator_spaces} to the question.
 \end{Answer}
 
-In light of a possible positive answer to \Cref{que: removing the reliance on the order unit} which may be obtained in the future, we have decided to add the word ``unital'' in front of every bit of terminology just to emphasize that there is a reliance on order-units in this theory. Now, there is another natural question that one can ask. 
+We will continue to specify unitality explicitly. Before moving on to the representation theorem, let us ask what remains of the classical picture inside the category we have just defined.
 
 \begin{Question}{}{que: what are the commutative objects of abstract unital operator systems}
-What are the ``commutative '' objects of $\UniOpSys$? That is, what are the classical objects which are quantized by abstract unital operator systems? Do these form a category which embeds fully faithfully into $\UniOpSys$? 
+What are the ``commutative'' objects of $\UniOpSys$? That is, what are the classical objects which are quantized by abstract unital operator systems? Do these form a category which embeds fully faithfully into $\UniOpSys$?
 \end{Question}
 \begin{Answer}{}{ans: what are the commutative objects of abstract unital operator systems}
-My current understanding is that $\UniOpSys$ really should be viewed as a category of ``noncommutative convex sets''. Of course, this must follow from a duality theorem which constructs some category of convex sets and (functorially) produces abstract unital operator systems out of them. These results are available in the literature and we will include an exposition of them here, in the hopes that this will become a readable treatment which only depends on a minimal amount of background\footnote{As a personal goal, it would be desirable to actually introduce algebraic invariants for operator systems. It is for this purpose that such a duality theorem (and its proof) would be explicitly helpful.}.  
+For a classical system one would like to test positivity of a matrix of functions by evaluating it at each point. Take a non-empty $X\in\CompHaus$ and a unital self-adjoint subspace $T\subseteq\Cs(X)$ with this pointwise matrix order. Suppose that $V\in\UniOpSys$ and $f\colon V\to T$ is unital and positive. For $a=[a_{ij}]\in M_n(V)^+$ we have
+\[\forall x\in X\ \forall \xi\in\C^n\colon\qquad
+\dual{\xi}[f(a_{ij})(x)]_{i,j}\xi=f(\dual{\xi} a\xi)(x)\geq0.\]
+Thus $f$ is cp. These spaces with their unital positive maps do indeed give a full subcategory up to equivalence, as we will verify in \Cref{exam: category of unital function systems}. See also \cite[arXiv v2, Theorem~3.4, p.~7]{PaulsenTodorovTomforde2011}.
+
+\smallskip
+We can still ask for an intrinsic description. Can we replace the space $X$ by one we recover from $T$ itself? We will see how to do this for complete systems in \Cref{thm: Kadison duality for function systems}.
 \end{Answer}
 
-Now, we have successfully introduced the main objects of interest and there are arguably a number of interesting questions we can start to try \& address. To do this, we will need to equip ourselves with a selection of tools and those will be discussed in the next subsection. These tools include a concrete characterization of abstract unital operator systems and a duality theorem which gives a somewhat satisfactory answer to \Cref{que: what are the commutative objects of abstract unital operator systems}.
+There is a related question in the noncommutative case. If scalar states recover the order at level $1$, what should we use to recover the orders at all the other levels? The answer will give us a concrete realization of every abstract unital operator system.
 \end{document}

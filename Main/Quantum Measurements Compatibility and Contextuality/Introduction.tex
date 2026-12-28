@@ -1,4 +1,5 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 
@@ -7,20 +8,31 @@
 \markboth{\MakeUppercase{\thesection\quad Measurements and Contextuality}}{}
 
 \begin{motivation}{\large Summary}{}
-A quantum measurement has two logically distinct outputs: a probability distribution and a conditional state change.  We begin with the first and encode a finite-outcome measurement by a positive operator-valued measure.  Naimark's theorem then identifies every such measurement as a compression of a sharp one, while unambiguous state discrimination shows why the extra flexibility matters.  The compatibility problem asks when several POVMs arise as marginals of a single POVM; contextuality asks whether their observed marginals admit one global classical explanation.  The order is deliberate: dilation theory explains individual measurements, while compatibility and contextuality concern families of measurements.  The treatment follows Lectures 27--30 and 37--40 of \cite{GrossFoundationsQM2020}, the operator-system perspective in \cite{PaulsenOperatorAlgQIT2020}, and the contextuality-first emphasis of \cite{GrossFoundationsQM2022}.
+In this lecture, we will discuss the following topics.
+\begin{enumerate}
+    \item The description of a measurement by its effects, Naimark's dilation theorem and the problem of distinguishing preparations.
+    \item Joint measurability, its relation to contextuality and steering, and the effect of adding noise to a pair of spin measurements.
+\end{enumerate}
+We follow \cite[Week~8, recordings~1, 2.1, 2.2 and~3, and Week~10, recordings~1--4]{GrossFoundationsQM2020} and \cite[recordings~16--17]{GrossFoundationsQM2022}. For dilations see \cite[Section~9.2, pp.~73--76]{HarrisPandeyEntanglement2016} and for compatibility see \cite[arXiv v1, Sections~3.1--3.2, pp.~13--17]{HeinosaariMiyaderaZiman2016} and \cite[Sections~5.2 and~8.1--8.2, pp.~13--14 and~37--40]{PaulsenOperatorAlgQIT2020}.
 \end{motivation}
 
+We will use the following conventions in this lecture.
+
 \begin{filingbox}[NavyBlue]{Conventions}
-A finite-outcome POVM on $H$ is written $(E_x)_{x\in X}$ with $E_x\geq0$ and $\sum_xE_x=1_H$.  A PVM is a POVM consisting of projections.  Compatibility always means joint measurability, not commutativity unless sharp measurements are under discussion.
+As before, $X,A\in\FinSet$ are non-empty. Alice chooses $x\in X$ and obtains $a\in A$. We write $M_a^x$ for the corresponding effect and omit the superscript when we consider a single measurement. We allow $H\in\Hilb$ to be infinite-dimensional, specifying finite-dimensionality whenever it is needed.
 \end{filingbox}
 
-\newpage 
-
-Let's start with some motivation.  A self-adjoint operator is not the most general mathematical description of measurement statistics.  The correct finite-outcome object is forced by three operational requirements: probabilities are non-negative, sum to one, and depend affinely on the input state.  These requirements produce POVMs.  Conversely, Naimark dilation shows that every POVM can be implemented by adjoining an ancilla and measuring sharply on the larger system.
-
-Once individual measurements are understood, a second question appears: when do several nominally different measurements arise from one parent experiment followed only by classical post-processing?  This is the problem of joint measurability.  For sharp observables it reduces to commutativity; for unsharp observables it becomes a genuinely convex, matrix-ordered feasibility problem.
+\newpage
+Let's start with some motivation.
 
 \begin{motiv}
-Which restrictions on measurement statistics come from positivity alone, and which come from demanding that several measurements coexist inside one physical experiment?
+Suppose we have a source of particles and a box with two bulbs. The first bulb lights up with probability $p(a\mid\rho)$ when we use the preparation $\rho$. I now toss a fair coin, use $\rho$ or $\tau$ according to the result and do not tell you which of the two preparations I used. What proportion of the time should you see the first bulb light up?
+
+\smallskip
+We can answer this question without knowing anything about the internal workings of the box. We should obtain
+\[p\left(a\,\middle|\,\frac{\rho+\tau}{2}\right)
+  =\frac{p(a\mid\rho)+p(a\mid\tau)}{2}.\]
+If we can do this with coins of arbitrary bias, how much does this already tell us about the function $\rho\mapsto p(a\mid\rho)$?
 \end{motiv}
+
 \end{document}

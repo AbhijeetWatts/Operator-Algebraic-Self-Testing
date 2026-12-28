@@ -1,4 +1,5 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 
@@ -7,22 +8,29 @@
 % \markboth{\MakeUppercase{\thesection\quad Operator-Algebraic QIT}}{}
 
 \begin{motivation}{\large Summary}{}
-In this lecture, we will discuss the following topics:
+In this lecture, we will discuss the following questions.
 \begin{enumerate}
-    \item 
+    \item How do we obtain the probabilities of the outcomes of a measurement from a state on an algebra of operators?
+    \item Which transformations of the state space can we apply to one of two systems prepared together?
+    \item What information can we recover with certainty after such a transformation?
 \end{enumerate}
-
+We follow \cite[Week~7, recordings~2--3, and Week~9, recordings~4.1--4.4]{GrossFoundationsQM2020} for the physical motivation and \cite[Sections~4--7 and~8.2, pp.~19--59 and~66--70]{HarrisPandeyEntanglement2016} for the applications to error correction and zero-error communication.
 \end{motivation}
 
-\begin{filingbox}[NavyBlue]{Conventions}
-An operator system is a unital self-adjoint subspace $S$ of a unital $\dual{C}$-algebra.  Its matrix ordering is inherited from $M_n(A)_+$.  Maps between operator systems are understood with this matrix ordering, and ``channel'' retains the Schr\"odinger-picture convention of \Cref{def:quantum_channel_finite_dimensional}.
-\end{filingbox}
-\newpage 
+We will use the following conventions in this lecture.
 
+\begin{filingbox}[NavyBlue]{Conventions}
+The Hilbert spaces in this lecture are complex and non-zero. Our inner products are linear in the first variable. We write $1_H$ for the identity operator on $H$, $M_d$ for $\Bs(\C^d)$ and $I_d$ for its identity. We use the unnormalized trace $\Tr$. In \Cref{sec:the_formalism_of_quantum_theory_II} all Hilbert spaces will be finite-dimensional.
+\end{filingbox}
+
+\newpage
 Let's start with some motivation.
 
 \begin{motiv}
-Only now, after the foundational material, do we turn explicitly to quantum information theory.  Operator systems encode restricted families of observables, while tensor products encode composition.  The finite-dimensional structure of completely positive maps was isolated in \Cref{sec:quantum_channels_dilations_and_decoherence_I}; here it is used rather than repeated.  We apply Arveson's extension theorem to marginal questions, then use the Knill--Laflamme theorem and noncommutative confusability graphs to connect error correction with operator systems.  The selection is guided by the broad programme in \cite{PaulsenOperatorAlgQIT2020} and the detailed development in \cite{HarrisPandeyEntanglement2016}.
+Suppose I hand you a Stern--Gerlach apparatus and tell you that the particle has spin $\tfrac12$. Have I told you what the probability of seeing the upper spot is? Even after we agree on the orientation of the apparatus we still have to specify how the particles were prepared.
+
+\smallskip
+In \Cref{def:gpt_effect_measurement_overview} we distinguished an event, a preparation and the measurement to which the event belongs. What do we mean by each of these in quantum mechanics? Let us first agree on the terminology, since even the description of a preparation varies considerably from one account of quantum mechanics to another.
 \end{motiv}
 
 \end{document}

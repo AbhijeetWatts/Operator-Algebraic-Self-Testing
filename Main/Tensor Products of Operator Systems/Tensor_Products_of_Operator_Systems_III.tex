@@ -7,8 +7,114 @@
 \subsection[Appendix: Tensor-Product Lattice]{Appendix: The Lattice of Operator-System Tensor Products}
 \label{subsec:operator-system-tensor-product-appendix}
 
-% Record the lattice-theoretic viewpoint and the asymmetric one-sided
-% injective tensor products.  This material is useful for reference but is not
-% required for the principal comparison arguments.
+At several points in the last subsection we compared two structures on the \emph{same} vector space by applying the identity map. In particular, we know that
+\[\maxtensor{S}{T}\longrightarrow S\otimes_c T\longrightarrow\mintensor{S}{T}\]
+are ucp maps. There are two questions which we have left unanswered. Can we perform the same comparison with a whole family of tensor products at once? And if we insist that an inclusion of systems remain an inclusion after tensoring, how much of the maximal tensor product can we retain?
+
+\smallskip
+Let us begin with the first question. If we want to satisfy all the positivity tests imposed by the family, we should intersect their cones. Does this give us the infimum or the supremum? Recall that in \Cref{def: lattice structure on tensor product structures} we reversed the inclusions.
+
+\begin{proposition}[before title={\hypersetup{citecolor=.}}]{\cite[Proposition~7.1, pp.~294--295]{kavruk-paulsen-todorov-tomforde-2011}}{prop: complete lattice of system tensor products}
+The operator system tensor products form a complete lattice with least element $\min$ and greatest element $\max$. The functorial tensor products form a complete sublattice.
+\end{proposition}
+\begin{proof}
+Fix $S,T\in\UniOpSys$ and let $(\tau_i)_{i\in I}$ be a non-empty family. Define
+\[B_n=\bigcap_{i\in I}C_n^{\tau_i}(S,T),\qquad
+ A_n=\left\{\sum_{i\in F}u_i:F\subseteq I\text{ finite},\ u_i\in C_n^{\tau_i}(S,T)\right\}.\]
+Both families are stable under positive linear combinations and scalar compressions. At every level we have
+\[D_n\subseteq C_n^{\max}\subseteq B_n\subseteq A_n\subseteq C_n^{\min}.\]
+In particular, both families give proper cones with the same matrix order unit by \Cref{const: maximal tensor product structure}. They satisfy (3) and (4). The intersection is already Archimedean, since we can test membership in each cone separately. For the sum put
+\[\widehat A_n=\{u\in M_n(\tensor{\C}{S}{T})_{\mathrm{s.a.}}:
+                   u+\varepsilon e_n\in A_n\text{ for every }\varepsilon>0\}.\]
+The compression estimate and the argument with $\varepsilon/2$ in \Cref{const: maximal tensor product structure} apply verbatim with $A_n$ in place of $D_n$. Moreover, $\widehat A_n$ is still contained in $C_n^{\min}$.
+
+\smallskip
+An upper bound $\sigma$ must satisfy $C_n^\sigma\subseteq C_n^{\tau_i}$ for every $i$. The largest possible cone with this property is $B_n$, and so it gives the \emph{least} upper bound. In the other direction a lower bound must contain all the $C_n^{\tau_i}$, hence their finite sums and, by Archimedeanity, all of $\widehat A_n$. We have proved
+\[C_n^{\bigvee_{i\in I}\tau_i}=B_n,\qquad C_n^{\bigwedge_{i\in I}\tau_i}=\widehat A_n.\]
+If each $\tau_i$ is functorial, the amplification of $f\otimes g$ preserves the intersections and finite sums for ucp $f,g$. It also preserves the perturbations by the unit. Thus both tensor products are functorial. The empty join is $\min$ and the empty meet is $\max$, which accounts for the remaining case.
+\end{proof}
+
+Let us turn to the second question. Suppose $S\subseteq R$. In the proof of \Cref{prop: properties of the minimal system tensor} we could use the same concrete representation for $R$ and $S$. For $\max$ the problem is quite different. A positive decomposition in $R\otimes_{\max}T$ is allowed to use entries from $R$ even if the matrix we started with has entries in $\tensor{\C}{S}{T}$. Why should we be able to find such a decomposition using only $S$?
+
+\smallskip
+Recall how we dealt with this problem for split inclusions in \Cref{ans: what are some permanence properties of tensor product structures}. We applied a ucp left inverse. If we cannot map $R$ back into $S$, we can at least map it into an injective system containing $S$. This is the reason for the following construction.
+
+\begin{construction}{Left, Right and Two-Sided Injective Tensor Products}{const: the injective tensor products}
+Choose unital complete order embeddings $S\subseteq E$ and $T\subseteq F$ into injective operator systems. By \Cref{thm: the Choi Effros representation theorem,thm: Arveson extension} we may take $E=\Bs(H)$ and $F=\Bs(K)$. Give $\tensor{\C}{S}{T}$ the matrix orders induced by the following three inclusions, respectively.
+\begin{align*}
+ S\otimes_{\mathrm{el}}T &\subseteq E\otimes_{\max}T,\\
+ S\otimes_{\mathrm{er}}T &\subseteq S\otimes_{\max}F,\\
+ S\otimes_{\mathrm{e}}T  &\subseteq E\otimes_{\max}F.
+\end{align*}
+In \cite[Definition~7.2, p.~295]{kavruk-paulsen-todorov-tomforde-2011} the authors take injective envelopes. We will see why we do not need their minimality here.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+These matrix orderings are tensor product structures and do not depend on the chosen embeddings.
+\end{claim}
+For $\mathrm{el}$, the range contains the ambient unit, so it is a unital operator subsystem. Condition (3) follows by applying the inclusion to the first positive matrix. For (4), extend $\phi\in\States_k(S)$ to a matrix state of $E$ by \Cref{thm: Arveson extension} and use (4) for $\max$. For $\mathrm{er}$ extend the second matrix state, and for $\mathrm e$ extend both.
+
+\smallskip
+Suppose $i\colon S\to E$ and $j\colon S\to E'$ are two choices in the first variable. Injectivity of $E'$ gives a ucp map $v$ making the left triangle commute. Tensoring with $\Id_T$ gives the diagram on the right.
+\[\begin{tikzcd}[column sep=large,ampersand replacement=\&]
+ S \arrow[r,"i"] \arrow[dr,"j"'] \& E \arrow[d,dashed,"v"]\\
+ \& E'
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=large,ampersand replacement=\&]
+ \tensor{\C}{S}{T} \arrow[r,"i\otimes\Id_T"] \arrow[dr,"j\otimes\Id_T"'] \&\maxtensor{E}{T}\arrow[d,"v\otimes\Id_T"]\\
+ \&\maxtensor{E'}{T}
+\end{tikzcd}\]
+The vertical arrow on the right is ucp by \Cref{prop: maximal functorial and symmetric}. The domain at the upper left has as yet no specified matrix order. Any matrix which becomes positive along the top arrow therefore becomes positive along the diagonal. Interchanging $E$ and $E'$ gives the converse. The two extensions need not be inverses. We argue in precisely the same way for the other variable, changing one ambient system at a time.
+
+\begin{claim}
+All three tensor products are functorial. The product $\mathrm{el}$ is left injective, $\mathrm{er}$ is right injective and $\mathrm e$ is injective.
+\end{claim}
+Let $f\colon S\to S'$ and $g\colon T\to T'$ be ucp and choose injective ambient systems $E',F'$ for $S',T'$. Extend the maps $S\to S'\subseteq E'$ and $T\to T'\subseteq F'$ to ucp maps $\widetilde f\colon E\to E'$ and $\widetilde g\colon F\to F'$. The required maps are the restrictions of
+\[\widetilde f\otimes g,\qquad f\otimes\widetilde g,\qquad
+  \widetilde f\otimes\widetilde g\]
+on the corresponding maximal tensor products. To see left injectivity, let $S\subseteq S'$. We can use $E'$ as the common injective ambient system for both. Thus the two orders on $S\otimes T$ are inherited from the same system $E'\otimes_{\max}T$. This also proves left injectivity for $\mathrm e$ upon replacing $T$ by $F$ in the ambient system. The right-hand assertions follow by reversing the factors.
+\end{construction}
+
+It remains to justify the sense in which the preceding construction is the best possible one. In particular, why should these tensor products have anything to do with the commuting tensor product?
+
+\begin{theorem}[before title={\hypersetup{citecolor=.}}]{\cite[Theorems~7.3 and~7.5, p.~295, and the comparison on p.~296]{kavruk-paulsen-todorov-tomforde-2011}}{thm: comparisons of injective products}
+Among functorial tensor products, $\mathrm{el}$ is the largest left injective one, $\mathrm{er}$ the largest right injective one and $\mathrm e$ the largest injective one. We have
+\[\min\leq\mathrm e\leq\mathrm{el}\leq c\leq\max,\qquad
+  \min\leq\mathrm e\leq\mathrm{er}\leq c\leq\max.\]
+The flip interchanges $\mathrm{el}$ and $\mathrm{er}$ and gives the symmetry of $\mathrm e$.
+\end{theorem}
+\begin{proof}
+Suppose that $\tau$ is left injective. For a matrix over $\tensor{\C}{S}{T}$ the following implications hold, where $S\subseteq E$ is as above.
+\begin{align*}
+ u\in C_n^{\mathrm{el}}(S,T)
+ &\ \Longrightarrow\ u\in C_n^{\max}(E,T)\\
+ &\ \Longrightarrow\ u\in C_n^\tau(E,T)\\
+ &\ \Longrightarrow\ u\in C_n^\tau(S,T).
+\end{align*}
+The second implication uses maximality of $\max$ and the last one is precisely left injectivity. Hence $\tau\leq\mathrm{el}$. Replacing the second factor or both factors gives the two other maximality assertions. Since $\mathrm e$ is injective it is dominated by both one-sided products.
+
+\smallskip
+To prove $\mathrm{el}\leq c$, take $E=\Bs(H)$. By functoriality of $c$ and \Cref{thm: commuting with a Cstar algebra}, we have
+\[u\in C_n^c(S,T)\ \Longrightarrow\ u\in C_n^c(E,T)
+ =C_n^{\max}(E,T)\ \Longrightarrow\ u\in C_n^{\mathrm{el}}(S,T).\]
+The flip on the maximal tensor products interchanges the two one-sided constructions and proves symmetry of the two-sided construction. We obtain $\mathrm{er}\leq c$ by flipping the inequality just proved.
+\end{proof}
+
+\begin{remark}{}{rem: asymmetry of one sided products}
+Do we really obtain two different one-sided products? Take an infinite-dimensional Hilbert space $H$ and $A=\Bs(H)$. Since $A$ is injective, we can use $A$ itself as the ambient system, so $A\otimes_{\mathrm{el}}B=A\otimes_{\max}B$ for every $B$. If the same equality held for $\mathrm{er}$ and every unital $\dual{C}$-algebra $B$, then $A$ would be nuclear by \cite[Proposition~7.7, p.~296]{kavruk-paulsen-todorov-tomforde-2011}. This contradicts the non-nuclearity of $\Bs(H)$ for infinite-dimensional $H$, cf.~\cite[paragraph following Definition~C.102, p.~706]{Landsman}. Thus the flip need not preserve the left injective structure. Compare \cite[Corollary~7.8, p.~297]{kavruk-paulsen-todorov-tomforde-2011}.
+\end{remark}
+
+What has all of this bought us for the original comparison problem?
+
+\begin{remark}{}{rem: collapse of intermediate tensor products}
+If $\alpha\leq\beta\leq\gamma$ and $S$ is $(\alpha,\gamma)$-nuclear, then for every $T$ we have
+\[C_n^\gamma(S,T)\subseteq C_n^\beta(S,T)\subseteq C_n^\alpha(S,T)=C_n^\gamma(S,T).\]
+Thus all intermediate choices give exactly the same matrix order on this pair. In particular, when one of the systems is a full matrix algebra we have no choice at all by \Cref{exam: matrix algebras are nuclear as systems}. For a proper subsystem of a matrix algebra the argument would require the relevant tensor products to respect its inclusion. This explains why we have been at such pains to distinguish functoriality from injectivity.
+
+\end{remark}
+
+There is one more point about these inclusions. By \Cref{cor: order determines matrix norms}, each unital complete order embedding which we have used is isometric at every matrix level. This last property still makes sense on subspaces which contain no order unit at all. We take up the study of such subspaces in the next lecture.
 
 \end{document}

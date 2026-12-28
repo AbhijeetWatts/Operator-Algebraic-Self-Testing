@@ -1,7 +1,89 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 
 \subsection{Channels as Operational Processes}\label{sec:quantum_channels_dilations_and_decoherence_I}
+
+Suppose that the device returns a system described by $K$ and retains one described by $E$. If the joint preparation is $V\rho\dual{V}$ for some isometry $V\colon H\to K\otimes E$, the channel we observe is $\rho\mapsto\Tr_E(V\rho\dual{V})$. In order to obtain the given Kraus operators we would like the $i$-th component of $V\xi$ in a basis of $E$ to be $A_i\xi$. Let us see whether this prescription makes $V$ an isometry.
+
+\begin{construction}{An environment for a channel}{const:channel_from_unitary_environment}
+Let $\Phi(T)=\sum_{i=1}^m A_iT\dual{A_i}$. Put $E=\C^m$, let $(e_i)_{i=1}^m$ be its standard basis and define
+\[V:H\to K\otimes E\ ,\ \xi\mapsto\sum_{i=1}^m A_i\xi\otimes e_i.\]
+We regard $E$ as the Hilbert space of the system we choose to ignore after the interaction.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+$V$ is an isometry. For $T\in\Bs(H)$ and $b\in\Bs(K)$ we have
+\[\Phi(T)=\Tr_E(VT\dual{V}),\qquad \Phi^\dagger(b)=\dual{V}(b\otimes 1_E)V.\]
+\end{claim}
+Indeed, $\dual{V} V=\sum_i\dual{A_i}A_i=1_H$ by \Cref{cor:kraus_trace_conditions}. Now $\dual{V}(\eta\otimes e_i)=\dual{A_i}\eta$, so that
+\[\dual{V}(b\otimes 1_E)V=\sum_i\dual{A_i}bA_i=\Phi^\dagger(b).\]
+Taking the trace against $T$ gives the first formula by the characterization of the partial trace in \Cref{def:reduced_density_operators}. Conversely, any isometry $V$ gives a channel by this prescription. Indeed, its components relative to an orthonormal basis of $E$ give us the required Kraus operators.
+
+\smallskip
+Can we realize the isometry $V$ by preparing the environment in a fixed state and letting the two systems interact unitarily? If $H=K$, choose a unit vector $\eta\in E$. The prescription $\xi\otimes\eta\mapsto V\xi$ is an isometry between subspaces of $H\otimes E$ of the same dimension. Extend orthonormal bases of these subspaces to obtain a unitary $U$ on $H\otimes E$. Thus
+\[\Phi(T)=\Tr_E\big(U(T\otimes P_\eta)\dual{U}\big).\]
+If $H$ and $K$ have different dimensions, choose input and output environments $E_0,E_1$ so that $\dim(H\otimes E_0)=\dim(K\otimes E_1)$ and $E\subseteq E_1$. For instance, we can take $\dim E_0=m\dim K$ and $\dim E_1=m\dim H$. The same argument gives a unitary $H\otimes E_0\to K\otimes E_1$.
+
+\smallskip
+Conversely we may even start the environment in a density operator $\sigma$ independent of the input. A spectral decomposition of $\sigma$ writes $T\mapsto\Tr_{E_1}(U(T\otimes\sigma)\dual{U})$ as a convex combination of the preceding channels, so \Cref{prop:channel_composition_and_parallel_composition} applies.
+\end{construction}
+
+Let us read the same experiment in the Heisenberg picture of \Cref{term: two pictures of a channel}. Discarding $E$ now amounts to replacing $b$ by $b\otimes1_E$, by \Cref{const: partial trace from restriction}. This is a unital $\star$-representation. Preparing the input by means of $V$ amounts to compressing this representation to $VH$. Did we need matrix units in $\Bs(K)$ to arrive at such a description? The following theorem is one reason for taking the Heisenberg picture seriously. We may replace $\Bs(K)$ by an arbitrary unital $\dual{C}$-algebra.
+
+\begin{theorem}{Stinespring's Dilation Theorem}{thm:stinespring_dilation_of_cp_maps}
+Let $D\in\UCstarAlg$, $H\in\Hilb$ arbitrary and $\phi\colon D\to\Bs(H)$ linear. Then $\phi$ is completely positive iff there exist $L\in\Hilb$, a unital $\star$-representation $\pi\colon D\to\Bs(L)$ and $V\in\Bs(H,L)$ such that
+\[\forall a\in D\colon\qquad \phi(a)=\dual{V}\pi(a)V.\]
+We may require that
+\[L=\overline{\Span}\{\pi(a)V\xi\mid a\in D,\ \xi\in H\}.\]
+With this requirement the triple is unique up to a unique unitary intertwining both $\pi$ and $V$. Moreover, $V$ is an isometry iff $\phi$ is unital.
+\end{theorem}
+\begin{proof}
+If we have such a triple, then $[\phi(a_{ij})]$ is obtained by conjugating $[\pi(a_{ij})]$ by the direct sum of copies of $V$. This proves complete positivity, and $\phi(1)=\dual{V} V$ proves the last assertion.
+
+\smallskip
+Conversely, suppose that $\phi$ is completely positive. How much of $L$ is already determined by $\phi$? We would certainly have
+\[\inp{\pi(a)V\xi}{\pi(b)V\eta}=\inp{\phi(\dual{b} a)\xi}{\eta}.\]
+Following \cite[Theorem~4.1, pp.~43--45]{Paulsen2003}, we use the right hand side to define a sesquilinear form on the algebraic tensor product $\tensor{\C}{D}{H}$ by pairing $a\otimes\xi$ with $b\otimes\eta$.
+
+\begin{claim}
+This form is positive semidefinite. Left multiplication by $c\in D$ is bounded by $\norm{c}$ for the corresponding seminorm.
+\end{claim}
+Write $w=\sum_{j=1}^n a_j\otimes\xi_j$, $A=(a_1,\ldots,a_n)$ and $\xi=(\xi_j)_j\in H^n$. Denoting the form by $[\,\cdot\,,\,\cdot\,]$, we obtain
+\[[w,w]=\sum_{i,j=1}^n\inp{\phi(\dual{a_i}a_j)\xi_j}{\xi_i}
+ =\inp{\phi^{(n)}(\dual{A}A)\xi}{\xi}\geq0.\]
+This is the point at which we need positivity at the $n$-th matrix level. Let $L_c$ denote left multiplication by $c$ on the first factor. Applying the same computation to the row $(\norm{c}^2 1-\dual{c}c)^{1/2}A$ gives
+\[\norm{c}^2[w,w]-[L_cw,L_cw]
+ =\inp{\phi^{(n)}\big(\dual{A}(\norm{c}^2 1-\dual{c}c)A\big)\xi}{\xi}\geq0.\]
+In particular, left multiplication preserves the vectors of seminorm zero.
+
+\noindent\rule{8cm}{0.4pt}
+
+By Cauchy--Schwarz the vectors of seminorm zero constitute the radical of the form. Divide by this subspace and complete to obtain $L$. The claim allows left multiplication by $c$ to descend and extend to $\pi(c)\in\Bs(L)$. Multiplication and the identity are preserved on elementary tensors. Moving $c$ to the other side of the form replaces it by $\dual{c}$, whence $\pi$ preserves adjoints as well.
+
+\smallskip
+Consider the map
+\[V:H\to L\ ,\ \xi\mapsto[1\otimes\xi].\]
+Then $\norm{V\xi}^2=\inp{\phi(1)\xi}{\xi}$, so $V$ is bounded. The prescribed inner products give both $\dual{V}\pi(a)V=\phi(a)$ and the density assertion, since $\pi(a)V\xi=[a\otimes\xi]$.
+
+\begin{claim}
+For any other triple $(L',\pi',V')$ satisfying the density assertion, there is precisely one unitary $U:L\to L'$ with $UV=V'$ and $U\pi(a)=\pi'(a)U$ for every $a\in D$.
+\end{claim}
+As in \cite[Proposition~4.2, p.~46]{Paulsen2003}, the two identities force the prescription
+\[U\left(\sum_j[a_j\otimes\xi_j]\right)=\sum_j\pi'(a_j)V'\xi_j.\]
+The squared norm on either side is $[w,w]$ by the computation above. In particular, a representation of the zero vector is carried to zero. This proves that the prescription is well-defined and isometric. The range is dense by the assumption on the second triple, so the continuous extension is unitary. Taking $a_j=1$ gives $UV=V'$ and replacing $a_j$ by $aa_j$ gives the intertwining identity.
+\end{proof}
+
+\begin{terminology}{}{term:minimal_stinespring_dilation}
+We call $(L,\pi,V)$ a \emph{Stinespring dilation} of $\phi$. It is \emph{minimal} iff the density requirement of \Cref{thm:stinespring_dilation_of_cp_maps} holds.
+\end{terminology}
+
+In particular we can recover the construction used for measurements. Given a POVM $(M_a)_{a\in A}$, recall the map of \Cref{rem: POVMs as maps on the classical outcome algebra}.
+\[\phi_M:\ell^\infty(A)\to\Bs(H)\ ,\ f\mapsto\sum_{a\in A}f(a)M_a.\] At each matrix level $[f_{ij}(a)]$ is positive for every $a$ whenever $[f_{ij}]$ is positive. Thus $\sum_a[f_{ij}(a)]\otimes M_a$ is positive. The map is unital as well. Applying the theorem, the point masses in $\ell^\infty(A)$ give mutually orthogonal projections $\pi(\delta_a)$ adding up to $1_L$, with compressions $M_a$. This is precisely \Cref{thm:naimark_dilation_special_topics}.
+
+\smallskip
+We have so far either discarded the environment or used it to compute the probabilities of outcomes. What happens if we read a pointer in the environment and keep the output system as well?
 
 \end{document}

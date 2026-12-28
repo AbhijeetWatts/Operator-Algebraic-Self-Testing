@@ -8,27 +8,29 @@
 \label{sec:a-first-definition-of-self-testing}
 
 \begin{motivation}{\large Summary}{}
-In this lecture, we will cover the following topics:
+In this lecture, we will discuss the following topics.
 \begin{enumerate}
-    \item The first principal topic.
-    \item The second principal topic.
+    \item Quantum models of a bipartite experiment, morphisms between such models and the notion of a local dilation.
+    \item The two formulations of self-testing in terms of models and states on universal $\dual{C}$-algebras.
+    \item The extent to which a maximal violation of the CHSH inequality determines Alice's and Bob's measurements and their common preparation.
 \end{enumerate}
-State the principal references here.  This lecture was written by Abhijeet
-Vats.
+This lecture was written by Abhijeet Vats. Our principal reference is \cite[arXiv v2, Section~3, pp.~6--8, and Section~6, pp.~23--24]{PaddockEtAlSelfTesting}. For the example we also use \cite[arXiv:1904.10042v4, Section~4, pp.~11--16]{SupicBowlesCHSH} and \cite[Theorem~3.1, p.~7]{FreiCHSH}.
 \end{motivation}
 
-Here are the less common notational conventions used in this lecture.
+We will use the following conventions in this lecture.
 
 \begin{filingbox}[NavyBlue]{Conventions}
-% Record only notation that is not already standard throughout the project.
+Throughout, $X,Y,A,B\in\FinSet$ are non-empty. Alice and Bob choose $x\in X$ and $y\in Y$ and record $a\in A$ and $b\in B$, respectively. We write $p(a,b\mid x,y)$ for the conditional probability of this pair of outcomes. The Hilbert spaces may be infinite-dimensional. We use the Hilbert space tensor product for preparations and the completed minimal tensor product for the two local $\dual{C}$-algebras unless indicated otherwise.
 \end{filingbox}
 
 \newpage
-
 Let's start with some motivation.
 
 \begin{motiv}
-% Explain why the topic is needed and how it feeds into later lectures.
+In \Cref{te: quantum nonlocality} we described Alice's and Bob's apparatuses by telling you which levers they could move and which bulbs might light up. Suppose now that I claim to have constructed a quantum mechanical model of this experiment. What would you expect me to specify so that you could compute all the probabilities $p(a,b\mid x,y)$ for yourself?
+
+\smallskip
+In particular, do I have to tell you what Alice's apparatus does to her particle after the bulb lights up? We only record one answer in each laboratory. Thus, by \Cref{prop:instruments_associated_to_a_POVM}, the effects suffice for this purpose. We still have to specify the system on which each family of effects acts and the joint preparation.
 \end{motiv}
 
 \end{document}

@@ -2,71 +2,276 @@
 \documentclass[../../main.tex]{subfiles}
 
 \begin{document}
-\newpage 
+\newpage
 \subsection{The Dual Objects of Operator Systems}
 \label{subsec:matrix-ordered-spaces-II}
 
-% State the abstract definition of an operator system and prove that every
-% abstract operator system admits a unital complete order embedding into
-% B(H).  Separate the construction of sufficiently many matrix states from
-% the final concrete representation.
+Let us see how far we have got in answering the question posed at the beginning of the lecture. By \Cref{exam: concrete unital operator systems are abstract unital operator systems}, forgetting the inclusion $S\subseteq\Bs(H)$ leaves us with an object of $\UniOpSys$. Could we have overlooked some necessary condition on the cones? The following theorem of Choi and Effros \cite[Theorem~4.4]{choi-effros-injectivity-1977} says that we have not. We will follow \cite[Theorem~13.1, pp.~177--180]{Paulsen2003}.
 
-Our first goal is to prove the following theorem. 
-
-\begin{theorem}{The Choi-Effros Representation Theorem}{thm: the Choi Effros representation theorem}
-Let $V \in \UniOpSys$. Then, there exists $H \in \Hilb$ and a concrete operator system: 
-\[S \subseteq \Bs(H),\] 
-such that $V$ and $S$ are isomorphic in $\UniOpSys$. 
+\begin{theorem}{The Choi--Effros Representation Theorem}{thm: the Choi Effros representation theorem}
+Let $V\in\UniOpSys$. Then, there exist $H\in\Hilb$ and a concrete unital operator system $S\subseteq\Bs(H)$ such that $V$ and $S$ are isomorphic in $\UniOpSys$.
 \end{theorem}
 
-This will be proved on Page \pageref{proof: the Choi Effros representation theorem}. The proof can be best described as a ``wacky GNS construction'' and we will need some preparation for it. The main construction that will be needed is the so-called matrix state space, which we introduce and explain afterwards. 
+We will prove this on Page~\pageref{proof: the Choi Effros representation theorem}. Recall how we obtained a Hilbert space from a state on $\Us$ in the proof of \Cref{thm:chsh_example}. In the GNS construction we needed to evaluate $\omega(\dual{y}x)$ for $x,y\in\Us$. What exactly is $\dual{y}x$ supposed to mean when $x,y\in V$? Even if we had already realized $V$ concretely, there would be no reason for this product to belong to $V$.
+
+\smallskip
+Let us momentarily reverse the problem. Suppose that $V\subseteq\Bs(H)$ and that $X=[x_{ij}]\in\selfadjointpart{M_n(V)}$ fails to be positive. To see this, we only need to find $\xi_1,\ldots,\xi_n\in H$ such that
+\[\sum_{i,j=1}^n\inp{x_{ij}\xi_j}{\xi_i}<0.\]
+Put $L=\Span\{\xi_1,\ldots,\xi_n\}$ and let $J\colon L\to H$ be the inclusion. Replacing every $x_{ij}$ by $\dual{J} x_{ij}J$ leaves the sum unchanged. We have thus witnessed the failure of positivity on a space of dimension at most $n$. Moreover, the compression $x\mapsto\dual{J} xJ$ is ucp. We can make sense of the collection of \emph{all} such tests without knowing $H$ in advance.
 
 \begin{construction}{}{const: matrix state space}
+Let $(V,e)\in\UniOpSys$. For each $n\in\N$, put $M_n\defeq M_n(\C)$ and define
+\[\States_n(V)\defeq\Mor{\UniOpSys}{V}{M_n}.\]
+An element of $\States_n(V)$ is called a \emph{matrix state} of size $n$. We equip this set with the topology of pointwise convergence and call the family $(\States_n(V))_{n\in\N}$ the \emph{matrix state space} of $V$. Here $n$ is the size of the target matrix algebra. We retain the notation $\States_{\mathrm{nor}}(M)$ of \Cref{cor: density operators and normal unital states are in bijection or close to it} for the normal states of a von Neumann algebra $M$.
 
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+$\States_1(V)=\States(V)$ and each $\States_n(V)$ is a non-empty compact Hausdorff space.
+\end{claim}
+Every real state on $\selfadjointpart{V}$ extends uniquely to a state on $V$ by sending $a+ib$ to $\omega(a)+i\omega(b)$ for $a,b\in\selfadjointpart{V}$. Now, if $X\in M_k(V)^+$ and $\xi\in\C^k$, then
+\[\dual{\xi}\omega^{(k)}(X)\xi=\omega(\dual{\xi}X\xi)\geq 0.\]
+So, every state is cp. In particular, $x\mapsto\omega(x)I_n$ is a matrix state of size $n$.
+
+\smallskip
+For each $x=a+ib$ as above, choose $r_x>0$ such that $-r_x e\leq a,b\leq r_x e$. Applying a matrix state $\phi$ gives $\norm{\phi(x)}\leq 2r_x$. Thus, we may regard $\States_n(V)$ as a subset of the product, over $x\in V$, of the closed balls in $M_n$ of radii $2r_x$. Linearity, preservation of the unit and positivity of each amplification are closed conditions in this product. The claim now follows from Tychonoff's theorem.
+
+\noindent\rule{8cm}{0.4pt}
+
+We can take convex combinations of states. Can we do something similar with two matrix states whose codomains need not even be the same? Let $\phi_j\in\States_{n_j}(V)$ and $A_j\in\Mat{n_j}{n}{\C}$ for $1\leq j\leq r$, with $\sum_{j=1}^r\dual{A_j}A_j=I_n$.
+\begin{claim}
+The map $x\mapsto\sum_{j=1}^r\dual{A_j}\phi_j(x)A_j$ belongs to $\States_n(V)$.
+\end{claim}
+Indeed, our assumption on the $A_j$ gives unitality. At level $k$, we are adding the compressions of $\phi_j^{(k)}(X)$ by $I_k\otimes A_j$, so positivity is preserved. We refer to this operation as taking a \emph{matrix convex combination}. For $n=n_1=\cdots=n_r=1$, the coefficients of the ordinary convex combination are $\abs{A_j}^2$.
 \end{construction}
 
-\begin{proof}[Proof of \Cref{thm: the Choi Effros representation theorem}]\phantomsection\label{proof: the Choi Effros representation theorem}
+Fix $n\in\N$. By \Cref{prop: states detect the order}, we already know how to test positivity in $M_n(V)$ using states on $M_n(V)$. But these are maps $M_n(V)\to\C$, whereas our matrix states are maps $V\to M_n$. How do we pass from one to the other? Let us first forget the normalization.
+
+\begin{lemma}{}{lem: cp maps and positive functionals}
+Let $V\in\UniOpSys$. Denote by $M_n(V)^{d,+}$ the cone of positive linear functionals on $M_n(V)$. The following map is a bijection.
+\[\Theta_n:\CP(V,M_n)\to M_n(V)^{d,+}\ ,\ \phi\mapsto f_\phi\ ,\ f_\phi([x_{ij}])\defeq\sum_{i,j=1}^n\phi(x_{ij})_{ij}.\]
+Conversely, the $(i,j)$-th entry of $\phi_f(x)$ is $f(E_{ij}\otimes x)$, where $E_{ij}$ denotes the corresponding matrix unit in $M_n$.
+\end{lemma}
+\begin{proof}
+Why make this particular choice of indices? Recall the vector used in constructing the Choi matrix in \Cref{thm:choi_kraus_operations_lectures}. If we write $\eta=\sum_{i=1}^n e_i\otimes e_i$ for the unnormalized vector, with $(e_i)_i$ the standard basis of $\C^n$, then
+\[\inp{\phi^{(n)}(X)\eta}{\eta}
+=\sum_{i,j=1}^n\inp{\phi(x_{ij})e_j}{e_i}
+=\sum_{i,j=1}^n\phi(x_{ij})_{ij}=f_\phi(X).\]
+In particular $f_\phi$ is positive when $\phi$ is cp. The two assignments in the statement are inverse by evaluation at $E_{ij}\otimes x$. To prove the converse we follow \cite[Proposition~13.2, p.~177]{Paulsen2003}.
+
+\smallskip
+Suppose $f$ is positive. In order to test $\phi_f$ at an arbitrary level $k$ we have to get from $M_k(V)$ back to $M_n(V)$. The vector on which we test positivity tells us exactly which compression to use.
+
+\begin{claim}
+Let $X=[x_{ij}]\in M_k(V)^+$ and $\xi=(\xi_1,\ldots,\xi_k)\in(\C^n)^k$. If $A\in\Mat{k}{n}{\C}$ has entries $A_{ip}=(\xi_i)_p$, then $\dual{\xi}\phi_f^{(k)}(X)\xi=f(\dual{A}XA)$.
+\end{claim}
+Indeed, expanding first in the $k$ coordinates and then in the $n$ coordinates, we obtain
+\begin{align*}
+\dual{\xi}\phi_f^{(k)}(X)\xi
+&=\sum_{i,j=1}^k\sum_{p,q=1}^n\overline{A_{ip}}A_{jq}f(E_{pq}\otimes x_{ij})\\
+&=f\left(\left[\sum_{i,j=1}^k\overline{A_{ip}}x_{ij}A_{jq}\right]_{p,q=1}^n\right)
+=f(\dual{A}XA)\geq 0.
+\end{align*}
+The last inequality is precisely where we use condition $(2)$ of \Cref{def: matrix ordered star vector spaces and their morphisms}. Since $k$ was arbitrary, $\phi_f$ is cp. In particular it preserves adjoints, since every self-adjoint element is a difference of positive elements by the order-unit property.
 \end{proof}
 
-So, the theorem above gives us a very useful way of verifying that some matrix ordered vector space is actually a unital operator system. Due to the theorem, we adopt the following terminology. 
+There is a small difficulty here. If $f$ is a state, then $1=f(e_n)=\sum_i\phi_f(e)_{ii}$. This tells us the trace of $\phi_f(e)$, whereas we would like $\phi_f(e)$ to be the identity matrix. The following observation will also be useful in our discussion of tensor products.
+
+\begin{lemma}{}{lem: normalization of cp maps}
+Let $(V,e)\in\UniOpSys$, let $\phi\in\CP(V,M_n)$ and put $P\defeq\phi(e)$. There is a $\psi\in\States_n(V)$ such that
+\[\forall x\in V\colon\qquad \phi(x)=P^{1/2}\psi(x)P^{1/2}.\]
+\end{lemma}
+\begin{proof}
+If $P$ is invertible, we simply put $\psi(x)=P^{-1/2}\phi(x)P^{-1/2}$. What do we do on $\ker P$ if $P$ is singular?
+
+\begin{claim}
+Let $Q$ be the orthogonal projection onto $(\ker P)^\perp$. Then $\phi(x)=Q\phi(x)Q$ for every $x\in V$.
+\end{claim}
+Indeed, if $a\in\selfadjointpart{V}$, choose $r>0$ such that $-re\leq a\leq re$. For $\xi\in\ker P$ this gives
+\[0\leq\inp{(rP\pm\phi(a))\xi}{\xi}=\pm\inp{\phi(a)\xi}{\xi}.\]
+Thus both quadratic forms vanish. As in the proof of \Cref{thm:chsh_example}, a positive operator with zero expectation at $\xi$ annihilates $\xi$. It follows that $\phi(a)\xi=0$, so $\phi(a)=\phi(a)Q$. Taking adjoints and then complex linear combinations gives the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+Let $B$ act as the inverse of $P^{1/2}$ on $Q\C^n$ and as zero on $\ker P$. Fix a state $\omega$ of $V$ and put
+\[\psi(x)\defeq B\phi(x)B+\omega(x)(I_n-Q).\]
+Both summands are cp and their values at $e$ are $Q$ and $I_n-Q$, respectively. Since $P^{1/2}B=BP^{1/2}=Q$, the claim gives the desired equality, even when $P=0$.
+\end{proof}
+
+Observe what the last two lemmas have done for us. We have replaced a positive functional on $M_n(V)$ by a matrix state of $V$ and a positive matrix $P$. To detect the \emph{sign} of the functional on a given element we will not even have to specify $P$.
+
+\begin{proposition}{}{prop: matrix states detect positivity}
+Let $V\in\UniOpSys$ and let $X\in M_n(V)$. Then
+\[X\in M_n(V)^+\quad\Longleftrightarrow\quad
+\forall\psi\in\States_n(V)\colon\quad\psi^{(n)}(X)\geq 0.\]
+\end{proposition}
+\begin{proof}
+One implication follows from complete positivity. Conversely, suppose that the condition on the right holds. Taking $\psi(x)=\omega(x)I_n$ shows that $\omega^{(n)}(X-\dual{X})=0$ for every state $\omega$. By \Cref{prop: states detect the order}, states separate the self-adjoint elements of $V$ and hence, by taking real and imaginary parts, all elements of $V$. Thus $X=\dual{X}$.
+
+\smallskip
+Now let $f$ be any state of $M_n(V)$. By \Cref{lem: cp maps and positive functionals,lem: normalization of cp maps}, there are $P\in M_n^+$ and $\psi\in\States_n(V)$ with $\phi_f(x)=P^{1/2}\psi(x)P^{1/2}$. Put $\zeta=(I_n\otimes P^{1/2})\eta$ with $\eta$ as in the proof of \Cref{lem: cp maps and positive functionals}. We obtain
+\[f(X)=\inp{\phi_f^{(n)}(X)\eta}{\eta}=\inp{\psi^{(n)}(X)\zeta}{\zeta}\geq0.\]
+Apply \Cref{prop: states detect the order} to the self-adjoint part of $M_n(V)$. Every real state on this space is the restriction of one of the $f$ we have just considered, so $X\geq0$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm: the Choi Effros representation theorem}]\phantomsection\label{proof: the Choi Effros representation theorem}
+Let us take one summand for each matrix state of $V$. To be precise, put
+\[H\defeq\bigoplus_{n\in\N}\ \bigoplus_{\phi\in\States_n(V)}\C^n,\qquad
+J(x)\defeq\bigoplus_{n\in\N}\ \bigoplus_{\phi\in\States_n(V)}\phi(x).\]
+Why does $J(x)$ belong to $\Bs(H)$? The bound $2r_x$ in \Cref{const: matrix state space} was independent of \emph{both} $n$ and $\phi$. Thus, $J$ is a well-defined unital $\star$-linear map and is injective since the scalar states separate points.
+
+\smallskip
+Upon rearranging the direct summands of $H^k$, the operator $J^{(k)}(X)$ is the direct sum of the $\phi^{(k)}(X)$. If $X\geq0$, all these operators are positive. Conversely, if $J^{(k)}(X)\geq0$, we need only look at the summands for which $n=k$ and apply \Cref{prop: matrix states detect positivity}. So, $J$ and its inverse on $S\defeq J(V)$ are ucp, as required.
+\end{proof}
+
+This is why we can now adopt the following convention without making any choices of representations in our statements.
 
 \begin{terminology}{}{term: from now on only unital operator system will be used}
-From now on, we will not distinguish between concrete and abstract unital operator systems\footnote{The context will sufficiently convey what we mean.}. 
+From now on, we will not distinguish between concrete and abstract unital operator systems. In particular, we do not require a unital operator system to be norm closed.
 \end{terminology}
 
-The title of this subsection indicates that we will deal with a duality theorem and indeed, we will want to deal with \Cref{que: what are the commutative objects of abstract unital operator systems} in a satisfactory. While the duality theorem proved here will not match up with the answer we provided, we will see, in a later section, that there is a duality theorem which does fit nicely with the answer we provided. Now, a first guess at a commutative version of a unital operator system is a \emph{unital function system}.
+Let us pause for a moment. We have specified no norms on any of the $M_n(V)$, but every time we realize $V$ concretely we obtain a whole sequence of norms. Could two realizations give different answers? If $X$ is self-adjoint we already know the answer by \Cref{prop: states detect the order}. For an arbitrary $X$ we can place it in the off-diagonal corner of a self-adjoint matrix of size $2n$. Compare \cite[Propositions~13.3 and~3.6, pp.~178 and~29, respectively]{Paulsen2003}.
+
+\begin{corollary}{}{cor: order determines matrix norms}
+For $(V,e)\in\UniOpSys$ and $X\in M_n(V)$, the norm of $X$ in any concrete realization of $V$ is
+\[\norm{X}=\inf\left\{r>0\ \middle|\;
+\begin{pmatrix}r e_n&X\\ \dual{X}&r e_n\end{pmatrix}\in M_{2n}(V)^+\right\}.\]
+Furthermore, if $W\in\UniOpSys$ and $\phi\in\CP(V,W)$, then
+\[\forall n\in\N\colon\qquad \norm{\phi^{(n)}}=\norm{\phi(e)}.\]
+In particular, every ucp map is contractive at every matrix level.
+\end{corollary}
+\begin{proof}
+In a concrete realization, positivity of the displayed matrix is equivalent, by taking the Schur complement of the upper left corner, to $rI-r^{-1}\dual{X}X\geq0$. This is precisely the inequality $\norm{X}\leq r$. The condition in the statement makes sense independently of the chosen realization.
+
+\smallskip
+Let $P=\phi(e)$ and take $r>\norm{X}$. Applying $\phi^{(2n)}$ to the block matrix gives
+\[\begin{pmatrix}rI_n\otimes P&\phi^{(n)}(X)\\
+\dual{\phi^{(n)}(X)}&rI_n\otimes P\end{pmatrix}\geq0.\]
+Since $0\leq P\leq\norm{P}1_W$, we may replace both diagonal entries by $r\norm{P}I_n\otimes1_W$. By the first assertion, $\norm{\phi^{(n)}(X)}\leq r\norm{P}$, also for $P=0$ by adding $\epsilon I$ and letting $\epsilon$ tend to zero. Letting $r$ decrease to $\norm{X}$ gives one inequality. For the other, apply $\phi^{(n)}$ to $e_n$, which has norm $1$ and is sent to $I_n\otimes P$.
+\end{proof}
+
+\begin{remark}{}{rem: matrix norming states}
+We can now recover the matrix norms from the same family which detected the matrix order. More precisely, if $X\in M_n(V)$, then
+\[\norm{X}=\max_{\psi\in\States_{2n}(V)}\norm{\psi^{(n)}(X)}.\]
+Indeed, apply \Cref{prop: matrix states detect positivity} to the block matrix in \Cref{cor: order determines matrix norms}. Its positivity is equivalent to $\norm{\psi^{(n)}(X)}\leq r$ for every such $\psi$. The maximum is attained by compactness and pointwise continuity. We will encounter a similar problem in \Cref{sec:the_category_of_operator_spaces}, where the matrix norms themselves will be part of the data.
+\end{remark}
+
+Let us return to \Cref{que: what are the commutative objects of abstract unital operator systems}. A first guess at a commutative version of a unital operator system is a \emph{unital function system}. As in \cite[arXiv v4, Section~2.2, pp.~5--6]{DavidsonKennedy2021}, we allow the functions to form a proper subspace of the ambient commutative $\dual{C}$-algebra.
 
 \begin{definition}{}{def: unital function system}
-A unital function system is a pair: 
-\[(X,S),\]    
-consisting of the following data: 
-\begin{enumerate}
-    \item $X \in \CompHaus$,
-    \item a unital self-adjoint subspace $S \subseteq \Cs(X)$.
-\end{enumerate}
-Sometimes, this is known as a unital Kadison system. 
+A unital function system is a pair $(X,S)$ consisting of a non-empty $X\in\CompHaus$ and a unital self-adjoint linear subspace $S\subseteq\Cs(X)$. We equip $S$ with the pointwise order and denote the constant function with value $1$ by $1_S$.
 \end{definition}
 
-One needs to show that unital function systems can be realized as unital operator systems. 
+If $X$ is finite, we can use the diagonal representation of $\C^X$ from \Cref{exam: POVMs as ucp morphisms}. Does anything prevent us from doing exactly the same thing for an arbitrary compact Hausdorff space?
 
-\begin{exercise}\label{ex: all unital function systems are unital operator systems}Let $(X,S)$ be a unital function system. Then, $(X,S)$ can be realized as a unital operator system. 
+\begin{exercise}\label{ex: all unital function systems are unital operator systems}Let $(X,S)$ be a unital function system. Realize $S$ as a unital operator system and prove that $[f_{ij}]\in M_n(S)^+$ iff $[f_{ij}(x)]\geq0$ for every $x\in X$. The proof is on Page~\pageref{sol: all unital function systems are unital operator systems}.
 \end{exercise}
-\begin{solution}\label{sol: all unital function systems are unital operator systems}Indeed, let $\mu$ be a fixed Radon measure on $X$. For each $f \in \Cs(X)$, we consider the multiplication operator: 
-\[M_f: L^2(X,\mu) \to L^2(X,\mu) \ , \ g \mapsto M_f(g) \defeq fg,\]
-where we obviously confuse functions with their equivalence classes in $L^2(X,\mu)$. As you know, this defines a representation:
-\[M: \Cs(X) \to \Bs(L^2(X,\mu)) \ , \ f \mapsto M_f,\]    
-which is injective because $\mu$ is finite. Moreover, we note that it is a unital $\star$-homomorphism, so we can composite it with the inclusion $\iota: S \to \Cs(X)$ which is an injective unital $\star$-linear map. This composition produces an injective unital $\star$-linear map and this gives the realization of $S$ as a unital operator system.   
+\begin{solution}\label{sol: all unital function systems are unital operator systems}Use $H=\ell^2(X)$ with counting measure. For $f\in\Cs(X)$ and $x\in X$ put $M_f\delta_x=f(x)\delta_x$. Boundedness of $f$ gives $\norm{M_f}\leq\norm{f}_\infty$, and testing on the $\delta_x$ gives equality. Thus $f\mapsto M_f$ is a faithful unital $\star$-representation of $\Cs(X)$ and its restriction to $S$ gives a concrete unital operator system.
+
+\smallskip
+Rearrange the coordinates of $H^n$ so as to collect the $n$ entries corresponding to the same $x$. We obtain
+\[H^n\cong\bigoplus_{x\in X}\C^n,\qquad
+[M_{f_{ij}}]\cong\bigoplus_{x\in X}[f_{ij}(x)].\]
+The assertion follows since a direct sum of operators is positive iff each summand is positive. This argument does not require a choice of a probability measure of full support on $X$.
 \end{solution}
 
-So, we may define a category of unital function systems. 
+So, we may define a category of unital function systems.
 
 \begin{example}{}{exam: category of unital function systems}
-We define a category: 
-\[\UniFuncSys,\]   
-as the full subcategory of $\UniOpSys$ consisting of unital function systems. 
+Let $\UniFuncSys$ have the pairs $(X,S)$ in \Cref{def: unital function system} as objects, with unital positive linear maps $S\to T$ as morphisms $(X,S)\to(Y,T)$. Observe that we have not required a map between $X$ and $Y$.
+
+\begin{claim}
+The assignment $(X,S)\mapsto S$, acting as the identity on morphisms, defines a fully faithful functor $\UniFuncSys\to\UniOpSys$.
+\end{claim}
+In fact, for any $V\in\UniOpSys$ a unital positive map $\phi\colon V\to S$ is cp. To see this, let $x\in X$. Then $\operatorname{ev}_x\circ\phi$ is a state on $V$, hence cp by \Cref{const: matrix state space}. Applying \Cref{ex: all unital function systems are unital operator systems} gives the desired result. Conversely, every ucp map is unital and positive at the first level, so the two sets of morphisms agree.
 \end{example}
 
-However, this is not extremely satisfactory since unital functions are the same kind of objects. Observe that Gelfand duality provides a duality between objects of different types, so we would like to do the same thing here. 
+In fact, we have good reason to forget $X$. The constant functions on \emph{any} non-empty $X\in\CompHaus$ give us the very same object up to isomorphism. So which space should we try to recover? In the Gelfand picture we used multiplicative functionals. Here we have no multiplication, but we can still consider the states. These come equipped with convex combinations, just as in \Cref{prop:gpt_state_space_convex}. Which functions on the resulting compact convex set should correspond to observables?
 
+\begin{construction}{}{const: affine functions and states}
+Let $\mathsf{KConv}$ denote the category of non-empty compact convex subsets of real locally convex Hausdorff spaces, with continuous affine maps as morphisms. For $K\in\mathsf{KConv}$ put
+\[A(K)\defeq\{f\in\Cs(K)\mid f\text{ is affine}\}.\]
+Here, affinity means preservation of ordinary convex combinations. Given a morphism $u\colon K\to L$, we put
+\[A(u):A(L)\to A(K)\ ,\ f\mapsto f\circ u.\]
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The assignments $K\mapsto(K,A(K))$ and $u\mapsto A(u)$ give a contravariant functor from $\mathsf{KConv}$ to $\UniFuncSys$ with values in the norm closed systems.
+\end{claim}
+Constants are affine, and affine functions are closed under linear combinations and complex conjugation. Passing to the limit in $f(tx+(1-t)y)=tf(x)+(1-t)f(y)$ shows that $A(K)$ is norm closed. Moreover, $A(u)$ is unital and positive and hence ucp by \Cref{exam: category of unital function systems}. Precomposition respects identities and reverses composition, which proves the claim.
+
+\smallskip
+In the opposite direction, send $V$ to $\States(V)\subseteq\C^V$ with its topology of pointwise convergence, and send $\phi\colon V\to W$ to $\omega\mapsto\omega\circ\phi$. By \Cref{const: matrix state space}, these sets are compact and convex. The maps are continuous and affine, and again we have a contravariant functor. In fact, this second construction works on all of $\UniOpSys$.
+\end{construction}
+
+What happens when we take the state space of $A(K)$? An average of two evaluations is again an evaluation, since every element of $A(K)$ is affine. In fact, this observation accounts for all the states.
+
+\begin{lemma}{}{lem: states of continuous affine functions}
+Let $K\in\mathsf{KConv}$. Then the evaluation map $K\to\States(A(K))$ is an affine homeomorphism.
+\end{lemma}
+\begin{proof}
+The map is continuous and affine, and continuous real linear functionals on the ambient space separate the points of $K$. Thus, it suffices to prove surjectivity. If a state $\omega$ were outside the compact convex image, strict separation in the product topology would give a real-valued $f\in A(K)$ such that
+\[\omega(f)>\sup_{x\in K}f(x).\]
+Indeed, a continuous real linear functional on the product depends on finitely many coordinates. Taking a real linear combination of their real and imaginary parts amounts, on states, to evaluating a single real-valued affine function. But $f\leq(\sup_K f)1$ and $\omega$ is positive and unital, a contradiction.
+\end{proof}
+
+We can now give a precise answer to our question about the classical objects. The distinction between a space and its completion matters here, as the following version of Kadison's theorem makes clear \cite[arXiv v4, Theorem~2.2, pp.~5--6]{DavidsonKennedy2021}.
+
+\begin{theorem}{Kadison Duality}{thm: Kadison duality for function systems}
+Let $V\in\UniOpSys$ and put $K=\States(V)$. The evaluation map
+\[J_V:V\to A(K)\ ,\ x\mapsto\widehat{x}\ ,\ \widehat{x}(\omega)\defeq\omega(x),\]
+is a unital order isomorphism onto a uniformly dense subspace. If $V$ is complete, it is onto. Moreover, the full subcategory of $\UniFuncSys$ consisting of norm closed systems is contravariantly equivalent to $\mathsf{KConv}$.
+\end{theorem}
+\begin{proof}
+The assertion about the order follows from \Cref{prop: states detect the order}. In particular, on the self-adjoint part, $J_V$ is an isometry for the order-unit norm, which in a concrete realization is just the operator norm. Thus, if $V$ is complete, the image of the self-adjoint part is closed.
+
+\begin{claim}
+The functions $\widehat a$, for $a\in\selfadjointpart{V}$, are uniformly dense in the real-valued continuous affine functions on $K$.
+\end{claim}
+Otherwise, by Hahn--Banach and the Riesz representation theorem there would exist a finite signed regular Borel measure $\mu$ on $K$ annihilating all the $\widehat a$ but failing to annihilate some real-valued $f\in A(K)$. Since $\widehat{1_V}=1$, the positive and negative parts of $\mu$ have the same mass $c>0$. Dividing each by $c$ and integrating defines two states on $A(K)$. By \Cref{lem: states of continuous affine functions}, these are evaluations at two points $\omega_+,\omega_-\in K$. But
+\[\forall a\in\selfadjointpart{V}\colon\qquad
+\omega_+(a)-\omega_-(a)=c^{-1}\int_K\widehat a\,d\mu=0.\]
+Hence $\omega_+=\omega_-$ and the two integrals of $f$ coincide, a contradiction.
+
+\noindent\rule{8cm}{0.4pt}
+
+Taking real and imaginary parts gives the assertion for $A(K)$. If $V$ is a norm closed unital function system, both $J_V$ and its inverse are ucp by \Cref{exam: category of unital function systems}. Finally, $J_W(\phi(x))(\omega)=J_V(x)(\omega\circ\phi)$, and $\operatorname{ev}_{u(x)}(f)=\operatorname{ev}_x(f\circ u)$. These are precisely the two naturality identities for the evaluation isomorphisms, which proves the equivalence.
+\end{proof}
+
+Why did we restrict the categorical assertion to function systems? Let us return to \Cref{prop:partial_transpose_not_positive}. Transposition on $M_2$ is unital and positive. It therefore acts by precomposition on the compact convex set $\States(M_2)$. If this action came from a morphism of $\UniOpSys$, separation by scalar states would force that morphism to be transposition itself. But we have seen that transposition fails to be $2$-positive.
+
+\smallskip
+So, even if we recover all the observables, we have allowed too many transformations of them. Can we remedy this by asking for maps at \emph{all} levels which preserve the matrix convex combinations of \Cref{const: matrix state space}? Webster and Winkler recover the operator system from the matrix state space in \cite[Proposition~3.5(1), p.~314]{WebsterWinkler1999}. Let us prove directly the assertion about morphisms which we need here.
+
+\begin{proposition}{}{prop: matrix states recover the morphisms}
+Let $V,W\in\UniOpSys$ be complete. The map
+\[\phi\longmapsto\big(\psi\mapsto\psi\circ\phi\big)_{n\in\N}\]
+is a bijection from $\Mor{\UniOpSys}{V}{W}$ onto the families of continuous maps $u_n\colon\States_n(W)\to\States_n(V)$ which preserve all matrix convex combinations.
+\end{proposition}
+\begin{proof}
+If $\phi$ is ucp, each $\psi\circ\phi$ is a matrix state of the same size as $\psi$. Precomposition is pointwise continuous and
+\[\left(\sum_j\dual{A_j}\psi_j(\,\cdot\,)A_j\right)\circ\phi
+ =\sum_j\dual{A_j}(\psi_j\circ\phi)(\,\cdot\,)A_j.\]
+The action on scalar states already determines $\phi$, since these separate points of $W$.
+
+\smallskip
+Conversely, given $(u_n)_{n\in\N}$ and $x\in V$, the function $\omega\mapsto u_1(\omega)(x)$ is continuous and affine on $\States(W)$. By \Cref{thm: Kadison duality for function systems}, there is a unique $\phi(x)\in W$ such that
+\[\forall\omega\in\States(W)\colon\qquad\omega(\phi(x))=u_1(\omega)(x).\]
+Uniqueness gives linearity and unitality. So far, this is the same argument that admitted the transpose. We must still check that this one map induces \emph{all} the $u_n$.
+
+\begin{claim}
+For each $n\in\N$ and $\psi\in\States_n(W)$ we have $u_n(\psi)=\psi\circ\phi$.
+\end{claim}
+Fix a unit vector $\xi\in\C^n$. Compressing by the column $\xi$ is a matrix convex combination with a single summand. Hence
+\[\dual{\xi}u_n(\psi)(x)\xi
+=u_1(\dual{\xi}\psi(\,\cdot\,)\xi)(x)
+=\dual{\xi}\psi(\phi(x))\xi.\]
+Polarization now gives the asserted equality at every $x\in V$.
+
+\noindent\rule{8cm}{0.4pt}
+
+We can finally verify complete positivity. For $X\in M_n(V)^+$ we have $\psi^{(n)}(\phi^{(n)}(X))\geq0$ for every $\psi\in\States_n(W)$. By \Cref{prop: matrix states detect positivity}, $\phi^{(n)}(X)\geq0$, which proves the assertion.
+\end{proof}
 
 \end{document}

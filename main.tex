@@ -1,7 +1,7 @@
 % !TeX root = main.tex
 \documentclass[10pt, twoside]{article}
 \input{preamble.tex}
-
+\addbibresource{CHSH_Self_Testing.bib}
 \newcommand{\POVMAlg}[3]{#1^{#2,#3}_{\text{POVM}}}
 \newcommand{\PVMAlg}[3]{#1^{#2,#3}_{\text{PVM}}}
 
@@ -44,6 +44,23 @@
 \end{contents}
 
 \newpage 
+\section{To-Do-List}
+
+The following are the planned topics for these set of notes, subject to change.
+\begin{enumerate}
+    \item Material on quantum foundations, at least enough so that there is sufficient development of the operator-algebraic approaches and sheaf-theoretic approaches since it would be an interesting problem to marry these.
+
+    \item 
+\end{enumerate}
+
+Here are a list of things we still need to explicitly work on, for my own reference:
+\begin{enumerate}
+    \item Build upon the examples of measurement covers in \Cref{sec:contextuality_and_nonlocality_I}.
+\end{enumerate}
+
+Further additions to both of these lists are welcome so long as they add to the conceptual content of this text.
+
+\newpage 
 \section{Introduction}\label{sec: introduction}
 
 This introduction serves to explain the background behind these notes, the prerequisites \& guidelines for the reader \& some general conventions that we will be following throughout these notes. 
@@ -56,7 +73,7 @@ These notes were taken as a (non-faithful) record of the contents of a seminar e
 
 \ 
 
-\textbf{AI Usage Disclosure:} ChatGPT has been used to construct these notes. To be precise, any global editing or formatting issues have been outsourced to AI, while the actual mathematical writing has been done by the scribe. 
+\textbf{AI Usage Disclosure.} I used ChatGPT to edit and typeset these notes and to help draft and revise the mathematical exposition. In particular, I used it extensively in Sections~4--11 to develop the motivation for definitions, work out proofs and examples, including the CHSH self-test in \Cref{subsec:chsh_first_example}, and check notation and references against the literature.
 
 \subsection{Prerequisites \& Guidelines}\label{subsec: prereqs and guidelines}
 
@@ -218,6 +235,7 @@ These are supposed to encode claims whose proofs we do want to include but doing
 
 \newpage
 \nocite{raum-mathinery-2026}
+\setlength{\bibitemsep}{2pt plus .5pt minus .5pt}
 \printbibliography
 
 \end{document}

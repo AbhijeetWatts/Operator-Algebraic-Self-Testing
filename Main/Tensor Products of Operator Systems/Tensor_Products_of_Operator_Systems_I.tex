@@ -6,81 +6,141 @@
 \subsection{Properties of Tensor Product Structures}
 \label{subsec:tensor_products_of_operator_systems_I}
 
-% Begin with the axioms for an operator-system tensor product.  Construct and
-% compare the minimal, maximal, commuting, and injective tensor products,
-% emphasizing their positive cones, functoriality, universal properties, and
-% behavior on C*-algebras.
+In \Cref{rem: recovering the observed subsystem} we had already fixed an ambient algebra and asked about extensions of a state. Here we first have to decide on the order of the subsystem itself. In \Cref{prop:channel_composition_and_parallel_composition} we applied two channels in parallel. In \Cref{def: POVM quantum model} we measured the two halves of a composite system independently. In both cases we could multiply operators and so we knew what it meant for an operator on the composite system to be positive. Which part of this discussion makes sense for $S,T\in\UniOpSys$?
 
-In light of the motivation above, we will begin with definition of a tensor product structure. 
+\smallskip
+There is no difficulty in defining the involution. Put $(s\otimes t)^\star=s^\star\otimes t^\star$ and extend conjugate-linearly. Moreover, we have a distinguished element $e\defeq 1_S\otimes1_T$. For the matrix ordering we will make two requirements, one concerning the preparation of positive matrices and the other concerning the maps by which we test them.
+
+\begin{notation}{}{nota: Kronecker product over systems}
+Let $P=(s_{ij})\in M_k(S)$ and $Q=(t_{ab})\in M_l(T)$. By $P\otimes Q$ we mean the matrix
+\[\big(s_{ij}\otimes t_{ab}\big)_{(i,a),(j,b)}\in M_{kl}(\tensor{\C}{S}{T}).\]
+We order the pairs lexicographically. In particular, if $S=M_p$ and $T=M_q$, we use the usual identification $\tensor{\C}{M_p}{M_q}=M_{pq}$. We write $e_n=I_n\otimes e$.
+\end{notation}
+
+Suppose that we have realized $S$ and $T$ concretely. If $P,Q\geq0$, then on the tensor product of the two Hilbert spaces the matrix $P\otimes Q$ is positive. This gives us our first requirement. For the second, recall \Cref{prop: matrix states detect positivity}. We can test the two systems separately by matrix states $\phi$ and $\psi$. We would like the combined test to preserve positivity even in the presence of an auxiliary system, just as in \Cref{def:positive_and_completely_positive_operations}. This leads to the following definition \cite[Section~3, (T1)--(T3), p.~273]{kavruk-paulsen-todorov-tomforde-2011}.
 
 \begin{definition}{}{def: tensor product structure on alg tensor product of opsys}
-Let $S,T \in \UniOpSys$. A tensor product structure $\tau$ on $\tensor{\C}{S}{T}$ is a sequence $(C_n)_{n \in \N}$ of sets such that:
+Let $S,T\in\UniOpSys$. A \emph{tensor product structure} $\tau$ on $\tensor{\C}{S}{T}$ is a sequence $(C_n^\tau)_{n\in\N}$ satisfying the following conditions.
 \begin{enumerate}
-    \item $\forall n \in \N: C_n \subseteq \Mat{n}{n}{\tensor{\C}{S}{T}}$,
-    \item $(\tensor{\C}{S}{T},(C_n)_{n \in \N},\tensor{}{1_S}{1_T}) \in \UniOpSys$,
-    \item $\forall p \in \Mat{k}{k}{S}^+: \forall q \in \Mat{l}{l}{T}^+: \tensor{}{p}{q} \in C_{kl}$.
-    \item If $\phi: S \to \Mat{k}{k}{\C}$ and $\psi: T \to \Mat{l}{l}{\C}$ are ucp maps, then $\tensor{\C}{\phi}{\psi}$ is ucp.
+    \item $C_n^\tau\subseteq M_n(\tensor{\C}{S}{T})_{\mathrm{s.a.}}$ for each $n\in\N$.
+    \item $(\tensor{\C}{S}{T},(C_n^\tau)_{n\in\N},e)$ is a unital operator system, denoted by $\tensor{\tau}{S}{T}$.
+    \item For all $k,l\in\N$, $P\in M_k(S)^+$ and $Q\in M_l(T)^+$, we have $P\otimes Q\in C_{kl}^\tau$.
+    \item For all $k,l\in\N$, $\phi\in\States_k(S)$ and $\psi\in\States_l(T)$, the map
+    \[\phi\otimes\psi:\tensor{\tau}{S}{T}\to M_{kl}\ ,\ s\otimes t\mapsto\phi(s)\otimes\psi(t)\]
+    is ucp. We write $C_n^\tau(S,T)$ whenever we wish to specify the two operator systems.
 \end{enumerate}
-We denote the operator system with this tensor product structure by $\tensor{\tau}{S}{T}$. 
+A choice of such a structure for each pair $(S,T)$ is called an operator system tensor product.
 \end{definition}
 
-This definition raises a natural question. This was not asked during the actual seminar.
-
-\begin{Question}{}{que: can the definition above be modified to give a reasonable definition of tensor product of nonunital opsys}
-The definition above seems to make sense if we don't assume unitality in the right places. For example, in condition $(3)$, we may just work with cp maps rather than ucp ones. Does this generalization give an appropriate definition of a tensor product of non-unital operator systems?
-\end{Question}
-\begin{Answer}{}{ans: can the definition above be modified to give a reasonable definition of tensor product of nonunital opsys}
-
-\end{Answer}
-
-We have the following remark about the definition.
-
 \begin{remark}{}{rem: condition two provides a kind of lower bound while condition three provides an upper bound}
-We point out that the cones $C_n$ where $n$ is a prime are not easily determined by condition $(3)$ of \Cref{def: tensor product structure on alg tensor product of opsys}, in the sense that we don't have many explicit elements in them coming from elementary tensors.  Condition $(2)$ ensures that these cones are controlled because they have to give rise to a unital operator system. Finally, we note that condition $(3)$ of the definition should be thought of as a lower bound on the size of the cones (they must, at least, contain the elementary tensors coming from the cones on $S$ and $T$), while condition $(4)$ should be thought of as an upper bound on the size of the cones (they can't be too big, because some tensor product of ucp maps may not be ucp since matrix algebras have only so many positive elements). 
+There is a small point about (3) which is easy to miss. Even if we are interested in the cone at level $1$, we have to take account of $P$ and $Q$ of \emph{all} sizes. Indeed, for a column $\alpha=(\alpha_{ia})_{i,a}$, the matrix ordering gives
+\[\sum_{i,j,a,b}\overline{\alpha_{ia}}\alpha_{jb}\,s_{ij}\otimes t_{ab}
+ =\alpha^\star(P\otimes Q)\alpha\in C_1^\tau.\]
+Replacing the column by $\alpha\in M_{kl,n}(\C)$ and also using (4), we obtain the two implications which we will need.
+\[\alpha^\star(P\otimes Q)\alpha\in C_n^\tau,\qquad
+u\in C_n^\tau\ \Longrightarrow\ (\phi\otimes\psi)^{(n)}(u)\geq 0.\]
+The first condition tells us what we must put in the cone and the second tells us what we must leave out. We shall obtain two tensor products by pursuing these two observations separately.
 \end{remark}
 
-There are, in principle, many tensor product structures that one can place on the algebraic tensor product of two operator systems. In this vein, the next few questions make sense to include here. These were asked, in one way or another, at the end of the lecture. 
+Before constructing any of these cones, let us return to the question with which we started the lecture.
+
+\begin{Question}{}{que: what do tensor products of operator systems mean physically and also in the commutative situation}
+What do tensor products of operator systems mean physically and also in the commutative situation?
+\end{Question}
+\begin{Answer}{}{ans: what do tensor products of operator systems mean physically and also in the commutative situation}
+Let $X,Y,A,B\in\FinSet$ be non-empty. For each $x\in X$ and $y\in Y$, suppose we are given effects $(P_a^x)_{a\in A}$ in $S$ and $(Q_b^y)_{b\in B}$ in $T$ with $\sum_a P_a^x=1_S$ and $\sum_b Q_b^y=1_T$. A state $\omega$ of $\tensor{\tau}{S}{T}$ gives us a correlation
+\[p(a,b\mid x,y)=\omega(P_a^x\otimes Q_b^y),\qquad
+\sum_b p(a,b\mid x,y)=\omega(P_a^x\otimes 1_T).\]
+Condition (3) gives non-negativity. Summing once more gives $\omega(e)=1$. The expression for Alice's marginal is independent of $y$, and similarly for Bob. Thus no-signalling follows from the two local normalization conditions. Conversely, in the situation of the motivation, the functional determined by the table is a state iff it is non-negative on $C_1^\tau(S,T)$. This is where the choice of the tensor product enters the problem.
+
+\smallskip
+For $S=\C^U$ and $T=\C^V$ with $U,V\in\FinSet$ non-empty, the answer is independent of $\tau$. The point masses $\delta_u\otimes\delta_v$ are positive by (3) and the evaluations at $(u,v)$ are positive by (4). Thus a state is precisely a probability distribution $\mu$ on $U\times V$. In the notation of \Cref{thm:fines_theorem}, the hidden variable is $(u,v)$ and the local response probabilities are $P_a^x(u)$ and $Q_b^y(v)$. Indeed,
+\[p(a,b\mid x,y)=\sum_{(u,v)\in U\times V}\mu(u,v)P_a^x(u)Q_b^y(v).\]
+\end{Answer}
+
+Why did we insist on keeping the two order units? They accounted for the normalization of the probabilities. They did rather more than that, as the following question illustrates.
+
+\begin{Question}{}{que: can the definition above be modified to give a reasonable definition of tensor product of nonunital opsys}
+Can we dispense with the order unit in (2) and replace the ucp maps in (4) by cp maps? Does this give an appropriate definition of a tensor product of non-unital operator systems?
+\end{Question}
+\begin{Answer}{}{ans: can the definition above be modified to give a reasonable definition of tensor product of nonunital opsys}
+Let us take the space $X$ of off-diagonal matrices in \Cref{ans: removing the reliance on the order unit} and tensor it with $\C$. What should we get back? Certainly we would like $x\otimes\lambda\mapsto\lambda x$ to be a complete isometry onto $X$. But all the matrix cones of $X$ are trivial. We could multiply every matrix norm on $\tensor{\C}{X}{\C}$ by $2$ without affecting a single one of the proposed positivity tests.
+
+\smallskip
+For unital systems we recover the matrix norms from the order unit by testing, as in \Cref{cor: order determines matrix norms}, positivity of $\left(\begin{smallmatrix}rI&x\\x^\star&rI\end{smallmatrix}\right)$. In its absence we have to keep track of the matrix norms as well. See \cite[arXiv v2, Definition~2.1, p.~4, Example~2.5 and Definition~2.6, p.~5]{HumeniukKennedyManor} and the tensor products of Li and Ng \cite[Definition~2.1, pp.~601--605]{LiNg2012}. We give one way of obtaining such a tensor product below.
+\end{Answer}
+
+\begin{remark}{}{rem: analogous questions can be asked for nonunital tensor product if its a thing}
+Here is the role played by unitization. Work with self-adjoint subspaces $X\subseteq\Bs(H)$ and completely contractive, completely positive $\star$-linear maps. Let $L=\bigoplus_{n,\phi}\C^n$. On $X\oplus\C$ take the matrix order induced by
+\[j:X\oplus\C\to\Bs(L)\ ,\ (x,\lambda)\mapsto\bigoplus_{n,\phi}\big(\phi(x)+\lambda I_n\big),\]
+where $\phi\colon X\to M_n$ runs through all such maps. The zero map detects the scalar summand. Why do we recover both the order and the norm on $M_k(X)$? Fix $x\in M_k(X)$ and a unit vector $\xi\in H^k$. Choose $E\subseteq H$ to be the span of the entries of \emph{both} $\xi$ and $x\xi$. After a choice of basis the compression to $E$ is one of our maps $\phi$. Its $k$-th amplification therefore retains the vector $x\xi$, and hence both $\norm{x\xi}$ and $\inp{x\xi}{\xi}$. Taking all $\xi$ detects the norm and, for self-adjoint $x$, positivity. The reverse implications follow from complete contractivity and complete positivity. Thus $j$ realizes a unital operator system $X^\sharp$ with the prescribed matrix norms and cones on $X$.
+
+\smallskip
+If $f\colon X\to Y$ is a morphism, then $(x,\lambda)\mapsto(f(x),\lambda)$ is ucp, since every test for $Y$ gives a test for $X$ by composition. In particular we may give $\tensor{\C}{X}{Y}$ the norms and cones induced from $\tensor{\tau}{X^\sharp}{Y^\sharp}$ for any functorial $\tau$. This is the idea behind the reduced tensor products of \cite[Propositions and Definitions~1.3(b)--(d) and~2.3(c), Theorem~2.6(b), pp.~601--605]{LiNg2012}. We will come back to the matrix norms themselves in \Cref{sec:the_category_of_operator_spaces}.
+\end{remark}
+
+So far we have fixed two systems. But in \Cref{prop:channel_composition_and_parallel_composition} we were also allowed to change the systems. If we apply a channel to each subsystem, what happens to the effects on the joint system? Passing to the adjoints of the channels motivates the first piece of terminology below.
+
+\begin{terminology}{}{term: functorial tensor products}
+Let $\tau$ be an operator system tensor product. We use the terminology of \cite[Section~3, (T4), p.~273, and the paragraph preceding Definition~7.2, p.~295]{kavruk-paulsen-todorov-tomforde-2011}.
+\begin{enumerate}
+    \item $\tau$ is \emph{functorial} iff the assignments $(S,T)\mapsto\tensor{\tau}{S}{T}$ and $(f,g)\mapsto f\otimes g$ define a functor $\UniOpSys\times\UniOpSys\to\UniOpSys$.
+    \item $\tau$ is \emph{symmetric}, respectively \emph{associative}, iff the usual flip, respectively the usual reassociation, is a unital complete order isomorphism for all choices of the systems.
+    \item A functorial $\tau$ is \emph{left injective} iff $i\otimes\Id_T$ is a complete order embedding for every unital complete order embedding $i\colon S\to R$ and every $T$. Right injectivity is defined analogously. We call $\tau$ \emph{injective} iff both properties hold.
+\end{enumerate}
+\end{terminology}
 
 \begin{Question}{}{que: what are some permanence properties of tensor product structures}
-What are the permanence properties of tensor product structures? 
+What are the permanence properties of tensor product structures?
 \end{Question}
 \begin{Answer}{}{ans: what are some permanence properties of tensor product structures}
+For instance, do we get back $S$ as an operator subsystem of $\tensor{\tau}{S}{T}$? By (3), the following map is ucp.
+\[i_S:S\to\tensor{\tau}{S}{T}\ ,\ s\mapsto s\otimes 1_T.\] Choose a state $\omega$ of $T$. Given $u\in C_n^\tau$, every matrix state $\phi$ of $S$ satisfies
+\[\phi^{(n)}\big((\Id_S\otimes\omega)^{(n)}(u)\big)=(\phi\otimes\omega)^{(n)}(u)\geq 0.\]
+By \Cref{prop: matrix states detect positivity}, $\Id_S\otimes\omega$ is ucp. It is a left inverse of $i_S$, which proves the assertion. In particular $\tensor{\tau}{S}{\C}\cong S$ and similarly $\tensor{\tau}{\C}{S}\cong S$.
 
+\smallskip
+More generally, any functorial tensor product preserves embeddings admitting a ucp left inverse. Indeed, $ri=\Id_S$ implies $(r\otimes\Id_T)(i\otimes\Id_T)=\Id_{S\otimes T}$. For an arbitrary inclusion there need not be such an $r$. That is where injectivity becomes a separate issue.
 \end{Answer}
 
 \begin{Question}{}{que: is there a general homological theory of tensor product structures}
 Is there a general homological theory of tensor product structures? That is, do we have general conditions under which these form exact functors, preserve pullbacks, commute with (co)limits or satisfy a hom-tensor adjunction?
 \end{Question}
 \begin{Answer}{}{ans: is there a general homological theory of tensor product structures}
+There is an immediate obstruction to a right adjoint for $S\otimes_\tau-$. The initial object of $\UniOpSys$ is $\C$, and a left adjoint preserves initial objects. But $S\otimes_\tau\C\cong S$. Consequently such a right adjoint exists precisely when $S\cong\C$, in which case we have the identity functor up to natural isomorphism.
 
+\smallskip
+Here are two positive results. We prove that $S\otimes_{\min}-$ preserves pullbacks in \Cref{prop: minimal tensor product pullbacks} and that $S\otimes_{\max}-$ preserves complete order quotients in \Cref{prop: projectivity of max}. Both statements concern algebraic tensors.
+
+\smallskip
+To see where exactness enters the picture, take a proper closed ideal $I$ of a unital $\dual{C}$-algebra $A$ and write $q\colon A\to A/I$ for the quotient map. Algebraically, $\ker(\Id_S\otimes q)=\tensor{\C}{S}{I}$, since we are tensoring vector spaces over a field. Does the kernel of the map on the completed minimal tensor products coincide with the closure of $\tensor{\C}{S}{I}$? Is this map still surjective? If so, does the induced bijection from the quotient preserve and reflect the matrix order? The last question distinguishes $1$-exactness from exactness. See \cite[arXiv v2, Definition~5.4, p.~14, and Theorem~5.7, p.~16]{KPTTQuotients2013}.
 \end{Answer}
 
 \begin{Question}{}{que: is there a framework for understanding when a tensor product structure satisfies a universal property}
-Is there a framework for understanding when a tensor product structure satisfies a universal property? 
+Is there a framework for understanding when a tensor product structure satisfies a universal property?
 \end{Question}
 \begin{Answer}{}{ans: is there a framework for understanding when a tensor product structure satisfies a universal property}
-
+Fix $S$ and $T$. For every $R\in\UniOpSys$, composition with $(s,t)\mapsto s\otimes t$ sends a ucp map $\tensor{\tau}{S}{T}\to R$ to a bilinear map $b\colon S\times T\to R$ with $b(1_S,1_T)=1_R$. It is injective since elementary tensors span. The issue is to recognize its image without mentioning $\tau$. For $\max$ there is a particularly simple answer, given in \Cref{const: joint tensor product structure}. A description of this kind determines the cones, since we can take $R=M_n$ for each $n$ and use \Cref{prop: matrix states detect positivity}.
 \end{Answer}
 
-\begin{Question}{}{que: what do tensor products of operator systems mean physically and also in the commutative situation}
-What do tensor products of operator systems mean physically and also in the commutative situation?
-\end{Question}
-\begin{Answer}{}{ans: what do tensor products of operator systems mean physically and also in the commutative situation}
-
-\end{Answer}
-
-We have a remark about the questions above.
-
-\begin{remark}{}{rem: analogous questions can be asked for nonunital tensor product if its a thing}
-The questions above were phrased to fit \Cref{def: tensor product structure on alg tensor product of opsys} but once there is a definition for tensor products of non-unital operator systems, one can ask analogous questions in that case as well. One might possibly not expect the answer to be radically different and if that is not the case, then the reason for this should have to do with nice properties the unitization functor $U: \OpSys \to \UniOpSys$. Of course, there is no evidence that such a functor exists.
-\end{remark}
-
-At this point, it is useful for us to mention a partial order that can be placed on tensor product structures. The definition simply has to do with a direct term-wise comparison of the cones of each tensor product structure. 
+At this point we ought to agree on the direction in which we compare two tensor products. A smaller positive cone makes it easier for a linear map \emph{out of} the system to be positive.
 
 \begin{definition}{}{def: lattice structure on tensor product structures}
-
+Let $\alpha,\beta$ be two tensor product structures on $\tensor{\C}{S}{T}$. Following \cite[Section~3 and Definition~3.1, p.~273]{kavruk-paulsen-todorov-tomforde-2011}, we put
+\[\alpha\leq\beta\quad\defiff\quad
+\Id\colon\tensor{\beta}{S}{T}\longrightarrow\tensor{\alpha}{S}{T}\ \text{is ucp}
+\quad\defiff\quad \forall n\in\N\colon C_n^\beta(S,T)\subseteq C_n^\alpha(S,T).\]
+For tensor products we require this for every pair $S,T$. We say that $S$ is \emph{$(\alpha,\beta)$-nuclear} iff the identity is a complete order isomorphism between $\tensor{\alpha}{S}{T}$ and $\tensor{\beta}{S}{T}$ for every $T\in\UniOpSys$.
 \end{definition}
 
-Beyond these abstract results, we must now come face-to-face with the main constructions of tensor products that are of interest in the literature. Of course, it's not enough to just construct these; we must also gain an understanding of their specific properties. We will spend the next subsection precisely on this point. It will be somewhat technical but we will give reading directions so you can extract the essentials before moving on. 
+The partial order is simply reverse inclusion at every matrix level. In particular, the \emph{minimal} tensor product will have the \emph{largest} cones. To remember the convention, apply the two orders to the block matrix in \Cref{cor: order determines matrix norms}. We obtain $\norm{u}_\alpha\leq\norm{u}_\beta$ whenever $\alpha\leq\beta$.
+
+We should pause here to compare our terminology with the one used in the discussion of GPTs.
+
+\begin{remark}[breakable=false]{}{rem: GPT composites and operator system products}
+In \Cref{rem:gpt_minimal_maximal_composites} we varied the allowed \emph{states}. Here we are varying the positive cones of matrices over a space of \emph{observables}. If $\alpha\leq\beta$, restriction along the identity gives
+\[\States(\tensor{\alpha}{S}{T})\subseteq\States(\tensor{\beta}{S}{T}).\]
+Indeed, a functional non-negative on $C_1^\alpha$ is certainly non-negative on the smaller cone $C_1^\beta$. But in the definition of an operator system tensor product we also imposed conditions at levels $n>1$. Do we get the two extreme choices of states from \Cref{rem:gpt_minimal_maximal_composites} by taking the two extreme choices of matrix order? We will answer this question after computing the tensor products of two matrix algebras.
+\end{remark}
 
 \end{document}

@@ -2,9 +2,158 @@
 \documentclass[../../main.tex]{subfiles}
 
 \begin{document}
-\newpage 
+\newpage
 \subsection{Ruan's Representation Theorem}\label{sec:the_category_of_operator_spaces_II}
 
+We have already solved a problem closely related to this one. By \Cref{rem: matrix norming states}, if $V$ is a unital operator system and $x\in M_n(V)$, we can find a matrix state which detects the norm of $x$. What should replace this state when $X$ has neither an order nor a distinguished unit?
+
+\smallskip
+Let us first try the argument of \Cref{exam: complex Banach spaces embed into operator spaces}. There we applied Hahn--Banach to a vector $v\in V$ to obtain a contraction $f\colon V\to\C$ satisfying $f(v)=\norm{v}$. The operator space analogue would be a completely contractive map $u\colon X\to M_n$ satisfying
+\[\norm{u^{(n)}(x)}=\norm{x}_n.\]
+Indeed, if we can do this for every $n$ and $x$, the direct sum of these maps will do what we want.
+
+\smallskip
+We can certainly apply Hahn--Banach to $x\in M_n(X)$. The trouble is that the functional we obtain is defined on $M_n(X)$, whereas $u$ is supposed to be defined on $X$. Let us see how to remedy this. We follow the argument of Effros and Ruan as presented in \cite[Lemmas~1.2.10--1.2.11, Corollary~1.2.12 and Theorem~1.2.13, pp.~14--16]{BlecherFields2016}.
+
 \begin{proof}[Proof of \Cref{thm: Ruans Theorem}]\phantomsection\label{proof: Ruans Theorem}
+The implication $(1)\implies(2)$ follows from \Cref{ex: Ruan Axiom I} and \Cref{ex: Ruan Axiom II} by applying the complete isometry entry-wise. Suppose that $(2)$ holds. Fix $x\in M_n(X)$ and choose $F\in\dual{M_n(X)}$ with $\norm{F}\leq 1$ and $F(x)=\norm{x}_n$. We will keep $n$ and $F$ fixed. The index $m$ below is allowed to vary because we eventually have to prove complete contractivity.
+
+\smallskip
+For $m\in\N$, $a,b\in\Mat{m}{n}{\C}$ and $y\in M_m(X)$, our first axiom gives
+\[\abs{F(\dual{a}yb)}\leq\norm{a}\norm{y}_m\norm{b}.\]
+The difficulty is that the operator norm on rectangular matrices need not be a Hilbert space norm. We would like to replace $\norm{a}^2=\norm{\dual{a}a}$ and $\norm{b}^2=\norm{\dual{b}b}$ by the values of two states on $\dual{a}a$ and $\dual{b}b$, respectively. For a single pair $a,b$, we can simply take vector states at norm-attaining vectors. The point of the next claim is that we can make the \emph{same} choice for all $a,b$ and even for all $m$.
+
+\begin{claim}
+There exist $\phi,\psi\in\States(M_n)$ such that, for all $m,a,b,y$ as above,
+\begin{equation}\label{eq: two states in Ruan}
+\abs{F(\dual{a}yb)}\leq\phi(\dual{a}a)^{1/2}\norm{y}_m\psi(\dual{b}b)^{1/2}.
+\end{equation}
+\end{claim}
+For the moment suppose that $\norm{y}_m\leq 1$. The geometric mean on the right makes it rather inconvenient to solve these inequalities simultaneously. Let us replace it by the arithmetic mean. We are led to the weaker estimate
+\begin{equation}\label{eq: additive estimate in Ruan}
+2\abs{F(\dual{a}yb)}\leq\phi(\dual{a}a)+\psi(\dual{b}b).
+\end{equation}
+Why make this change? For fixed $a,b,y$ this is now a closed affine inequality on the compact convex set $K\defeq\States(M_n)\times\States(M_n)$. By compactness, it suffices to solve any finite collection of these inequalities simultaneously.
+
+\smallskip
+Choose such a collection $(a_i,b_i,y_i)_{i=1}^r$, where $y_i\in M_{m_i}(X)$ and $\norm{y_i}_{m_i}\leq 1$. Denote the left-hand side of \eqref{eq: additive estimate in Ruan} minus the right-hand side for the $i$-th triple by $g_i(\phi,\psi)$. Suppose there is no common solution. Consider the following compact convex subset of $\R^r$.
+\[\{(g_1(\phi,\psi),\ldots,g_r(\phi,\psi))\mid(\phi,\psi)\in K\}.\]
+By assumption, it is disjoint from $(-\infty,0]^r$. Strict separation in $\R^r$ gives scalars $\lambda_i\geq 0$, not all zero, such that
+\[\forall(\phi,\psi)\in K\colon\qquad \sum_{i=1}^r\lambda_i g_i(\phi,\psi)>0.\]
+Indeed, if any coefficient were negative, letting the corresponding coordinate tend to $-\infty$ would make the separating functional unbounded above on the negative orthant. With non-negative coefficients its supremum on that orthant is zero.
+
+\smallskip
+We are allowed to choose the states \emph{after} the separating coefficients have been specified. How do we replace the $r$ tests, which may even have different sizes, by one test to which the first axiom applies?
+
+\smallskip
+Choose $\omega_i\in\C$ of modulus $1$ with $\omega_i F(\dual{a_i}y_i b_i)=\abs{F(\dual{a_i}y_i b_i)}$. Put $m=\sum_i m_i$ and form the matrices
+\[A=\begin{pmatrix}\sqrt{\lambda_1}a_1\\ \vdots\\ \sqrt{\lambda_r}a_r\end{pmatrix},\qquad
+ B=\begin{pmatrix}\sqrt{\lambda_1}b_1\\ \vdots\\ \sqrt{\lambda_r}b_r\end{pmatrix},\qquad
+ Y=\bigoplus_{i=1}^r\omega_i y_i.\]
+Both $A$ and $B$ have size $m\times n$. This is where the second axiom is indispensable. It gives $\norm{Y}_m=\max_i\norm{y_i}_{m_i}\leq1$, independently of the number of tests. The first axiom now gives
+\begin{align*}
+2\sum_{i=1}^r\lambda_i\abs{F(\dual{a_i}y_i b_i)}
+ &=2\abs{F(\dual{A}YB)}\\
+ &\leq 2\norm{A}\norm{B}\leq\norm{\dual{A}A}+\norm{\dual{B}B}.
+\end{align*}
+Take vector states $\phi,\psi$ attaining the norms of $\dual{A}A$ and $\dual{B}B$, respectively. Since $\dual{A}A=\sum_i\lambda_i\dual{a_i}a_i$ and likewise for $B$, the last inequality says that $\sum_i\lambda_i g_i(\phi,\psi)\leq 0$, a contradiction.
+
+\smallskip
+We have proved \eqref{eq: additive estimate in Ruan} for a single pair of states and all the required triples. Replace $a,b$ there by $ta,t^{-1}b$, for $t>0$. The left-hand side is unchanged and
+\[\inf_{t>0}\left(t^2\phi(\dual{a}a)+t^{-2}\psi(\dual{b}b)\right)=2\phi(\dual{a}a)^{1/2}\psi(\dual{b}b)^{1/2}.\]
+This holds even when one of the two values vanishes, by letting $t$ tend to zero or infinity. Scaling $y$ now gives \eqref{eq: two states in Ruan} for arbitrary $y$ and proves the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+Here is where the two Hilbert spaces in \Cref{rem: proof of Ruans Theorem} appear. If we put $m=1$ in \eqref{eq: two states in Ruan}, $y$ is an element of $X$ and $a,b$ are \emph{rows}. This tells us precisely which vector spaces to equip with inner products.
+
+\smallskip
+Write $R=\Mat{1}{n}{\C}$. For $\rho\in\{\phi,\psi\}$ put
+\[N_\rho=\{b\in R\mid\rho(\dual{b}b)=0\},\qquad
+H_\rho=R/N_\rho,\qquad \inp{[b]_\rho}{[c]_\rho}\defeq\rho(\dual{c}b).\]
+Notice that the rows have length $n$, so $\dual{c}b\in M_n$ is in the domain of $\rho$. The form on $R$ is positive semidefinite. By Cauchy--Schwarz, $\rho(\dual{c}b)=0$ for all $c$ as soon as $\rho(\dual{b}b)=0$. Thus the displayed formula gives an inner product on the quotient, which is already complete since $\dim H_\rho\leq n$.
+
+\begin{claim}
+There is a completely contractive linear map $u\colon X\to\Bs(H_\psi,H_\phi)$ and there are unit vectors $\xi\in H_\psi^n$, $\eta\in H_\phi^n$ such that
+\[\forall z\in M_n(X)\colon\qquad F(z)=\inp{u^{(n)}(z)\xi}{\eta}.\]
+\end{claim}
+For $v\in X$ we would like to define $u(v)$ by the prescription
+\[\inp{u(v)[b]_\psi}{[a]_\phi}=F(\dual{a}vb)\qquad (a,b\in R).\]
+By \eqref{eq: two states in Ruan}, the absolute value of the right-hand side is at most $\norm{[a]_\phi}\norm{v}_1\norm{[b]_\psi}$. Consequently, it is independent of both representatives and defines a bounded sesquilinear form. By the Riesz representation theorem, this indeed defines a unique operator $u(v)$. Uniqueness and linearity of $F$ show that $u$ is linear.
+
+\smallskip
+So far, we have only proved contractivity. Let $y=(y_{ij})\in M_m(X)$ and take arbitrary vectors in $H_\psi^m$ and $H_\phi^m$. We can write these as $[b]_\psi=([b_j]_\psi)_j$ and $[a]_\phi=([a_i]_\phi)_i$, where $b_j,a_i$ are the rows of $b,a\in\Mat{m}{n}{\C}$. We have
+\begin{align*}
+\inp{u^{(m)}(y)[b]_\psi}{[a]_\phi}
+ &=\sum_{i,j=1}^m F(\dual{a_i}y_{ij}b_j)=F(\dual{a}yb),\\
+\norm{[b]_\psi}^2&=\sum_{j=1}^m\psi(\dual{b_j}b_j)=\psi(\dual{b}b),\qquad
+\norm{[a]_\phi}^2=\phi(\dual{a}a).
+\end{align*}
+Applying \eqref{eq: two states in Ruan} once more gives $\norm{u^{(m)}(y)}\leq\norm{y}_m$. Finally, take $m=n$ and $a=b=I_n$. The corresponding vectors $\xi=[I_n]_\psi$ and $\eta=[I_n]_\phi$ are unit vectors since $\psi$ and $\phi$ are states. The first equality gives exactly the formula of the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+There exists a complete contraction from $X$ to $M_n$ whose $n$-th amplification attains the norm of $x$.
+\end{claim}
+So far we have obtained the factorization of $F$ without using the fact that it attains the norm of $x$. Using this fact now, we get
+\[\norm{x}_n=\abs{F(x)}=\abs{\inp{u^{(n)}(x)\xi}{\eta}}\leq\norm{u^{(n)}(x)}\leq\norm{x}_n.\]
+Choose isometries $i_\rho\colon H_\rho\to\C^n$ for $\rho=\phi,\psi$. Replacing $u(v)$ by $i_\phi u(v)\dual{i_\psi}$ preserves its matrix norms, since we can recover $u(v)$ by compressing back with $\dual{i_\phi}$ and $i_\psi$. Thus we may take $u$ to have values in $M_n$, proving the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+\smallskip
+We have obtained a map for each matrix. To obtain a single map for all matrices, let $\mathcal I$ consist of all pairs $(k,w)$ with $k\in\N$ and $w\colon X\to M_k$ a linear complete contraction. Set
+\[H=\bigoplus_{(k,w)\in\mathcal I}\C^k,\qquad
+J:X\to\Bs(H)\ ,\ v\mapsto\bigoplus_{(k,w)\in\mathcal I}w(v).\]
+This is well-defined since $\norm{w(v)}\leq\norm{v}_1$ uniformly in $(k,w)$. Interchanging the finite direct sum with the sum defining $H$ gives, for every $n$ and $x\in M_n(X)$,
+\[\norm{J^{(n)}(x)}=\sup_{(k,w)\in\mathcal I}\norm{w^{(n)}(x)}=\norm{x}_n.\]
+The upper bound is complete contractivity of each $w$, and the lower bound is attained at the pair $(n,u)$ just constructed for $x$. Hence $J$ is a linear complete isometry.
 \end{proof}
+
+\begin{remark}{}{rem: what the two representation theorems recover}
+Where was the extra information in the matrix norms used? The first axiom allowed us to estimate $F(\dual{a}yb)$ and later to take corners. The second let us replace finitely many unrelated tests by \emph{one} test on a block diagonal matrix. This is why we obtained a single pair of states which worked at every level.
+
+\smallskip
+Compare this with \Cref{thm: the Choi Effros representation theorem}. In both proofs we first found a map into a matrix algebra witnessing a particular failure of positivity or a particular norm. We then took all these maps together. For an operator system the resulting realization also remembers which operator is the identity. If we retain only the norms, then $J$ and $-J$ are equally good realizations. We encountered precisely this loss of information in \Cref{rem: cp and cb norms agree for systems}.
+\end{remark}
+
+Suppose, however, that we are told which element is the unit. Can we then recognize the morphisms of $\UniOpSys$ by looking at the matrix norms alone?
+
+\begin{proposition}[before title={\hypersetup{citecolor=.}}]{cf.~\cite[Proposition~2.11, p.~16]{Paulsen2003}}{prop: unital complete contractions are ucp}
+Let $S,T\in\UniOpSys$ and let $u\colon S\to T$ be unital and linear. Then $u$ is completely positive iff it is completely contractive.
+\end{proposition}
+\begin{proof}
+One implication is \Cref{rem: cp and cb norms agree for systems}. For the converse let $u$ be completely contractive. Fix $n\in\N$ and realize $M_n(T)$ concretely on a Hilbert space $K$. For a unit vector $\xi\in K$ put
+\[f(x)=\inp{u^{(n)}(x)\xi}{\xi},\qquad x\in M_n(S).\]
+Writing $e$ for the unit of $M_n(S)$, we have $f(e)=1$ and $\norm{f}\leq1$. Why should $f$ be positive?
+
+\begin{claim}
+If $x$ is self-adjoint, then $f(x)$ is real.
+\end{claim}
+For every $t\in\R$ we have, in a concrete realization of $M_n(S)$,
+\[1-2t\operatorname{Im}f(x)+t^2\abs{f(x)}^2
+ =\abs{f(e+itx)}^2\leq\norm{e+itx}^2
+ =\norm{e+t^2x^2}\leq1+t^2\norm{x}^2.\]
+Taking $t$ of either sign and letting it tend to zero shows that the linear term vanishes.
+
+\noindent\rule{8cm}{0.4pt}
+
+Now let $0\leq x\leq e$. Since $\norm{e-x}\leq1$, we obtain $1-f(x)=f(e-x)\leq1$. Thus $f(x)\geq0$, and rescaling gives the same conclusion for every positive $x$. As $\xi$ was arbitrary, $u^{(n)}(x)$ is positive. This works for every $n$.
+\end{proof}
+
+Let us apply this to the very first experiment of these notes.
+
+\begin{example}{The monolith revisited}{exam: monolith norm witness}
+In \Cref{rem: the positive function for the monolith} we had a function $g\in V$ counting the pairs of equal neighbouring signs, less one. Since the number of windows is odd, $0\leq g\leq N-1$. Thus
+\[h=1-\frac{2g}{N-1}\in V,\qquad \norm{h}_\infty\leq1.\]
+On the other hand, if we always see opposite signs, then $\lambda(h)=1+2/(N-1)$. So the probabilities assigned to us in the thought experiment already violate contractivity at the first level. We can determine this number without ever looking through more than two windows at a time.
+
+\smallskip
+What if we are given an apparatus for each context in place of a list of probabilities? Suppose the marginal POVMs agree on overlaps. The map $\phi\colon V\to\Bs(H)$ in \Cref{prop: extension of context POVMs} is unital. By that proposition and the one we have just proved, a single parent for all the prescribed context measurements exists iff
+\[\forall n\in\N\colon\quad\forall [f_{ij}]\in M_n(V)\colon\qquad
+ \norm{[\phi(f_{ij})]}\leq\max_{s\in\Omega}\norm{[f_{ij}(s)]}.\]
+Indeed, the right hand side is the matrix norm inherited from $\Cs(\Omega)$. Thus we have recovered the question of joint measurability using only the functions we can observe, their matrix norms and the constant function $1$.
+\end{example}
+
 \end{document}

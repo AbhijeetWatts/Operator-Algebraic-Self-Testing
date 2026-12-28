@@ -1,20 +1,23 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 
-\subsection{Towards The Algebraic Picture}\label{sec:the_formalism_of_quantum_theory_I}
+\subsection{Towards the Algebraic Picture}\label{sec:the_formalism_of_quantum_theory_I}
 
-
-We will begin by introducing the language in which modern quantum mechanics is understood. Now, it is inaccurate for us to talk about \emph{the language}, because there are actually multiple languages in which this is done. Indeed, one can start at the level of $\C$-Hilbert spaces and operators, and then proceed to the level of $\dual{C}$-algebras and von Neumann algebras, before finally making use of operator systems. While all of these formalisms are closely interconnected, our purpose is to build conceptual bridges between these pieces of math and that will also involve delving into the mathematics at times. One major question that the author would, personally, be happy to find an answer to is phrased below.
+For instance, we may be given a unit vector in a Hilbert space, a density operator or a state on a $\dual{C}$-algebra. In each case we are told how to compute the probability of seeing the upper spot. Why do we have so many ways of describing the same preparation?
 
 \begin{Question}{}{que: why are the formalisms of QIT and QM so different}
 Why are the formalisms of Quantum Information Theory and Quantum Mechanics so different?
 \end{Question}
 \begin{Answer}{}{ans: why are the formalisms of QIT and QM so different}
-Indeed, this is not completely clear to me from the literature. I emphasize that the trouble isn't that we need different mathematical tools for studying different physical phenomena. The issue is that some of these tools seem to impose physical restrictions that seem contradictory. For instance, special (and general) relativity rely rather closely on the geometric structure of spacetime, while quantum mechanics and quantum information theory typically do not rely on geometry at all. One of the goals of noncommutative geometry is to present a unified framework which deals with these different physical theories and shows that they are all just manifestations of a single set of ideas. 
+I would personally be very happy to have a satisfactory answer to this question. For instance, how much of the geometry of the laboratory is retained when we replace a physical apparatus by a family of operators on a Hilbert space? A formulation in which the spacetime regions accessible to two observers are specified contains information which we did not ask Alice and Bob to supply in the Bell experiment. One of the reasons for my interest in noncommutative geometry is precisely the possibility of relating these descriptions.
+
+\smallskip
+There is a more modest question which we \emph{can} answer here. Suppose we change the mathematical description of the preparation but retain the expectation of every observable available to us. Which probabilities can change?
 \end{Answer}
 
-We hope to present some kind of unified answer to this question at some point in this text. With that said, let us start by introducing some terminology that will be fixed whenever we are talking about quantum mechanics.
+Let us first agree on the terminology we will use. We restrict ourselves to bounded observables throughout this discussion.
 
 \begin{terminology}{}{term: some physics terminology associated to QM}
 Let $H \in \Hilb$.
@@ -26,141 +29,171 @@ Let $H \in \Hilb$.
 The set of density operators on $H$ will be denoted by $\Ds(H)$.
 \end{terminology}
 
-We have a remark about this piece of terminology.
+How do we justify these names? Let us first compare the events on the two sides.
 
 \begin{remark}{}{rem: reason for these quantum analogous terms}
-The explanation of why these objects are given the names we have chosen will be provided through the first few results of this subsection. The main point is that these should be viewed as the natural ``quantization'' of classical notions, where these things have their ``obvious'' meaning. Let us be precise:
-\begin{enumerate}
-    \item An event is just a measurable subset of a probability space. 
-    \item A classical random variable is a real-valued measurable function on a probability space.
-\end{enumerate}
-If these make sense to you intuitively, then there will be an easy way of translating between this classical language and the language we will introduce here. For the reader who is already acquainted with the logic of noncommutative geometry, the connection should be fairly immediate. Otherwise, please read on ahead as we will explain everything.
+On a probability space an event $E$ determines the characteristic function $1_E$, which satisfies $1_E^2=1_E=\overline{1_E}$. The operators satisfying the corresponding relations $P^2=P=\dual{P}$ are precisely the orthogonal projections. Such a projection is determined by its range, a closed subspace of $H$.
+
+\smallskip
+A real random variable $X$ gives us an event $\{X\in\Delta\}$ for each Borel set $\Delta\subseteq\R$. If $a$ is self-adjoint, the Borel functional calculus gives us the projection $1_\Delta(a)$. What probability should we assign to its range?
 \end{remark}
 
-The first main goal is to show that the probabilistic language of quantum mechanics can be extracted from operator-theoretic data. Of course, the way this is done is a completely standard application of known results. The key point is the physical interpretation.
-
 \begin{proposition}{Construction of Born Measures}{prop: the born measure}
-Let $H \in \Hilb$, let $a \in \selfadjointpart{\Bs(H)}$ and let $\rho \in \Ds(H)$. There exists a unique Radon probability measure:
-\[\mu_{\rho}: \Bor(\spectrum{\Bs(H)}{a}) \to [0,1],\] 
-such that TFSH:
+Let $H\in\Hilb$, $a\in\selfadjointpart{\Bs(H)}$, $\rho\in\Ds(H)$ and $K=\spectrum{\Bs(H)}{a}$. There is a unique Radon probability measure $\mu_{\rho,a}$ on $K$ such that TFSH.
 \begin{enumerate}
-    \item $\forall f \in \Cs(\spectrum{\Bs(H)}{a}): \Tr(\rho f(a)) = \int_{\spectrum{\Bs(H)}{a}} f \ d\mu_{\rho}$,
-    \item $\forall S \in \Bor(\spectrum{\Bs(H)}{a}): \mu_{\rho}(S) = \Tr(\rho 1_S(a))$.
+    \item For each $f\in\Cs(K)$, $\Tr(\rho f(a))=\int_K f\,d\mu_{\rho,a}$.
+    \item For each $E\in\Bor(K)$, $\mu_{\rho,a}(E)=\Tr(\rho 1_E(a))$.
 \end{enumerate}
-The measure $\mu_{\rho}$ is called the Born measure induced by $\rho$.
+We call $\mu_{\rho,a}$ the \emph{Born measure} associated to $\rho$ and $a$.
 \end{proposition}
 \begin{proof}
-We observe that the map:
-\[f \mapsto \Tr(\rho f(a)),\]
-forms a state on $\Cs(\spectrum{\Bs(H)}{a})$ due to the positivity of the trace, positivity of continuous functional calculus and the fact that $\rho$ is a positive operator. So, by the Riesz-Markov Representation Theorem, there exists a unique Radon probability measure $\mu_{\rho}$ such that conditions $(1)$ as stated holds. For condition $(2)$, we will use the following claim.
-\begin{claim}
+Consider the linear functional
+\[L_{\rho,a}:\Cs(K)\to\C\ ,\ f\mapsto\Tr(\rho f(a)).\]
+Since $\Tr(\rho)=1$, this functional is unital. For $f\geq0$ its value is $\Tr(f(a)^{1/2}\rho f(a)^{1/2})\geq0$ by cyclicity of the trace. Riesz--Markov therefore gives us a unique Radon probability measure satisfying $(1)$. Can we simply substitute $1_E$ for $f$? The difficulty is that $1_E$ need not be continuous.
 
+\begin{claim}
+For uniformly bounded Borel functions $f_n$ converging pointwise to $f$ on $K$, we have $\Tr(\rho f_n(a))\to\Tr(\rho f(a))$.
 \end{claim}
-This was proved in [REF]. 
+Write $\rho$ in an orthonormal family of eigenvectors $(\xi_j)_j$ corresponding to its non-zero eigenvalues $\lambda_j$. These are summable with sum $1$. By the spectral theorem, $\inp{f_n(a)\xi_j}{\xi_j}\to\inp{f(a)\xi_j}{\xi_j}$ by bounded convergence for the scalar spectral measure of $\xi_j$. The bound on the functions is independent of $j$, so we can also pass to the limit in
+\[\Tr(\rho f_n(a))=\sum_j\lambda_j\inp{f_n(a)\xi_j}{\xi_j}.\]
+
+\noindent\rule{8cm}{0.4pt}
+
+Taking indicators of increasing finite unions of disjoint Borel sets shows that $E\mapsto\Tr(\rho 1_E(a))$ is a countably additive probability measure. Its integrals agree with the trace formula first for simple functions and then, by uniform approximation, for continuous functions. Since $K$ is compact metrizable this Borel probability measure is regular. Uniqueness in $(1)$ now gives $(2)$.
 \end{proof}
 
-Now, we recall a standard construction which lets us produce some density operators from unit vectors. Again, we have already gone through this material mathematically in [REF], so it is not worthwhile repeating the details here.
+Before we give this construction a physical interpretation, let us see where the more familiar description of a preparation by a unit vector enters the picture.
 
 \begin{construction}{}{const: unit vectors form density operators}
-Let $H \in \Hilb$ and let $x \in \sphere{H}{0}{1}$. We define:
-\[e_x: H \to H \ , \ y \mapsto e_x \defeq \inp{y}{x}x.\]
-We note that this is an orthogonal projection. In fact, we can prove more.
+Let $H\in\Hilb$. For each unit vector $\xi\in H$ put
+\[P_\xi:H\to H\ ,\ \eta\mapsto\inp{\eta}{\xi}\xi.\]
+This is the orthogonal projection onto $\C\xi$. Thus $\xi$ also determines a quantum event.
+
+\noindent\rule{8cm}{0.4pt}
+
 \begin{claim}
-$e_x \in \Ds(H)$.
+$P_\xi\in\Ds(H)$ and $\Tr(P_\xi a)=\inp{a\xi}{\xi}$ for every $a\in\Bs(H)$.
 \end{claim}
-This was proved in [REF] and it is essentially just a computation using the definition. This produces a map:
-\[e: \sphere{H}{0}{1} \to \Ds(H) \ , \ x \mapsto e(x) \defeq e_x.\]
-If you have some experience with quantum mechanics, then you may know that the classical way of modelling states is by equivalence classes of unit vectors on a $\C$-Hilbert spaces. We will see that the desired equivalence relation falls out of the desire to prove that the map $e$ is injective\footnote{It is not but something similar is true.}. Indeed, let $x,x' \in \sphere{H}{0}{1}$ so that:
-\[e_{x'} = e_{x}.\]
-In particular, by choosing $y = x$ and $y = x'$, we obtain the following relations:
-\begin{align*}
-x &= \inp{x}{x'}x',\\ 
-x' &= \inp{x'}{x}x.
-\end{align*}
-Substituting the second one into the first, we obtain that:
-\[x = \abs{\inp{x}{x'}}^2 x.\]
-Taking the norm of both sides and using the fact that we are working with unit vectors allows us to conclude that:
-\[\abs{\inp{x}{x'}} = 1.\]
-But note that this absolute value of the inner product has actually achieved the upper bound set by the Cauchy-Schwarz Inequality and we know that this occurs iff $x$ and $x'$ are linearly independent. That is:
-\[x = \lambda x',\]
-where $\lambda \in \sphere{\C}{0}{1}$. So, this motivates a rather standard relation which is introduced in texts. We will not concern ourselves with the resulting construction for the moment, as it is not quite necessary at this stage to do it\footnote{Nevertheless, this little construction should be remembered.}. 
+Compute the trace in an orthonormal basis containing $\xi$. The only possibly non-zero diagonal entry of $P_\xi a$ is the one corresponding to $\xi$. Taking $a=1_H$ gives $\Tr(P_\xi)=1$, and $P_\xi$ is positive and of rank one.
+
+\smallskip
+Have we obtained an injection from the unit sphere into $\Ds(H)$? The equality $P_\xi=P_\eta$ is equivalent to $\C\xi=\C\eta$, since the ranges determine the projections. For unit vectors this means precisely that $\eta=\lambda\xi$ with $\abs{\lambda}=1$. Consequently, the map factors through an injection of the projective space of $H$ into $\Ds(H)$. Its image consists of the rank-one density operators.
 \end{construction}
 
-So, \Cref{const: unit vectors form density operators} tells us that if we want to think of the states of a quantum system as modelled by unit vectors (up to some phase), then we might as well use density operators. Now, is there a formal relationship between density operators and states on $\dual{C}$-algebras? Indeed, let us recall the following standard result.
+What about the density operators of higher rank? By the spectral expansion used in \Cref{prop: the born measure}, $\rho=\sum_j\lambda_j P_{\xi_j}$ in trace norm. Suppose we are only allowed to measure observables belonging to a von Neumann algebra $M\subseteq\Bs(H)$ containing $1_H$. All we need from $\rho$ is then the state
+\[\omega_\rho:M\to\C\ ,\ a\mapsto\Tr(\rho a)=\sum_j\lambda_j\inp{a\xi_j}{\xi_j}.\]
+Which states on $M$ arise in this manner?
+
+\begin{terminology}{}{term: normal states on a concrete von Neumann algebra}
+Let $M\subseteq\Bs(H)$ be a von Neumann algebra containing $1_H$. A state $f$ on $M$ is called \emph{normal} iff $f(a)=\sup_i f(a_i)$ whenever $(a_i)_i$ is a bounded increasing net in $M^+$ with supremum $a$. We denote the set of normal states by $\States_{\mathrm{nor}}(M)$.
+\end{terminology}
+
+For instance, applying this condition to finite partial sums of mutually orthogonal projections gives additivity on their strong sum. This is the analogue of the passage from finite to countable additivity in our construction of the Born measure.
 
 \begin{theorem}{}{thm: characterization of states on a von Neumann algebra}
-Let $H \in \Hilb$, let $M \in \vNAlg(H)$ and let $f \in \States(M)$. TFAE:
+Let $M\subseteq\Bs(H)$ be as above and $f\in\States(M)$. TFAE.
 \begin{enumerate}
     \item $f$ is normal.
     \item $f$ is $\sigma$-weakly continuous.
-    \item There exists a $\rho \in \Ds(H)$ such that:
-    \[\forall a \in M: f(a) = \Tr(\rho a).\]
-    Note that $\rho$ may not lie in $M$.
+    \item There exists $\rho\in\Ds(H)$ such that $f(a)=\Tr(\rho a)$ for every $a\in M$.
 \end{enumerate}
+We do not require $\rho\in M$.
 \end{theorem}
+\begin{proof}
+We use the characterization of normal positive functionals in \cite[Definition~III.2.1.2 and Theorem~III.2.1.4(ii), (vi), (vii), p.~262 of the author's manuscript of 8~February~2017]{blackadaroperator}. It gives $(1)\Leftrightarrow(2)$ and, under these conditions, vectors $\eta_j\in H$ with $f(a)=\sum_j\inp{a\eta_j}{\eta_j}$. On taking $a=1_H$, we obtain $\sum_j\norm{\eta_j}^2=1$. Omit the zero vectors and put $\xi_j=\eta_j/\norm{\eta_j}$. The series
+\[\rho\defeq\sum_j\norm{\eta_j}^2 P_{\xi_j}\]
+converges in trace norm to a positive operator of trace one. Now \Cref{const: unit vectors form density operators} gives $(3)$. Conversely, trace-class operators define $\sigma$-weakly continuous functionals on $\Bs(H)$ by the definition of this topology, and we may restrict them to $M$.
+\end{proof}
 
-In [REF], we made a rather compelling case for why normal states should be viewed as the actual analogues of probability measures. Now, we see that density operators should be thought of as the thing which gives rise to normal unital states. Actually, we can make this precise via the following familiar corollary.
+Does knowing the state determine the density operator which gave rise to it?
 
 \begin{corollary}{}{cor: density operators and normal unital states are in bijection or close to it}
-Let $H \in \Hilb$, let $M \in \vNAlg(H)$ for each $\rho \in \Ds(H)$, we define:
-\[\omega_{\rho}: M \to \C \ , \ a \mapsto \omega_{\rho}(a) \defeq \Tr(\rho a).\]
-This defines a map:
-\[\Phi_M: \Ds(H) \to \States^1_n(M)  \ , \ \rho \mapsto \Phi_M(\rho) \defeq \omega_{\rho}.\]
-TFSH:
-\begin{enumerate}
-    \item If $M = \Bs(H)$, then $\Phi_M$ is a bijection. 
-    \item If $M \neq \Bs(H)$, then this $\Phi_M$ is surjective.
-\end{enumerate}
-Recall that $\States_n(M)$ refers to the normal states on $M$.
+For $M$ as above the map
+\[\Phi_M:\Ds(H)\to\States_{\mathrm{nor}}(M)\ ,\ \rho\mapsto\omega_\rho\ ,\ \omega_\rho(a)\defeq\Tr(\rho a),\]
+is surjective. It is bijective iff $M=\Bs(H)$.
 \end{corollary}
+\begin{proof}
+Surjectivity follows from the theorem. When $M=\Bs(H)$ we can evaluate $\omega_\rho$ on every $P_\xi$, obtaining $\inp{\rho\xi}{\xi}$. Polarization recovers $\rho$.
 
-So, conceptually, the state space of any quantum mechanical system is really given by the density operators on its associated $\C$-Hilbert space. With this, we may now state a rather fundamental axiom which gives physical relevance to the Born measure associated with some system in some state.
+\smallskip
+If $M$ is proper, its commutant contains a non-scalar unitary $U$ by the bicommutant theorem and the fact that unitaries span a unital $\dual{C}$-algebra. Choose a unit vector $\xi$ with $U\xi\notin\C\xi$. Indeed, an operator preserving every line is scalar, as one sees by applying it to sums of independent vectors. Then $P_\xi\neq P_{U\xi}$ but $\inp{aU\xi}{U\xi}=\inp{a\xi}{\xi}$ for all $a\in M$.
+\end{proof}
+
+We have obtained a probability measure from a density operator and an observable. So far, nothing in this argument tells us that the measure has anything to do with the frequencies recorded by our apparatus. This is the content of the following axiom.
 
 \begin{axiom}{The Born Rule}{ax: the Born rule}
-If an observable $a$ is measured in a state $\rho$, then the probability $P_{\rho}(a \in \Delta)$ that the outcome of that measurement lies in $\Delta \subseteq \R$ is given by the Born measure $\mu_{\rho}$ defined using $a$ and $\rho$ in \Cref{prop: the born measure}.
+If we measure $a\in\selfadjointpart{\Bs(H)}$ in the preparation $\rho\in\Ds(H)$, the probability that the outcome belongs to a Borel set $\Delta\subseteq\R$ is
+\[\bP_\rho(a\in\Delta)=\mu_{\rho,a}(\Delta\cap\spectrum{\Bs(H)}{a})=\Tr(\rho1_\Delta(a)).\]
 \end{axiom}
 
-We will not be able to do justice to the immense historical discourse surrounding this rule, including huge disagreements about the fundamental nature of these so-called ``Born probabilities''. We direct the reader towards \cite{mehra1982historical}. The important point, now, is that we can start bringing in the language of probability theory into this setting with the Born measure and derive clean formulas for quantities of interest. In the next remark, we provide the relevant motivation.
+For the development of Born's interpretation see \cite[Vol.~6, Part~1, pp.~36--55]{mehra1982historical}. Let us fit our Stern--Gerlach apparatus with two bulbs, one for each spot on the screen. If $P$ is the projection corresponding to the upper spot, i.e., to the first bulb, take $a=2P-1_H$. Then $1_{\{1\}}(a)=P$, $1_{\{-1\}}(a)=1_H-P$ and the probability of seeing the first bulb light up is $\Tr(\rho P)$. Thus the two probabilities sum to $1$ even if one of the projections is zero.
 
 \begin{remark}{}{rem: motivation for expectation and variance formulas}
-Consider a quantum system with associated $H \in \Hilb$, let $\rho \in \Ds(H)$ be a state and let $\mu_{\rho}$ be the Born measure associated to $\rho$. If $a \in \Bs(H)$ is a quantum random variable, then we may define its expectation as follows:
-\[\expect{\rho}{a} \defeq \int_{\spectrum{\Bs(H)}{a}} x \ d\mu_{\rho}(x).\]
-Well, this is the classical way of defining expectations of a classical random variable. Of course, in terms of a purely operator-theoretic formula, it translates to the following easy formula:
-\[\expect{\rho}{a} = \Tr(\rho a).\]
-Once we have an expectation, we can define the variance and this will be sufficient information for us to already derive the mathematical form of the Heisenberg Uncertainty Relation. This will show that most of the content of that relation is actually mathematical and it will clarify that there is only one step where we impose some physical condition.
+Suppose we have recorded the signs in a large number of runs of this experiment. Their average estimates the difference of the two probabilities, namely $\Tr(\rho a)$. Does the same formula work for an arbitrary bounded observable? Indeed, apply \Cref{prop: the born measure} to the coordinate function $t\mapsto t$ and then to $t\mapsto t^2$. We obtain
+\[\int t\,d\mu_{\rho,a}(t)=\Tr(\rho a),\qquad
+  \int t^2\,d\mu_{\rho,a}(t)=\Tr(\rho a^2).\]
+This gives us both moments needed to compute the variance. For the two bulbs we can also go in the opposite direction. Indeed, $P=(1_H+a)/2$, so that
+\[\bP_\rho(a=1)=\tfrac12(1+\Tr(\rho a)),\qquad
+ \bP_\rho(a=-1)=\tfrac12(1-\Tr(\rho a)).\]
+Here we have kept the measurement fixed. If we choose between several apparatuses, these probabilities refer to the runs in which we chose this one, exactly as in \Cref{nota: notation for the monolith thought experiment}.
 \end{remark}
 
-\Cref{rem: motivation for expectation and variance formulas} prompts the following definition.
-
 \begin{definition}{}{def: expectation and variance of a quantum random variable}
-Consider a quantum system with associated $H \in \Hilb$, let $\rho \in \Ds(H)$ be a state and let $a \in \Bs(H)$ be a quantum random variable. Then, we define the expectation of $a$ in the state $\rho$ as follows:
-\[\expect{\rho}{a} \defeq \Tr(\rho a).\]
-We define the variance of $a$ in the state $\rho$ as follows:
-\[\variance{\rho}{a} \defeq \expect{\rho}{a^2} - \expect{\rho}{a}^2.\]
-These define maps $\Bs(H) \to \C$.
+Let $\rho\in\Ds(H)$ and $a\in\selfadjointpart{\Bs(H)}$. The \emph{expectation} and \emph{variance} of $a$ in the state $\rho$ are defined by
+\[\expect{\rho}{a}\defeq\Tr(\rho a),\qquad
+\variance{\rho}{a}\defeq\expect{\rho}{a^2}-\expect{\rho}{a}^2.\]
+Writing $a_0=a-\expect{\rho}{a}1_H$, we have $\variance{\rho}{a}=\Tr(\rho a_0^2)\geq0$.
 \end{definition}
 
-
-It is a very useful exercise for one to derive special cases of these formulas as they are constantly used in computations. This provides a clean and conceptual description of where these formulas come from, assuming one actually believes that the formalism is the ``right one''.
-
-\begin{exercise}\label{ex: expectation formulas and so on in the finite dimensional setting}Suppose we are in the set-up of \Cref{def: expectation and variance of a quantum random variable}, with $H$ being finite-dimensional\footnote{This is proved on Page \pageref{sol: expectation formulas and so on in the finite dimensional setting}.}
+\begin{exercise}\label{ex: expectation formulas and so on in the finite dimensional setting}
+In finite dimensions let $a=\sum_j t_jP_j$ be the spectral decomposition with distinct eigenvalues. Show that the expectation and variance are the ordinary mean and variance of the $t_j$ with weights $\Tr(\rho P_j)$. When $\rho=P_\xi$, express both in terms of the vectors $P_j\xi$. When does the variance vanish? The proof is on Page~\pageref{sol: expectation formulas and so on in the finite dimensional setting}.
 \end{exercise}
 \begin{solution}\label{sol: expectation formulas and so on in the finite dimensional setting}
+Put $p_j=\Tr(\rho P_j)$. These numbers are non-negative and sum to $1$ since the projections sum to $1_H$. By linearity $m=\Tr(\rho a)=\sum_j t_jp_j$. Orthogonality gives $(a-m1_H)^2=\sum_j(t_j-m)^2P_j$, whence $\variance{\rho}{a}=\sum_j(t_j-m)^2p_j$.
 
+\smallskip
+For $\rho=P_\xi$, \Cref{const: unit vectors form density operators} gives $p_j=\inp{P_j\xi}{\xi}=\norm{P_j\xi}^2$. Substituting in the preceding formulas gives
+\[m=\sum_jt_j\norm{P_j\xi}^2,\qquad
+\variance{P_\xi}{a}=\sum_j(t_j-m)^2\norm{P_j\xi}^2.\]
+
+\smallskip
+In either case the variance is a sum of non-negative terms. Thus it vanishes iff $p_j=0$ for every $t_j\neq m$. Since $p_j=\Tr(\dual{(P_j\rho^{1/2})}P_j\rho^{1/2})$, this means precisely that the range of $\rho$ lies in a single eigenspace of $a$.
 \end{solution}
 
+Let us see what the Born rule says about \Cref{term: empirical model}. How do we obtain the different distributions on the contexts of a measurement cover?
 
+\begin{example}{Sharp measurements in a context}{exam:sharp_context_born_rule}
+Let $(M,\Ms,(O_m)_{m\in M})$ be a measurement scenario. For each $m\in M$ choose pairwise orthogonal projections $(P^m_a)_{a\in O_m}$ summing to $1_H$. Suppose that projections associated with measurements in the same context commute. For $C\in\Ms$ and $s\in\Omega_C$ put
+\[P^C_s=\prod_{m\in C}P^m_{s_m},\qquad p_C(s)=\Tr(\rho P^C_s).\]
 
+\begin{claim}
+The family $(p_C)_{C\in\Ms}$ is an empirical model. Moreover, if projections belonging to \emph{different} contexts also commute, this model is non-contextual.
+\end{claim}
+Fix $C\in\Ms$. The products defining $P^C_s$ are projections, since the factors commute. Two distinct assignments differ at some $m$, so the corresponding projections are orthogonal. Finally, summing over a coordinate replaces its projection by $1_H$. Thus the projections sum to $1_H$ and, for $U\subseteq C$, we obtain
+\[\sum_{s|_U=t}p_C(s)=\Tr\left(\rho\prod_{m\in U}P^m_{t_m}\right).\]
+The empty product is $1_H$. The right hand side is independent of the choice of $C$ containing $U$. This proves agreement on overlaps. If all the projections commute, the same calculation with $C=M$ gives a common distribution. Under our original assumption we are only entitled to form these products within a context.
+\end{example}
 
+Can two observables both have small variance in the same preparation? We can answer this without asking how one would measure them simultaneously. We give the density operator version of the estimate which Robertson obtained for vector states in \cite[pp.~163--164]{Robertson1929Uncertainty}.
 
+\begin{proposition}{The Robertson uncertainty relation}{prop: uncertainty of two bounded observables}
+For $a,b\in\selfadjointpart{\Bs(H)}$ and $\rho\in\Ds(H)$ we have
+\[\variance{\rho}{a}\variance{\rho}{b}\geq\tfrac14\abs{\Tr(\rho(ab-ba))}^2.\]
+\end{proposition}
+\begin{proof}
+Subtracting a scalar multiple of $1_H$ from either observable leaves $ab-ba$ unchanged. Put
+\[a_0=a-\expect{\rho}{a}1_H,\qquad b_0=b-\expect{\rho}{b}1_H.\]
+Why is this useful? The variances are now the squares of the seminorms of $a_0,b_0$ for the positive semidefinite form $\inp{x}{y}_\rho=\Tr(\rho\dual{y}x)$. Hence
+\[\abs{\Tr(\rho a_0b_0)}^2
+  =\abs{\inp{b_0}{a_0}_\rho}^2
+  \leq\variance{\rho}{a}\variance{\rho}{b}.\]
+Since $\Tr(\rho b_0a_0)=\overline{\Tr(\rho a_0b_0)}$, we have $\Tr(\rho(ab-ba))=2i\operatorname{Im}\Tr(\rho a_0b_0)$. The assertion follows by taking absolute values.
+\end{proof}
 
+For instance, take $a=\sigma_x$, $b=\sigma_y$ and prepare the first basis vector of $\C^2$. Both variances are $1$ and the bound is attained since $ab-ba=2i\sigma_z$. We can estimate the variances on two separately prepared ensembles. As with the windows of \Cref{te: the monolith}, the availability of separate distributions does not supply a joint experiment. In \Cref{sec:quantum_measurements_compatibility_and_contextuality_III} we will ask what extra information we would need in order to describe such an experiment.
 
-
-
-
-
-
-
+\smallskip
+So far, the preparation has been fixed. Suppose instead that we insert a device between the source and the apparatus. How should we modify the probabilities in \Cref{ax: the Born rule} to take account of this device?
 
 % The minimal operational datum is not a wavefunction but a rule assigning probabilities to experiments.  Convexity enters because we may choose a preparation by classical randomization.
 
@@ -351,113 +384,4 @@ It is a very useful exercise for one to derive special cases of these formulas a
 % Which operator-system tensor product models the operational composition under consideration?  Minimal, commuting and maximal tensor products distinguish spatial realizations, jointly commuting realizations and universal positivity, and therefore organize several correlation and extension problems at once.
 % \end{Question}
 
-
-Let
-\[
-\Phi(\rho)=\sum_{i=1}^mV_i\rho V_i^*
-\]
-be a channel.  The products $V_i^*V_j$ record which errors can interfere after information has passed through the channel.
-
-\begin{theorem}{Knill--Laflamme}{thm:knill_laflamme_special_topics}
-Let $P$ be the orthogonal projection onto a nonzero code subspace $C\subseteq H$.  The channel $\Phi$ is exactly correctable on $C$ if and only if there are scalars $(\lambda_{ij})$ such that
-\[
-PV_i^*V_jP=\lambda_{ij}P
-\]
-for every $i,j$.  Equivalently, every element of the operator system spanned by the $V_i^*V_j$ compresses to a scalar on $C$.
-\end{theorem}
-
-This is the central result of \cite[Thm.~5.1]{HarrisPandeyEntanglement2016}.  The second formulation makes its operator-algebraic content visible.
-
-The classical precursor is worth keeping in view.  For $x,y\in\{0,1\}^n$, let $d_H(x,y)$ be their Hamming distance.  A binary code is a subset $C\subseteq\{0,1\}^n$, and it is linear when it is a vector subspace over $\mathbb{F}_2$.
-
-\begin{proposition}{Classical Distance Criterion}{prop:classical_binary_distance_criterion}
-A binary code corrects every pattern of at most $t$ bit flips if and only if its minimum distance
-\[
-d(C)\defeq\min\{d_H(x,y):x,y\in C,\ x\neq y\}
-\]
-satisfies $d(C)\geq2t+1$.
-\end{proposition}
-
-\begin{proof}
-The radius-$t$ Hamming balls about the codewords are disjoint exactly when no two codewords are at distance at most $2t$.  Disjointness makes nearest-codeword decoding unambiguous; if two such balls meet, some received word can arise from two different codewords after at most $t$ flips.
-\end{proof}
-
-Quantum error correction must handle coherent errors, not only a finite list of classical flips.  The Pauli matrices $1,X,Y,Z$ form a basis of $M_2$, so correcting the single-site Pauli operators already corrects every error acting on one qubit.
-
-\begin{example}{Shor's Nine-Qubit Code}{exam:shor_nine_qubit_code}
-In $(\C^2)^{\otimes9}$ define
-\[
-\lvert0_L\rangle=\left(\frac{\lvert000\rangle+\lvert111\rangle}{\sqrt2}\right)^{\!\otimes3},
-\qquad
-\lvert1_L\rangle=\left(\frac{\lvert000\rangle-\lvert111\rangle}{\sqrt2}\right)^{\!\otimes3}.
-\]
-These vectors are orthonormal, and their span satisfies the Knill--Laflamme relations for the identity and all single-site Pauli errors.  Hence the code corrects an arbitrary error on any one of the nine physical qubits.  This is the concrete protected subspace constructed in \cite[Thm.~5.6]{HarrisPandeyEntanglement2016}.
-\end{example}
-
-\begin{definition}{}{def:noncommutative_confusability_graph}
-The noncommutative confusability graph of $\Phi$ is the operator system
-\[
-S_\Phi\defeq\Span\{V_i^*V_j:1\leq i,j\leq m\}\subseteq\Bs(H).
-\]
-It is independent of the chosen Kraus representation.
-\end{definition}
-
-\begin{proposition}{}{prop:zero_error_code_operator_system}
-Unit vectors $\xi_1,\ldots,\xi_k\in H$ encode pairwise perfectly distinguishable channel outputs if and only if
-\[
-\inp{\xi_s}{a\xi_t}=0
-\]
-for every $a\in S_\Phi$ and every $s\neq t$.  Hence one-shot zero-error capacity is an independence-number problem for an operator system.
-\end{proposition}
-
-\begin{remark}{}{rem:classical_graphs_inside_operator_systems}
-For a classical noisy channel, $S_\Phi$ is the span of matrix units associated with the diagonal and the confusability edges of an ordinary graph.  Noncommutative graphs therefore extend classical zero-error information theory rather than merely borrowing its terminology.
-\end{remark}
-
-More explicitly, the confusability graph $G$ of a classical channel has one vertex for each input symbol, and two distinct inputs are adjacent precisely when both can produce a common output with nonzero probability.  A one-shot zero-error code is therefore an independent set, and its largest size is $\alpha(G)$.
-
-\begin{definition}{}{def:strong_product_and_shannon_capacity}
-For graphs $G$ and $H$, their strong product $G\boxtimes H$ has vertex set $V(G)\times V(H)$; two distinct pairs are adjacent when, in each coordinate, the entries are equal or adjacent.  The Shannon capacity of $G$ is
-\[
-\Theta(G)\defeq\sup_{n\geq1}\alpha(G^{\boxtimes n})^{1/n},
-\]
-and the asymptotic zero-error rate in bits per channel use is $C_0(G)=\log_2\Theta(G)$.
-\end{definition}
-
-The sequence $\log\alpha(G^{\boxtimes n})$ is superadditive, so Fekete's lemma identifies the supremum with the corresponding limit.  This is why repeated uses are not captured merely by $\log_2\alpha(G)$: entangled combinatorics can appear even before quantum theory enters.  The construction is developed in \cite[Sec.~6]{HarrisPandeyEntanglement2016}.
-
-For a quantum channel, tensor powers replace strong graph products.  If
-\[
-\alpha(S)\defeq\max\left\{k:\exists\ \text{orthonormal }\xi_1,\ldots,\xi_k,
-\ \inp{\xi_s}{a\xi_t}=0\ \forall a\in S,\ s\neq t\right\},
-\]
-then the unassisted asymptotic zero-error rate is governed by the growth of $\alpha(S_\Phi^{\otimes n})$.  This is the operator-system analogue of Shannon's construction.
-
-\begin{definition}{}{def:entanglement_assisted_independence_number}
-The entanglement-assisted independence number $\widetilde\alpha(S)$ of an operator system $S\subseteq M_d$ is the largest $M$ for which there are an auxiliary dimension $r$, a unit vector $\varphi\in\C^d\otimes\C^r$, and unitaries $U_1,\ldots,U_M\in M_d\otimes M_r$ satisfying
-\[
-U_m^*\varphi\varphi^*U_n\perp M_r(S)qquad(m\neq n)
-\]
-in the Hilbert--Schmidt inner product.  Operationally, Alice and Bob share $\varphi$, Alice applies a message-dependent encoder, and the channel output together with Bob's share must be perfectly distinguishable.
-\end{definition}
-
-\begin{theorem}{Entanglement-Assisted Zero-Error Capacity}{thm:entanglement_assisted_zero_error_operator_system}
-For a finite-dimensional channel $\Phi$, the largest number of messages transmissible with zero error in one use, assisted by prior entanglement, depends only on $S_\Phi$ and equals $\widetilde\alpha(S_\Phi)$.  In particular,
-\[
-\alpha(S_\Phi)\leq\widetilde\alpha(S_\Phi),
-\]
-and the inequality can be strict.
-\end{theorem}
-
-\begin{proof}[Idea of the operator-system reduction]
-Write the message-dependent encoder in Kraus form and purify the shared resource.  Perfect distinguishability says that the resulting output density operators have orthogonal supports.  Expanding their products through the channel Kraus operators converts that condition into Hilbert--Schmidt orthogonality against the amplification $M_r(S_\Phi)$.  Conversely, the orthogonality data can be dilated to unitary encoders and then read as perfectly distinguishable outputs.  This is the content of \cite[Thm.~8.13]{HarrisPandeyEntanglement2016}.
-\end{proof}
-
-\begin{remark}{}{rem:future_cb_map_topics}
-The next layer of the subject replaces positivity estimates by completely bounded norms.  The diamond norm of a channel difference is the natural operational distinguishability norm, while Wittstock decomposition and operator-space duality provide the corresponding structural tools.  These topics are natural candidates for a later third subsection.
-\end{remark}
-
-\begin{Question}{}{que:codes_as_modules_or_bimodules}
-Can exact and approximate quantum codes be organized as modules, correspondences or bimodules over the error algebra generated by $S_\Phi$?  Such a formulation would connect quantum error correction to the Hilbert-module and Morita-theoretic material in NCG I.
-\end{Question}
 \end{document}

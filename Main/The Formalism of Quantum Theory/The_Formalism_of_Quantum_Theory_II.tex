@@ -1,190 +1,400 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
-\newpage 
+\newpage
 \subsection{Finite-Dimensional Quantum Channels}\label{sec:the_formalism_of_quantum_theory_II}
 
+Let us return to \Cref{def:gpt_transformation}. Suppose a device receives a system with Hilbert space $\C^d$ and returns one with Hilbert space $\C^r$. If we use a coin to choose the preparation and forget the result of the toss, it should make no difference whether we average the inputs or the outputs. Thus we are looking for an affine map $T\colon\Ds(\C^d)\to\Ds(\C^r)$.
 
-Let us now ask a question which looks simpler than it is: what is a physically admissible transformation of a quantum system? It should depend linearly on statistical mixtures, send density operators to density operators, and contain unitary evolution as a special case. Positivity and trace preservation appear to capture exactly these requirements. The problem is that a system which looks isolated to the device may nevertheless be entangled with an untouched ancilla. A transformation which is physically admissible on the system must remain so when tensored with the identity on \emph{every} such ancilla. This is the point at which positivity becomes complete positivity.
+\smallskip
+By \Cref{prop:gpt_linear_extension}, $T$ extends to a positive real linear map on $\selfadjointpart{{M_d}}$ preserving the trace. Indeed, the unnormalized states are exactly $M_d^+$ and every self-adjoint matrix is a difference of two such matrices. Writing $a=b+ic$ with $b,c$ self-adjoint extends this map uniquely by complex linearity to $\Phi\colon M_d\to M_r$. Is every such $\Phi$ a physically admissible transformation?
 
-We give the finite-dimensional Choi--Kraus argument because it explains why the physical definition has precisely this form; the abstract operator-system structure will be developed later. The presentation follows Lectures 33--36 of \cite{GrossFoundationsQM2020}; see also \cite[Secs.~5.5--7]{PaulsenOperatorAlgQIT2020}.
+\smallskip
+Suppose Alice sends only her half of a preparation through the device. Bob keeps his system $\C^n$ untouched. We use the usual composite Hilbert space $\C^d\otimes\C^n$, so the joint operation must agree on product preparations with $(\rho,\tau)\mapsto\Phi(\rho)\otimes\tau$. Since product preparations span $M_d\otimes M_n$ over $\C$, the only possible linear extension is $\Phi\otimes\Id_{M_n}$. We must ask whether this extension sends \emph{every} joint density operator to a density operator. Trace preservation follows by testing on elementary tensors. What about positivity?
 
-The original motivation is the state left behind by a measurement.  A device receives $\rho$, produces a classical outcome $x$, and may return a quantum system in a conditional state $\rho_x$.  By storing the classical output in a fixed orthonormal basis $(e_x)_x$, the entire process becomes one map
-\[
-\rho\longmapsto\sum_xp(x\mid\rho)e_xe_x^*\otimes\rho_x.
-\]
-It is therefore enough to classify the admissible linear maps between matrix algebras.
-
-The distinction we need can now be stated cleanly. Positivity tests the map on states of the system by itself. Complete positivity tests the same map while allowing arbitrary entanglement with a spectator system on which nothing is done.
+We shall use the following terminology, cf.~\cite[Definitions~4.2--4.3, p.~19]{HarrisPandeyEntanglement2016}.
 
 \begin{definition}{}{def:positive_and_completely_positive_operations}
-Let $\Phi:M_d\to M_r$ be linear.  It is \emph{positive} iff $\Phi(a)\geq0$ whenever $a\geq0$.  It is \emph{completely positive} iff
-\[
-\Phi\otimes\Id_{M_n}:M_d\otimes M_n\longrightarrow M_r\otimes M_n
-\]
-is positive for every $n\in\N$.
+Let $\Phi\colon M_d\to M_r$ be linear. We call $\Phi$ \emph{positive} iff $\Phi(a)\geq0$ whenever $a\geq0$. For $n\in\N$ we call $\Phi$ \emph{$n$-positive} iff
+\[\Phi^{(n)}:M_n(M_d)\to M_n(M_r)\ ,\ (a_{ij})\mapsto(\Phi(a_{ij})),\]
+is positive. We call $\Phi$ \emph{completely positive} (cp) iff it is $n$-positive for every $n\in\N$.
 \end{definition}
 
-The word ``completely'' refers to the entire tower of matrix amplifications. In finite dimensions it is enough to test $n=d$, but the all-$n$ formulation is the one which makes sense for general operator systems and makes stability under tensor products transparent. One should keep the physical picture in mind: $M_n$ is not a technical nuisance; it is the algebra of the ancilla.
+Did we put the auxiliary system on the wrong side? Under the identification $M_n(M_d)=M_n\otimes M_d$ we have $\Phi^{(n)}=\Id_{M_n}\otimes\Phi$. Interchanging the two factors on both the input and the output by the unitaries $\xi\otimes\eta\mapsto\eta\otimes\xi$ gives precisely the map $\Phi\otimes\Id_{M_n}$ considered above. Thus the two tests for positivity are equivalent.
 
-We should now verify that this extra requirement is doing real work. Positivity alone is not stable under adjoining an idle ancillary system. The standard counterexample is transposition. It preserves the spectrum of an individual density matrix and hence looks harmless on one system, but it produces a negative operator when applied to half of an entangled state. We include the computation in full because the same calculation also underlies the partial-transpose entanglement test.
+\smallskip
+Here is an operation for which the preceding distinction matters. Fix the usual basis of $\C^2$ and transpose each density matrix. This is affine, trace-preserving and even reversible. Let us try to apply it to just one of two qubits, as in \cite[Proposition~4.7, p.~21]{HarrisPandeyEntanglement2016}.
 
 \begin{proposition}{Partial Transpose Is Not Positive}{prop:partial_transpose_not_positive}
-The transpose $\transpose{\cdot}:M_2\to M_2$ is positive, but
-\[
-\transpose{\cdot}\otimes\Id_{M_2}
-\]
-is not positive.  In particular, the transpose is not completely positive and cannot be a quantum channel.
+The transpose $\transpose{\cdot}\colon M_2\to M_2$ is positive and fails to be $2$-positive. In particular, Alice cannot apply the transpose to her half of every two-qubit preparation.
 \end{proposition}
 
 \begin{proof}
-If $a\geq0$, write $a=b^*b$.  Then
-\[
-a^{\mathsf T}=b^{\mathsf T}\overline b
-=(\overline b)^*\overline b\geq0,
-\]
-so transposition is positive.  Now let
-\[
-\Phi^+=\frac1{\sqrt2}(e_0\otimes e_0+e_1\otimes e_1).
-\]
-Expanding its rank-one projection in matrix units gives
-\[
-\Phi^+\Phi^{+*}=\frac12\sum_{i,j=0}^1E_{ij}\otimes E_{ij}.
-\]
-Partial transposition on the first factor yields
-\[
-(\transpose{\cdot}\otimes\Id)(\Phi^+\Phi^{+*})
-=\frac12\sum_{i,j=0}^1E_{ji}\otimes E_{ij}
-=\frac12F,
-\]
-where $F(\xi\otimes\eta)=\eta\otimes\xi$ is the flip.  The flip acts by $-1$ on the singlet vector
-\[
-\Psi^-=\frac1{\sqrt2}(e_0\otimes e_1-e_1\otimes e_0).
-\]
-Hence $F/2$ has eigenvalue $-1/2$ and is not positive.
+If $a\geq0$, write $a=\dual{b}b$. Then $\transpose{a}=\transpose{b}\overline b=\dual{(\overline b)}\,\overline b\geq0$. Now let
+\[\Phi^+=\tfrac1{\sqrt2}(e_0\otimes e_0+e_1\otimes e_1),\qquad
+\Psi^-=\tfrac1{\sqrt2}(e_0\otimes e_1-e_1\otimes e_0).\]
+Use \Cref{const: unit vectors form density operators} to prepare $P_{\Phi^+}$. In terms of the matrix units $E_{ij}$ we obtain
+\[P_{\Phi^+}=\tfrac12\sum_{i,j=0}^1E_{ij}\otimes E_{ij},\qquad
+(\transpose{\cdot}\otimes\Id_{M_2})(P_{\Phi^+})
+=\tfrac12\sum_{i,j=0}^1E_{ji}\otimes E_{ij}=\tfrac12 F,\]
+where $F(\xi\otimes\eta)=\eta\otimes\xi$. Since $F\Psi^-=-\Psi^-$, the purported output assigns the probability $-1/2$ to the event $\C\Psi^-$.
 \end{proof}
 
-The negative eigenvalue is not a defect of the Bell state; it is the certificate that transposition cannot be localized to one tensor factor as a physical process. This is precisely the phenomenon which the word ``completely'' is designed to exclude.
-
-There is also a useful dynamical interpretation of why transposition looked plausible in the first place.
+Why would one have been interested in transposition as a physical transformation in the first place?
 
 \begin{remark}{}{rem:partial_transpose_and_time_reversal}
-In a basis in which the Hamiltonian is real, complex conjugation reverses the Schr\"odinger evolution in time; on density operators this is transposition.  The proposition says that such a reversal may be meaningful for an entire closed system, but it cannot be applied selectively to one member of an entangled pair as a physical operation.
+Suppose the Hamiltonian $h$ is real in the chosen basis. With $U_t=\exp(-ith)$, we have $\overline{U_t}=U_{-t}$. Consequently,
+\[\transpose{(U_t\rho\dual{U_t})}=U_{-t}\transpose{\rho}\dual{U_{-t}},\]
+since conjugation and transposition agree on self-adjoint matrices. This relation between two evolutions does not furnish Alice with a device for transposing her share of an arbitrary preparation.
 \end{remark}
 
-Complete positivity is operationally correct, but the definition still asks us to check infinitely many amplifications. We therefore want an intrinsic description of these maps. The Choi--Kraus theorem supplies two of them at once: complete positivity is equivalent to positivity of one canonically associated matrix, and it is also equivalent to an operator-sum formula.
-
-The canonical matrix is obtained by applying $\Phi$ to one half of the maximally entangled vector. This is exactly the state on which a failure of complete positivity ought to be visible, so the Choi construction is not an arbitrary trick.
+In the proof we used a very particular preparation. To see what makes it useful, put $\Omega=\sum_{i=1}^d e_i\otimes e_i$. In $\Omega\dual{\Omega}$ every matrix unit in the first factor comes with its own label $E_{ij}$ in the second. So by applying the map to the first factor we retain a record of the image of \emph{every} matrix unit. The surprising point is that positivity on this one input suffices. See \cite[Theorem~2.22, pp.~82--84]{WatrousTQI2018} for non-zero maps. We include the zero map by allowing a single zero Kraus operator.
 
 \begin{theorem}{Finite-Dimensional Choi--Kraus Theorem}{thm:choi_kraus_operations_lectures}
-For a linear map $\Phi:M_d\to M_r$, TFAE:
+For a linear map $\Phi\colon M_d\to M_r$, TFAE.
 \begin{enumerate}
-    \item $\Phi$ is completely positive;
-    \item the Choi operator
-    \[
-    C_\Phi\defeq\sum_{i,j=1}^d\Phi(E_{ij})\otimes E_{ij}
-    \]
-    is positive;
-    \item there are operators $A_1,\ldots,A_m:\C^d\to\C^r$ such that
-    \[
-    \Phi(a)=\sum_{k=1}^mA_kaA_k^*
-    \]
-    for every $a\in M_d$.
+    \item $\Phi$ is completely positive.
+    \item The Choi matrix $C_\Phi\defeq\sum_{i,j=1}^d\Phi(E_{ij})\otimes E_{ij}$ is positive.
+    \item There exist $A_1,\ldots,A_m\in\Bs(\C^d,\C^r)$ such that $\Phi(a)=\sum_{k=1}^m A_ka\dual{A_k}$ for all $a\in M_d$.
 \end{enumerate}
-The operators $A_k$ are called Kraus operators.
+The operators in $(3)$ are called \emph{Kraus operators} for $\Phi$.
 \end{theorem}
-
 \begin{proof}
-Suppose first that the operator-sum formula holds.  For $x\geq0$ in $M_d\otimes M_n$,
-\[
-(\Phi\otimes\Id_n)(x)
-=\sum_k(A_k\otimes1_n)x(A_k^*\otimes1_n)\geq0,
-\]
-so $\Phi$ is completely positive.  This proves that the third condition implies the first.
+Since $C_\Phi=(\Phi\otimes\Id_{M_d})(\Omega\dual{\Omega})$, we have $(1)\Rightarrow(2)$. Conversely, suppose $C_\Phi\geq0$. By the spectral theorem we can write $C_\Phi=\sum_k v_k\dual{v_k}$ with $v_k\in\C^r\otimes\C^d$, absorbing the square roots of the eigenvalues into the vectors.
 
-Conversely, let $\Omega=\sum_{i=1}^de_i\otimes e_i$ and form the Choi operator
-\[
-C_\Phi=(\Phi\otimes\Id_d)(\Omega\Omega^*)
-=\sum_{i,j=1}^d\Phi(E_{ij})\otimes E_{ij}.
-\]
-Complete positivity gives $C_\Phi\geq0$, proving that the first condition implies the second.  Conversely, suppose that $C_\Phi\geq0$ and choose vectors $v_1,\ldots,v_m\in\C^r\otimes\C^d$ such that
-\[
-C_\Phi=\sum_{k=1}^mv_kv_k^*.
-\]
-Write $v_k=\sum_{\alpha,i}(A_k)_{\alpha i}f_\alpha\otimes e_i$; this reshapes each $v_k$ into an operator $A_k:\C^d\to\C^r$.  Comparing the coefficient of $E_{ij}$ in the second tensor factor gives
-\[
-\Phi(E_{ij})=\sum_kA_kE_{ij}A_k^*.
-\]
-Since the matrix units form a basis, the formula holds for every $a\in M_d$.
+\begin{claim}
+The map
+\[\operatorname{vec}:\Bs(\C^d,\C^r)\to\C^r\otimes\C^d\ ,\ A\mapsto v_A\defeq\sum_{i=1}^d Ae_i\otimes e_i\]
+is a linear isomorphism. Moreover, for every $A\in\Bs(\C^d,\C^r)$ we have
+\[v_A\dual{v_A}=\sum_{i,j=1}^d AE_{ij}\dual{A}\otimes E_{ij}.\]
+\end{claim}
+Writing a vector uniquely as $\sum_i w_i\otimes e_i$ recovers $A$ by $Ae_i=w_i$. The second assertion follows by applying $A\otimes I_d$ to $\Omega$ and expanding the resulting rank-one operator.
+
+\noindent\rule{8cm}{0.4pt}
+
+Choose $A_k$ with $v_{A_k}=v_k$. Comparing the coefficients of $E_{ij}$ in the second tensor factor gives $\Phi(E_{ij})=\sum_k A_kE_{ij}\dual{A_k}$. Linearity proves $(3)$. Finally, for each $n\in\N$ and $x\in(M_d\otimes M_n)^+$ we have
+\[(\Phi\otimes\Id_{M_n})(x)=\sum_k(A_k\otimes I_n)x(\dual{A_k}\otimes I_n)\geq0,\]
+which proves $(3)\Rightarrow(1)$.
 \end{proof}
 
-The theorem replaces an infinite family of positivity tests by a concrete list of operators. Conversely, every Kraus formula is manifestly stable under adjoining an ancilla, since amplification simply replaces $A_k$ by $A_k\otimes1$. This is why the operator-sum representation is the natural working description of a finite-dimensional quantum operation.
-
-We have so far classified complete positivity but have not imposed the normalization appropriate to deterministic or probabilistic processes. The trace condition becomes an elementary identity among the Kraus operators.
-
-\begin{corollary}{}{cor:kraus_trace_conditions}
-For $\Phi(a)=\sum_kA_kaA_k^*$, TFSH:
-\begin{enumerate}
-    \item $\Phi$ is trace-preserving iff $\sum_kA_k^*A_k=1_d$;
-    \item $\Phi$ is trace-nonincreasing on positive elements iff $\sum_kA_k^*A_k\leq1_d$.
-\end{enumerate}
-\end{corollary}
-
-\begin{proof}
-Cyclicity of the trace gives
-\[
-\Tr(\Phi(a))=\Tr\!\left(a\sum_kA_k^*A_k\right).
-\]
-Testing against all positive $a$ proves both assertions.
-\end{proof}
-
-Thus equality corresponds to a process which always occurs, while the inequality corresponds to one branch of a process which occurs only with some probability. This distinction will become the difference between a channel and one outcome of an instrument.
-
-We can now give the definition we were aiming for. It is important that it comes \emph{after} the ancilla discussion: ``positive and trace-preserving'' would have been an attractive but incorrect definition.
-
-\begin{definition}{}{def:quantum_channel_finite_dimensional}
-A finite-dimensional quantum channel is a completely positive trace-preserving map
-\[
-\Phi:\Mat{d}{d}{\C}\to\Mat{r}{r}{\C}.
-\]
-Its Hilbert--Schmidt adjoint $\Phi^\dagger:\Mat{r}{r}{\C}\to\Mat{d}{d}{\C}$ is unital and completely positive and is characterized by
-\[
-\Tr(\Phi(\rho)a)=\Tr(\rho\Phi^\dagger(a)).
-\]
-The first picture evolves states; the adjoint picture pulls observables backwards.
-\end{definition}
-
-The two pictures contain the same information but emphasize different questions. In the Schr\"odinger picture we ask how preparations change; in the Heisenberg picture we ask which initial observable has the same expectation as a given final observable. The adjoint of trace preservation is unitality, and complete positivity survives taking the adjoint.
-
-Before proceeding to examples, we should check that these transformations can actually be organized into a sensible theory of processes. We must be able to do nothing, perform processes sequentially, choose one at random, and apply independent processes in parallel.
-
-\begin{proposition}{}{prop:channel_composition_and_parallel_composition}
-Identity maps are channels, and channels are closed under composition, convex combinations and tensor products.  Consequently they form a symmetric monoidal category whose objects are finite-dimensional quantum systems.
-\end{proposition}
-
-\begin{proof}
-Trace preservation is immediate in each case.  Complete positivity is preserved by composition and positive linear combinations, while the tensor-product assertion follows from the Kraus form established in \Cref{thm:choi_kraus_operations_lectures}.
-\end{proof}
-
-This elementary closure statement is the categorical reason that channels are the morphisms of finite-dimensional quantum information theory. Composition is sequential execution, tensor product is parallel execution, and convex combination is external classical randomization.
-
-Here are the two basic examples one should keep in mind. The first preserves all information; the second erases directional information in a maximally symmetric way.
-
-\begin{example}{Reversible and Isotropic Processes}{exam:unitary_and_depolarizing_channels}
-A unitary $U:H\to H$ gives the reversible channel $\rho\mapsto U\rho U^*$.  At the opposite extreme, the $d$-dimensional depolarizing channel
-\[
-\Phi_p(\rho)=p\rho+(1-p)\frac{1_d}{d}
-\]
-mixes the input with the maximally mixed state.  Its unitary covariance explains why it is the canonical isotropic noise model.
-\end{example}
-
-The depolarizing map is useful precisely because it introduces noise without selecting a preferred basis. Between unitary evolution and complete depolarization lie the irreversible processes encountered in open systems. Their apparent irreversibility has a very specific origin.
-
-We record that origin now, although the explicit environment construction will be given in the next subsection.
-
-\begin{remark}{}{rem:environment_realization_of_channels}
-By \Cref{const:channel_from_unitary_environment}, every finite-dimensional channel is obtained by an isometric interaction with an environment followed by a partial trace.  After enlarging the environment, the isometry extends to a unitary interaction.  The channel formalism therefore describes reversible dynamics together with inaccessible degrees of freedom, rather than postulating fundamental nonunitarity.
+\begin{remark}{}{rem: Kraus space from Choi range}
+The decomposition of $C_\Phi$ into rank-one operators need not be unique. Nevertheless, its range is $\Span\{v_{A_k}\}_k$, since a vector belongs to its kernel iff it is orthogonal to each $v_{A_k}$. By the claim, the space $\Span\{A_k\}_k$ is therefore independent of the choice of Kraus operators. We will need exactly this observation in discussing error correction.
 \end{remark}
 
+So far we have not used the requirement that probabilities add up to one. What condition does this impose on the $A_k$?
+
+\begin{corollary}{}{cor:kraus_trace_conditions}
+For $\Phi(a)=\sum_k A_ka\dual{A_k}$, TFSH.
+\begin{enumerate}
+    \item $\Phi$ is trace-preserving iff $\sum_k\dual{A_k}A_k=I_d$.
+    \item $\Tr(\Phi(a))\leq\Tr(a)$ for every $a\geq0$ iff $\sum_k\dual{A_k}A_k\leq I_d$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Put $D=I_d-\sum_k\dual{A_k}A_k$. Cyclicity gives $\Tr(a)-\Tr(\Phi(a))=\Tr(aD)$. For $a=P_\xi$ the latter is $\inp{D\xi}{\xi}$. Thus equality for all inputs forces $D=0$ and the inequality forces $D\geq0$. Conversely, if $a,D\geq0$, then $\Tr(aD)=\Tr(a^{1/2}Da^{1/2})\geq0$, and this vanishes for $D=0$.
+\end{proof}
+
+Which of these two conditions should we impose on a device? If we retain only those runs in which a specified bulb lights up, the trace of the output gives the probability of this event. We will return to this case in \Cref{def:quantum_instrument}. For a device which always returns an output we have the following definition, cf.~\cite[Definition~2.13, p.~73, and Corollary~2.27, p.~89]{WatrousTQI2018}.
+
+\begin{definition}{}{def:quantum_channel_finite_dimensional}
+Let $H,K\in\Hilb$ be finite-dimensional. A \emph{quantum channel} from $H$ to $K$ is a completely positive trace-preserving map $\Phi\colon\Bs(H)\to\Bs(K)$.
+\end{definition}
+
+Suppose we apply $\Phi$ to $\rho$ and then measure $b\in\selfadjointpart{\Bs(K)}$. Can we compute the expectation directly in the original preparation?
+
+\begin{terminology}{}{term: two pictures of a channel}
+The action of $\Phi$ on density operators is called the Schr\"odinger picture. In the Heisenberg picture we use the Hilbert--Schmidt adjoint $\Phi^\dagger\colon\Bs(K)\to\Bs(H)$. Indeed, if $\Phi(a)=\sum_k A_ka\dual{A_k}$, then
+\[\Phi^\dagger(b)=\sum_k\dual{A_k}bA_k,\qquad
+ \Tr(\Phi(a)b)=\Tr(a\Phi^\dagger(b)).\]
+These identities follow by cyclicity. Thus $\Phi^\dagger$ is completely positive and unital by \Cref{cor:kraus_trace_conditions}. In particular $\expect{\Phi(\rho)}{b}=\expect{\rho}{\Phi^\dagger(b)}$.
+\end{terminology}
+
+Given two devices, we can put one after the other, operate them in parallel or use a coin to choose between them if their inputs and outputs have the same type. Let us verify that all three procedures stay within our definition.
+
+\begin{proposition}{}{prop:channel_composition_and_parallel_composition}
+The non-zero finite-dimensional Hilbert spaces, with channels as morphisms, form a symmetric monoidal category under tensor product. Each set of morphisms is convex.
+\end{proposition}
+\begin{proof}
+Let $\Phi,\Psi$ have Kraus families $(A_i)_i,(B_j)_j$, respectively. Whenever the indicated operations make sense we obtain the following Kraus families.
+\[\begin{array}{c|c}
+ \Psi\circ\Phi &(B_jA_i)_{j,i}\\
+ \Phi\otimes\Psi &(A_i\otimes B_j)_{i,j}\\
+ t\Phi+(1-t)\Psi,\quad 0\leq t\leq1 &(\sqrt t A_i)_i,\ (\sqrt{1-t}B_j)_j
+\end{array}\]
+In each case the sum of the adjoint products is the identity by \Cref{cor:kraus_trace_conditions}. For the identity channel take the single operator $1_H$. Functoriality of the tensor product follows by evaluating on elementary tensors. The unit object is $\C$ and the associativity, unit and symmetry isomorphisms are conjugations by the corresponding Hilbert space unitaries. Their coherence follows from that of these unitaries.
+\end{proof}
+
+How much of the input can we recover from the output? Let us consider the following two examples on the same space.
+
+\begin{example}{Reversible and Isotropic Processes}{exam:unitary_and_depolarizing_channels}
+Conjugation by a unitary $U$ is a channel with inverse given by conjugation by $\dual{U}$. On the other hand, the channel $D\colon M_d\to M_d$ with Kraus operators $E_{ij}/\sqrt d$ sends $a$ to $\Tr(a)I_d/d$. Thus every preparation gives the same output. By the preceding proposition
+\[\Phi_p(a)=pa+(1-p)\Tr(a)I_d/d\qquad (0\leq p\leq1)\]
+defines a channel. It is called the depolarizing channel. Since $\Phi_p(Ua\dual{U})=U\Phi_p(a)\dual{U}$, the noise does not distinguish between bases.
+\end{example}
+
+\begin{remark}{}{rem:environment_realization_of_channels}
+Suppose $\Phi:\Bs(H)\to\Bs(K)$ is a channel with Kraus operators $A_1,\ldots,A_m$. By \Cref{cor:kraus_trace_conditions}, the map
+\[V:H\to K\otimes\C^m\ ,\ \xi\mapsto\sum_{i=1}^m A_i\xi\otimes e_i\]
+is an isometry. In particular, we can recover $\xi$ from $V\xi$. So where was the information lost? In the formula for the channel we summed over the index $i$. In \Cref{const:channel_from_unitary_environment} we will interpret this sum as discarding a system, and realize the interaction itself by a unitary after adjoining suitable auxiliary spaces.
+\end{remark}
+
+\subsubsection*{Which errors can we correct?}
+
+Suppose Alice sends a binary string to Bob and at most $t$ bits are flipped. Can Bob recover the message without knowing which bits were flipped? We must decide which strings Alice may send in the first place.
+
+\begin{terminology}{}{term: binary code and distance}
+Let $n\in\N$. A binary code is a non-empty subset $C\subseteq\{0,1\}^n$. It is linear iff it is a subspace of $\mathbb F_2^n$. The Hamming distance $d_H(x,y)$ is the number of coordinates on which $x$ and $y$ differ. We put $d(C)=\min_{x\neq y\in C}d_H(x,y)$, with $d(C)=\infty$ for a singleton.
+\end{terminology}
+
+\begin{proposition}{Classical Distance Criterion}{prop:classical_binary_distance_criterion}
+For $t\in\N_0$, $C$ corrects every pattern of at most $t$ bit flips iff $d(C)\geq2t+1$.
+\end{proposition}
+\begin{proof}
+Bob can decode iff the closed Hamming balls of radius $t$ about distinct codewords are disjoint. A common point implies distance at most $2t$ by the triangle inequality. Conversely, if $x$ and $y$ differ in $k\leq2t$ positions, changing $\lfloor k/2\rfloor$ of these in $x$ to agree with $y$ gives a point of both balls.
+\end{proof}
+
+For a quantum code we could insist that the outputs associated to different basis vectors be distinguishable. Would this suffice? Measuring in the given basis and recording the answer preserves the basis states but destroys the relative phases in a superposition. We must be able to recover \emph{every} preparation on the code.
+
+\begin{definition}{}{def: exact quantum error correction}
+Let $\Phi\colon\Bs(H)\to\Bs(K)$ be a channel. A non-zero subspace $C\subseteq H$ is an \emph{exactly correctable code} for $\Phi$ iff there exists a channel $\mathcal R\colon\Bs(K)\to\Bs(H)$ with $\mathcal R(\Phi(\rho))=\rho$ for all $\rho\in\Ds(H)$ whose range lies in $C$.
+\end{definition}
+
+How do we test for the existence of $\mathcal R$ using just the operators describing the errors? We follow \cite[Theorem~5.1, pp.~30--33]{HarrisPandeyEntanglement2016}.
+
+\begin{theorem}{Knill--Laflamme}{thm:knill_laflamme_special_topics}
+Let $P$ be the orthogonal projection onto $C$ and $(A_i)_{i=1}^m$ a Kraus family for $\Phi$. Then $C$ is exactly correctable iff there are scalars $\lambda_{ij}$ such that
+\[\forall i,j\colon\qquad P\dual{A_i}A_jP=\lambda_{ij}P.\]
+\end{theorem}
+\begin{proof}
+Suppose $\mathcal R$ exists and has Kraus operators $B_s$. For every unit vector $\xi\in C$ we have
+\[P_\xi=\sum_{s,i}(B_sA_i\xi)\dual{(B_sA_i\xi)}.\]
+Every vector on the right lies in $\C\xi$, as we see by testing on $\xi^\perp$. Thus $B_sA_iP=c_{si}P$ for some scalar $c_{si}$, since a linear map preserving every line is scalar on $C$. Inserting $\sum_s\dual{B_s}B_s=1_K$ between $\dual{A_i}$ and $A_j$ gives the required identity with $\lambda_{ij}=\sum_s\overline{c_{si}}c_{sj}$.
+
+\smallskip
+Conversely, the matrix $\Lambda=[\lambda_{ij}]$ is positive since it is the Gram matrix $[\inp{A_j\xi}{A_i\xi}]$ for any unit vector $\xi\in C$. Also, $\Tr(\Lambda)=1$ by trace preservation. Take a unitary $U=[u_{ij}]$ diagonalizing $\Lambda$ and put $D_j=\sum_i u_{ij}A_i$. Then
+\[\sum_j D_j a\dual{D_j}=\Phi(a),\qquad
+ P\dual{D_i}D_jP=\delta_{ij}d_jP,\qquad
+ \dual{U}\Lambda U=\operatorname{diag}(d_1,\ldots,d_m).\]
+Indeed, the first sum uses $\sum_j u_{ij}\overline{u_{kj}}=\delta_{ik}$ and the second identity is the matrix multiplication on the right.
+
+\begin{claim}
+For $d_j>0$ put $W_j=d_j^{-1/2}D_jP$. Then the $W_j$ restrict to isometries of $C$ with pairwise orthogonal ranges.
+\end{claim}
+This follows from $\dual{W_i}W_j=\delta_{ij}P$. For $d_j=0$, $D_jP=0$, so we can omit these indices.
+
+\noindent\rule{8cm}{0.4pt}
+
+Bob can now undo each of these isometries on its range. Put $Q=1_K-\sum_jW_j\dual{W_j}$, choose $\tau\in\Ds(H)$ and define
+\[\mathcal R(b)=\sum_j\dual{W_j}bW_j+\Tr(Qb)\tau.\]
+To see that the last term is cp, write $\tau=\sum_l t_l P_{\eta_l}$ and take Kraus operators $\sqrt{t_l}\eta_l\dual{\zeta_k}$ for an orthonormal basis $(\zeta_k)_k$ of $QK$. Their adjoint products sum to $Q$, so $\mathcal R$ is a channel. If $\rho=P\rho P$, then $\Phi(\rho)=\sum_jd_jW_j\rho\dual{W_j}$. The last term vanishes on this output and we recover $\sum_jd_j\rho=\rho$.
+\end{proof}
+
+What has Bob learnt in the course of this procedure? In the notation of the proof, the projection $W_j\dual{W_j}$ clicks with probability
+\[\Tr\big(W_j\dual{W_j}\Phi(\rho)\big)=d_j\Tr(\rho)=d_j\]
+on every code preparation. Thus the outcome tells Bob which isometry to undo and gives him no information whatsoever about the state which Alice encoded. This is precisely what failed when we tried to measure a basis of the code.
+
+\smallskip
+Do we need to know how likely each error is before we can correct it? The proof gives a little more than the statement suggests.
+
+\begin{remark}{}{rem: common recovery on a kraus span}
+The same recovery works for every channel with Kraus operators in $\Span\{A_i\}_i$. Indeed, write such an operator as $B=\sum_j b_jD_j$. Then $BP=\sum_{d_j>0} b_j\sqrt{d_j}W_j$, so the recovery above sends $B\rho\dual{B}$ to $(\sum_j\abs{b_j}^2d_j)\rho$ for every preparation on $C$. Summing over the Kraus family gives a multiple of $\rho$. The multiple is $1$ by trace preservation.
+\end{remark}
+
+For example, suppose Alice wants to protect one qubit against an error on any one of nine qubits. A priori there are infinitely many choices of the error even if we know which qubit was affected. But $I_2,\sigma_x,\sigma_y,\sigma_z$ form a basis of $M_2$. Thus, it suffices to consider the identity and the $27$ operators obtained by applying a single non-identity Pauli matrix at a single site. Let us see how the following code accomplishes this, cf.~\cite[Section~5.2, pp.~35--36, and Theorem~5.6, pp.~37--38]{HarrisPandeyEntanglement2016}.
+
+\begin{example}{Shor's Nine-Qubit Code}{exam:shor_nine_qubit_code}
+In $(\C^2)^{\otimes3}$ put $g_\pm=(e_0^{\otimes3}\pm e_1^{\otimes3})/\sqrt2$. The two vectors are orthonormal. Encode the two basis vectors of a qubit by
+\[\lvert0_L\rangle=g_+^{\otimes3},\qquad
+  \lvert1_L\rangle=g_-^{\otimes3},\]
+and let $P$ project onto their span. To treat the $28$ errors simultaneously, divide each by $\sqrt{28}$ and take these as the Kraus operators of a channel.
+
+\begin{claim}
+If $D$ acts on at most two sites and as the identity elsewhere, then $PDP$ is a scalar multiple of $P$.
+\end{claim}
+At least one of the three blocks is untouched. Its contribution to an off-diagonal matrix coefficient is $\inp{g_+}{g_-}=0$. To compare the diagonal coefficients, expand $D$ as a sum of elementary tensors supported on the same sites. On each block the resulting factor $T$ leaves at least one qubit untouched. Thus both cross terms vanish, since each contains a factor $\inp{e_0}{e_1}$ or $\inp{e_1}{e_0}$. Consequently
+\[\inp{Tg_\pm}{g_\pm}
+ =\tfrac12\left(\inp{Te_0^{\otimes3}}{e_0^{\otimes3}}
+              +\inp{Te_1^{\otimes3}}{e_1^{\otimes3}}\right).\]
+The right hand side is independent of the sign. Multiplying over the three blocks and adding over the elementary tensors gives the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+Each product $\dual{A_i}A_j$ acts on at most two sites. Apply \Cref{thm:knill_laflamme_special_topics,rem: common recovery on a kraus span} to obtain one recovery channel for all the errors under consideration.
+\end{example}
+
+\subsubsection*{Which messages can we distinguish?}
+
+What information about $\Phi$ did we actually use in deciding if a given code was correctable? Only the linear span of the products $\dual{A_i}A_j$. Let us give this space a name, following \cite[Proposition~7.9 and Definition~7.10, pp.~50--51]{HarrisPandeyEntanglement2016}.
+
+\begin{definition}{}{def:noncommutative_confusability_graph}
+The \emph{noncommutative confusability graph} of $\Phi\colon\Bs(H)\to\Bs(K)$ is
+\[S_\Phi\defeq\Span\{\dual{A_i}A_j\mid 1\leq i,j\leq m\}\subseteq\Bs(H).\]
+This is a unital self-adjoint linear subspace, also called a concrete \emph{operator system}.
+\end{definition}
+
+Indeed, taking adjoints interchanges $i$ and $j$, and $\sum_i\dual{A_i}A_i=1_H$. The space depends only on $\Span\{A_i\}_i$ by sesquilinearity and hence only on the channel by \Cref{rem: Kraus space from Choi range}. The Knill--Laflamme condition now reads $PS_\Phi P=\C P$.
+
+\smallskip
+Let us reformulate \Cref{thm:knill_laflamme_special_topics} in this language. If $P$ is the projection onto a non-zero code, then
+\[C\text{ is exactly correctable for }\Phi\quad\Longleftrightarrow\quad
+  P S_\Phi P=\C P.\]
+Indeed, the equations in the theorem give the inclusion in $\C P$, and the reverse inclusion follows from $1_H\in S_\Phi$. Thus no observable in this space distinguishes two preparations supported on the code. Conversely, if every such observable has the same expectation in every vector state on $C$, polarization on $C$ gives the scalar compression condition. This is an instance of \Cref{def:gpt_operational_equivalence} with the set of tests restricted.
+
+\smallskip
+Suppose instead that Alice wishes to send Bob one of $k$ \emph{classical} messages in a single use of $\Phi$. We no longer ask for the recovery of superpositions of the codewords. What remains of the condition on $S_\Phi$? We follow \cite[Definition~7.12, Proposition~7.13 and Theorem~7.14, p.~51]{HarrisPandeyEntanglement2016}.
+
+\begin{lemma}{}{lem: orthogonal supports and perfect discrimination}
+Let $\rho_1,\ldots,\rho_k\in\Ds(K)$. Bob can distinguish these preparations with certainty iff the subspaces $\operatorname{ran}\rho_s$ are pairwise orthogonal.
+\end{lemma}
+\begin{proof}
+For a test with outcomes $1,\ldots,k$, let $F_s$ be the effect corresponding to the answer $s$, as in \Cref{exam:gpt_quantum_system_overview}. If Bob is always right then $\Tr(F_s\rho_t)=\delta_{st}$. For $s\ne t$, the positive matrix $\rho_t^{1/2}F_s\rho_t^{1/2}$ has trace zero, hence $F_s$ vanishes on $\operatorname{ran}\rho_t$. Applying the same argument to $1_K-F_s$ and $\rho_s$ shows that $F_s$ is the identity on $\operatorname{ran}\rho_s$. These eigenspaces are orthogonal. Conversely, measure the range projections, adding the projection onto the remaining orthogonal complement to the first outcome.
+\end{proof}
+
+\begin{proposition}{}{prop:zero_error_code_operator_system}
+Unit vectors $\xi_1,\ldots,\xi_k\in H$ yield perfectly distinguishable outputs $\Phi(P_{\xi_s})$ iff
+\[\forall s\neq t\ \forall a\in S_\Phi\colon\qquad \inp{\xi_s}{a\xi_t}=0.\]
+\end{proposition}
+\begin{proof}
+The range of $\Phi(P_{\xi_s})=\sum_i(A_i\xi_s)\dual{(A_i\xi_s)}$ is precisely the span of the $A_i\xi_s$. By \Cref{lem: orthogonal supports and perfect discrimination} we therefore need $\inp{A_i\xi_s}{A_j\xi_t}=\inp{\xi_s}{\dual{A_i}A_j\xi_t}=0$ for all $i,j$ whenever $s\ne t$. Taking linear combinations proves the assertion.
+\end{proof}
+
+\begin{terminology}{}{term: independence number of an operator system}
+For a concrete operator system $S\subseteq\Bs(H)$ we denote by $\alpha(S)$ the largest $k$ for which there are unit vectors satisfying the condition in \Cref{prop:zero_error_code_operator_system} with $S$ in place of $S_\Phi$. This is the \emph{independence number} of $S$. Since $1_H\in S$, the vectors are necessarily orthonormal.
+\end{terminology}
+
+In particular, $\alpha(S_\Phi)$ is the largest number of messages transmissible with zero error in one use without assistance. Mixed inputs do not improve this number. Indeed, in each spectral decomposition we may retain just one pure state with positive weight, since its output range is contained in that of the mixture.
+
+\begin{remark}{}{rem:classical_graphs_inside_operator_systems}
+Where is the graph? Take a classical channel $p\colon X\rightsquigarrow Y$ with non-empty $X,Y\in\FinSet$. In the standard bases of $\C^X$ and $\C^Y$ put
+\[A_{yx}\defeq\sqrt{p(y\mid x)}\,e_y\dual{e_x}.\]
+Here we regard a vector as a column operator. These form a Kraus family for a channel $\Phi_p$ since $\sum_{x,y}\dual{A_{yx}}A_{yx}=I_{\abs{X}}$. On a diagonal density operator with entries $q(x)$, the output is diagonal with entries $\sum_x p(y\mid x)q(x)$. Furthermore,
+\[\dual{A_{yx}}A_{y'x'}=\delta_{yy'}\sqrt{p(y\mid x)p(y'\mid x')}\,E_{xx'}.\]
+Thus $S_{\Phi_p}$ is spanned by the diagonal matrix units and the $E_{xx'}$ for which $x$ and $x'$ can give rise to a common output. Joining distinct such inputs by an edge gives the \emph{confusability graph} $G$ of $p$.
+
+\smallskip
+Could we transmit more messages by allowing Alice to use superpositions of the basis vectors?
+
+\begin{claim}
+$\alpha(S_{\Phi_p})=\alpha(G)$, where $\alpha(G)$ is the largest cardinality of an independent vertex set.
+\end{claim}
+An independent set of vertices gives us an independent family of basis vectors. Conversely, let $\xi_1,\ldots,\xi_k$ be independent for $S_{\Phi_p}$ in the sense of \Cref{term: independence number of an operator system}. Choose $x_s$ with $\xi_s(x_s)\neq0$ for each $s$. Then
+\[\inp{\xi_s}{E_{x_sx_t}\xi_t}=\xi_s(x_s)\overline{\xi_t(x_t)}\neq0.\]
+If $s\neq t$, the matrix unit $E_{x_sx_t}$ cannot belong to $S_{\Phi_p}$. This excludes both $x_s=x_t$ and adjacency of the two vertices. Thus we have found $k$ independent vertices.
+\end{remark}
+
+If we use the channel twice independently, two pairs of inputs can give the same pair of outputs iff their first coordinates can be confused and so can their second coordinates. We have just described the following graph operation, cf.~\cite[Definition~6.4, p.~41, and Section~6.2, pp.~43--47]{HarrisPandeyEntanglement2016}.
+
+\begin{definition}{}{def:strong_product_and_shannon_capacity}
+The \emph{strong product} $G\boxtimes H$ of two non-empty finite simple graphs has vertex set $V(G)\times V(H)$. Distinct pairs are adjacent iff in each coordinate the entries are equal or adjacent. The \emph{Shannon capacity} of $G$ is
+\[\Theta(G)\defeq\sup_{n\in\N}\alpha(G^{\boxtimes n})^{1/n}.\]
+Its logarithm to base $2$ is the asymptotic zero-error rate in bits per channel use.
+\end{definition}
+
+Here is the corresponding calculation for quantum channels. A Kraus family for $\Phi\otimes\Psi$ consists of the $A_i\otimes B_j$ by \Cref{prop:channel_composition_and_parallel_composition}. Taking their adjoint products gives
+\[S_{\Phi\otimes\Psi}=\Span\{\dual{A_i}A_k\otimes\dual{B_j}B_l\}_{i,j,k,l}
+ =S_\Phi\otimes S_\Psi.\]
+At present we only need the linear span of the elementary tensors in the ambient matrix algebra. Which order have we put on this space by choosing this particular realization? We will return to this question in \Cref{subsec:tensor_products_of_operator_systems_II}. Thus the largest number of messages for $n$ independent uses is $\alpha(S_\Phi^{\otimes n})$. The preparations themselves need not be product preparations.
+
+\smallskip
+Why does taking a supremum give the asymptotic rate? Put $a_n=\log_2\alpha(S_\Phi^{\otimes n})$ and $a_0=0$. Tensoring two independent families gives $a_{m+n}\geq a_m+a_n$. Fix $m\geq1$ and write $n=qm+r$ with $0\leq r<m$. Then $a_n\geq q a_m$, so $\liminf_n a_n/n\geq a_m/m$. Taking the supremum over $m$ proves
+\[\lim_{n\to\infty}\frac{a_n}{n}=\sup_{m\in\N}\frac{a_m}{m}\leq\log_2\dim H,\]
+where $H$ is the input space. Applying this to $\Phi_p$ gives the asserted interpretation of $\log_2\Theta(G)$.
+
+\subsubsection*{What if Alice and Bob have prepared a system together?}
+
+Up to this point Bob has received only the output of the channel. Suppose that, before Alice even knew which message she wanted to send, they prepared a pair of systems and each took one of them home. Now Bob can make a measurement on the channel output \emph{together with} his share of the preparation. How should this change the independence number?
+
+Let $\eta\in L\otimes R$ be their common unit vector, with Alice keeping $L$ and Bob keeping $R$. For the message $s$, Alice applies a channel from $L$ to the input space $H$ with Kraus operators $(B_{s,k})_{k=1}^q$. We can use the same $q$ for all messages by adjoining zero operators. There is a convenient way of organizing these data.
+
+\begin{construction}{}{const: isometric message encoders}
+Put $E=\C^q$ with basis $(e_k)_k$. For each message $s$ define
+\[V_s:L\to H\otimes E\ ,\ \xi\mapsto\sum_{k=1}^q B_{s,k}\xi\otimes e_k.\]
+The space $E$ records the Kraus index. It stays in Alice's laboratory.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+$V_s$ is an isometry and every isometry $L\to H\otimes E$ arises in this way.
+\end{claim}
+Indeed, $\dual{V_s}V_s=\sum_k\dual{B_{s,k}}B_{s,k}=1_L$. Conversely, expand any isometry in the chosen basis of $E$ and apply \Cref{cor:kraus_trace_conditions} to its coefficients.
+\end{construction}
+
+What does Bob actually receive? If $(A_i)_i$ is a Kraus family for $\Phi\colon\Bs(H)\to\Bs(K)$ then by \Cref{prop:channel_composition_and_parallel_composition} his preparation is
+\[\rho_s=\sum_{i,k}w_{s,i,k}\dual{w_{s,i,k}},\qquad
+w_{s,i,k}=(A_i B_{s,k}\otimes1_R)\eta\in K\otimes R.\]
+For distinct $s,t$, the ranges of $\rho_s$ and $\rho_t$ are orthogonal precisely when
+\[\inp{w_{s,i,k}}{w_{t,j,l}}
+ =\inp{\eta}{(\dual{B_{s,k}}\dual{A_i}A_jB_{t,l}\otimes1_R)\eta}=0\]
+for all $i,j,k,l$. Thus we are led to the following formulation of the assisted independence number. We use isometries to keep explicit which system Alice sends, cf.~\cite[Definitions~8.9--8.10, Remark~8.12 and Theorem~8.13, pp.~67--70]{HarrisPandeyEntanglement2016}.
+
+\begin{definition}{}{def:entanglement_assisted_independence_number}
+Let $S\subseteq\Bs(H)$ be a concrete operator system. Its \emph{entanglement-assisted independence number} $\widetilde\alpha(S)$ is the largest $M\in\N$ for which there are finite-dimensional $L,R,E\in\Hilb$, a unit vector $\eta\in L\otimes R$ and isometries $V_s\colon L\to H\otimes E$, $1\leq s\leq M$, satisfying
+\[\forall s\neq t,\quad a\in S,\quad D\in\Bs(E)\colon\qquad
+ \inp{\eta}{\big(\dual{V_s}(a\otimes D)V_t\otimes1_R\big)\eta}=0.\]
+\end{definition}
+
+Why do we test against \emph{every} $D\in\Bs(E)$ when Bob has no access to $E$? Testing against $D=E_{kl}$ extracts precisely $\dual{B_{s,k}}aB_{t,l}$. We need each of these terms separately since Bob has to distinguish the entire ranges of the two density operators.
+
+\begin{theorem}{Entanglement-Assisted Zero-Error Communication}{thm:entanglement_assisted_zero_error_operator_system}
+For a channel $\Phi\colon\Bs(H)\to\Bs(K)$, the largest number of classical messages transmissible without error in one use with prior shared entanglement equals $\widetilde\alpha(S_\Phi)$. In particular,
+\[\alpha(S_\Phi)\leq\widetilde\alpha(S_\Phi)\leq(\dim H)^2,\]
+and the first inequality can be strict.
+\end{theorem}
+\begin{proof}
+It suffices to consider a pure shared preparation. Indeed, decompose a mixed preparation into a finite convex combination of vector states. For every message the range of each output occurring with positive weight is contained in the range of the corresponding mixture. Fixing any one component therefore preserves distinguishability for all messages at once.
+
+\smallskip
+By \Cref{lem: orthogonal supports and perfect discrimination} and the preceding computation, every successful protocol gives the isometries in the definition. Conversely, expand the isometries as in \Cref{const: isometric message encoders} and use the resulting channels as encoders. Taking $a=\dual{A_i}A_j$ and $D=E_{kl}$ proves orthogonality of the outputs, so Bob can decode. Taking $L=R=E=\C$ recovers the unassisted encodings.
+
+\begin{claim}
+For any feasible family of size $M$ in the definition we have $M\leq(\dim H)^2$.
+\end{claim}
+Put $d=\dim H$. Write $\eta=\sum_j f_j\otimes r_j$ in a basis of $L$ and let $R_0=\Span\{r_j\}_j$ have dimension $r$. For each $s$ put
+\[W_s=\Span\{(B_{s,k}\otimes1_R)\eta\mid 1\leq k\leq q\}\subseteq H\otimes R_0.\]
+Taking $a=1_H$ shows that these spaces are mutually orthogonal. Expand a basis of $W_s$ in a fixed basis of $H$. Its at most $d\dim W_s$ coefficient vectors span a space $R_s\subseteq R_0$ with $W_s\subseteq H\otimes R_s$. But
+\[\eta=\sum_k(\dual{B_{s,k}}\otimes1_R)(B_{s,k}\otimes1_R)\eta\in L\otimes R_s,\]
+so $R_s=R_0$. Hence $r\leq d\dim W_s$ and $Mr\leq d\sum_s\dim W_s\leq d^2r$. Since $r>0$, this proves the claim and justifies taking a maximum.
+
+\noindent\rule{8cm}{0.4pt}
+
+Finally, consider the dense coding experiment of \cite[Example~8.4, pp.~62--63]{HarrisPandeyEntanglement2016}. Take the identity channel on $M_2$. Its operator system is $\C I_2$, so $\alpha=2$. Let Alice and Bob share $\Phi^+$ and let Alice choose one of $I_2,\sigma_x,\sigma_y,\sigma_z$ as her encoder, with $E=\C$. For two of these choices $U,V$ we obtain
+\[\inp{(U\otimes I_2)\Phi^+}{(V\otimes I_2)\Phi^+}
+ =\tfrac12\sum_{j=0}^1\inp{Ue_j}{Ve_j}=\tfrac12\Tr(\dual{V}U).\]
+The four matrices are pairwise orthogonal for the trace inner product. Hence Bob receives one of four orthonormal vectors, attaining the upper bound $\widetilde\alpha=4$.
+\end{proof}
+
+\begin{remark}{}{rem:future_cb_map_topics}
+We have compared preparations by asking whether Bob can distinguish them with certainty. If we allow errors, we will need a quantitative measure of distinguishability. Suppose we are given one of two channels $\Phi,\Psi$ and would like to decide which one it is. Are we allowed to prepare a joint state, send only one of its constituents through the device and subsequently measure both constituents? Recall what a difference this made in \Cref{prop:partial_transpose_not_positive}. This is one motivation for studying norms of maps at all matrix levels in \Cref{sec:the_category_of_operator_spaces}. In the trace-norm formulation the resulting norm on differences of channels is the diamond norm. Its dual description leads to completely bounded maps, operator-space duality and Wittstock's decomposition theorem.
+\end{remark}
+
+\newpage
+Recall from NCG I that a representation of a $\dual{C}$-algebra on a Hilbert space makes the latter a module over the algebra. We have associated an operator system $S_\Phi$ to a channel. What becomes of a code if we pass to the algebra generated by this system?
+
+\begin{Question}{}{que:codes_as_modules_or_bimodules}
+Can exact and approximate quantum codes be organized as modules, correspondences or bimodules over the error algebra generated by $S_\Phi$?
+\end{Question}
+\begin{Answer}{}{ans: codes and error algebra invariance}
+Let us first ask whether an exactly correctable code is a submodule of the space in which we encoded the information. Suppose we append a qubit in the state $e_0$ and a device flips this qubit with probability $\tfrac12$. Thus, putting $H=\C^2\otimes\C^2$ and $U=I_2\otimes\sigma_x$, we have the channel
+\[\Phi:\Bs(H)\longrightarrow\Bs(H)\ ,\ a\longmapsto\tfrac12(a+Ua\dual{U}).\]
+Let $C=\C^2\otimes\C e_0$ and denote by $P$ the orthogonal projection onto $C$.
+
+\begin{claim}
+The code $C$ is exactly correctable, although it is not invariant under the error algebra.
+\end{claim}
+Indeed, the Kraus operators $1_H/\sqrt2$ and $U/\sqrt2$ give $S_\Phi=\Span\{1_H,U\}$. Since $U=U^\star$ and $U^2=1_H$, this is already an algebra. Now
+\[UC=C^\perp,\qquad PUP=0,\qquad PS_\Phi P=\C P.\]
+The first equality rules out invariance and the last one gives exact correctability by \Cref{thm:knill_laflamme_special_topics}.
+
+\smallskip
+What does the recovery do in this example? We check the second qubit and flip it back if necessary. The corresponding map is
+\[\mathcal R:\Bs(H)\longrightarrow\Bs(H)\ ,\ b\longmapsto PbP+PUbUP.\]
+It is a channel since $P+UPU=1_H$. For $a=PaP$ the two summands of $\mathcal R(\Phi(a))$ are both $a/2$. In particular, we did not need to learn anything about the first qubit.
+
+\smallskip
+Even compression does not give an action of the error algebra on $C$. Indeed, $PU^2P=P$ whereas $(PUP)^2=0$. This answers the submodule question and leaves open which module structure one should use in the more general question above.
+\end{Answer}
+
+Let us return to the four messages in the proof of \Cref{thm:entanglement_assisted_zero_error_operator_system}. Before Alice sends her qubit to Bob, what can he determine by measuring just his own qubit? To answer this question we must first work out how to assign a state to one part of a joint preparation.
 
 \end{document}

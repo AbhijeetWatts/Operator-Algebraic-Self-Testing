@@ -2,72 +2,489 @@
 \documentclass[../../main.tex]{subfiles}
 
 \begin{document}
-\newpage 
+\newpage
 \subsection{Constructions of Concrete Tensor Product Structures}
 \label{subsec:tensor_products_of_operator_systems_II}
 
-% Organize the equality problems among the minimal, maximal, commuting, and
-% injective tensor products.  State the corresponding nuclearity properties
-% and isolate the comparisons relevant to tensor-product and commuting-
-% operator models in self-testing.
-
-With the abstract work of the previous subsection squared away, we will now move on to giving explicit constructions of tensor product structures that will be of interest to us. 
+Recall the two observations in \Cref{rem: condition two provides a kind of lower bound while condition three provides an upper bound}. One tells us which matrices we have to admit and the other tells us which we have to exclude. What happens if we exclude \emph{only} those matrices detected by a pair of matrix states? We will see that this recovers the tensor product we have used throughout our discussion of bipartite systems.
 
 \begin{construction}{Minimal Tensor Product Structure}{const: minimal tensor product structure}
-
-\end{construction}
-
-\begin{construction}{Maximal Tensor Product Structure}{const: maximal tensor product structure}
-
-\end{construction}
-
-The next two constructions, the commuting \& joint tensor product structures, were provided by Lucas in Lecture 3. 
-
-\begin{construction}{Commuting Tensor Product Structure}{const: commuting tensor product structure}
-Let $S,T \in \UniOpSys$. We define:
-\[\LCP(S,T) \defeq \{(\phi,\psi): H \in \Hilb, \phi \in \CP(S,\Bs(H)), \psi \in \CP(T,\Bs(H)) \land \phi(S) \ \text{commutes with} \ \psi(T)\}.\]
-Now, given $(\phi,\psi) \in \LCP(S,T)$, we define a map:
- \[\phi \cdot \psi: \tensor{\C}{S}{T} \to \Bs(H) \ , \ \tensor{}{x}{y} \mapsto (\phi \cdot \psi)(\tensor{}{x}{y}) = \phi(x)\psi(y).\]
-Using this, we can define our candidate cones. For each $n \in \N$, we define:
-\[P_n \defeq \{u \in \Mat{n}{n}{\tensor{\C}{S}{T}}|\forall (\phi,\psi) \in \LCP(S,T): \Mat{n}{n}{(\phi \cdot \psi)}(u) \geq 0\}.\]
-This leads us to the following claim. 
-\begin{claim}
-The sequence $(P_n)_{n \in \N}$ produces a matrix ordering on $\tensor{\C}{S}{T}$ with Archimedean matrix order unit $\tensor{}{1_S}{1_T}$. 
-\end{claim}
-By the definition, it is clear that each $P_n$ forms a cone. If $\alpha\in M_{n,m}$ and $u\in P_m$ then
-\[(\phi\cdot\psi)^{(n)}(\alpha u \alpha^*) = \alpha (\phi\cdot\psi)^{(m)}(u)\alpha^* \geq 0,\]
-and hence the family $\{P_n \}_{n=1}^{\infty}$ is compatible.
-%Since $\phi\cdot \psi : \Ss{}\otimes_{\max}\Ts{}\rightarrow \Bs{}(H)$
-%is completely positive, $D_n^{\max}\subseteq P_n$ for each $n\in \N$.
-%It follows that
-Let $\phi\in \States_k(S)$ and $\psi\in \States_m(T)$, and define two maps: 
-\begin{align*}
-\tilde{\phi}: S &\to \tensor{\C}{\Mat{k}{k}{\C}}{\Id_m} \ , \ x \mapsto \tilde{\phi}(x) \defeq \tensor{}{\phi(x)}{\Id_m},\\ 
-\tilde{\psi}: T &\to \tensor{\C}{\Id_k}{\Mat{m}{m}{\C}} \ , \ x \mapsto \tilde{\psi}(y) \defeq \tensor{}{\Id_k}{\psi(y)}.
-\end{align*}
-Then, we see that $(\tilde{\phi},\tilde{\psi})\in \LCP(\Ss{},\Ts{})$ and so:
-\[\forall u \in P_n: \Mat{n}{n}{\tensor{}{\phi}{\psi}}(u) = \Mat{n}{n}{\tilde{\phi}\cdot\tilde{\psi}}(u)\geq 0\]
-Thus $P_n\subseteq C_n^{\min}$ for each $n\in \N$. It now follows that $P_n \cap (-P_n) = \{0\}$ and that $1\otimes 1$ is a matrix order unit for $\{P_n \}_{n=1}^{\infty}$. Finally, we have to prove Archimedeanity. Suppose that $r(1\otimes 1)_n + u\in P_n$ for each $r > 0$. Then $(\phi\cdot\psi)^{(n)}(r(1\otimes 1)_n + u) \geq 0$ for all $(\phi,\psi)\in \LCP(\Ss{},\Ts{})$ and all $r > 0$.
-Thus $r I_{H} + (\phi\cdot\psi)^{(n)}(u) \geq 0$ for all $(\phi,\psi)\in \LCP(\Ss{},\Ts{})$ and all $r > 0$,
-which implies that $u\in P_n$. Hence, $1\otimes 1$ is an Archimediean matrix order unit.
+Let $S,T\in\UniOpSys$. For each $n\in\N$, let $C_n^{\min}$ consist of the self-adjoint $u\in M_n(\tensor{\C}{S}{T})$ for which
+\[\forall k,l\in\N\colon\ \forall\phi\in\States_k(S),\ \psi\in\States_l(T)\colon\qquad
+(\phi\otimes\psi)^{(n)}(u)\geq 0.\]
+These are the cones of \cite[Section~4, p.~277, and Definition~4.5, p.~278]{kavruk-paulsen-todorov-tomforde-2011}. By \Cref{thm: the Choi Effros representation theorem} we may choose unital complete order embeddings $S\subseteq\Bs(H)$ and $T\subseteq\Bs(K)$ and put
+\[j:\tensor{\C}{S}{T}\to\Bs(H\otimes K)\ ,\ s\otimes t\mapsto j(s\otimes t)\ ,\ j(s\otimes t)(\xi\otimes\eta)\defeq s\xi\otimes t\eta.\]
 
 \noindent\rule{8cm}{0.4pt}
 
-From now on, we denote using the notation:
-\[\tensor{c}{S}{T},\]
-this tensor product structure on $\tensor{\C}{S}{T}$. 
+\begin{claim}
+The linear map $j$ is injective. In particular, it identifies our algebraic tensor product with a unital self-adjoint subspace of $\Bs(H\otimes K)$.
+\end{claim}
+Write $u=\sum_i s_i\otimes t_i$ with the $t_i$ linearly independent. Suppose $j(u)=0$. Fix $\xi,\xi'\in H$ and take the inner product of $j(u)(\xi\otimes\eta)$ with $\xi'\otimes\eta'$ for arbitrary $\eta,\eta'\in K$. We obtain
+\[\sum_i\inp{s_i\xi}{\xi'}t_i=0.\]
+By linear independence each coefficient vanishes. Since $\xi,\xi'$ were arbitrary, each $s_i$ vanishes as well. The assertions about the unit and the involution follow by applying $j$ to elementary tensors.
+
+\begin{claim}
+For every self-adjoint $u\in M_n(\tensor{\C}{S}{T})$, we have $u\in C_n^{\min}$ iff $j^{(n)}(u)\geq0$.
+\end{claim}
+Suppose first that $u\in C_n^{\min}$. To check positivity of $j^{(n)}(u)$ it suffices, by continuity, to test it on vectors $\zeta=(\zeta_i)_{i=1}^n$ whose entries are finite sums of elementary tensors. A single pair of finite-dimensional subspaces $E\subseteq H$ and $F\subseteq K$ suffices to accommodate all these entries. Write $V\colon E\to H$ and $W\colon F\to K$ for the inclusions. The compression of $j^{(n)}(u)$ to $(E\otimes F)^n$ is precisely
+\[(\phi\otimes\psi)^{(n)}(u),\qquad
+\phi(s)=V^\star sV,\qquad \psi(t)=W^\star tW.\]
+For nonzero $E,F$ these are matrix states after a choice of orthonormal bases. Thus $\langle j^{(n)}(u)\zeta,\zeta\rangle\geq0$, as desired.
+
+\smallskip
+Conversely, let $j^{(n)}(u)\geq0$ and choose matrix states $\phi,\psi$ as above, this time quite arbitrarily. How do we know that they are compressions? By \Cref{thm: Arveson extension} we can extend them to ucp maps on $\Bs(H)$ and $\Bs(K)$. Applying \Cref{thm:stinespring_dilation_of_cp_maps} to the two extensions, there are representations $\pi,\rho$ and isometries $V,W$ with $\phi(s)=V^\star\pi(s)V$ and $\psi(t)=W^\star\rho(t)W$. Now $\pi\otimes\rho$ is a representation of the spatial $\dual{C}$-tensor product of $\Bs(H)$ and $\Bs(K)$, in which $j^{(n)}(u)$ is positive. Hence
+\[(\phi\otimes\psi)^{(n)}(u)
+=(I_n\otimes V\otimes W)^\star(\pi\otimes\rho)^{(n)}(j^{(n)}(u))(I_n\otimes V\otimes W)\geq0.\]
+This proves the claim, which is \cite[Theorem~4.4, p.~278]{kavruk-paulsen-todorov-tomforde-2011}.
+
+\begin{claim}
+The cones $(C_n^{\min})_{n\in\N}$ give a tensor product structure on $\tensor{\C}{S}{T}$.
+\end{claim}
+Indeed, the previous claim identifies our candidate with a concrete unital operator system. If $P\in M_k(S)^+$ and $Q\in M_l(T)^+$, the operator corresponding to $P\otimes Q$ is the tensor product of the positive operators on $H^k$ and $K^l$, up to a permutation of the Hilbert space factors. Finally, (4) holds by the very definition of the cones. We denote the resulting operator system by $\mintensor{S}{T}$.
 \end{construction}
 
-\begin{construction}{Joint Tensor Product Structure}{const: joint tensor product structure}
+Observe that we are now free to use \emph{any} concrete realizations of the two operator systems. In particular, for unital $\dual{C}$-algebras the order is precisely the one inherited from their minimal $\dual{C}$-tensor product, cf.~\cite[Corollary~4.10, p.~279]{kavruk-paulsen-todorov-tomforde-2011}.
 
+\begin{example}{}{exam: parallel channels and the minimal order}
+Recall the calculation following \Cref{def:strong_product_and_shannon_capacity}. Given two channels with input spaces $H$ and $K$, respectively, we had identified $S_{\Phi\otimes\Psi}$ with the span of the $s\otimes t$, $s\in S_\Phi$, $t\in S_\Psi$, inside $\Bs(H\otimes K)$. We can now say a little more. The identity on elementary tensors gives a unital complete order isomorphism
+\[\mintensor{S_\Phi}{S_\Psi}\longrightarrow S_{\Phi\otimes\Psi}.\]
+Indeed, the map $j$ in \Cref{const: minimal tensor product structure} is precisely the inclusion we used in that calculation, and we have just identified its positive cones at every matrix level.
+\end{example}
+
+\begin{proposition}{}{prop: properties of the minimal system tensor}
+The minimal tensor product is functorial, symmetric, associative and injective. Moreover, $\min\leq\tau$ for every tensor product $\tau$.
+\end{proposition}
+\begin{proof}
+Let $f\colon S\to S'$ and $g\colon T\to T'$ be ucp. To test $(f\otimes g)^{(n)}(u)$ we compose matrix states on $S'$ and $T'$ with $f$ and $g$, respectively. This gives matrix states on $S$ and $T$ and proves functoriality. For injectivity, realize the larger systems concretely and use the very same realizations for their subsystems. The usual unitaries which flip and reassociate Hilbert space tensor products implement the required order isomorphisms. Finally, (4) gives $C_n^\tau\subseteq C_n^{\min}$ for all $n$. This proves \cite[Theorem~4.6, p.~278]{kavruk-paulsen-todorov-tomforde-2011}.
+\end{proof}
+
+Let us return to \Cref{que: is there a general homological theory of tensor product structures}. To form a pullback we have to perform two operations. We first take a product and then pass to the subsystem on which the two maps agree. We have just dealt with the second operation.
+
+\begin{proposition}{}{prop: minimal tensor product pullbacks}
+For each $S\in\UniOpSys$, the functor $\mintensor{S}{-}$ preserves pullbacks in $\UniOpSys$.
+\end{proposition}
+\begin{proof}
+Let $f\colon T\to R$ and $g\colon U\to R$ be ucp. With its coordinatewise matrix order, $T\oplus U$ is the product. The pullback is its unital subsystem $P=\{(t,u):f(t)=g(u)\}$, since the map into the product associated to a compatible pair has range in $P$. Let us separate the order on the proposed pullback from its underlying vector space.
+
+\begin{claim}
+The canonical map of $S\otimes_{\min}P$ into $(S\otimes_{\min}T)\oplus(S\otimes_{\min}U)$ is a unital complete order embedding.
+\end{claim}
+Represent $S,T,U$ on $H,K,L$, respectively. The unitary $H\otimes(K\oplus L)\cong(H\otimes K)\oplus(H\otimes L)$ gives
+\[S\otimes_{\min}(T\oplus U)\cong(S\otimes_{\min}T)\oplus(S\otimes_{\min}U).\]
+By injectivity, $S\otimes_{\min}P$ carries precisely the matrix order induced by this direct sum.
+
+\noindent\rule{8cm}{0.4pt}
+
+What is the range of this embedding? Write the two entries of a pair in the direct sum as $\sum_i s_i\otimes t_i$ and $\sum_i s_i\otimes u_i$, using a common linearly independent family $(s_i)_i$ in $S$. The pullback condition reads
+\[\sum_i s_i\otimes\big(f(t_i)-g(u_i)\big)=0.\]
+It holds iff $(t_i,u_i)\in P$ for every $i$. Thus our pair comes from $\sum_i s_i\otimes(t_i,u_i)$, which proves the assertion.
+\end{proof}
+
+Now let us start at the other end. If we put in the positive elementary matrices and close under addition and scalar compressions, we get a family of cones $D_n$. There are two questions to be answered. Does our proposed order unit dominate every self-adjoint matrix? Even if it does, what ensures that the order unit is Archimedean? Recall the distinction in \Cref{def: order unit and archimedeanity}.
+
+\begin{construction}{Maximal Tensor Product Structure}{const: maximal tensor product structure}
+Let $S,T\in\UniOpSys$. Denote by $D_n$ the set of all finite sums of matrices of the form
+\[\alpha^\star(P\otimes Q)\alpha,\qquad P\in M_k(S)^+,\quad Q\in M_l(T)^+,\quad \alpha\in M_{kl,n}(\C),\]
+where $k,l$ may vary from summand to summand. Put
+\[C_n^{\max}\defeq\{u\in M_n(\tensor{\C}{S}{T})_{\mathrm{s.a.}}:\ \forall\varepsilon>0,\ u+\varepsilon e_n\in D_n\}.\]
+The extra $\varepsilon e_n$ implements the Archimedean condition. See \cite[Proposition~5.3 and Definition~5.4, p.~280]{kavruk-paulsen-todorov-tomforde-2011}.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The $D_n$ are proper cones, are compatible with scalar compressions and are contained in $C_n^\tau$ for every tensor product structure $\tau$ on this pair.
+\end{claim}
+The sum is built into the definition, and multiplication by $r\geq0$ amounts to replacing $\alpha$ by $\sqrt r\,\alpha$. Compression by $\beta$ replaces $\alpha$ by $\alpha\beta$. By (3) and the matrix ordering on $\tensor{\tau}{S}{T}$, each summand lies in $C_n^\tau$. If $u$ and $-u$ both belong to $D_n$, both therefore belong to $C_n^{\min}$. Since the latter is proper, $u=0$.
+\smallskip
+It will be useful to write a finite sum as a single compression. Suppose its terms are $\alpha_i^\star(P_i\otimes Q_i)\alpha_i$. Put $P=\bigoplus_iP_i$ and $Q=\bigoplus_iQ_i$. Up to the permutation which groups the indices by summands, $P\otimes Q$ is the direct sum of the $P_i\otimes Q_j$ over \emph{all} pairs $(i,j)$. Give $\alpha$ the component $\alpha_i$ on $(i,i)$ and zero on $(i,j)$ for $i\neq j$. Then
+\[\alpha^\star(P\otimes Q)\alpha=\sum_i\alpha_i^\star(P_i\otimes Q_i)\alpha_i.\]
+We will make use of this observation when we lift positive matrices along a quotient map.
+
+\begin{claim}
+For every self-adjoint $u\in M_n(\tensor{\C}{S}{T})$ there is an $r>0$ with $re_n\pm u\in D_n$.
+\end{claim}
+We can write $u$ as a finite sum of terms $X\otimes t$, where $X\in M_n(S)$ and $t\in T$ are self-adjoint. Indeed, decompose both factors into real and imaginary parts and take the self-adjoint part of the sum. Choose $a,b>0$ with $a(1_S)_n\pm X\geq0$ and $b1_T\pm t\geq0$. Here we write $(1_S)_n=I_n\otimes1_S$. How can we get rid of the two unwanted cross terms when we multiply these bounds? Changing both signs simultaneously does the trick.
+\begin{align*}
+2(ab e_n\pm X\otimes t)
+&=(a(1_S)_n+X)\otimes(b1_T\pm t)\\
+&\quad +(a(1_S)_n-X)\otimes(b1_T\mp t).
+\end{align*}
+Both terms belong to $D_n$. Adding the resulting estimates proves the claim.
+
+\begin{claim}
+The family $(C_n^{\max})_{n\in\N}$ gives a tensor product structure and $\tau\leq\max$ for every $\tau$.
+\end{claim}
+We have $D_n\subseteq C_n^{\max}\subseteq C_n^\tau$. The second inclusion follows from the first claim and Archimedeanity of the unit in $\tensor{\tau}{S}{T}$. In particular, we have properness and (4). The second claim supplies the order unit, and (3) follows by taking $\alpha=I_{kl}$.
+
+\smallskip
+Addition follows by distributing $\varepsilon$ equally between the two summands. For $\beta\in M_{n,m}(\C)$ choose $r>0$ with $\beta^\star\beta\leq rI_m$. If $u\in C_n^{\max}$, then
+\[\beta^\star u\beta+\varepsilon e_m
+=\beta^\star\left(u+\frac{\varepsilon}{r}e_n\right)\beta+
+\varepsilon\left(I_m-\frac{1}{r}\beta^\star\beta\right)\otimes e\in D_m.\]
+This proves compatibility, including multiplication by non-negative scalars. Finally, if $u+\delta e_n\in C_n^{\max}$ for every $\delta>0$, use $\delta=\varepsilon/2$ and add another $(\varepsilon/2)e_n$ to obtain $u+\varepsilon e_n\in D_n$. This is precisely what was needed. We denote the resulting system by $\maxtensor{S}{T}$.
 \end{construction}
 
-In the next remark, we briefly discuss the plan for the rest of the subsection.
+We have also proved most of the following assertion. We record it separately since we will use it in constructing the one-sided injective tensor products.
 
-\begin{remark}{}{rem: plan for tensor product structures}
-Of course, in these constructions, we have done a fair bit of legwork to check that the resulting objects are actually operator systems. However, the time has come to understand what these constructions are doing on a categorical level. THat is, do they equip $\UniOpSys$ with a nice symmetric monoidal structure or not? We attempt to address this through the rest of this (rather technical) subsection. The reader should skim through the proofs and read the statements in detail, as the statements themselves are quite insightful. The proofs can be revisited later. 
+\begin{proposition}{}{prop: maximal functorial and symmetric}
+The maximal tensor product is functorial and symmetric.
+\end{proposition}
+\begin{proof}
+Let $f\colon S\to S'$ and $g\colon T\to T'$ be ucp. Applying $(f\otimes g)^{(n)}$ to a generator of $D_n(S,T)$ gives
+\[\alpha^\star\big(f^{(k)}(P)\otimes g^{(l)}(Q)\big)\alpha\in D_n(S',T').\]
+Since $f\otimes g$ preserves the unit, the same calculation applied to $u+\varepsilon e_n$ proves complete positivity. For the flip we need only interchange the indices $(i,a)$ and $(a,i)$ in the rows of $\alpha$. This proves complete positivity of the flip in both directions.
+\end{proof}
+
+We can now localize the difficulty in modelling a bipartite experiment. In the tensor product model we have two maps
+\[s\longmapsto s\otimes1_K,\qquad t\longmapsto1_H\otimes t.\]
+The images commute and their product gives $j(s\otimes t)$. What if we simply assumed that the images commute? We could then dispense with the decomposition of the Hilbert space into two factors. We will allow the two maps to be cp at first and return to the normalization of the effects immediately afterwards.
+
+\begin{construction}{Commuting Tensor Product Structure}{const: commuting tensor product structure}
+Let $S,T\in\UniOpSys$. Following \cite[Proposition~6.1 and Definition~6.2, p.~289]{kavruk-paulsen-todorov-tomforde-2011}, denote by $\LCP(S,T)$ the collection of pairs $(\phi,\psi)$ of cp maps $S\to\Bs(H)$ and $T\to\Bs(H)$ on a common $H\in\Hilb$ such that $\phi(s)\psi(t)=\psi(t)\phi(s)$ for all $s,t$. For such a pair put
+\[\phi\cdot\psi:\tensor{\C}{S}{T}\to\Bs(H)\ ,\ s\otimes t\mapsto\phi(s)\psi(t).\]
+The commutation assumption makes this map $\star$-linear. Our candidate cone $P_n$ consists of the self-adjoint $u$ with $(\phi\cdot\psi)^{(n)}(u)\geq0$ for every $(\phi,\psi)\in\LCP(S,T)$.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+For every $n\in\N$ we have $D_n\subseteq P_n\subseteq C_n^{\min}$.
+\end{claim}
+Let $P=(s_{ij})\in M_k(S)^+$ and $Q=(t_{ab})\in M_l(T)^+$. We want to show that $(\phi(s_{ij})\psi(t_{ab}))_{(i,a),(j,b)}$ is positive. It is tempting to appeal to positivity of the entries. Of course, there is no reason for an off-diagonal entry to be positive. Instead, consider the two operators on $H^{kl}$ given by
+\[A_{(i,a),(j,b)}=\delta_{ab}\phi(s_{ij}),\qquad
+ B_{(i,a),(j,b)}=\delta_{ij}\psi(t_{ab}).\]
+Up to a permutation of the coordinates, $A$ is the direct sum of $l$ copies of $\phi^{(k)}(P)$ and $B$ is the direct sum of $k$ copies of $\psi^{(l)}(Q)$. In particular both are positive. On multiplying the matrices we obtain
+\[(AB)_{(i,a),(j,b)}=\phi(s_{ij})\psi(t_{ab})
+ =\psi(t_{ab})\phi(s_{ij})=(BA)_{(i,a),(j,b)}.\]
+Thus the matrix in question is $AB=A^{1/2}BA^{1/2}\geq0$. Taking scalar compressions and adding proves $D_n\subseteq P_n$.
+
+\smallskip
+For the other inclusion take $\phi_0\in\States_k(S)$ and $\psi_0\in\States_l(T)$. The maps $s\mapsto\phi_0(s)\otimes I_l$ and $t\mapsto I_k\otimes\psi_0(t)$ have commuting ranges in $M_{kl}$ and their product is $\phi_0\otimes\psi_0$. We have thus accounted for every test used in the minimal tensor product.
+
+\begin{claim}
+The family $(P_n)_{n\in\N}$ defines an operator system tensor product, denoted by $\tensor{c}{S}{T}$.
+\end{claim}
+The tests defining $P_n$ respect sums and scalar compressions. The first inclusion supplies the matrix order unit and (3), while the second gives properness and (4). Finally, if $u+\varepsilon e_n\in P_n$ for all $\varepsilon>0$, then
+\[(\phi\cdot\psi)^{(n)}(u)+\varepsilon I_n\otimes\phi(1_S)\psi(1_T)\geq0.\]
+For each fixed pair the second term tends to zero in norm. The positive cone in $\Bs(H^n)$ is closed, so $u\in P_n$. In particular, $C_n^{\max}\subseteq P_n$.
+\end{construction}
+
+Let us record a useful simplification of these tests. It will allow us to recover the usual requirement that the measurements in each laboratory add up to the identity.
+
+\begin{lemma}{}{lem: unital commuting tests}
+It suffices to use pairs of ucp maps in \Cref{const: commuting tensor product structure}.
+\end{lemma}
+\begin{proof}
+Let $u\in M_n(\tensor{\C}{S}{T})$ pass all the unital tests and let $(\phi,\psi)\in\LCP(S,T)$. Suppose for the moment that $a=\phi(1_S)$ and $b=\psi(1_T)$ are invertible. Can we normalize the first map without spoiling its commutation with the second one? Indeed, $a$ commutes with $\psi(T)$, so the same is true of $a^{-1/2}$ by continuous functional calculus. The same argument applies to $b$ and $\phi(S)$. Consequently, the maps
+\[\phi_0(s)=a^{-1/2}\phi(s)a^{-1/2},\qquad
+  \psi_0(t)=b^{-1/2}\psi(t)b^{-1/2}\]
+are ucp and have commuting ranges. Putting $D=a^{1/2}b^{1/2}$ we get
+\[(\phi\cdot\psi)^{(n)}(u)
+ =(I_n\otimes D)(\phi_0\cdot\psi_0)^{(n)}(u)(I_n\otimes D)\geq0.\]
+
+\smallskip
+What happens if one of the two operators has a kernel, or even if it is injective with non-closed range? Choose states $\omega$ and $\nu$ of $S$ and $T$, respectively. Replace the maps by
+\[\phi_\delta(s)=\phi(s)+\delta\omega(s)1_H,\qquad
+  \psi_\delta(t)=\psi(t)+\delta\nu(t)1_H.\]
+The two new maps are cp, their ranges still commute and their values at the units dominate $\delta1_H$. The preceding calculation applies for every $\delta>0$. Since $u$ involves only finitely many elementary tensors, $(\phi_\delta\cdot\psi_\delta)^{(n)}(u)$ tends in norm to $(\phi\cdot\psi)^{(n)}(u)$ as $\delta$ decreases to zero. This proves the assertion.
+\end{proof}
+
+Let us go back to the first claim in \Cref{const: commuting tensor product structure}. What did we actually prove about the bilinear map $(s,t)\mapsto\phi(s)\psi(t)$? Given two positive matrices of possibly different sizes, we obtained a positive matrix indexed by the pairs of indices. This is a property which makes sense for \emph{any} bilinear map. Does it characterize the commuting tensor product?
+
+\begin{construction}{Jointly Completely Positive Maps}{const: joint tensor product structure}
+Let $R,S,T\in\UniOpSys$ and let $b\colon S\times T\to R$ be bilinear. For $P=(s_{ij})\in M_k(S)$ and $Q=(t_{pq})\in M_l(T)$ put
+\[b^{(k,l)}(P,Q)\defeq\big(b(s_{ij},t_{pq})\big)_{(i,p),(j,q)}.\]
+We call the map \emph{jointly completely positive} iff $b^{(k,l)}(P,Q)\geq0$ whenever $P,Q\geq0$, for every $k,l\in\N$. Write $\widetilde b$ for its linearization on $\tensor{\C}{S}{T}$. We can now try to define cones $J_n$ by requiring $\widetilde b^{(n)}(u)\geq0$ for every such $b$ with $R=M_m$, for all $m\in\N$.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The map $b$ is jointly completely positive iff $\widetilde b\colon\maxtensor{S}{T}\to R$ is cp.
+\end{claim}
+In one direction, apply $\widetilde b^{(kl)}$ to $P\otimes Q$. Conversely, joint complete positivity gives
+\[\widetilde b^{(n)}\big(\alpha^\star(P\otimes Q)\alpha\big)=\alpha^\star b^{(k,l)}(P,Q)\alpha\geq0.\]
+Hence $\widetilde b^{(n)}$ is positive on $D_n$. For $u\in C_n^{\max}$ this gives
+\[\widetilde b^{(n)}(u)+\varepsilon I_n\otimes b(1_S,1_T)\geq0\qquad(\varepsilon>0).\]
+Realize $R$ concretely and let $\varepsilon$ tend to zero. The limit is already in $M_n(R)$, so no completeness assumption on $R$ is needed.
+
+\begin{claim}
+For every $n\in\N$, $J_n=C_n^{\max}$. In particular, this construction recovers the maximal tensor product.
+\end{claim}
+The first claim gives $C_n^{\max}\subseteq J_n$. For the reverse inclusion, every matrix state on $\maxtensor{S}{T}$ is the linearization of one of the maps used to define $J_n$. Now apply \Cref{prop: matrix states detect positivity}. This proves the characterization in \cite[Definition~5.6 and Theorem~5.8, pp.~281--282]{kavruk-paulsen-todorov-tomforde-2011}.
+\end{construction}
+
+This answers \Cref{que: is there a framework for understanding when a tensor product structure satisfies a universal property}. Indeed, restriction to elementary tensors gives a bijection
+\[\Mor{\UniOpSys}{\maxtensor{S}{T}}{R}
+ \longrightarrow\{b\colon S\times T\to R\mid b\text{ is jointly completely positive and }b(1_S,1_T)=1_R\}.\]
+Here and below, joint complete positivity includes bilinearity. The bijection is natural in all three variables, since precomposition and postcomposition can be checked on elementary tensors. In \Cref{exam: distinction between commuting and maximal} we will see why we cannot simply replace $\max$ by $c$.
+
+\begin{remark}[breakable=false]{}{rem: tensor duality max}
+Suppose that $T$ is finite-dimensional. By \Cref{prop: dual operator system} we can read off joint complete positivity from the matrix order on $T^d$. More precisely, we have the following correspondence \cite[Lemma~5.7, p.~281]{kavruk-paulsen-todorov-tomforde-2011}.
+\[\CP(\maxtensor{S}{T},\C)\longleftrightarrow\CP(S,T^d)\ ,\
+ f\longmapsto F\ ,\ F(s)(t)\defeq f(s\otimes t).\]
+Indeed, for $P=(s_{ij})\in M_k(S)^+$, the condition $F^{(k)}(P)\geq0$ means precisely that the map
+\[T\longrightarrow M_k\ ,\ t\longmapsto[f(s_{ij}\otimes t)]_{i,j=1}^k\]
+is cp. Testing its $l$-th amplification on $Q\in M_l(T)^+$ gives, up to a permutation of indices, the test for joint complete positivity.
+
+\smallskip
+Let us read the table at the beginning of the lecture one row at a time. We have
+\[F(M_a^x)(N_b^y)=p(a,b\mid x,y),\qquad
+ F(1_S)(N_b^y)=\sum_{a\in A}p(a,b\mid x,y).\]
+Thus $F(1_S)$ is Bob's marginal. Which of the above maps correspond to states? We need precisely $F(1_S)(1_T)=1$. For $F$ to be unital we need the further equality $F(1_S)=\omega_T$, where $\omega_T$ is the faithful state we chose as the order-unit of $T^d$.
+
+\smallskip
+For instance, take a product state $f=\omega\otimes\nu$. Then $F(s)=\omega(s)\nu$. We can even take $\nu$ to be a vector state on $M_2$. As we saw in \Cref{subsec:matrix-ordered-spaces-appendix}, this $\nu$ cannot be an order-unit on $M_2^d$, so no choice of faithful state will make this particular map unital.
 \end{remark}
 
+\begin{remark}{}{rem: plan for tensor product structures}
+Which of these constructions give symmetric monoidal structures on $\UniOpSys$? For $\min$ the answer follows from the Hilbert space tensor product. For $\max$ the difficulty lies in the two successive Archimedeanizations. We will deal with them one at a time. For $c$ we will prove symmetry and functoriality and give a concrete description of its states. Pairwise commutation alone does not justify identifying the two bracketings.
+\end{remark}
 
+\begin{theorem}{}{thm: monoidal products of systems}
+The products $\min$ and $\max$ make $\UniOpSys$ into a symmetric monoidal category with unit $\C$. The commuting tensor product is symmetric and functorial, and $\min\leq c\leq\max$.
+\end{theorem}
+\begin{proof}
+For $c$ the inequalities were proved in the construction. Interchanging the two maps does not change their product after the flip, and precomposing them by ucp maps leaves their ranges commuting. This proves the two assertions about $c$ in \cite[Theorem~6.3, p.~289]{kavruk-paulsen-todorov-tomforde-2011}.
+
+\smallskip
+It remains to check associativity of $\max$ in \cite[Theorem~5.5, pp.~280--281]{kavruk-paulsen-todorov-tomforde-2011}. Let $R,S,T\in\UniOpSys$. We test a linear map $F$ out of the algebraic triple tensor product into $\Bs(H)$ by the condition
+\begin{equation}\label{eq: triple positive tests}
+ F^{(klm)}(P\otimes Q\otimes W)\geq0
+ \quad\big(P\in M_k(R)^+,\ Q\in M_l(S)^+,\ W\in M_m(T)^+\big).
+\end{equation}
+Every cp map on either bracketing satisfies \eqref{eq: triple positive tests}. Suppose conversely that this condition holds.
+
+\begin{claim}
+For every $U\in M_n(R\otimes_{\max}S)^+$ and $W\in M_m(T)^+$ we have $F^{(nm)}(U\otimes W)\geq0$.
+\end{claim}
+Fix $W$. For a generator $U=\alpha^\star(P\otimes Q)\alpha$, the desired matrix is the compression of \eqref{eq: triple positive tests} by $\alpha\otimes I_m$. Thus the assertion holds for $D_n(R,S)$. For a general $U$, apply this to $U+\varepsilon I_n\otimes1_R\otimes1_S$ and pass to the limit in $\Bs(H^{nm})$.
+
+\noindent\rule{8cm}{0.4pt}
+
+The claim says that the bilinear map $(x,t)\mapsto F(x\otimes t)$ on $(R\otimes_{\max}S)\times T$ is jointly completely positive. By \Cref{const: joint tensor product structure}, $F$ is cp on the left bracketing. Fixing $P$ instead and compressing by $I_k\otimes\alpha$ gives the right bracketing by the same argument. Hence the two bracketings have the same matrix states and therefore the same cones. The coherence diagrams commute since both paths agree on elementary tensors. The same observation applies to the unit and symmetry constraints for $\min$.
+\end{proof}
+
+We next justify our assertion about quotients. A surjective ucp map need not carry the positive cone onto the positive cone. The following definition tells us precisely how much we ask of a lift.
+
+\begin{definition}{}{def: complete order quotient}
+A surjective ucp map $q\colon S\to R$ is a \emph{complete order quotient} iff for each $n\in\N$, $X\in M_n(R)^+$ and $\varepsilon>0$ there exists a self-adjoint $Y\in M_n(S)$ such that
+\[q^{(n)}(Y)=X,\qquad Y+\varepsilon I_n\otimes1_S\geq0.\]
+The lift $Y$ may depend on $\varepsilon$, as emphasized in \cite[arXiv v2, Definition~3.1, p.~4]{Han2011OrderQuotients}.
+\end{definition}
+
+\begin{proposition}[before title={\hypersetup{citecolor=.}}]{\cite[arXiv v2, Theorem~3.4, p.~5]{Han2011OrderQuotients}}{prop: projectivity of max}
+If $q\colon S\to R$ is a complete order quotient, then so is $q\otimes\Id_T\colon S\otimes_{\max}T\to R\otimes_{\max}T$ for each $T\in\UniOpSys$.
+\end{proposition}
+\begin{proof}
+The map is ucp by functoriality and surjective since we can lift elementary tensors. Fix $u\in C_n^{\max}(R,T)$ and $\varepsilon>0$. Use the single-compression form of the first claim of \Cref{const: maximal tensor product structure} to write
+\[u+\tfrac{\varepsilon}{2}e_n^{R,T}=\alpha^\star(P\otimes Q)\alpha,\qquad
+P\in M_k(R)^+,\quad Q\in M_l(T)^+,\]
+where the superscripts on the units indicate the two factors. Why did we add only half the allowed multiple of the unit? A lift of $P$ need not be positive. We have to allow for the effect that the correction to $P$ will have after tensoring with $Q$ and compressing by $\alpha$.
+
+\begin{claim}
+There exists $v\in M_n(S\otimes_{\max}T)$ lifting $u$ such that $v+\varepsilon e_n^{S,T}\geq0$.
+\end{claim}
+Before lifting $P$, choose $r>0$ with
+\[0\leq\alpha^\star((I_k\otimes1_S)\otimes Q)\alpha\leq r e_n^{S,T}.\]
+By the order-unit property such an $r$ exists. Apply the complete order quotient property with tolerance $\varepsilon/(2r)$ to obtain $L\in M_k(S)$ with
+\[q^{(k)}(L)=P,\qquad L+\frac{\varepsilon}{2r}I_k\otimes1_S\geq0.\]
+Put $v=\alpha^\star(L\otimes Q)\alpha-(\varepsilon/2)e_n^{S,T}$. Since $q$ is unital, applying $(q\otimes\Id_T)^{(n)}$ to $v$ returns $u$. Moreover,
+\begin{align*}
+v+\varepsilon e_n^{S,T}
+&=\alpha^\star\big((L+\tfrac{\varepsilon}{2r}I_k\otimes1_S)\otimes Q\big)\alpha\\
+&\quad+\tfrac{\varepsilon}{2r}\big(r e_n^{S,T}-\alpha^\star((I_k\otimes1_S)\otimes Q)\alpha\big)\geq0.
+\end{align*}
+The first term is positive by the choice of $L$ and the second by the choice of $r$. This proves the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+Since $\varepsilon>0$ and $n$ were arbitrary, the map is a complete order quotient. Symmetry gives the assertion in the second variable.
+\end{proof}
+
+We would now like to do for the commuting model what we did in \Cref{const: universal POVM and PVM algebras}. There we prescribed generators and relations so that representations amounted to choices of measurements. Here we have already been given the operator system $S$ spanned by the effects. Thus we have to respect \emph{all} its linear relations and its matrix ordering.
+
+\smallskip
+Why do we need another algebra? Take $S=\C^2$ and the state $(z,w)\mapsto(z+w)/2$. This is a ucp map into $\C$, but it sends the projection $(1,0)$ to $1/2$. Consequently, we cannot hope that every ucp map on $S$ will extend to a representation of the particular algebra in which we found $S$, on the same Hilbert space. We have to allow ourselves to change the algebra.
+
+\begin{construction}{The Universal $\dual{C}$-Algebra of an Operator System}{const: universal algebra of a system}
+Let $S\in\UniOpSys$. Form the algebraic tensor algebra of the vector space $S$ and identify the degree-one element $1_S$ with the algebra unit. The involution reverses words and applies $\star$ to each letter. For a word polynomial $p$ in the resulting algebra put
+\[\norm{p}_u\defeq\sup_{\phi}\norm{p(\phi)},\qquad
+ (s_1\cdots s_k)(\phi)\defeq\phi(s_1)\cdots\phi(s_k),\]
+where $\phi\colon S\to\Bs(H)$ ranges over ucp maps. We quotient by the null space and complete, obtaining $C_u^\star(S)$. Write $i_S$ for the canonical map of $S$ into this algebra.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The map $i_S$ is a unital complete order embedding. Every ucp map $\phi\colon S\to\Bs(H)$ extends uniquely along $i_S$ to a unital representation of $C_u^\star(S)$ on $H$.
+\end{claim}
+The only relations imposed on words are linearity in the letters, the identification of the units and compatibility with the involution. Hence evaluation at $\phi$ defines a unital $\star$-homomorphism on this algebra. By \Cref{cor: order determines matrix norms},
+\[\norm{\phi(s_1)\cdots\phi(s_k)}\leq\prod_{i=1}^k\norm{s_i}.\]
+The supremum is therefore finite for every polynomial. Taking suprema in the $\dual{C}$-identity for each evaluation gives $\norm{\dual p p}_u=\norm{p}_u^2$.
+
+\smallskip
+For completeness, why can we take a set of evaluations? Given a unit vector $\xi$, restrict the evaluation to the closed span of the $p(\phi)\xi$. This subspace reduces every $\phi(s)$, since our polynomials are closed under adjoints. The restricted map is again ucp and the restriction keeps the vector $p(\phi)\xi$. The Hilbert space dimension is bounded by the cardinality of the set of polynomials together with $\aleph_0$. Choosing one Hilbert space of each such dimension therefore suffices to compute the supremum. By construction the completion embeds faithfully in the product of the corresponding operator algebras.
+
+\smallskip
+In this product $i_S$ is ucp coordinatewise. A concrete complete order embedding of $S$ is one of the allowed evaluations, so $i_S$ reflects positivity at every matrix level. Finally, the defining inequality allows each evaluation to extend to the completion, and uniqueness holds because $i_S(S)$ generates. This is the universal property in \cite[Section~6, p.~289, preceding Theorem~6.4]{kavruk-paulsen-todorov-tomforde-2011}.
+\end{construction}
+
+In the next statement the tensor product on the right is the \emph{completed} maximal tensor product of two $\dual{C}$-algebras. We use a hat to emphasize this distinction.
+
+\begin{theorem}{}{thm: commuting universal algebra model}
+The map $i_S\otimes i_T$ gives a unital complete order embedding
+\[S\otimes_c T\lhook\joinrel\longrightarrow C_u^\star(S)\,\widehat\otimes_{\max}\,C_u^\star(T).\]
+Moreover, every state $\omega$ on $S\otimes_c T$ has the form
+\[\omega(s\otimes t)=\langle\phi(s)\psi(t)\xi,\xi\rangle\]
+for a pair of commuting ucp maps into $\Bs(H)$ and a unit vector $\xi\in H$. Conversely, every such formula defines a state.
+\end{theorem}
+\begin{proof}
+By the universal property of the maximal $\dual{C}$-tensor product, its unital representations are precisely pairs of commuting unital representations of its factors. Restrict such a pair to $S$ and $T$. We obtain one of the tests of \Cref{lem: unital commuting tests}. Conversely, extend a commuting pair of ucp maps by \Cref{const: universal algebra of a system}. The extensions still commute, since the ranges of the original maps are self-adjoint and commutation passes to products, linear combinations and norm limits. Since representations detect matrix positivity, we obtain exactly the cones of $\tensor{c}{S}{T}$. The map is injective already on the algebraic tensor product.
+
+\smallskip
+Extend $\omega$ to a state of the algebra on the right by \Cref{thm: Arveson extension} and take its GNS representation with cyclic unit vector $\xi$. The two restrictions give $\phi,\psi$. The converse follows by composing the product map with the vector state. Compare \cite[Theorem~6.4 and Corollary~6.5, pp.~289--290]{kavruk-paulsen-todorov-tomforde-2011}.
+\end{proof}
+
+\begin{remark}{}{rem: spatial and commuting models of states}
+In particular, applying $\phi$ and $\psi$ to the effects in \Cref{ans: what do tensor products of operator systems mean physically and also in the commutative situation} gives commuting POVMs. In the spatial model a unit vector in $H_A\otimes H_B$ likewise gives a state of $\mintensor{S}{T}$. There is a qualification worth keeping in mind. A state of a concrete subsystem of $\Bs(H_A\otimes H_B)$ extends to a state of this algebra, but the extension need not be normal. The argument does not give a vector on the original tensor product, nor does it give a finite-dimensional strategy.
+
+\smallskip
+What if we only want to reproduce the finitely many probabilities up to an arbitrarily small error? Put $R_{abxy}=P_a^x\otimes Q_b^y$ in a concrete realization of $\mintensor{S}{T}$ on $H_A\otimes H_B$.
+
+\begin{claim}
+For every state $\omega$ of $\mintensor{S}{T}$ the correlation $p=(\omega(R_{abxy}))_{a,b,x,y}$ is a limit of correlations admitting models in $\FinDimQuMod$.
+\end{claim}
+Consider the tables $(\langle R_{abxy}\xi,\xi\rangle)_{a,b,x,y}$ for unit vectors $\xi$ which are finite sums of elementary tensors. If $p$ lay outside their closed convex hull, strict separation would give a real linear combination $R$ of the $R_{abxy}$ and a number $r\in\R$ with
+\[\langle R\xi,\xi\rangle\leq r<\omega(R)\]
+for every such $\xi$. By density $R\leq rI$, contradicting positivity and unitality of $\omega$.
+
+\smallskip
+For each such $\xi$ compress the two POVMs to the finite-dimensional spans of the corresponding tensor factors of $\xi$. This leaves the table unchanged. To realize a convex combination with weights $\lambda_i$, take the direct sum of the local spaces on each side, the block diagonal POVMs and the unit vector $\sum_i\sqrt{\lambda_i}\xi_i$, where $\xi_i$ lies in the $(i,i)$-summand. The mixed terms vanish. This proves the claim and places $p$ in $\overline{C_q(A,B,X,Y)}$ in the notation of \Cref{def: quantum models for a given bipartite correlation function}.
+\end{remark}
+
+We have now obtained two different answers to what it means to put two systems together. Under what circumstances must they agree? If one of our systems is an algebra, we can multiply two of its elements. This seemingly innocuous observation will allow us to turn a jointly completely positive map into a compression of a commuting product.
+
+\begin{theorem}[before title={\hypersetup{citecolor=.}}]{\cite[Theorem~5.12, pp.~284--285, and Theorem~6.7, p.~291]{kavruk-paulsen-todorov-tomforde-2011}}{thm: commuting with a Cstar algebra}
+Let $A\in\UCstarAlg$ and $T\in\UniOpSys$. Then $A\otimes_c T=A\otimes_{\max}T$ as operator systems. If $T$ is also a unital $\dual{C}$-algebra, this is the matrix ordering inherited from $A\,\widehat\otimes_{\max}\,T$.
+\end{theorem}
+\begin{proof}
+We know that $\Id\colon A\otimes_{\max} T\to A\otimes_c T$ is ucp. To go the other way, let $F\colon A\otimes_{\max}T\to\Bs(H)$ be ucp. For $t\in T$ put
+\[F_t:A\to\Bs(H)\ ,\ a\mapsto F(a\otimes t).\]
+By \Cref{const: joint tensor product structure}, $F_t$ is cp whenever $t\geq0$. In particular $F_{1_T}$ is ucp. Take a minimal Stinespring dilation
+\[F_{1_T}(a)=V^\star\pi(a)V,\qquad K=\overline{\operatorname{span}}\{\pi(a)V\xi:a\in A,\ \xi\in H\}.\]
+Why start with $1_T$? If $0\leq t\leq 1_T$, then $F_t$ is dominated by $F_{1_T}$ in the cp order. We will exploit this domination to use the \emph{same} dilation space for every $t$. On the dense span above we would like to put
+\begin{equation}\label{eq: forms on a common dilation}
+ B_t\left(\sum_i\pi(a_i)V\xi_i,\sum_j\pi(b_j)V\eta_j\right)
+ \defeq\sum_{i,j}\langle F_t(b_j^\star a_i)\xi_i,\eta_j\rangle .
+\end{equation}
+In particular $B_{1_T}$ is the inner product on $K$.
+
+\begin{claim}
+There is a unital linear map $\rho\colon T\to\pi(A)'$ such that $B_t(v,w)=\langle\rho(t)v,w\rangle$.
+\end{claim}
+First suppose $0\leq t\leq1_T$. Both $F_t$ and $F_{1_T}-F_t$ are cp by joint complete positivity. Since $[a_j^\star a_i]_{j,i}$ is positive, the proposed formula on formal sums satisfies
+\[0\leq B_t(v,v)\leq B_{1_T}(v,v)=\norm{v}^2.\]
+Cauchy--Schwarz for this positive form shows that a presentation of the zero vector contributes zero in either variable. Thus the form is well-defined and bounded by $\norm{v}\norm{w}$. By the Riesz representation theorem we obtain a positive contraction $\rho(t)$ on $K$. Every element of $T$ is a linear combination of effects. Why is the corresponding linear combination of operators independent of this expression? If $\sum_j c_jt_j=0$, then $\sum_j c_jB_{t_j}$ vanishes on the dense span by \eqref{eq: forms on a common dilation}. Hence $\sum_j c_j\rho(t_j)=0$. This proves linearity, and $B_{1_T}$ gives $\rho(1_T)=1_K$.
+
+\smallskip
+It remains to check the range of the map. For $a\in A$, the identity $b_j^\star aa_i=(a^\star b_j)^\star a_i$ gives
+\[B_t(\pi(a)v,w)=B_t(v,\pi(a^\star)w).\]
+Hence $\rho(t)$ commutes with $\pi(A)$, as claimed.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+The map $\rho$ is completely positive and $F(a\otimes t)=V^\star\pi(a)\rho(t)V$.
+\end{claim}
+Let $[t_{pq}]\in M_m(T)^+$. Choose vectors $v_q=\sum_i\pi(a_i)V\xi_{iq}$ in the dense span, using a common list of $a_i$ by inserting zero coefficients. We have
+\[\sum_{p,q}\langle\rho(t_{pq})v_q,v_p\rangle
+ =\sum_{p,q,i,j}\langle F(a_j^\star a_i\otimes t_{pq})\xi_{iq},\xi_{jp}\rangle\geq0.\]
+Indeed the last expression tests the positive matrix obtained from $[a_j^\star a_i]_{j,i}$ and $[t_{pq}]_{p,q}$ by joint complete positivity. Density gives the assertion on $K^m$. Taking $v=\pi(a)V\xi$ and $w=V\eta$ in \eqref{eq: forms on a common dilation} proves the formula for $F$.
+
+\noindent\rule{8cm}{0.4pt}
+
+Now every matrix state of $A\otimes_{\max} T$ is a compression of a commuting product. Thus every matrix positive for $c$ is positive for $\max$ by \Cref{prop: matrix states detect positivity}.
+
+\smallskip
+Suppose now that $T$ is also a $\dual{C}$-algebra. We have a representation of $A$, but only a ucp map on $T$. Applying \Cref{thm:stinespring_dilation_of_cp_maps} to the latter gives a minimal dilation $\rho(t)=W^\star\sigma(t)W$ on $L$. What are we to do with $\pi$? We want $\widetilde\pi(a)$ to commute with $\sigma(t)$ and to satisfy $\widetilde\pi(a)W=W\pi(a)$. On the dense span of the $\sigma(t)W\eta$ there is therefore only one possible definition.
+\[\widetilde\pi(a)\sum_i\sigma(t_i)W\eta_i=\sum_i\sigma(t_i)W\pi(a)\eta_i.\]
+To check this prescription, put $G=[\rho(t_j^\star t_i)]_{j,i=1}^n$ and $\eta=(\eta_i)_{i=1}^n$. By the dilation formula,
+\[\Big\|\sum_i\sigma(t_i)W\eta_i\Big\|^2=\inp{G\eta}{\eta}=\norm{G^{1/2}\eta}^2.\]
+Since each entry of $G$ lies in $\pi(A)'$, the diagonal operator $\pi(a)^{\oplus n}$ commutes with $G$ and hence with $G^{1/2}$. Consequently,
+\[\norm{G^{1/2}\pi(a)^{\oplus n}\eta}\leq\norm{a}\norm{G^{1/2}\eta}.\]
+This proves well-definedness and boundedness. Taking the inner product with a second sum, using a common list of $t_i$'s, gives $\widetilde\pi(a)^\star=\widetilde\pi(a^\star)$ by the same commutation relation. Multiplicativity and unitality can be checked on the generating vectors. The two identities which forced our definition now give
+\[F(a\otimes t)=(WV)^\star\widetilde\pi(a)\sigma(t)(WV).\]
+All matrix states therefore extend to the maximal $\dual{C}$-tensor product. Conversely, every commuting pair of representations is among the tests for $c$. These two observations prove the last assertion.
+\end{proof}
+
+We can now answer \Cref{que:entanglement_and_tensor_norms}. It is important here to specify on which algebra the state was given to us.
+
+\begin{Answer}{}{ans: joint states on two algebras}
+Let $A,B\in\UCstarAlg$. The states obtained from commuting representations are precisely the states on $A\,\widehat\otimes_{\max}B$. Indeed, a pair of commuting unital representations gives a representation of this algebra by its universal property. Conversely, take the GNS representation of a state and restrict it to $A\otimes1_B$ and $1_A\otimes B$. Its cyclic vector gives the required preparation.
+
+\smallskip
+Consider the canonical surjection
+\[q:A\,\widehat\otimes_{\max}B\to A\,\widehat\otimes_{\min}B\ ,\ a\otimes b\mapsto a\otimes b.\]
+A state $\omega$ on the first algebra is continuous on the algebraic tensor product for the minimal norm iff $\omega|_{\ker q}=0$. Indeed, in this case the functional descends to the quotient and is positive there since every positive element is of the form $q(x)^\star q(x)$. Conversely, the continuous extension to the minimal completion, composed with $q$, agrees with $\omega$ on a dense subspace. In particular, whenever this extension exists it is unique.
+
+\smallskip
+For an effect $a$ with $\omega(a\otimes1_B)>0$, the conditional state on Bob's algebra is
+\[\omega_a:B\to\C\ ,\ b\mapsto\frac{\omega(a\otimes b)}{\omega(a\otimes1_B)}.\]
+Positivity follows from positivity of $a\otimes b$ for $b\geq0$. In matrix algebras, pairing with the trace gives exactly the density operator of \Cref{def:normalized_and_unnormalized_conditional_states}. We have made no choice of an instrument on Alice's side.
+\end{Answer}
+
+Let us finish the subsection with two calculations. The first explains why we do not see a distinction between the tensor products if one laboratory is described by a full matrix algebra. The second shows that we cannot drop the hypothesis on $A$ in the previous theorem.
+
+\begin{example}[breakable=false]{Matrix algebras}{exam: matrix algebras are nuclear as systems}
+For each $k\in\N$ and $T\in\UniOpSys$, the map
+\[\Theta_k:M_k\otimes_\tau T\to M_k(T)\ ,\ \sum_{i,j}E_{ij}\otimes t_{ij}\mapsto[t_{ij}]\]
+is a unital complete order isomorphism for \emph{every} $\tau$. For $\min$ this follows from the concrete realization. By the comparison of cones it suffices to prove that a positive element of $M_n(M_k(T))$ belongs to $D_n(M_k,T)$ under the inverse identification.
+
+\smallskip
+Write this element as $Q=[t_{(a,i),(b,j)}]$ with $1\leq a,b\leq n$ and $1\leq i,j\leq k$. Take $P=[E_{ij}]_{i,j=1}^k\in M_k(M_k)^+$, the rank-one operator associated to $\sum_i e_i\otimes e_i$. Define $\alpha\colon\C^n\to\C^k\otimes\C^{nk}$ by $\alpha e_a=\sum_i e_i\otimes e_{(a,i)}$. Then
+\[\big(\alpha^\star(P\otimes Q)\alpha\big)_{ab}
+ =\sum_{i,j}E_{ij}\otimes t_{(a,i),(b,j)}.\]
+This is exactly the required compression. In particular $M_k$ is $(\min,\max)$-nuclear. Compare \cite[Lemma~5.2, p.~280, Remark~5.15, p.~285, and Corollary~6.8, p.~292]{kavruk-paulsen-todorov-tomforde-2011}.
+\end{example}
+
+Let us answer the question in \Cref{rem: GPT composites and operator system products} while we have this example at our disposal.
+
+\begin{remark}{}{rem: a bilinear state that fails the matrix test}
+Take $S=T=M_2$. We have just seen that \emph{every} operator system tensor product gives $M_4$. The state of the Bell pair is therefore available for all of them, although it is entangled. In particular, even the smallest of the resulting state spaces contains more than the convex hull of the product states.
+
+\smallskip
+What happens at the other end? Put $b(s,t)=\tfrac12\Tr(st)$. Then $b(1,1)=1$ and $b(s,t)\geq0$ for $s,t\geq0$, since $\Tr(st)=\Tr(s^{1/2}ts^{1/2})$. Thus $b$ passes the tests on pairs of local effects. Let $F$ be the flip in \Cref{prop:partial_transpose_not_positive}. Since $\Tr(F(s\otimes t))=\Tr(st)$, the linearization of $b$ is given by
+\[\widetilde b(w)=\tfrac12\Tr(Fw),\qquad
+  \widetilde b(P_{\Psi^-})=-\tfrac12.\]
+Here $P_{\Psi^-}$ is the projection onto the singlet. Thus $\widetilde b$ fails to be positive for \emph{every} operator system tensor product. The additional matrix tests have consequences even for the probabilities of a single joint experiment.
+\end{remark}
+
+\begin{example}{A distinction between $c$ and $\max$}{exam: distinction between commuting and maximal}
+Let $\mathbb T$ be the unit circle and $z(\lambda)=\lambda$. Put $S=\Span\{1,z,\overline z\}\subseteq\Cs(\mathbb T)$ and $T=S^d$, with the faithful state given by integration against normalized Haar measure as its order unit. For $f_0,f_1,f_{-1}$ the basis dual to $1,z,\overline z$, consider
+\[u\defeq 1\otimes f_0+z\otimes f_1+\overline z\otimes f_{-1}.\]
+This is the tensor corresponding to $\Id_S$. We give a direct verification of the distinction in \cite[Corollary~6.10, p.~293]{kavruk-paulsen-todorov-tomforde-2011}.
+
+\begin{claim}
+We have $u\in C_1^c(S,T)$.
+\end{claim}
+Choose commuting ucp maps $\phi,\psi$ on $S,T$, respectively, and put $D=\phi(z)$. This is a contraction. On $H\oplus H$ consider the unitary
+\[U=\begin{pmatrix}D&(I-DD^\star)^{1/2}\\(I-D^\star D)^{1/2}&-D^\star\end{pmatrix}.\]
+Indeed, $D(I-D^\star D)^{1/2}=(I-DD^\star)^{1/2}D$, first for polynomials in place of the square root and then by uniform approximation. Thus multiplication of the two block matrices gives $UU^\star=U^\star U=I$. The operators $\Psi(f)=\psi(f)\oplus\psi(f)$ commute with $U$ and its spectral projections.
+
+\smallskip
+For each $\lambda\in\mathbb T$, the functional $f_0+\lambda f_1+\overline\lambda f_{-1}$ is evaluation at $\lambda$, hence positive in $T$. Approximate $U$ in norm by finite sums $\sum_j\lambda_j P_j$ using partitions of its spectrum, with orthogonal spectral projections summing to the identity. The operators
+\[\sum_j P_j\Psi(f_0+\lambda_j f_1+\overline{\lambda_j}f_{-1})\]
+are positive. Passing to the norm limit and compressing to the first copy of $H$, we obtain
+\[(\phi\cdot\psi)(u)=\psi(f_0)+D\psi(f_1)+D^\star\psi(f_{-1})\geq0.\]
+Since the commuting pair was arbitrary, \Cref{lem: unital commuting tests} proves the claim.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+We have $u\notin C_1^{\max}(S,T)$.
+\end{claim}
+Let $\theta\colon S\to S$ be induced by $\lambda\mapsto-\lambda$. This is ucp. By \Cref{prop: dual operator system,rem: tensor duality max}, the map $s\mapsto J(\theta(s))$ from $S$ into $T^d$ defines a positive functional $F$ on $S\otimes_{\max}T$, given by $F(s\otimes f)=f(\theta(s))$. But
+\[F(u)=f_0(1)+f_1(-z)+f_{-1}(-\overline z)=1-1-1=-1.\]
+Thus $F$ fails to be positive on $S\otimes_c T$.
+\end{example}
 
 \end{document}

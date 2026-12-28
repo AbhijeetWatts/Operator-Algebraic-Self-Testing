@@ -1,156 +1,199 @@
-\documentclass[../../../NCG II.tex]{subfiles}
+% !TeX root = ../../main.tex
+\documentclass[../../main.tex]{subfiles}
 
 \begin{document}
 \newpage
 \subsection{Instruments, Environments and Emergent Classicality}\label{sec:quantum_channels_dilations_and_decoherence_II}
 
-A POVM answers the question ``with what probability does outcome $x$ occur?'' It does not answer the equally important question ``what state is left after outcome $x$ has occurred?'' The projection postulate gives one answer for a sharp measurement, but general measurements admit many different state-update rules with exactly the same outcome statistics. We therefore need an object which keeps the classical outcome and the corresponding quantum transformation together.
+Let us return to Alice's second measurement. Suppose that the first apparatus returns a system described by $K$ and that the light corresponding to $a\in A$ comes on. Denote by $p(a\mid\rho)$ the probability of this happening and by $\rho_a$ the density operator which we are to use for the second measurement. Which of these two quantities should depend linearly on $\rho$?
 
-For each outcome $x$, let $\Phi_x(\rho)$ be the \emph{unnormalized} posterior state. Its trace should be the probability of $x$, while division by that trace should give the normalized posterior state. This is precisely the same bookkeeping device used for steering assemblages.
+\smallskip
+If Alice measures an effect $F$ on the returned system, the probability of obtaining $a$ and subsequently answering yes to $F$ is
+\[p(a\mid\rho)\Tr(\rho_a F)=\Tr\big((p(a\mid\rho)\rho_a)F\big).\]
+Recall how we accounted for Alice tossing a coin before preparing a system in \Cref{prop:gpt_state_space_convex}. We can apply precisely the same argument to the joint probability above, for each choice of $F$. Since effects distinguish positive operators, the assignment $\rho\mapsto p(a\mid\rho)\rho_a$ must be affine, with value zero when $p(a\mid\rho)=0$. To see what goes wrong with the normalized state, suppose the preparations $\rho$ and $\tau$ were chosen with equal probability and that $a$ occurs with positive probability in the mixture. Amongst the runs on which $a$ actually occurs the proportions of the two preparations are now proportional to $p(a\mid\rho)$ and $p(a\mid\tau)$. There is no reason for these proportions to be equal.
+
+\smallskip
+By the argument of \Cref{prop:gpt_linear_extension}, multiplying the value on a density operator by the trace of the input gives an additive map on the positive cone. Taking differences and then complexifying gives a linear map on $\Bs(H)$. As in \Cref{sec:the_formalism_of_quantum_theory_II}, we must also allow Alice to act on one member of an entangled pair.
 
 \begin{definition}{}{def:quantum_instrument}
-A finite-outcome quantum instrument is a family $(\Phi_x)_{x\in X}$ of completely positive trace-nonincreasing maps such that $\sum_x\Phi_x$ is a channel. On input $\rho$, the probability of outcome $x$ is $\Tr(\Phi_x(\rho))$, and the normalized posterior state is
-\[
-\frac{\Phi_x(\rho)}{\Tr(\Phi_x(\rho))}
-\]
-whenever the denominator is nonzero.
+Let $A\in\FinSet$ be non-empty. A \emph{quantum instrument} from $H$ to $K$ with outcomes in $A$ is a family of completely positive maps $\Phi_a\colon\Bs(H)\to\Bs(K)$ such that $\Phi\defeq\sum_{a\in A}\Phi_a$ is a channel. For $\rho\in\Ds(H)$ we put
+\[p(a\mid\rho)\defeq\Tr(\Phi_a(\rho)),\qquad
+\rho_a\defeq\frac{\Phi_a(\rho)}{p(a\mid\rho)}\quad\text{if }p(a\mid\rho)>0.\]
+The latter is the \emph{conditional state} of the output given that $a$ was obtained.
 \end{definition}
 
-The associated POVM is determined by $E_x=\Phi_x^\dagger(1)$ because
-\[
-\Tr(\Phi_x(\rho))=\Tr(\rho\Phi_x^\dagger(1)).
-\]
-Thus an instrument contains a POVM but generally contains more information. Distinct instruments can have the same effects $E_x$, so outcome statistics alone do not determine the state-update rule.
+For the origin of this terminology see \cite[abstract, p.~239]{DaviesLewis1970OperationalApproach}. Our finite-dimensional, completely positive version is the one in \cite[Section~2.3.2, pp.~112--113, (2.258)--(2.262)]{WatrousTQI2018}. Observe that $\Phi_a$ is automatically trace-nonincreasing on positive operators, since $0\leq\Phi_a(T)\leq\Phi(T)$ whenever $T\geq0$.
 
-We would now like to know exactly how much freedom is hidden behind a fixed POVM. The Kraus theorem makes the answer almost immediate: the Kraus operators associated to the outcome $x$ may vary, provided that their quadratic sum remains the effect $E_x$.
+\begin{construction}{The two outputs of an instrument}{const:two_outputs_instrument}
+Write $(\delta_a)_{a\in A}$ for the canonical basis of $\ell^2(A)$. To an instrument associate the map
+\[\Gamma:\Bs(H)\to\Bs(\ell^2(A)\otimes K)\ ,\ T\mapsto\sum_{a\in A}P_{\delta_a}\otimes\Phi_a(T).\]
 
-\begin{proposition}{Instruments Associated to a POVM}{prop:instruments_associated_to_a_POVM}
-Let $E=(E_x)_{x\in X}$ be a POVM. If operators $A_{x,\alpha}$ satisfy
-\[
-\sum_\alpha A_{x,\alpha}^*A_{x,\alpha}=E_x,
-\]
-then
-\[
-\Phi_x(\rho)=\sum_\alpha A_{x,\alpha}\rho A_{x,\alpha}^*
-\]
-defines an instrument whose associated POVM is $E$. Conversely, every finite-dimensional instrument with POVM $E$ has this form.
-\end{proposition}
+\noindent\rule{8cm}{0.4pt}
 
-\begin{proof}
-The maps $\Phi_x$ are completely positive. Moreover,
-\[
-\Tr(\Phi_x(\rho))
-=\Tr\!\left(\rho\sum_\alpha A_{x,\alpha}^*A_{x,\alpha}\right)
-=\Tr(\rho E_x),
-\]
-and summing over $x$ gives a trace-preserving map because $\sum_xE_x=1$. The converse follows by choosing a Kraus representation for each completely positive map $\Phi_x$ and using $\Phi_x^\dagger(1)=E_x$.
-\end{proof}
-
-So, the effect $E_x$ remembers only $\sum_\alpha A_{x,\alpha}^*A_{x,\alpha}$ and forgets how the individual Kraus operators act on the state. There is one particularly economical choice: take one positive Kraus operator for each outcome. The resulting update is called the \emph{L\"uders instrument}:
-\[
-\Phi_x^{\mathrm L}(\rho)=E_x^{1/2}\rho E_x^{1/2}.
-\]
-Replacing $E_x^{1/2}$ by $U_xE_x^{1/2}$ for arbitrary unitaries $U_x$ leaves the outcome probabilities unchanged while changing the posterior states. This is the cleanest way to see why an effect and a state update are different pieces of data: the same detector can be followed by different conditional dynamics.
-
-\subsubsection*{The Measurement Problem and the Heisenberg Cut}
-
-We are now in a position to formulate the measurement problem rather than merely gesture at it. The usual textbook formalism contains two apparently different dynamical rules. Closed systems evolve unitarily, whereas a measurement is said to collapse the state randomly. If the apparatus is itself a physical system, then it seems unreasonable to exempt it from unitary quantum dynamics. Let us therefore model the measurement interaction and see what unitary evolution actually produces.
-
-Consider an orthonormal basis $(e_i)_i$ for the measured system and orthonormal pointer states $(m_i)_i$ for an apparatus. An ideal measurement interaction is a unitary satisfying
-\[
-U(e_i\otimes m_0)=e_i\otimes m_i.
-\]
-By linearity, it sends a superposition to
-\[
-U\left(\sum_ic_ie_i\otimes m_0\right)
-=\sum_ic_i e_i\otimes m_i.
-\]
-The right-hand side is not one definite pointer value. It is an entangled superposition of macroscopically distinguishable records. This is the elementary form of the measurement problem emphasized in Lectures 31--32 of \cite{GrossFoundationsQM2020}.
-
-Why, then, does the collapse description work so well in practice? The first answer is that an observer with access only to the system or only to the pointer cannot see the off-diagonal terms distinguishing the entangled vector from the corresponding classical mixture. Let us state this carefully.
-
-\begin{proposition}{Local Indistinguishability of the Coherent and Collapsed Descriptions}{prop:measurement_model_local_indistinguishability}
-Let
-\[
-\Psi=\sum_ic_ie_i\otimes m_i,
-\qquad
-\omega=\sum_i\abs{c_i}^2e_ie_i^*\otimes m_im_i^*.
-\]
-Then $\Psi\Psi^*$ and $\omega$ have the same reduced state on both the measured system and the pointer. More generally, they give the same expectation values on the algebra generated by the pointer projections $m_im_i^*$ and the corresponding diagonal system observables.
-\end{proposition}
-
-\begin{proof}
-Expanding the coherent state gives
-\[
-\Psi\Psi^*=\sum_{i,j}c_i\overline{c_j}
-e_ie_j^*\otimes m_im_j^*.
-\]
-The partial trace over either tensor factor annihilates every term with $i\neq j$, leaving the same reduced density operator as $\omega$. The same computation shows that diagonal observables do not see the off-diagonal terms.
-\end{proof}
-
-This proposition explains the empirical success of moving the system--apparatus boundary, but it does not identify the two global states. Their equality on a restricted algebra of observables is an operational equivalence relative to that restriction, not an equality of density operators.
-
-Thus one may move the \emph{Heisenberg cut}: one may describe the apparatus quantum mechanically and postpone collapse, or describe it classically and use an instrument at the earlier stage, without changing the predicted pointer statistics. The two global states are nevertheless different. The coherent state contains the off-diagonal operators
-\[
-c_i\overline{c_j}\,e_ie_j^*\otimes m_im_j^*,\qquad i\neq j,
-\]
-and a sufficiently well-controlled global interference experiment could in principle distinguish it from $\omega$. Treating the apparatus as quantum therefore does not derive collapse; it relocates the place where a definite outcome is inserted into the description.
-
-The same calculation belongs to the general theory of open systems. Whenever we model a system together with an environment and subsequently forget the environment, the effective evolution on the system is a channel. This gives the standard dilation construction.
-
-\begin{construction}{}{const:channel_from_unitary_environment}
-Let $H_E$ be an environment, let $\eta$ be an environment state and let $U$ be unitary on $H_S\otimes H_E$. Then
-\[
-\Phi(\rho)=\Tr_E\bigl(U(\rho\otimes\eta)U^*\bigr)
-\]
-is a channel. Conversely, every finite-dimensional channel has such a realization after enlarging $H_E$. The apparent irreversibility of $\Phi$ is therefore produced by discarding the environment.
+\begin{claim}
+$\Gamma$ is a channel. Discarding the record gives $\Phi$, whereas discarding the returned system gives the statistics of the POVM $M_a=\Phi_a^\dagger(1_K)$.
+\end{claim}
+Up to a permutation of coordinates each amplification of $\Gamma$ is a direct sum of the corresponding amplifications of the $\Phi_a$. Thus $\Gamma$ is completely positive. Taking the partial trace over $\ell^2(A)$ gives $\sum_a\Phi_a(T)=\Phi(T)$, which also proves trace preservation. In the other direction we obtain
+\[\Tr_K(\Gamma(\rho))=\sum_a\Tr(\rho M_a)P_{\delta_a}.\]
+Each $M_a$ is positive and $\sum_aM_a=\Phi^\dagger(1_K)=1_H$, as required.
 \end{construction}
 
-The construction tells us where nonunitarity enters: not in the dynamics of the larger closed system, but in the act of discarding part of it. Conversely, the Kraus representation builds an environment basis and an isometry, so every finite-dimensional channel arises from this recipe. This is the dynamical analogue of Naimark dilation.
+So, how much freedom do we have in choosing an instrument if we are already given the measurement?
 
-This dilation also explains why the cut is operationally movable. Couple the system unitarily to an ancilla, measure a sharp pointer PVM $(Q_x)_x$ on the ancilla, and then discard whatever degrees of freedom are no longer observed. The maps
-\[
-\Phi_x(\rho)
-=\Tr_E\!\left[(1\otimes Q_x)U(\rho\otimes\eta)U^*(1\otimes Q_x)\right]
-\]
-form an instrument. Conversely, a Kraus representation of an instrument builds such a unitary model after enlarging the ancilla. The collapse rule is therefore a convenient effective description of the conditional state relative to a classical record.
+\begin{proposition}{Instruments Associated to a POVM}{prop:instruments_associated_to_a_POVM}
+Let $(M_a)_{a\in A}$ be a POVM on $H$. The instruments from $H$ to $K$ with this POVM are precisely the families
+\[\Phi_a(T)=\sum_{i=1}^{m_a}A_{ai}T\dual{A_{ai}},\qquad
+A_{ai}\in\Bs(H,K),\qquad \sum_{i=1}^{m_a}\dual{A_{ai}}A_{ai}=M_a.\]
+\end{proposition}
+\begin{proof}
+Given an instrument, apply \Cref{thm:choi_kraus_operations_lectures} separately to each $\Phi_a$. By cyclicity of the trace the last sum is exactly $\Phi_a^\dagger(1_K)$. Conversely, these formulas define completely positive maps and summing the last identity over $a$ gives trace preservation of the sum by \Cref{cor:kraus_trace_conditions}.
+\end{proof}
 
-In a realistic apparatus, the pointer is continuously monitored by an enormous environment. The environment rapidly suppresses interference between macroscopically distinct pointer sectors. The simplest algebraic model of this suppression is the following channel.
-
-\begin{example}{}{exam:dephasing_channel_and_pointer_algebra}
-Fix mutually orthogonal projections $(P_i)_i$ with $\sum_iP_i=1$. The dephasing channel
-\[
-\mathcal{D}(\rho)=\sum_iP_i\rho P_i
-\]
-deletes coherence between the sectors $P_iH$. Its Heisenberg adjoint is the conditional expectation
-\[
-\mathcal{D}^\dagger(a)=\sum_iP_iaP_i
-\]
-onto the block-diagonal algebra. This algebra is the natural candidate for the observables which remain stable under the environmental interaction.
+\begin{example}{The L\"uders instrument}{exam:luders_instrument}
+If $K=H$, taking $A_a=M_a^{1/2}$ gives the \emph{L\"uders instrument}. Replacing $A_a$ by $U_aM_a^{1/2}$ for any unitary $U_a$ gives another implementation. For instance let $M_0,M_1$ be the projections onto the two coordinate axes in $\C^2$. On obtaining $0$, the L\"uders instrument returns the first basis state. Choosing $U_0$ to interchange the axes returns the second basis state instead. Repeating the same sharp measurement now gives $1$ with certainty on this branch.
 \end{example}
 
-The Heisenberg-picture formula is especially revealing. Decoherence is not merely ``noise''; it is a projection of the observable algebra onto the block-diagonal, effectively classical part selected by the interaction. The off-diagonal observables needed to reveal interference are exactly the ones removed by the conditional expectation.
+The second measurement also allows us to settle a point raised in our discussion of compatibility.
 
-There is a closely related information-theoretic boundary between classical and quantum data. Classical information can be copied, whereas arbitrary noncommuting states cannot even be broadcast with both marginals preserved. We record the result here because it makes precise the sense in which a common abelian algebra is the information which survives as classical data.
+\begin{proposition}{}{prop:sequential_joint_measurement}
+Suppose $K=H$ and let $(N_b)_{b\in B}$ be a second POVM. If ignoring the first result leaves the probabilities of the second measurement unchanged for every input state, then $M$ and $N$ are jointly measurable.
+\end{proposition}
+\begin{proof}
+The joint probability computed at the beginning of this subsection is $\Tr(\rho G_{ab})$, where $G_{ab}\defeq\Phi_a^\dagger(N_b)$. These operators are positive, $\sum_bG_{ab}=M_a$ and $\sum_aG_{ab}=\Phi^\dagger(N_b)$. The hypothesis says precisely that the latter operator agrees with $N_b$ on all vector states, hence equals $N_b$. This gives a parent POVM as in \Cref{def:joint_measurability}.
+\end{proof}
 
-\begin{theorem}{No-Broadcasting}{thm:no_broadcasting_template}
-A family of density operators can be broadcast by one quantum channel if and only if its members commute pairwise. Thus a general quantum statistical model cannot be copied even at the level of its reduced states; broadcastable information is precisely classical information contained in a common abelian algebra.
-\end{theorem}
+Can we realize the entire instrument by the interaction of \Cref{const:channel_from_unitary_environment}? Choose an orthonormal basis $(e_{ai})_{a,i}$ of $E$ indexed by the Kraus operators above and form the isometry $V\xi=\sum_{a,i} A_{ai}\xi\otimes e_{ai}$. Let $Q_a$ project onto the span of the vectors $e_{ai}$ with first index $a$. The partial trace kills all terms with distinct basis indices, so
+\[\Tr_E\big((1_K\otimes Q_a)VT\dual{V}(1_K\otimes Q_a)\big)
+=\sum_i A_{ai}T\dual{A_{ai}}=\Phi_a(T).\]
+Thus we may read a sharp pointer on the environment. Conversely, for any isometry and pointer PVM this formula gives completely positive maps whose sum preserves the trace by cyclicity and $\sum_a Q_a=1_E$.
 
-We postpone the proof until the information-theoretic formalism is in place. For the moment, the point is the characterization: commutativity is not merely sufficient for broadcasting; it is the exact condition. This is another appearance of the principle that classical structure inside quantum theory is encoded by an abelian operator algebra.
+\smallskip
+We have used a measuring apparatus to explain a measurement. If we also regard the apparatus as a quantum system, at which point do we obtain one particular answer? This is the measurement problem discussed in \cite[Week~9, recordings~5.1--5.2]{GrossFoundationsQM2020}.
 
-It is tempting at this stage to say that decoherence has solved the measurement problem. That conclusion is too quick, and the following warning is important enough to separate from the surrounding discussion.
+\begin{construction}{An ideal pointer}{const:ideal_pointer_model}
+Let $(h_i)_i$ be an orthonormal basis of $H$, $(m_i)_i$ orthonormal pointer vectors in $E$ and $m$ a fixed unit vector in $E$. As before we can extend $h_i\otimes m\mapsto h_i\otimes m_i$ to a unitary $U$ on $H\otimes E$. For $\xi=\sum_i c_i h_i$ a unit vector, put
+\[\Psi\defeq U(\xi\otimes m)=\sum_i c_i h_i\otimes m_i,\qquad
+\omega\defeq\sum_i\abs{c_i}^2 P_{h_i}\otimes P_{m_i}.\]
+Unitary evolution gives $P_\Psi$. Reading the pointer in the indicated basis and forgetting the result gives $\omega$.
+
+\noindent\rule{8cm}{0.4pt}
+
+\begin{claim}
+If at least two coefficients are non-zero, the two density operators are distinct.
+\end{claim}
+Indeed the effect $P_\Psi$ has expectation $1$ in the first state and $\sum_i\abs{c_i}^4<1$ in the second. Notice that the distinguishing effect acts on both systems together.
+\end{construction}
+
+Why, then, is the position of the boundary between the apparatus and the system, the so-called \emph{Heisenberg cut}, immaterial in so many computations?
+
+\begin{proposition}{Local indistinguishability}{prop:measurement_model_local_indistinguishability}
+The two states in \Cref{const:ideal_pointer_model} have the same marginals on $H$ and $E$. They also agree on each observable $\sum_i b_i\otimes P_{m_i}$, where $b_i\in\selfadjointpart{\Bs(H)}$ may depend on the pointer reading.
+\end{proposition}
+\begin{proof}
+For $b\in\Bs(H)$ and $d\in\Bs(E)$ the expectation in the vector state is
+\[\sum_{i,j}c_i\overline{c_j}\inp{bh_i}{h_j}\inp{dm_i}{m_j}.\]
+The terms with $i=j$ give exactly $\Tr(\omega(b\otimes d))$. All remaining terms vanish if $b=1_H$, if $d=1_E$ or if $d$ is any one of the pointer projections. Linearity proves the assertion.
+\end{proof}
+
+An environment may itself keep a record of the pointer reading. Let us calculate what happens when we lose access to this second record.
+
+\begin{example}{Dephasing}{exam:dephasing_channel_and_pointer_algebra}
+Let $(P_i)_i$ be a PVM on $H$ and choose unit vectors $\eta_i\in E$. Put $V\xi=\sum_i P_i\xi\otimes\eta_i$. The orthogonality of the $P_i$ makes $V$ an isometry, even if the $\eta_i$ are far from orthogonal. Taking the partial trace gives
+\[\Phi(T)=\sum_{i,j}\inp{\eta_i}{\eta_j}P_iTP_j,\qquad
+\Phi^n(T)=\sum_{i,j}\inp{\eta_i}{\eta_j}^n P_iTP_j.\]
+The second equality follows by multiplying by $P_i$ on the left and $P_j$ on the right. Each application uses a fresh environment. If the lines $\C\eta_i$ are pairwise distinct, Cauchy--Schwarz gives $\abs{\inp{\eta_i}{\eta_j}}<1$ for $i\ne j$. Consequently $\Phi^n$ converges in norm to the \emph{dephasing channel}
+\[\mathcal D(T)\defeq\sum_iP_iTP_i.\]
+Orthogonal records give this channel after one interaction. Its adjoint has the same formula and fixes exactly $\{P_i\}_i'$, by which we mean the operators commuting with every $P_i$. In particular a block $P_iH$ of dimension greater than one still carries noncommuting observables.
+\end{example}
 
 \begin{remark}{}{rem:decoherence_does_not_select_one_outcome}
-Decoherence explains suppression of interference and the stability of an effectively classical subalgebra. By itself, it does not select a unique outcome in an individual run. The reduced state obtained by tracing out an environment is an \emph{improper mixture}: it agrees locally with a classical ensemble, but it arose from one global coherent state. The distinction between this object and a proper classical ensemble is precisely what the movable-cut argument does not eliminate.
+Apply the preceding example to the pointer of \Cref{const:ideal_pointer_model}, with an additional projection onto the orthogonal complement of the pointer vectors if necessary. For orthogonal records, ignoring the environment gives exactly $\omega$ on the original two systems. Yet the vector of the three systems is still $\sum_i c_i h_i\otimes m_i\otimes\eta_i$. We have accounted for the loss of interference in the reduced state. Which value of $i$ occurred in a particular run is a question that this computation leaves unanswered.
 \end{remark}
 
-So decoherence explains why interference is inaccessible and why a preferred classical algebra becomes stable. It does not explain why one particular pointer value, rather than the global superposition, is realized in an individual run. This is the exact boundary between the dynamical calculation and the interpretive problem.
-
-The operator-algebraic language suggests a natural direction for the later theory. If decoherence acts asymptotically like a conditional expectation, then its fixed points and its range should encode the emergent classical observables. This leads us to the following structural question.
-
 \begin{Question}{}{que:decoherence_and_conditional_expectations}
-Which physically relevant decoherence channels converge to faithful conditional expectations, and how do their fixed-point algebras depend on the Stinespring environment? This question links open-system dynamics to the structure of completely positive projections and von Neumann subalgebras.
+When do iterates of a channel in the Heisenberg picture converge to a faithful conditional expectation, and how can we recognize the observables left fixed by the channel from its dilation?
 \end{Question}
+\begin{Answer}{}{ans:fixed_observables_and_powers}
+For the channel just considered the limit is a projection onto the block diagonal algebra. It fixes that algebra pointwise and we can move block diagonal operators through the projection on either side. These are the bimodule identities for a conditional expectation. Faithfulness follows from preservation of the trace. The powers of an arbitrary channel need not converge, as conjugation by $\sigma_z$ takes $\sigma_x$ to $-\sigma_x$. We give a useful criterion and a substitute involving averages below.
+\end{Answer}
+
+The relevant hypothesis is that there is an invariant density operator $\sigma$ which is \emph{faithful}, i.e. $\ker\sigma=\{0\}$. This allows us to conclude from $\Tr(\sigma b)=0$ that $b=0$ whenever $b\geq0$, since $\sigma$ dominates a strictly positive multiple of $1_H$.
+
+\begin{proposition}{Fixed observables}{prop:fixed_observables_channel}
+Let $\Phi\colon\Bs(H)\to\Bs(H)$ be a channel with $\Phi(\sigma)=\sigma$ for a faithful $\sigma\in\Ds(H)$. Put $T=\Phi^\dagger$ and write $T(b)=\dual{V}(b\otimes1_E)V=\sum_i\dual{A_i}bA_i$ as in \Cref{const:channel_from_unitary_environment}. Then TFSH.
+\begin{enumerate}
+    \item The fixed space $D$ of $T$ is the commutant of the operators $A_i$ and $\dual{A_i}$.
+    \item The averages $\frac1n\sum_{k=0}^{n-1}T^k$ converge in norm to a faithful conditional expectation $P$ onto $D$.
+    \item $T^n\to P$ iff $1$ is the only eigenvalue of $T$ of modulus one.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Why should a product of two fixed observables be fixed? In general $T$ need not preserve products. Let us first see where the faithful preparation enters the proof.
+
+\begin{claim}
+If $T(b)=b$, then $(b\otimes1_E)V=Vb$.
+\end{claim}
+Put $W=(b\otimes1_E)V-Vb$. Using $\dual{V}V=1_H$ and $T(\dual b)=\dual b$ gives
+\[\dual{W}W=T(\dual{b}b)-T(\dual b)b-\dual b T(b)+\dual b b=T(\dual{b}b)-\dual{b}b.\]
+Thus $\Tr(\sigma\dual{W}W)=\Tr((\Phi(\sigma)-\sigma)\dual{b}b)=0$. Faithfulness forces $W=0$.
+
+\noindent\rule{8cm}{0.4pt}
+
+Comparing components in the basis of $E$ gives $bA_i=A_ib$ for each $i$. Applying the same argument to $\dual{b}$ gives the remaining commutations. Conversely, these commutations give $T(b)=b$ since $\sum_i\dual{A_i}A_i=1_H$. They also give $T(bac)=bT(a)c$ for $b,c\in D$.
+
+\smallskip
+We now know that $D$ is a unital $\dual{C}$-algebra. To decide whether we can reach $D$ by iterating $T$, let us consider the action of $T$ on the remaining generalized eigenspaces.
+
+\begin{claim}
+On the sum of the generalized eigenspaces for $\lambda\neq1$ the averages tend to zero. The powers tend to zero there iff all these eigenvalues have modulus less than one.
+\end{claim}
+The isometry formula gives $\norm{T^k}\leq1$ for every $k$. Hence all eigenvalues lie in the closed unit disc. A Jordan block of size at least two for an eigenvalue of modulus one would give an entry of modulus $k$ in its $k$-th power. Such blocks are therefore excluded. Blocks with eigenvalue of modulus less than one tend to zero under powers. The averages on a remaining block with eigenvalue $\lambda\ne1$ tend to zero by the geometric sum formula. The powers on such a block cannot converge to zero since $\abs{\lambda^k}=1$.
+
+\noindent\rule{8cm}{0.4pt}
+
+The block for the eigenvalue $1$ is the identity on $D$. This proves the two convergence assertions and identifies the limit of the averages as the projection $P$ onto $D$. The averages are unital and completely positive and satisfy the same bimodule identities, so their limit has these properties. Finally $\Tr(\sigma P(a))=\Tr(\sigma a)$ proves faithfulness of $P$.
+\end{proof}
+
+Let us now return to \Cref{def: finite cloning and broadcasting}. At the time we had only asked Bob to reproduce the probabilities of the answers to a specified list of questions. Suppose he has to do so for \emph{every} effect. By \Cref{rem: cloning versus broadcasting} this means that the two output marginals must agree with the input density operator. We are still allowing correlations between the outputs. For which sets of preparations can Bob construct such a machine?
+
+\begin{theorem}{No-Broadcasting}{thm:no_broadcasting_template}
+Let $\mathcal S\subseteq\Ds(H)$. There exists a channel $\Gamma\colon\Bs(H)\to\Bs(H\otimes H)$ with
+\[\forall\rho\in\mathcal S\colon\qquad
+\Tr_1\Gamma(\rho)=\Tr_2\Gamma(\rho)=\rho\]
+iff the members of $\mathcal S$ commute pairwise.
+\end{theorem}
+\begin{proof}
+If the states commute, choose a common orthonormal eigenbasis $(h_i)_i$. The isometry $h_i\mapsto h_i\otimes h_i$ gives the required channel by conjugation, as one checks on each $P_{h_i}$. This is the construction of \cite[pp.~2818--2819]{BarnumEtAlNoBroadcasting1996}. For the converse we give an argument using fixed observables.
+
+\smallskip
+It suffices to consider two states $\rho,\tau\in\mathcal S$. Set $\sigma=(\rho+\tau)/2$ and $L=(\ker\sigma)^\perp$. We may work on $L$. Indeed, if $Q$ is the projection onto $L^\perp$, both $Q\otimes1$ and $1\otimes Q$ have zero expectation in $\Gamma(\sigma)$. For a projection $R$ and a positive operator $a$, the equality $\Tr(Ra)=0$ gives $\Tr((Ra^{1/2})^\star Ra^{1/2})=0$, whence $Ra=0$. Thus the range of $\Gamma(\sigma)$ lies in the intersection of the two kernels, namely $L\otimes L$. Every positive operator on $L$ is dominated by a multiple of $\sigma$. Positivity of $\Gamma$ therefore gives a channel from $\Bs(L)$ into $\Bs(L\otimes L)$ by restriction, still broadcasting $\rho$ and $\tau$.
+
+\smallskip
+Averaging this channel with its conjugate by the flip makes its two marginal channels equal. Denote the resulting channel by $\Lambda$ and the common marginal by $\Phi$. Then $\Phi$ fixes $\rho,\tau$ and the faithful state $\sigma$ on $L$. Apply \Cref{prop:fixed_observables_channel} to $T=\Phi^\dagger$.
+
+\begin{claim}
+The algebra $D$ of fixed observables of $T$ is commutative.
+\end{claim}
+Write $\Lambda^\dagger(c)=\dual{V}(c\otimes1_E)V$. For $b\in D$ we have $\Lambda^\dagger(b\otimes1)=\Lambda^\dagger(1\otimes b)=b$ and the same identities for $\dual{b} b\in D$. Expanding the two squares as in the preceding proof gives
+\[(b\otimes1\otimes1_E)V=Vb=(1\otimes b\otimes1_E)V.\]
+Consequently for $b,c\in D$ we have $Vbc=(b\otimes c\otimes1_E)V=Vcb$. Since $V$ is isometric, $bc=cb$.
+
+\noindent\rule{8cm}{0.4pt}
+
+Let $(P_i)_i$ be the minimal non-zero projections of $D$. They are mutually orthogonal and span $D$. Write $P(a)=\sum_i\omega_i(a)P_i$ for the conditional expectation just obtained. Positivity and unitality make each $\omega_i$ a state, and $\omega_i(P_i)=1$ shows that its density operator $d_i$ is supported on $P_iL$. Since $\Phi(\rho)=\rho$, we have $\Tr(\rho T^k(a))=\Tr(\rho a)$ for every $k$. Averaging over $k$ and passing to the limit now gives
+\[\Tr(\rho a)=\Tr(\rho P(a))=\sum_i\Tr(\rho P_i)\Tr(d_i a).\]
+Thus $\rho$ is a linear combination of the $d_i$. The same is true of $\tau$, and $d_id_j=0$ for $i\ne j$. This proves the converse.
+\end{proof}
+
+\begin{example}{}{exam: broadcasting is weaker than cloning}
+What does the theorem say about the four preparations in \Cref{rem: four preparations for Bob}? Bob can broadcast the two states $P_{e_0},P_{e_1}$ by the isometry $e_i\mapsto e_i\otimes e_i$. For $0<t<1$ the very same channel takes $\rho_t=tP_{e_0}+(1-t)P_{e_1}$ to
+\[tP_{e_0}\otimes P_{e_0}+(1-t)P_{e_1}\otimes P_{e_1}.\]
+Either marginal is $\rho_t$. If we measure both outputs in this basis, however, we never obtain different answers. On two independent copies of $\rho_t$ the probability of different answers is $2t(1-t)$. Thus this channel broadcasts every $\rho_t$ and fails to clone it.
+
+\smallskip
+Could Bob modify his channel to broadcast all four preparations? Already $P_{e_0}P_{e_+}\neq P_{e_+}P_{e_0}$, so the theorem rules this out. Notice how much less we asked of the machine than in the case of two independent copies.
+\end{example}
+
+In this argument we were given a channel and asked what we could recover from either of its marginals. In a bipartite experiment the information available to us may be considerably less. We may only know the joint probabilities of a finite list of measurements. How much of the preparation and of the measurements themselves can we recover from those numbers?
 
 \end{document}
